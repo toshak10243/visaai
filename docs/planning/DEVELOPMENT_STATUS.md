@@ -71,3 +71,11 @@ See DOCUMENT_VERIFICATION_PROGRESS.md for the working upload/OCR/confirmation fl
 ## 9 December 2026: consultant review workflow
 
 Implemented consultant/admin role-gated review queue, private original/OCR/corrected-field comparison, reasoned decisions, student feedback/dashboard actions and separate audit history. Pending/accepted details are locked; corrections resubmit with a new revision. Real PostgreSQL row locks and expected revisions reject conflicting reviewer decisions. Document soft deletion retains audit events while deleting the stored file. See CONSULTANT_REVIEW_PROGRESS.md for migration, setup, test evidence and remaining production limitations. OCR accuracy benchmarking and eligibility remain separate next work.
+
+## 9 December 2026: demo validation and OCR benchmark setup
+
+Added a private-manifest benchmark runner using the real local OCR function and compiled application field parser, generated fictional image/PDF/blur/rotation/multi-line fixtures, safe field/latency/failure reports, client manifest template and explicit quote-based cost calculator. Sample files/annotations/reports are kept under the ignored private-storage tree; real manifests require consent attestation. No real client samples or cloud OCR calls were used.
+
+Benchmarking identified a multi-line-label parser gap. Anchored explicit labels, following-line values and conservative value validation now cover that case and reject parent-name/next-label false matches. The six-case tuning fixture set improved from 15/18 to 18/18 matched fields; two invalid files were rejected. These synthetic results are not production accuracy evidence.
+
+Expanded the real upload/OCR integration test to cover consultant correction, student resubmission, consultant acceptance, student feedback/dashboard and audit history (26 checks). Browser host remained unavailable, so visual/mobile/PDF-preview acceptance is explicitly pending. See OCR_BENCHMARK_AND_DEMO.md and OCR_PROVIDER_COST_EVALUATION.md for setup, sample handover, pricing sources and limits.

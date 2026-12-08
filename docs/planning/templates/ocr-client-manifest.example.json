@@ -1,0 +1,20 @@
+﻿{
+  "schemaVersion": 1,
+  "datasetKind": "consented_real",
+  "consentConfirmed": false,
+  "instructions": "Copy into private-storage/ocr-benchmark/client/manifest.json, obtain authorization, add anonymized files in that same private directory, enter exact expected visible values and only then confirm consent. Add 20+ representative cases; do not commit private samples or annotations.",
+  "cases": [
+    {
+      "id": "R01", "file": "passport-anonymized.pdf", "documentType": "passport", "quality": "scanned_pdf", "expectedOutcome": "extract",
+      "expectedFields": { "name": "REPLACE WITH EXACT VISIBLE TEST NAME", "dateOfBirth": "REPLACE WITH EXACT VISIBLE DATE", "passportNumber": "REPLACE WITH EXACT VISIBLE TEST NUMBER" }
+    },
+    {
+      "id": "R02", "file": "marks10-anonymized.jpg", "documentType": "marksheet_10", "quality": "clear", "expectedOutcome": "extract",
+      "expectedFields": { "name": "REPLACE WITH EXACT VISIBLE TEST NAME", "marks": "REPLACE WITH EXACT VISIBLE VALUE INCLUDING PERCENT SIGN IF PRESENT" }
+    },
+    {
+      "id": "R03", "file": "marks12-anonymized.png", "documentType": "marksheet_12", "quality": "blurred", "expectedOutcome": "extract",
+      "expectedFields": { "name": "REPLACE WITH EXACT VISIBLE TEST NAME", "marks": "REPLACE WITH EXACT VISIBLE VALUE INCLUDING PERCENT SIGN IF PRESENT" }
+    }
+  ]
+}
