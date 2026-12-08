@@ -4,8 +4,10 @@ import { CurrentUser } from '../../common/decorators/current-user.decorator'
 import { User } from '../users/entities/user.entity'
 import { ChecklistService } from './checklist.service'
 import { DocumentStatus } from '../documents/entities/document.entity'
+import { IsIn } from 'class-validator'
 
 class UpdateStatusDto {
+  @IsIn([DocumentStatus.NOT_STARTED, DocumentStatus.IN_PROGRESS, DocumentStatus.COLLECTED])
   status: DocumentStatus
 }
 

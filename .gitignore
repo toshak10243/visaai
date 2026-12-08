@@ -43,3 +43,6 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+ai-service/.packages/
+ai-service/.ocr-models/

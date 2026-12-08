@@ -63,3 +63,7 @@ Next P1 work:
 5. PostgreSQL-backed integration tests and staging OAuth/email/cookie tests, before production release.
 
 No live deployment, external email, payment or production account changes were performed for this slice.
+
+## Document extraction prototype
+
+See DOCUMENT_VERIFICATION_PROGRESS.md for the working upload/OCR/confirmation flow, local setup, test evidence and remaining production work. Real OCR replaces the previous hard-coded success simulation. Student correction saves a review request; consultant decisions and eligibility rules are still pending.

@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     # Environment
     ENVIRONMENT: str = "development"
     PORT: int = 8000
+    OCR_SERVICE_KEY: Optional[str] = None
     
     # Anthropic Claude API
     ANTHROPIC_API_KEY: Optional[str] = None

@@ -1,6 +1,7 @@
-'use client'
+﻿'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { toast } from 'sonner'
 import { api } from '@/lib/axios'
 
@@ -63,7 +64,7 @@ export default function DocumentChecklistPage() {
     in_progress: { bg: '#FEF3C7', text: '#D97706', label: 'In Progress' },
     collected: { bg: '#DCFCE7', text: '#16A34A', label: 'Collected' },
     uploaded: { bg: '#E0E7FF', text: '#2563EB', label: 'Uploaded' },
-    passed: { bg: '#DCFCE7', text: '#16A34A', label: 'AI Verified' },
+    passed: { bg: '#DCFCE7', text: '#16A34A', label: 'Reviewed' },
   }
 
   return (
@@ -92,12 +93,12 @@ export default function DocumentChecklistPage() {
             onClick={() => window.print()}
             className="px-3.5 py-2 text-xs font-semibold rounded border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 flex items-center gap-2 shadow-sm"
           >
-            <span>🖨️</span> Export PDF
+            <span>ðŸ–¨ï¸</span> Export PDF
           </button>
         </div>
       </div>
 
-      {/* Filter Tabs */}
+      <Link href="/documents" className="inline-block border rounded p-3">Upload documents & review OCR extraction</Link>{/* Filter Tabs */}
       <div className="flex items-center gap-2 border-b border-[#E5E7EB] pb-2 overflow-x-auto">
         {['All', 'Identity', 'Visa Official', 'Financial', 'Academic', 'Health & Legal'].map((cat) => (
           <button
@@ -150,17 +151,17 @@ export default function DocumentChecklistPage() {
                     className="text-xs px-2.5 py-1.5 border border-[#E5E7EB] rounded font-semibold outline-none"
                     style={{ backgroundColor: currentStatus.bg, color: currentStatus.text }}
                   >
-                    <option value="not_started">⚪ Not Started</option>
-                    <option value="in_progress">🟡 In Progress</option>
-                    <option value="collected">🟢 Collected</option>
-                    <option value="uploaded">🔵 Uploaded</option>
+                    <option value="not_started">âšª Not Started</option>
+                    <option value="in_progress">ðŸŸ¡ In Progress</option>
+                    <option value="collected">ðŸŸ¢ Collected</option>
+                    <option value="uploaded">ðŸ”µ Uploaded</option>
                   </select>
 
                   <button
                     onClick={() => setExpandedId(isExpanded ? null : item.id)}
                     className="p-1.5 text-gray-400 hover:text-gray-700"
                   >
-                    {isExpanded ? '▲' : '▼'}
+                    {isExpanded ? 'â–²' : 'â–¼'}
                   </button>
                 </div>
               </div>
@@ -175,7 +176,7 @@ export default function DocumentChecklistPage() {
                     </div>
                     <div>
                       <p className="font-semibold text-[#111827]">Where to Obtain & Processing Time:</p>
-                      <p className="text-[#6B7280] mt-0.5">{item.whereToObtain} • ({item.typicalProcessingTime})</p>
+                      <p className="text-[#6B7280] mt-0.5">{item.whereToObtain} â€¢ ({item.typicalProcessingTime})</p>
                     </div>
                   </div>
                   <div className="p-3 bg-white border border-[#E5E7EB] rounded">
@@ -191,4 +192,3 @@ export default function DocumentChecklistPage() {
     </div>
   )
 }
-

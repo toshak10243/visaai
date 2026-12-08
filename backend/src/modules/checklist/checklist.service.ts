@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { Repository } from 'typeorm'
 import { VisaDocument, DocumentStatus } from '../documents/entities/document.entity'
@@ -115,7 +115,9 @@ export class ChecklistService {
 
   async updateDocumentStatus(userId: string, documentId: string, status: DocumentStatus) {
     const doc = await this.docRepo.findOne({ where: { id: documentId, userId } })
-    if (!doc) throw new Error('Document not found')
+    if (!doc) throw new NotFoundException('Document not found')
+    if (![DocumentStatus.NOT_STARTED, DocumentStatus.IN_PROGRESS, DocumentStatus.COLLECTED].includes(status)) throw new BadRequestException('Use the document processing workflow for this status')
+    if (doc.s3Key || doc.fileUrl) throw new BadRequestException('Uploaded document status is managed by document processing')
     doc.status = status
     await this.docRepo.save(doc)
     return doc
