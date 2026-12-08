@@ -10,6 +10,7 @@ import {
   HttpStatus,
   Header,
   UnauthorizedException,
+  Patch,
 } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { Throttle } from '@nestjs/throttler'
@@ -25,6 +26,7 @@ import { User } from '../modules/users/entities/user.entity'
 import { AUTH_COOKIE_PATH, REFRESH_COOKIE, REFRESH_TTL_SECONDS, publicUser } from './session'
 import { GoogleOAuthGuard } from './guards/google-oauth.guard'
 import { AuthOriginGuard } from './guards/auth-origin.guard'
+import { AccountSettingsDto, ChangePasswordDto } from './dto/account-settings.dto'
 
 // ── Validated DTOs ────────────────────────────────────────────────────────────
 
@@ -209,5 +211,25 @@ export class AuthController {
   @Header('Cache-Control', 'no-store')
   me(@CurrentUser() user: User) {
     return publicUser(user)
+  }
+
+  @Get('settings')
+  @Header('Cache-Control', 'no-store')
+  settings(@CurrentUser() user: User) { return publicUser(user) }
+
+  @Patch('settings')
+  @Header('Cache-Control', 'no-store')
+  updateSettings(@CurrentUser() user: User, @Body() dto: AccountSettingsDto) {
+    return this.authService.updateSettings(user, dto)
+  }
+
+  @Post('change-password')
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
+  async changePassword(@CurrentUser() user: User, @Body() dto: ChangePasswordDto, @Res({ passthrough: true }) res: Response) {
+    const result = await this.authService.changePassword(user, dto)
+    res.clearCookie(REFRESH_COOKIE, this.cookieOptions())
+    res.setHeader('Cache-Control', 'no-store')
+    return result
   }
 }

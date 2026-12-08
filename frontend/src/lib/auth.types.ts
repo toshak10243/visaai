@@ -11,5 +11,8 @@ export interface AuthUser {
   avatarUrl: string | null
   isEmailVerified: boolean
   isActive: boolean
+  isPhoneVerified?: boolean
+  notificationPreferences?: { email: boolean; whatsapp: boolean; inApp: boolean }
+  timezone?: string
   createdAt: string
 }

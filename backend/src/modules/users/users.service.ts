@@ -2,6 +2,7 @@ import { Injectable, NotFoundException, ConflictException } from '@nestjs/common
 import { InjectRepository } from '@nestjs/typeorm'
 import { MoreThan, Repository } from 'typeorm'
 import { User, AuthProvider } from './entities/user.entity'
+import { AccountSettingsDto } from '../../auth/dto/account-settings.dto'
 
 @Injectable()
 export class UsersService {
@@ -39,6 +40,18 @@ export class UsersService {
 
   async findByGoogleId(googleId: string): Promise<User | null> {
     return this.usersRepo.findOne({ where: { googleId } })
+  }
+
+  async updateSettings(userId: string, settings: AccountSettingsDto, phoneChanged: boolean): Promise<User> {
+    await this.usersRepo.update(userId, { ...settings, ...(phoneChanged ? { isPhoneVerified: false } : {}) })
+    return this.findById(userId)
+  }
+
+  async changePassword(userId: string, previousHash: string, nextHash: string): Promise<boolean> {
+    const result = await this.usersRepo.update({ id: userId, passwordHash: previousHash, isActive: true }, {
+      passwordHash: nextHash, refreshTokenHash: null, passwordResetToken: null, passwordResetExpiry: null,
+    })
+    return result.affected === 1
   }
 
 async createLocal(data: {

@@ -68,7 +68,7 @@ api.interceptors.response.use(
   async (error) => {
     const original = error.config
     const url: string = original?.url ?? ''
-    const isAuthAction = url.startsWith('/auth/') && url !== '/auth/me'
+    const isAuthAction = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/logout', '/auth/send-otp', '/auth/verify-otp', '/auth/forgot-password', '/auth/reset-password', '/auth/forgot-username'].includes(url)
     if (!original || error.response?.status !== 401 || original._retry || isAuthAction) {
       return Promise.reject(error)
     }

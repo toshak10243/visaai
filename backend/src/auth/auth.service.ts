@@ -20,6 +20,7 @@ import { User } from '../modules/users/entities/user.entity'
 import { JwtPayload } from './strategies/jwt.strategy'
 import { randomBytes } from 'crypto'
 import { publicUser, tokenDigest, sessionCredential, REFRESH_TTL_SECONDS } from './session'
+import { AccountSettingsDto, ChangePasswordDto } from './dto/account-settings.dto'
 
 const BCRYPT_ROUNDS = 12
 
@@ -148,6 +149,24 @@ export class AuthService {
     } catch {
       throw new UnauthorizedException('Invalid or expired refresh token')
     }
+  }
+
+  async updateSettings(user: User, dto: AccountSettingsDto) {
+    const phone = dto.phone === undefined ? user.phone : dto.phone || null
+    const preferences = dto.notificationPreferences ?? user.notificationPreferences
+    if (preferences?.whatsapp && !phone) throw new BadRequestException('Add a phone number before enabling WhatsApp notifications')
+    const updated = await this.usersService.updateSettings(user.id, { ...dto, ...(dto.phone !== undefined ? { phone } : {}) }, phone !== user.phone)
+    return publicUser(updated)
+  }
+
+  async changePassword(user: User, dto: ChangePasswordDto) {
+    const credentials = await this.usersService.findByEmailWithSecrets(user.email)
+    if (!credentials?.passwordHash) throw new BadRequestException('Use password reset to set a password for this Google account')
+    if (!await bcrypt.compare(dto.currentPassword, credentials.passwordHash)) throw new BadRequestException('Current password is incorrect')
+    if (await bcrypt.compare(dto.newPassword, credentials.passwordHash)) throw new BadRequestException('Choose a different new password')
+    const hash = await bcrypt.hash(dto.newPassword, BCRYPT_ROUNDS)
+    if (!await this.usersService.changePassword(user.id, credentials.passwordHash, hash)) throw new UnauthorizedException('Account changed. Please sign in again.')
+    return { message: 'Password changed. Please sign in again.' }
   }
 
   // ── OTP ────────────────────────────────────────────────────

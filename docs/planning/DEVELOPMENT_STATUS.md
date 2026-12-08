@@ -1,5 +1,31 @@
 # AbroadOS development status
 
+## 8 December 2026: profile/onboarding, dashboard and account settings
+
+Implemented in the current working tree:
+
+- Shared profile editor and five-step onboarding with blank inputs, explicit save/continue, save/exit, persisted resume step, completion checks and completion timestamp. Academic, English, funding, course/university, travel/refusal/gap history and optional work experience are saved through validated APIs.
+- Deterministic server-side completeness with explicit history confirmation. Photos and document uploads do not inflate the score. Removing information lowers completeness and clears completed onboarding. Completeness is not visa eligibility.
+- Registration country is normalized into the initial profile; profile country edits update the account country code. Server-owned IDs, progress, avatar URLs and completion timestamps cannot be patched through profile JSON.
+- Avatar upload validates image signature and size, uses random filenames and cleans up failed writes. Public static serving is restricted to avatars, excluding student documents.
+- Dashboard uses actual user-scoped saved document/checklist counts, applications, dates, study plans and next actions; no sample visa scores, sample students or invented activity.
+- Account settings persist names, phone, timezone and email/WhatsApp/in-app preferences. Phone changes clear phone verification. Preferences record choices; notification delivery automation remains a separate module. Email is read-only until a verified email-change workflow is built.
+- Password changes require the current password, enforce the password rules, consume pending reset links and revoke the active session. Failed current-password validation does not end the session.
+- Responsive student workspace, five-item mobile navigation, settings access, shared live profile completion, self-hosted font use and restored browser zoom.
+
+Verification:
+
+- Backend build, frontend production build and targeted lint checks passed.
+- 26 automated tests passed across four suites.
+- 26 additional live local PostgreSQL/API checks passed with a disposable test user, including invalid input rejection, partial progress, reload persistence, completion, avatar validation, real dashboard counts, account settings and password/session revocation. Test user and its uploaded image were cleaned up; the existing demo account was not modified.
+- Browser automation host was unavailable; interactive visual/browser verification is still pending. No screenshots or visual verification are claimed.
+
+Operational notes:
+
+- Additive SQL migration: `backend/scripts/migrations/20261208-profile-settings.sql`. Local development uses the existing TypeORM development synchronization; environments with synchronization disabled must apply the migration before deploying.
+- Local integration command: `cd backend` then `npm run test:local-profile`, with the local backend and PostgreSQL running. It is explicitly restricted to development and a loopback database host.
+- Current work does not implement OCR, real AI verification, payment fulfillment or external notifications.
+
 ## 8 December 2026: P1 authentication/session slice
 
 Implemented:

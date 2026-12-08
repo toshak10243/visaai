@@ -11,8 +11,10 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule)
   const config = app.get(ConfigService)
 
-  // Serve static uploads
-  app.use('/uploads', express.static(join(process.cwd(), 'uploads')))
+  // Profile images only. Student documents must never use a public static mount.
+  app.use('/uploads/avatars', express.static(join(process.cwd(), 'uploads', 'avatars'), {
+    setHeaders: (res) => res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin'),
+  }))
 
   // Security headers
   app.use(
@@ -53,7 +55,7 @@ async function bootstrap() {
       whitelist: true,
       forbidNonWhitelisted: true,
       transform: true,
-      transformOptions: { enableImplicitConversion: true },
+      transformOptions: { enableImplicitConversion: false },
     }),
   )
 

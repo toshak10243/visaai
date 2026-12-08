@@ -67,7 +67,7 @@ export class StudentProfile {
   @Column({ type: 'decimal', precision: 12, scale: 2, default: 0 })
   annualBudgetInr: number
 
-  @Column({ type: 'varchar', length: 50, default: 'self_funded' })
+  @Column({ type: 'varchar', length: 50, default: '' })
   sourceOfFunds: string // self_funded, parents, loan, scholarship
 
   // Career Goals & Work Experience (FR-PROF-07 & 08)
@@ -102,11 +102,32 @@ export class StudentProfile {
   avatarUrl: string | null
 
   // Target Country & Progress (FR-PROF-02 & 10)
-  @Column({ type: 'varchar', length: 50, default: 'Canada' })
+  @Column({ type: 'varchar', length: 50, default: '' })
   targetCountry: string
 
-  @Column({ type: 'int', default: 20 })
+  @Column({ type: 'int', default: 0 })
   profileCompletionPercentage: number
+
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  targetUniversity: string | null
+
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  targetCourse: string | null
+
+  @Column({ type: 'date', nullable: true })
+  courseStartDate: string | null
+
+  @Column({ type: 'date', nullable: true })
+  courseEndDate: string | null
+
+  @Column({ type: 'int', default: 1 })
+  onboardingStep: number
+
+  @Column({ type: 'boolean', default: false })
+  historyReviewed: boolean
+
+  @Column({ type: 'timestamptz', nullable: true })
+  onboardingCompletedAt: Date | null
 
   @CreateDateColumn()
   createdAt: Date

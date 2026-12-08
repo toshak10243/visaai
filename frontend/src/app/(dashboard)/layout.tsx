@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { Header } from '@/components/layout/Header'
 import { RequireAuth } from '@/components/providers/RequireAuth'
+import { StudentProfileProvider } from '@/components/providers/StudentProfileProvider'
+import './workspace.css'
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -13,22 +15,22 @@ export default function DashboardLayout({
   children: React.ReactNode
 }) {
   return (
-    <RequireAuth><div className="flex h-screen bg-[#F8F9FB] overflow-hidden">
+    <RequireAuth><StudentProfileProvider><div className="workspace-shell">
       {/* Sidebar */}
       <Sidebar />
 
       {/* Main Area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="workspace-main">
         {/* Header */}
         <Header />
 
         {/* Scrollable Content View */}
-        <main className="flex-1 overflow-y-auto">
-          <div className="max-w-6xl mx-auto px-6 py-6">
+        <main className="workspace-content" id="main-content">
+          <div className="workspace-container">
             {children}
           </div>
         </main>
       </div>
-    </div></RequireAuth>
+    </div></StudentProfileProvider></RequireAuth>
   )
 }

@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm'
 import { Repository } from 'typeorm'
 import { VisaDocument, DocumentStatus } from './entities/document.entity'
 import { StudentProfile } from '../profiles/entities/profile.entity'
+import { profileCompletion } from '../profiles/profile-completion'
 
 @Injectable()
 export class DocumentsService {
@@ -114,10 +115,7 @@ export class DocumentsService {
     const profile = await this.profileRepo.findOne({ where: { userId } })
     if (!profile) return
 
-    const docs = await this.docRepo.find({ where: { userId } })
-    let docBonus = Math.min(docs.length * 5, 20) // up to 20% bonus for uploading key documents
-
-    profile.profileCompletionPercentage = Math.min(100, Math.max(profile.profileCompletionPercentage, 30) + docBonus)
+    profile.profileCompletionPercentage = profileCompletion(profile).percentage
     await this.profileRepo.save(profile)
   }
 }

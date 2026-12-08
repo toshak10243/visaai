@@ -29,6 +29,8 @@ export function publicUser(user: User) {
     isActive: user.isActive,
     plan: user.plan,
     targetCountry: user.targetCountry,
+    notificationPreferences: user.notificationPreferences ?? { email: true, whatsapp: false, inApp: true },
+    timezone: user.timezone ?? 'Asia/Kolkata',
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
   }

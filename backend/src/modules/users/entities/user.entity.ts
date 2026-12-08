@@ -79,6 +79,12 @@ export class User {
   @Column({ type: 'varchar', nullable: true, length: 5 })
   targetCountry: string | null
 
+  @Column({ type: 'jsonb', default: () => `'{"email":true,"whatsapp":false,"inApp":true}'::jsonb` })
+  notificationPreferences: { email: boolean; whatsapp: boolean; inApp: boolean }
+
+  @Column({ type: 'varchar', length: 100, default: 'Asia/Kolkata' })
+  timezone: string
+
   // ── OTP for email verification ──────────────────────────────
   @Column({ type: 'varchar', length: 10, nullable: true, select: false })
   emailOtp: string | null

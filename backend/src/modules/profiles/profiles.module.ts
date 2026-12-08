@@ -4,11 +4,15 @@ import { StudentProfile } from './entities/profile.entity'
 import { User } from '../users/entities/user.entity'
 import { ProfilesService } from './profiles.service'
 import { ProfilesController } from './profiles.controller'
+import { DashboardService } from './dashboard.service'
+import { VisaDocument } from '../documents/entities/document.entity'
+import { VisaApplication } from '../applications/entities/application.entity'
+import { VisaDeadline } from '../deadlines/entities/deadline.entity'
 
 @Module({
-  imports: [TypeOrmModule.forFeature([StudentProfile, User])],
+  imports: [TypeOrmModule.forFeature([StudentProfile, User, VisaDocument, VisaApplication, VisaDeadline])],
   controllers: [ProfilesController],
-  providers: [ProfilesService],
+  providers: [ProfilesService, DashboardService],
   exports: [ProfilesService],
 })
 export class ProfilesModule {}
