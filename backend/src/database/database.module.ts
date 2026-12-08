@@ -1,0 +1,51 @@
+import { Module } from '@nestjs/common'
+import { TypeOrmModule } from '@nestjs/typeorm'
+import { ConfigModule, ConfigService } from '@nestjs/config'
+import { User } from '../modules/users/entities/user.entity'
+import { StudentProfile } from '../modules/profiles/entities/profile.entity'
+import { VisaApplication } from '../modules/applications/entities/application.entity'
+import { VisaDocument } from '../modules/documents/entities/document.entity'
+import { SopRecord } from '../modules/sop/entities/sop.entity'
+import { FinancialAssessment } from '../modules/financial/entities/financial.entity'
+import { University } from '../modules/universities/entities/university.entity'
+import { Scholarship } from '../modules/scholarships/entities/scholarship.entity'
+import { VisaDeadline } from '../modules/deadlines/entities/deadline.entity'
+import { Payment } from '../modules/payments/entities/payment.entity'
+import { AuditLog } from '../modules/audit/entities/audit-log.entity'
+
+@Module({
+  imports: [
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        type: 'postgres',
+        host: config.get<string>('DB_HOST', 'localhost'),
+        port: config.get<number>('DB_PORT', 5432),
+        username: config.get<string>('DB_USERNAME', 'postgres'),
+        password: config.get<string>('DB_PASSWORD', 'postgres'),
+        database: config.get<string>('DB_NAME', 'visaai_db'),
+        entities: [
+          User,
+          StudentProfile,
+          VisaApplication,
+          VisaDocument,
+          SopRecord,
+          FinancialAssessment,
+          University,
+          Scholarship,
+          VisaDeadline,
+          Payment,
+          AuditLog,
+        ],
+        synchronize: config.get('NODE_ENV') === 'development',
+        logging: config.get('NODE_ENV') === 'development',
+        ssl:
+          config.get('NODE_ENV') === 'production'
+            ? { rejectUnauthorized: true }
+            : false,
+      }),
+    }),
+  ],
+})
+export class DatabaseModule {}

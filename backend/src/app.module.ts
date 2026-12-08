@@ -1,0 +1,40 @@
+import { Module } from '@nestjs/common'
+import { ConfigModule } from '@nestjs/config'
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
+import { APP_GUARD } from '@nestjs/core'
+import { DatabaseModule } from './database/database.module'
+import { AuthModule } from './auth/auth.module'
+import { UsersModule } from './modules/users/users.module'
+import { ProfilesModule } from './modules/profiles/profiles.module'
+import { ChecklistModule } from './modules/checklist/checklist.module'
+import { DocumentsModule } from './modules/documents/documents.module'
+import { PaymentsModule } from './modules/payments/payments.module'
+
+@Module({
+  imports: [
+    // Config — load .env, available globally
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
+
+    // Rate limiting — 100 requests per minute per IP
+    ThrottlerModule.forRoot([
+      {
+        name: 'default',
+        ttl: 60000,
+        limit: 100,
+      },
+    ]),
+
+    DatabaseModule,
+    AuthModule,
+    UsersModule,
+    ProfilesModule,
+    ChecklistModule,
+    DocumentsModule,
+    PaymentsModule,
+  ],
+  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
+})
+export class AppModule {}

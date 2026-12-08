@@ -1,0 +1,1373 @@
+--- PAGE 1 ---
+AbroadOS
+AI-Powered Study Abroad Platform
+Phased Development Plan
+DigiInk Solutions LLP | November 2026 | v1.0 | CONFIDENTIAL
+Target Launch: 10 December 2026
+PHASE
+1
+Foundation & Core Setup
+Week 1-2
+PHASE
+2
+Core AI Features
+Week 3-4
+PHASE
+3
+Platform Features
+Week 5-6
+PHASE
+4
+Testing & Launch
+Week 7-8
+
+--- PAGE 2 ---
+Table of Contents
+1. Project Overview & Goals
+2. Tech Stack (Final)
+3. Team Structure (10 People)
+4. Phase 1 — Foundation & Core Setup (Week 1-2)
+5. Phase 2 — Core AI Features (Week 3-4)
+6. Phase 3 — Platform Features & Integrations (Week 5-6)
+7. Phase 4 — Testing, QA & Launch (Week 7-8)
+8. Post-Launch — Phase 5 (Month 3-6)
+9. Scale-Up — Phase 6 (Month 6-12)
+10. Infrastructure & DevOps Setup
+11. API Integration Plan
+12. Database Architecture
+13. Security Implementation Checklist
+14. Cost Summary (1 Year)
+15. Risk & Mitigation Plan
+
+--- PAGE 3 ---
+1. Project Overview & Goals
+AbroadOS is an AI-powered end-to-end study abroad platform for Indian students targeting UK, Australia, USA,
+Canada, New Zealand, Germany, and Ireland. The platform provides complete visa preparation, university
+shortlisting, scholarship matching, and 2-year post-landing academic support — all in one app. No AI chatbot for
+support — 24/7 Human Touch via DigiChat.
+Parameter
+Detail
+Target Launch Date
+10 December 2026 (Soft Launch)
+Full Public Launch
+20-25 December 2026
+Target Users (Year 1)
+5,000 Students
+Revenue Target (Year 1)
+5,000 x Rs. 1,500 avg = Rs. 75,00,000
+Platform Bond
+2.5 Years per student (6 months visa + 2 years support)
+Target Countries
+UK, Australia, USA, Canada, NZ, Germany, Ireland
+Pricing
+Plan A: Rs. 999 | Plan B: Rs. 1,999
+Total 1 Year Operating Cost
+Rs. 3,04,306
+
+--- PAGE 4 ---
+2. Final Tech Stack
+Category
+Technology
+Purpose
+Frontend (Web)
+Next.js 14 (App Router)
+SSR for SEO — Google ranking critical
+TypeScript
+Type-safe JavaScript
+Tailwind CSS + shadcn/ui
+UI Styling + Components
+Zustand + TanStack Query
+State + Data Management
+React Hook Form + Zod
+Form Validation
+Mobile App
+Flutter (Latest)
+Android + iOS — Single Codebase
+Flutter WebRTC
+In-App Calling (CRED model — no dialer)
+Firebase FCM
+Push Notifications
+Razorpay Flutter SDK
+In-App Payments
+Backend
+NestJS 10 (TypeScript)
+Main Server — Business Logic
+TypeORM + Mongoose
+PostgreSQL + MongoDB ORM
+Passport.js + JWT
+Auth — Email, Google OAuth, Phone OTP
+BullMQ + Redis
+AI Job Queue
+Razorpay + Stripe SDK
+INR + International Payments
+SendGrid + WhatsApp API
+Email + WhatsApp Notifications
+AI Service
+Python FastAPI
+Dedicated AI Microservice
+Claude Sonnet 4.6 (Anthropic)
+Document Verify, SOP, Mock Interview
+Claude Haiku (Anthropic)
+High-volume operations
+Gemini API (Google)
+Voice + Accent Recognition
+Google Vision API
+OCR — Scanned Documents
+OpenAI Whisper
+Voice to Text
+MediaPipe
+Anti-Cheat Camera Tracking
+Databases
+PostgreSQL 16
+Users, Payments, Profiles, Visa Data
+MongoDB 7
+SOP Drafts, Chat History, Interview Sessions
+Redis 7
+OTP, Cache, Rate Limiting, Job Queue
+Storage
+Cloudflare R2
+Student Documents — Free Egress, CDN Built-in
+Hosting
+Hostinger VPS (Ubuntu 22.04)
+Docker + Nginx + PM2 + Let's Encrypt
+CI/CD
+GitHub Actions
+Auto Deploy on Push
+
+--- PAGE 5 ---
+Category
+Technology
+Purpose
+Monitoring
+Sentry + UptimeRobot
+Error Tracking + Uptime Alerts
+Communication
+DigiChat
+24/7 In-App Human Support + Calling
+
+--- PAGE 6 ---
+3. Team Structure (10 People)
+#
+Position
+Count
+Responsibilities
+Skills
+1
+Project Manager
+1
+Project management, client communication, sprints
+Jira, Notion, Agile
+2
+Full Stack Developer
+2
+Next.js + NestJS + APIs + DB + Payments
+Next.js, NestJS, PostgreSQL, TypeScript
+3
+Flutter Developer
+2
+Mobile app — calling, camera, notifications
+Flutter, Dart, WebRTC, Firebase
+4
+AI/ML Engineer
+2
+Claude, Gemini, Vision OCR, MediaPipe, Whisper
+Python, FastAPI, LLM, CV, NLP
+5
+UI/UX Designer
+1
+All screens — Web + Mobile wireframes + prototypes
+Figma, User Research
+6
+DevOps Engineer
+1
+VPS, Docker, Nginx, CI/CD, Monitoring
+Docker, Linux, GitHub Actions
+7
+QA Tester
+1
+Manual + automated testing + pre-launch checklist
+Selenium, Postman
+TOTAL
+10
+
+--- PAGE 7 ---
+PHAS
+E 1
+Foundation & Core Setup Week 1-2 (November 10-24,
+2026)
+Goal: Set up the entire project infrastructure, authentication, and basic platform skeleton.
+1.1 — DevOps & Infrastructure Setup
+Task
+Who
+When
+Acceptance Criteria
+Hostinger KVM2 VPS provisioning
+DevOps
+Day 1-2
+DONE when server live
+Ubuntu 22.04 + Docker + Docker Compose setup
+DevOps
+Day 2
+All containers running
+Nginx reverse proxy + SSL (Let's Encrypt)
+DevOps
+Day 2
+HTTPS live
+GitHub repo setup + branching strategy
+DevOps
+Day 1
+main/develop/feature branches
+GitHub Actions CI/CD pipeline
+DevOps
+Day 3
+Auto deploy on push
+Cloudflare R2 bucket setup
+DevOps
+Day 2
+Private bucket, pre-signed URLs
+Sentry + UptimeRobot setup
+DevOps
+Day 3
+Error + uptime monitoring live
+Domain setup (abroados.com + abroados.in) DevOps
+Day 1
+DNS pointed to VPS
+1.2 — Database Architecture Setup
+Task
+Who
+When
+Acceptance Criteria
+PostgreSQL 16 container + schema creation Full Stack Dev
+Day 3-4
+All tables created with indexes
+MongoDB 7 container + collections setup
+Full Stack Dev
+Day 4
+Collections: sop_docs, interviews, chats
+Redis 7 container setup
+Full Stack Dev
+Day 4
+Cache + queue working
+Database backup scripts (every 6 hours)
+DevOps
+Day 5
+Auto backup to Cloudflare R2
+Row-Level Security (RLS) on PostgreSQL
+Full Stack Dev
+Day 5
+No cross-user data access
+1.3 — Authentication System
+Task
+Who
+When
+Acceptance Criteria
+NestJS project setup + module structure
+Full Stack Dev
+Day 3
+All modules scaffolded
+Email + Password registration + login
+Full Stack Dev
+Day 4-5
+JWT tokens working
+Google OAuth 2.0 integration
+Full Stack Dev
+Day 5
+One-click Google login
+Phone OTP login (MSG91)
+Full Stack Dev
+Day 6
+OTP sent + verified
+JWT access + refresh token system
+Full Stack Dev
+Day 5
+15 min access, 7 day refresh
+Password reset via email
+Full Stack Dev
+Day 6
+Link expires in 15 min
+
+--- PAGE 8 ---
+Task
+Who
+When
+Acceptance Criteria
+2FA (optional) — Google Authenticator
+Full Stack Dev
+Day 7
+TOTP working
+1.4 — Student Profile & Onboarding
+Task
+Who
+When
+Acceptance Criteria
+Multi-step onboarding wizard (Next.js)
+Full Stack Dev
+Day 6-8
+Progress saved at each step
+Target country + visa type selection
+Full Stack Dev
+Day 7
+7 countries, auto visa detection
+Academic background form
+Full Stack Dev
+Day 7
+GPA, institution, graduation year
+English proficiency input (IELTS/TOEFL/PTE)Full Stack Dev
+Day 8
+Score + test date + expiry tracking
+Financial profile input
+Full Stack Dev
+Day 8
+INR + foreign currency, source of funds
+Travel + visa history input
+Full Stack Dev
+Day 9
+Prior refusals tracked
+Profile completion score (80% required)
+Full Stack Dev
+Day 9
+Unlocks AI features at 80%
+Flutter mobile onboarding screens
+Flutter Dev
+Day 6-10
+Same flow on Android + iOS
+1.5 — UI/UX Design (Running in Parallel)
+Task
+Who
+When
+Acceptance Criteria
+Figma design system setup (Navy + Gold)
+UI/UX Designer
+Day 1-3
+Color tokens, typography, components
+All web screens wireframes
+UI/UX Designer
+Day 3-7
+Dashboard, checklist, SOP, interview
+All mobile screens wireframes
+UI/UX Designer
+Day 5-10
+Flutter app — all flows
+High-fidelity prototypes
+UI/UX Designer
+Day 8-14
+Clickable prototype ready
+Deliverables
+• VPS live with Docker, Nginx, SSL
+• PostgreSQL + MongoDB + Redis running
+• Authentication working (Email, Google, OTP)
+• Student onboarding wizard complete
+• Figma designs ready for all screens
+• CI/CD pipeline — auto deploy on push
+• Domain live — abroados.com
+
+--- PAGE 9 ---
+PHAS
+E 2
+Core AI Features Week 3-4 (November 24 - December 5,
+2026)
+Goal: Build all AI-powered core features — document verification, SOP analysis, mock interview, risk assessment.
+2.1 — Python FastAPI AI Service Setup
+Task
+Who
+When
+Acceptance Criteria
+Python FastAPI project setup + Docker container
+AI/ML Eng
+Day 11
+Service running on port 8000
+Anthropic Claude SDK integration
+AI/ML Eng
+Day 11
+Claude API calls working
+Redis BullMQ job queue integration
+AI/ML Eng
+Day 12
+AI jobs queued + processed async
+NestJS → FastAPI internal HTTP connectionFull Stack Dev
+Day 12
+Services communicating
+Cloudflare R2 file access from FastAPI
+AI/ML Eng
+Day 12
+Documents readable for AI processing
+2.2 — Document Upload & Verification System
+Task
+Who
+When
+Acceptance Criteria
+File upload endpoint (Multer → R2)
+Full Stack Dev
+Day 12
+PDF, JPG, PNG, DOCX — 10MB max
+Virus scan (ClamAV) before storage
+DevOps
+Day 13
+Infected files rejected
+Google Vision API OCR integration
+AI/ML Eng
+Day 13
+Text extracted from scanned docs
+Claude Sonnet — Passport verification
+AI/ML Eng
+Day 13-14
+MRZ, expiry, name consistency checked
+Claude Sonnet — Bank statement verificationAI/ML Eng
+Day 14-15
+Balance, period, name verified
+Claude Sonnet — Offer letter verification
+AI/ML Eng
+Day 15
+CAS/CoE/I-20 details verified
+Claude Sonnet — Transcript verification
+AI/ML Eng
+Day 15-16
+Scores, institution, dates verified
+Financial sufficiency check (traffic light)
+AI/ML Eng
+Day 16
+Green/Amber/Red verdict + shortfall
+Name consistency cross-check
+AI/ML Eng
+Day 16
+Flags spelling mismatches across docs
+Document verification report generation
+AI/ML Eng
+Day 17
+Full PDF report with pass/fail
+Re-upload and re-verify flow
+Full Stack Dev
+Day 17
+Instant re-verification on upload
+Document checklist UI (web + mobile)
+Full Stack Dev
+Day 15-18
+Progress tracking per document
+2.3 — SOP Builder & AI Analyzer
+Task
+Who
+When
+Acceptance Criteria
+SOP upload (PDF/Word) or text editor
+Full Stack Dev
+Day 13
+Rich text editor in browser
+Claude Sonnet — SOP analysis (structure, grammar, return intent)
+AI/ML Eng
+Day 14-15
+Analysis in under 30 seconds
+
+--- PAGE 10 ---
+Task
+Who
+When
+Acceptance Criteria
+SOP score out of 100 with sub-scores
+AI/ML Eng
+Day 15
+Academic, Financial, Return Intent scores
+Inline feedback on specific sentences
+AI/ML Eng
+Day 16
+Highlighted sections + rewrite suggestions
+Country-specific SOP customization
+AI/ML Eng
+Day 16
+UK vs USA vs Canada different emphasis
+AI SOP draft generator from profile
+AI/ML Eng
+Day 17
+First draft in under 60 seconds
+Version history + score comparison
+Full Stack Dev
+Day 17
+All versions saved, score chart
+SOP download (PDF + Word)
+Full Stack Dev
+Day 18
+Professional formatted download
+2.4 — AI Mock Visa Interview
+Task
+Who
+When
+Acceptance Criteria
+Question bank setup (300+ questions, 7 countries)
+AI/ML Eng
+Day 13-14
+Questions by country + type
+AI interview session flow (Q&A)
+AI/ML Eng
+Day 15-16
+One question at a time
+Claude Sonnet answer evaluation
+AI/ML Eng
+Day 16
+Relevance, clarity, return intent scored
+Weak answer rewrite suggestions
+AI/ML Eng
+Day 17
+Better answer example shown
+Gemini API voice input integration
+AI/ML Eng
+Day 16-17
+Indian accent recognized accurately
+OpenAI Whisper voice-to-text
+AI/ML Eng
+Day 17
+Spoken answers transcribed
+MediaPipe anti-cheat camera (Flutter)
+Flutter Dev + AI/ML
+Day 15-18
+Eye tracking + alert if looking away
+Mock interview summary report
+AI/ML Eng
+Day 18
+Overall score + top 3 improvements
+Session history + score progression
+Full Stack Dev
+Day 18
+All sessions saved, chart shown
+2.5 — Visa Refusal Risk Assessment
+Task
+Who
+When
+Acceptance Criteria
+Risk score calculation (Low/Medium/High)
+AI/ML Eng
+Day 15
+Score in under 5 seconds
+Risk factor breakdown with color coding
+AI/ML Eng
+Day 16
+Green/Amber/Red per factor
+Improvement suggestions per risk factor
+AI/ML Eng
+Day 16
+At least 1 suggestion per Amber/Red
+Prior refusal impact assessment
+AI/ML Eng
+Day 17
+Specific guidance for prior refusals
+Auto-recalculate on profile change
+Full Stack Dev
+Day 17
+Score updates on any profile edit
+Deliverables
+• Python FastAPI AI service live on VPS
+• Document upload + AI verification working (all 6 document types)
+• SOP analyzer + draft generator working
+
+--- PAGE 11 ---
+• Mock visa interview with voice + anti-cheat camera
+• Visa refusal risk score calculating correctly
+• All AI features tested with 50 sample documents
+
+--- PAGE 12 ---
+PHAS
+E 3
+Platform Features & Integrations Week 5-6 (December 1-5,
+2026)
+Goal: Build all remaining platform features — university shortlisting, payments, notifications, human support, and all
+integrations.
+3.1 — University Shortlisting & Scholarship Engine
+Task
+Who
+When
+Acceptance Criteria
+University database (5,000+ records)
+AI/ML Eng + BA
+Day 22-24
+QS ranking, fees, visa rate loaded
+AI shortlist generation (15-25 universities)
+AI/ML Eng
+Day 24-25
+Generated in under 10 seconds
+Dream/Target/Safe categorisation
+AI/ML Eng
+Day 25
+Acceptance probability shown
+University detail page (fees, salary, ROI)
+Full Stack Dev
+Day 25-26
+All data visible per university
+University comparison tool (up to 4)
+Full Stack Dev
+Day 26
+Side-by-side comparison
+Scholarship database (500+ records)
+BA/Content
+Day 22-25
+Eligibility, deadline, amount loaded
+Scholarship matching engine
+AI/ML Eng
+Day 25-26
+Match % shown per scholarship
+Scholarship deadline alerts
+Full Stack Dev
+Day 26
+Email + WhatsApp at 30, 14, 3 days
+3.2 — Financial Sufficiency Calculator
+Task
+Who
+When
+Acceptance Criteria
+Country-wise minimum funds database
+Full Stack Dev
+Day 22
+All 7 countries + visa types
+Live exchange rate API (24hr update)
+Full Stack Dev
+Day 23
+INR to GBP/AUD/USD/CAD/NZD/EUR
+Financial sufficiency calculator UI
+Full Stack Dev
+Day 23-24
+Green/Amber/Red verdict + shortfall
+NHS Surcharge calculator (UK)
+Full Stack Dev
+Day 24
+Exact amount based on course duration
+GIC account guidance (Canada)
+Full Stack Dev
+Day 24
+Step-by-step GIC opening guide
+Education loan guidance module
+Full Stack Dev
+Day 25
+Partner banks, amounts, collateral
+3.3 — Visa Deadline Tracker
+Task
+Who
+When
+Acceptance Criteria
+Auto-generated visa timeline (all 7 countries) Full Stack Dev
+Day 23-25
+All critical dates auto-populated
+VFS/Embassy appointment tracker
+Full Stack Dev
+Day 25
+Reminder at 7, 3, 1 day
+Biometrics appointment tracker
+Full Stack Dev
+Day 25
+Reminder 48 hours before
+Email alerts (90, 60, 30, 14, 7, 1 day)
+Full Stack Dev
+Day 26
+SendGrid emails going out
+
+--- PAGE 13 ---
+Task
+Who
+When
+Acceptance Criteria
+WhatsApp alerts (30, 7, 1 day)
+Full Stack Dev
+Day 26
+WhatsApp messages delivered
+Calendar export (ICS format)
+Full Stack Dev
+Day 27
+Google/Apple/Outlook import works
+Government portal links for each deadline
+BA/Content
+Day 24
+Official links verified and live
+3.4 — Payment Integration
+Task
+Who
+When
+Acceptance Criteria
+Razorpay integration (UPI, cards, EMI)
+Full Stack Dev
+Day 22-23
+Test payments going through
+Stripe integration (international)
+Full Stack Dev
+Day 23
+USD/GBP payments working
+Plan A (Rs. 999) + Plan B (Rs. 1,999) checkout
+Full Stack Dev
+Day 24
+Both plans purchasable
+Payment confirmation email (SendGrid)
+Full Stack Dev
+Day 24
+Receipt within 2 minutes
+GST-compliant invoice generation
+Full Stack Dev
+Day 25
+CGST + SGST breakdown on invoice
+Payment history page
+Full Stack Dev
+Day 25
+All invoices downloadable as PDF
+Payment failure handling + retry
+Full Stack Dev
+Day 26
+Retry after 24hr + 72hr, then downgrade
+Razorpay Flutter SDK (mobile)
+Flutter Dev
+Day 23-25
+In-app payment — no browser redirect
+3.5 — 24/7 Human Support (DigiChat Integration)
+Task
+Who
+When
+Acceptance Criteria
+DigiChat SDK integration in Flutter app
+Flutter Dev
+Day 22-24
+In-app chat working
+In-app calling setup (Flutter WebRTC)
+Flutter Dev
+Day 23-25
+Student can call advisor from app
+Human support agent dashboard
+Full Stack Dev
+Day 24-26
+Agents see student queries
+Support ticket system
+Full Stack Dev
+Day 26
+Tickets: Open/In Progress/Resolved
+WhatsApp integration for support alerts
+Full Stack Dev
+Day 26
+Agents notified on WhatsApp
+3.6 — Post-Visa Approval Checklist
+Task
+Who
+When
+Acceptance Criteria
+Post-approval checklist (UK, AUS, USA, Canada, NZ, Germany, Ireland)
+Full Stack Dev
+Day 24-26
+Country-specific tasks loaded
+Task completion tracking
+Full Stack Dev
+Day 26
+Departure readiness % shown
+Travel preparation guide
+BA/Content
+Day 25
+What to carry, immigration questions
+3.7 — Admin Dashboard
+Task
+Who
+When
+Acceptance Criteria
+User management (view, search, filter, export)Full Stack Dev
+Day 24-26
+All users visible + filterable
+
+--- PAGE 14 ---
+Task
+Who
+When
+Acceptance Criteria
+Revenue + subscription overview
+Full Stack Dev
+Day 26
+MRR, churn, conversion rate
+Document verification logs
+Full Stack Dev
+Day 26
+All AI verifications logged
+Visa rule management (no code deploy)
+Full Stack Dev
+Day 27
+Rules editable from admin panel
+University + scholarship database management
+Full Stack Dev
+Day 27
+CRUD from admin panel
+Broadcast notifications (email + in-app)
+Full Stack Dev
+Day 27
+Mass messages to filtered segments
+Deliverables
+• University shortlisting + scholarship matching live
+• Financial calculator + GIC guidance working
+• Visa deadline tracker with WhatsApp + Email alerts
+• Payments — Razorpay + Stripe both working
+• DigiChat 24/7 human support integrated
+• Post-visa approval checklist live
+• Admin dashboard fully functional
+
+--- PAGE 15 ---
+PHAS
+E 4
+Testing, QA & Launch Week 7-8 (December 6-10, 2026)
+Goal: Complete all testing, fix bugs, deploy to production, and launch on 10 December 2026.
+4.1 — Internal Testing (December 6)
+Test
+Who
+When
+Pass Criteria
+Unit testing — NestJS (Jest)
+Full Stack Dev
+Dec 6
+80% coverage minimum
+Unit testing — Python FastAPI (pytest)
+AI/ML Eng
+Dec 6
+95% coverage on AI endpoints
+API testing — all endpoints (Postman)
+QA Tester
+Dec 6
+All APIs returning correct responses
+AI accuracy testing — 50 sample documents AI/ML Eng
+Dec 6
+95%+ accuracy on document checks
+Payment flow testing (Razorpay test mode)
+QA Tester
+Dec 6
+All payment methods tested
+Flutter app testing on real devices
+Flutter Dev
+Dec 6
+Android + iOS both passing
+Anti-cheat camera testing
+Flutter Dev + AI/ML Dec 6
+Eye tracking detection working
+4.2 — Staging Deployment (December 7)
+Task
+Who
+When
+Pass Criteria
+Deploy all Docker containers to staging VPS DevOps
+Dec 7 AM
+All services up and healthy
+Connect all APIs (Razorpay live mode — small test)
+Full Stack Dev
+Dec 7
+Live payment of Rs. 1 successful
+WhatsApp + Email notification testing
+Full Stack Dev
+Dec 7
+All alerts received correctly
+staging.abroados.com DNS live
+DevOps
+Dec 7
+Staging accessible via browser
+Cloudflare R2 connected to staging
+DevOps
+Dec 7
+File uploads working on staging
+4.3 — QA Testing on Staging (December 8)
+Test
+Who
+When
+Pass Criteria
+End-to-end student journey test
+QA Tester
+Dec 8
+Register → Profile → Doc → AI → Pay → Done
+Cross-browser testing (Chrome, Firefox, Safari, Edge)
+QA Tester
+Dec 8
+All browsers working
+Mobile app testing (Android 10+ and iOS 15+)QA Tester + Flutter DevDec 8
+No crashes on real devices
+Load testing — 500 simultaneous users
+DevOps
+Dec 8
+No timeout, response under 2 seconds
+Security testing (IDOR, JWT, CORS, SQL injection)
+DevOps + Full Stack
+Dec 8
+All security tests passed
+Accessibility testing (WCAG 2.1 AA)
+QA Tester
+Dec 8
+4.5:1 contrast ratio verified
+AI accuracy validation
+AI/ML Eng
+Dec 8
+Document verification 95%+ pass rate
+
+--- PAGE 16 ---
+4.4 — Bug Fixing (December 9)
+Task
+Who
+When
+Pass Criteria
+Critical bugs (payment, login, AI failures)
+All Devs
+Dec 9
+Fixed within 24 hours — zero blockers
+Medium bugs (UI issues, minor flow breaks) Full Stack + Flutter Dec 9
+All fixed before go-live
+Low priority bugs
+QA Tester
+Dec 9
+Logged for post-launch sprint
+Final smoke test after bug fixes
+QA Tester
+Dec 9 PM
+All critical flows passing
+4.5 — Production Deployment (December 10)
+Task
+Who
+When
+Pass Criteria
+Production server final setup on KVM2
+DevOps
+Dec 10 AM All containers healthy
+All environment variables set (production keys)DevOps
+Dec 10 AM No test keys in production
+Database migrations run on production DB
+Full Stack Dev
+Dec 10 AM All tables + indexes created
+abroados.com DNS pointed to production
+DevOps
+Dec 10
+Site live on production domain
+Sentry + UptimeRobot active on production
+DevOps
+Dec 10
+Real-time monitoring live
+Legal pages live (ToS, Privacy, Refund)
+Full Stack Dev
+Dec 10
+All 3 pages accessible in footer
+Soft launch — internal team + beta users
+PM
+Dec 10 PM First 50 users onboarded
+Monitor for 24 hours post-launch
+All Team
+Dec 10-11
+Zero P1 incidents in first 24 hours
+Deliverables
+• All tests passing — unit, integration, E2E, load, security
+• Production deployed — abroados.com live
+• Soft launch — 10 December 2026
+• Full public launch — 20-25 December 2026
+• Sentry monitoring active
+• 24/7 human support team on standby
+
+--- PAGE 17 ---
+8. Post-Launch — Phase 5 (Month 3-6, January-May 2027)
+Feature
+Who
+Timeline
+Priority
+Hindi language interface
+Full Stack Dev
+Month 3
+MEDIUM
+Native iOS + Android app (Flutter) on App Store + Play Store
+Flutter Dev
+Month 3-4
+HIGH
+Voice-first interview mode
+AI/ML Eng
+Month 3
+MEDIUM
+Accommodation booking partner integration Full Stack Dev
+Month 4
+MEDIUM
+SIM card ordering integration
+Full Stack Dev
+Month 4
+MEDIUM
+Flight booking partner integration
+Full Stack Dev
+Month 5
+LOW
+Education loan partner integration (IDFC, Kotak)
+Full Stack Dev
+Month 4-5
+HIGH
+GIC account opening — bank partner integration
+Full Stack Dev
+Month 5
+HIGH
+University B2B license (bulk onboarding)
+Full Stack Dev
+Month 5-6
+MEDIUM
+Job offer assistance module for students
+Full Stack Dev
+Month 6
+MEDIUM
+
+--- PAGE 18 ---
+9. Scale-Up — Phase 6 (Month 6-12, June-December
+2027)
+Action
+Who
+When
+Why
+Upgrade to Hostinger KVM4
+DevOps
+When 15K+ students
+More CPU + RAM for scale
+Migrate to AWS ECS (auto-scaling)
+DevOps
+When 50K+ students
+Horizontal scaling
+AWS RDS PostgreSQL (Multi-AZ + Read Replicas)
+DevOps
+When 50K+ students
+High availability DB
+MongoDB Atlas M30+ cluster
+DevOps
+When 50K+ students
+Managed MongoDB at scale
+AWS ElastiCache (Redis cluster)
+DevOps
+When 50K+ students
+Distributed Redis
+AWS CloudFront CDN (global edge)
+DevOps
+Month 6
+Fast global access
+Hot-standby (Mumbai primary + Singapore DR)
+DevOps
+Month 8
+99.9% uptime guarantee
+Penetration testing (bi-annual)
+Security
+Month 6 + 12
+Critical findings resolved in 14 days
+Visa consultancy partner hiring (50% market rate)
+PM
+Month 6
+Quality advisors onboarded
+
+--- PAGE 19 ---
+10. Infrastructure & DevOps Setup
+Component
+Technology
+Cost
+Purpose
+Hostinger KVM2 VPS
+Ubuntu 22.04
+Rs. 779/month
+All services via Docker
+Docker Compose Services
+Next.js + NestJS + FastAPI + PG + Mongo + Redis + Nginx
+-
+All containers isolated
+Cloudflare R2
+File Storage
+Rs. 125/month
+Student documents — free egress
+Cloudflare CDN
+Static assets
+Free tier
+Built into R2
+Let's Encrypt SSL
+HTTPS
+Free
+Auto-renew via Certbot
+GitHub Actions
+CI/CD
+Free (public repo)
+Auto deploy on push to main
+PM2
+Process management
+Free
+Auto-restart on crash
+Sentry
+Error monitoring
+Rs. 2,185/month
+Real-time error alerts
+UptimeRobot
+Uptime monitoring
+Free tier
+24/7 site monitoring
+
+--- PAGE 20 ---
+11. API Integration Plan
+API / Service
+Phase
+Cost/Month
+Purpose
+Anthropic Claude Sonnet 4.6
+Phase 2
+Rs. 1,500/month
+Document verify, SOP, interview
+Anthropic Claude Haiku
+Phase 2
+Rs. 420/month
+High-volume operations
+Google Gemini 3.6 Flash
+Phase 2
+Rs. 670/month
+Voice + accent recognition
+Google Vision API
+Phase 2
+Rs. 125/month
+OCR on scanned documents
+OpenAI Whisper
+Phase 2
+Rs. 1,500/month
+Voice to text for interviews
+MediaPipe (Google)
+Phase 2
+FREE
+Anti-cheat camera — open source
+Razorpay
+Phase 3
+2% per txn
+Indian payments — UPI, cards, EMI
+Stripe
+Phase 3
+2.9% + 30c
+International payments
+SendGrid
+Phase 1 (auth)Rs. 1,675/month
+Transactional emails
+MSG91
+Phase 1 (auth)Rs. 3,000/month
+OTP SMS — Indian operators
+WhatsApp Business API (MSG91)
+Phase 3
+Rs. 5,900/month
+Deadline alerts + notifications
+Firebase FCM
+Phase 1
+FREE
+Push notifications
+Google OAuth 2.0
+Phase 1
+FREE
+One-click Google login
+DigiChat
+Phase 3
+Existing tool
+24/7 human support + calling
+Exchange Rate API
+Phase 3
+FREE tier
+Live INR conversion
+
+--- PAGE 21 ---
+12. Database Architecture
+PostgreSQL 16 — Main Tables
+Table
+Key Columns
+Indexes
+users
+id, name, email, phone, country, plan, created_at
+idx_email, idx_phone
+visa_applications
+id, user_id, country, status, submitted_at
+idx_user_id, idx_country_status
+documents
+id, user_id, type, status, r2_path, verified_at
+idx_user_id, idx_type_status
+payments
+id, user_id, amount, plan, razorpay_id, status
+idx_user_id, idx_razorpay_id
+universities
+id, name, country, ranking, fees, visa_rate
+GIN on name, idx_country_ranking
+scholarships
+id, name, amount, deadline, eligibility_tags
+idx_country_deadline, GIN tags
+audit_logs
+id, user_id, action, ip, timestamp
+idx_user_id, idx_timestamp
+MongoDB 7 — Collections
+Collection
+Key Fields
+Indexes
+sop_documents
+user_id, content, score, version, created_at
+user_id index, TTL none
+interview_sessions
+user_id, country, answers, score, created_at
+user_id index, TTL 6 months
+chat_sessions
+user_id, messages, created_at
+user_id index, TTL 6 months
+Redis Keys
+Key Pattern
+Value
+TTL
+otp:{phone}
+OTP value
+10 minutes
+jwt_blacklist:{token_id}
+Revoked token flag
+Token expiry
+rate_limit:{user_id}
+Request count
+60 seconds window
+exchange_rates:{currency}
+INR conversion rate
+24 hours
+ai_job:{job_id}
+AI job status
+1 hour after completion
+
+--- PAGE 22 ---
+13. Security Implementation Checklist
+Security Check
+Phase
+Priority
+RLS enabled on all PostgreSQL tables — cross-user query test passed
+Phase 1
+HIGH
+Every API route has JWT auth guard — no unprotected routes
+Phase 1
+HIGH
+IDOR test — another user's JWT returns 403 on all endpoints
+Phase 4 QA
+HIGH
+Rate limiting — 429 returned correctly on threshold breach
+Phase 3
+HIGH
+All S3/R2 buckets private — no public ACLs
+Phase 1
+HIGH
+File upload — .exe, .php, .js files rejected
+Phase 2
+HIGH
+File upload — files >10MB rejected with correct error
+Phase 2
+HIGH
+HTTPS redirect — HTTP returns 301 to HTTPS
+Phase 1
+HIGH
+CORS whitelist — non-whitelisted origins rejected
+Phase 1
+HIGH
+Security headers on all responses (HSTS, CSP, X-Frame)
+Phase 1
+HIGH
+CAPTCHA on registration + forgot password
+Phase 1
+HIGH
+Admin dashboard — not accessible without 2FA
+Phase 3
+HIGH
+Debug mode off — no stack traces in production API responses
+Phase 4
+HIGH
+Swagger UI disabled in production
+Phase 4
+HIGH
+npm audit — zero HIGH or CRITICAL vulnerabilities
+Phase 4
+HIGH
+Razorpay webhook — invalid signature rejected
+Phase 3
+HIGH
+JWT — expired token returns 401
+Phase 1
+HIGH
+SQL injection test — all inputs sanitized
+Phase 4 QA
+HIGH
+XSS test — script injection in SOP + profile fields sanitized
+Phase 4 QA
+HIGH
+Pre-signed URLs expire after 15 minutes
+Phase 2
+HIGH
+Sentry PII scrubbing — no passport/bank data in Sentry logs
+Phase 2
+HIGH
+Payment card data never stored on our servers
+Phase 3
+HIGH
+
+--- PAGE 23 ---
+14. Cost Summary (1 Year)
+Item
+Category
+1 Year Cost
+Hostinger KVM2 VPS
+Infrastructure
+Rs. 9,348
+Cloudflare R2 (File Storage)
+Infrastructure
+Rs. 1,500
+Database Backups
+Infrastructure
+Rs. 2,400
+Domain (abroados.com + abroados.in)
+Infrastructure
+Rs. 2,398
+Claude API (Sonnet + Haiku)
+AI
+Rs. 23,040
+Gemini API (Voice)
+AI
+Rs. 8,040
+Google Vision API (OCR)
+AI
+Rs. 1,500
+OpenAI Whisper (Voice to Text)
+AI
+Rs. 18,000
+Razorpay (2% + 18% GST — variable)
+Payments
+Rs. 84,960
+SendGrid (Email)
+Communication
+Rs. 20,100
+MSG91 (OTP SMS)
+Communication
+Rs. 36,000
+WhatsApp Business API
+Communication
+Rs. 70,800
+Sentry (Error Monitoring)
+Monitoring
+Rs. 26,220
+GRAND TOTAL (1 Year)
+Rs. 3,04,306
+All costs estimated for 5,000 students in Year 1. Razorpay fee is variable. API costs scale with usage.
+Infrastructure upgrade to KVM4 at 15,000-20,000 students. All USD at Rs. 84/USD (November 2026).
+
+--- PAGE 24 ---
+15. Risk & Mitigation Plan
+Risk
+Level
+Mitigation
+Owner
+Tight timeline (5 Dec development deadline)
+HIGH
+Start Phase 1 immediately. Parallel development — web + mobile + AI simultaneously. Dai
+PM + All Team
+Claude API downtime
+MEDIUM BullMQ queue retries automatically. Users notified of delay via email. Fallback to Claude H
+AI/ML Eng
+Visa rule changes mid-development
+MEDIUM Admin panel allows rule updates without code deploy. BA/Content monitors official governm
+BA + PM
+AI document verification accuracy below 95%
+HIGH
+Test with 100+ real documents in Phase 2. Fine-tune Claude prompts. Human review flag f
+AI/ML Eng
+Payment failures at launch
+HIGH
+Razorpay test mode full testing in Phase 3. Live Rs. 1 test before production. Retry logic im
+Full Stack Dev
+Server overload at launch
+MEDIUM Load testing with 500 users in Phase 4. KVM2 handles 5K students comfortably. KVM4 upg
+DevOps
+Human support staffing (24/7)
+HIGH
+Phase 1-2: Business hours only + AI routing for off-hours. Gradually expand to 24/7 as reve
+PM
+Indian accent recognition failure MEDIUM Gemini API chosen specifically for Indian English. Test with 50 students pre-launch. Fallbac
+AI/ML Eng
+Legal compliance gaps
+HIGH
+Legal review of ToS, Privacy Policy, Refund Policy before beta. GDPR + DPDP compliance
+PM + Legal
+Student data breach
+HIGH
+AES-256 encryption, TLS 1.3, RLS, pre-signed URLs, virus scanning, JWT RS256 — all im
+DevOps + Full Stack
+
+--- PAGE 25 ---
+END OF DOCUMENT AbroadOS — Phased Development Plan v1.0 DigiInk
+Solutions LLP | November 2026 | CONFIDENTIAL

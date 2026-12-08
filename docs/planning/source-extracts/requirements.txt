@@ -1,0 +1,3626 @@
+--- PAGE 1 ---
+REQUIREMENTS DOCUMENT
+AI-Powered Student Visa
+Preparation Platform
+End-to-End Visa Journey — From Documents to Departure
+Functional Requirements  |  NFR  |  UI Standards  |  Legal  |  Tech Stack  |  Security  |  Pricing
+Document Version
+v1.0
+Date
+October 2026
+Prepared By
+DigiInk Solutions LLP
+Target Users
+Indian Students — UK, Australia, USA, Canada, New Zealand
+Classification
+CONFIDENTIAL
+Version
+v5.0 — UI Standards + Legal + Tech Stack + Security
+Status
+FINAL DRAFT — Ready for Development
+
+--- PAGE 2 ---
+1. Document Overview
+This document defines the complete set of Functional Requirements (FR) and Non-Functional Requirements (NFR) 
+for the AI-Powered Student Visa Preparation Platform — an enterprise-grade, end-to-end visa journey 
+management system built exclusively for Indian students planning to study abroad in the UK, Australia, USA, 
+Canada, and New Zealand.
+The platform covers the complete student visa journey: from initial profile creation and document preparation, 
+through AI-powered document verification and financial sufficiency checks, to visa interview preparation, deadline 
+tracking, and post-approval checklists. The system is designed to handle hundreds of thousands of concurrent 
+users and is built for enterprise-scale deployment.
+This document is the primary technical reference for the development team and covers system design, feature 
+implementation, testing, and acceptance criteria.
+1.1 Priority Legend
+Priority
+Label
+Meaning
+HIGH
+Must Have
+Required in MVP. Product cannot launch without this feature.
+MEDIUM
+Should Have
+Important but can be deferred to Sprint 2 if timeline is tight.
+LOW
+Nice to Have
+Phase 2 or Phase 3 feature. Core product functions without this.
+1.2 Supported Visa Types at Launch
+Country
+Visa Type
+Student Category
+Post-Study Visa
+United 
+Kingdom
+UK Student Visa (formerly 
+Tier 4)
+Undergraduate, 
+Postgraduate, PhD
+Graduate Route (2–3 years)
+Australia
+Student Visa (Subclass 
+500)
+Undergraduate, 
+Postgraduate, PhD
+Temporary Graduate Visa (485)
+USA
+F-1 Student Visa
+Undergraduate, 
+Postgraduate, PhD
+OPT / STEM OPT (1–3 years)
+Canada
+Study Permit
+Undergraduate, 
+Postgraduate, PhD
+PGWP (up to 3 years)
+New Zealand
+Student Visa
+Undergraduate, 
+Postgraduate
+Post-Study Work Visa (1–3 years)
+
+--- PAGE 3 ---
+2. Functional Requirements
+Functional requirements specify the behaviour, capabilities, and features that users and administrators interact 
+with directly.
+2.1 User Registration and Authentication
+ID
+Requirement
+Priority
+Description
+FR-AUTH-
+01
+Email Registration
+🔴 HIGH
+Users shall be able to create an account using email and password. A 
+verification email shall be sent and the account shall remain inactive 
+until the email is verified.
+FR-AUTH-
+02
+Google OAuth 
+Login
+🔴 HIGH
+Users shall be able to register and log in using Google OAuth 2.0 in a 
+single click. Email verification shall be considered complete for 
+Google-linked accounts.
+FR-AUTH-
+03
+Phone Number 
+OTP Login
+🔴 HIGH
+Users shall be able to register and log in using their Indian mobile 
+number via OTP. OTP shall expire after 10 minutes. Supports all 
+Indian operators.
+FR-AUTH-
+04
+JWT Session 
+Management
+🔴 HIGH
+Authenticated sessions shall use signed JWT access tokens (24-hour 
+expiry) and refresh tokens (30-day expiry). Logout shall invalidate 
+the refresh token server-side.
+FR-AUTH-
+05
+Password Reset 
+Flow
+🔴 HIGH
+Users shall be able to reset their password via a time-limited email 
+link. The reset link shall expire after 15 minutes.
+FR-AUTH-
+06
+Two-Factor 
+Authentication
+🟡 MED
+Users shall be able to optionally enable 2FA via SMS OTP or Google 
+Authenticator for additional account security.
+FR-AUTH-
+07
+Account Settings
+🔴 HIGH
+Users shall be able to update their display name, profile photo, email 
+address, mobile number, and notification preferences from their 
+account settings page.
+FR-AUTH-
+08
+GDPR Data 
+Deletion
+🔴 HIGH
+Users shall be able to submit a data deletion request from their 
+account settings. All personal data shall be permanently deleted 
+within 30 days in compliance with applicable data protection laws.
+FR-AUTH-
+09
+Session Activity 
+Log
+🟡 MED
+Users shall be able to view a log of all recent login events including 
+device, location, and timestamp. Users can terminate any active 
+session remotely.
+2.2 Student Profile and Onboarding
+ID
+Requirement
+Priority
+Description
+FR-PROF-
+01
+Multi-Step 
+Onboarding 
+Wizard
+🔴 HIGH
+The system shall guide new users through a multi-step onboarding 
+wizard to collect all profile data. Progress shall be saved at each step 
+so users can resume from where they left off at any time.
+FR-PROF-
+02
+Target Country 
+and Visa Selection
+🔴 HIGH
+Users shall select their target country (single or multiple) and the 
+system shall auto-identify the applicable student visa type. Users can 
+target multiple countries simultaneously.
+FR-PROF-
+03
+Academic 
+Background Input
+🔴 HIGH
+The system shall collect: degree name, major or specialisation, 
+institution name, graduation year, GPA or percentage, grading 
+
+--- PAGE 4 ---
+ID
+Requirement
+Priority
+Description
+system type (10-point, percentage, CGPA), and board or university 
+affiliation.
+FR-PROF-
+04
+English 
+Proficiency Input
+🔴 HIGH
+The system shall collect IELTS, TOEFL, PTE, or Duolingo English Test 
+scores. If not yet taken, users shall select a planned test date and 
+receive reminders.
+FR-PROF-
+05
+Financial Profile 
+Input
+🔴 HIGH
+The system shall collect the student's total annual budget for tuition 
+and living expenses in INR and the selected foreign currency. Source 
+of funds shall also be collected (self-funded, parents, loan, 
+scholarship).
+FR-PROF-
+06
+Target University 
+and Course
+🔴 HIGH
+Users shall enter their target university name, course name, course 
+start date, expected end date, and whether they have received an 
+offer letter or conditional offer.
+FR-PROF-
+07
+Career Goals 
+Input
+🟡 MED
+The system shall collect: target industry, target job role post-
+graduation, preference for post-study work visa, and intention to 
+pursue further studies.
+FR-PROF-
+08
+Work Experience 
+Input
+🟡 MED
+Users shall be able to add work experience entries including 
+company name, role, duration, and a brief description. This data is 
+used for visa SOP generation.
+FR-PROF-
+09
+Travel and Visa 
+History
+🔴 HIGH
+The system shall allow users to record: prior international travel 
+history, any previous visa refusals (country and reason), and any 
+previous student visas held. This data feeds into the Refusal Risk 
+Assessment module.
+FR-PROF-
+10
+Profile 
+Completion Score
+🔴 HIGH
+The system shall display a profile completion percentage. A 
+minimum of 80% profile completion is required to access AI 
+document verification and visa checklist generation.
+FR-PROF-
+11
+Profile Edit 
+Anytime
+🔴 HIGH
+Users shall be able to edit any section of their profile at any time. 
+Changes shall trigger automatic recalculation of all AI-generated 
+assessments including visa checklist, risk score, and financial 
+sufficiency.
+2.3 AI Document Checklist Generator
+ID
+Requirement
+Priority
+Description
+FR-CHK-01
+Auto-Generated 
+Document 
+Checklist
+🔴 HIGH
+Based on the student's profile (target country, visa type, source of 
+funds, university), the system shall automatically generate a 
+personalised and exhaustive list of required documents. The 
+checklist shall be updated if the student profile changes.
+FR-CHK-02
+Document 
+Requirement 
+Detail
+🔴 HIGH
+Each checklist item shall include: document name, why it is required, 
+format requirements (original or copy, notarised or apostilled), 
+where to obtain it, typical processing time, and country-specific 
+notes.
+FR-CHK-03
+Country-Specific 
+Rules
+🔴 HIGH
+The checklist generator shall apply country-specific document rules 
+automatically. Example: UK requires CAS number; Australia requires 
+CoE; USA requires SEVIS I-20; Canada requires GIC proof.
+
+--- PAGE 5 ---
+ID
+Requirement
+Priority
+Description
+FR-CHK-04
+Source-of-Funds 
+Document 
+Branching
+🔴 HIGH
+The checklist shall branch based on declared source of funds. Self-
+funded students see personal bank statement requirements. Loan-
+funded students see education loan sanction letter requirements. 
+Sponsor-funded students see sponsor declaration requirements.
+FR-CHK-05
+Checklist Progress 
+Tracking
+🔴 HIGH
+Users shall be able to mark each checklist item as: Not Started, In 
+Progress, Collected, or Uploaded. The system shall show an overall 
+document readiness percentage.
+FR-CHK-06
+Gap Letter 
+Requirement 
+Detection
+🟡 MED
+The system shall automatically detect if the student profile shows 
+academic gaps or employment gaps and add a gap letter to the 
+checklist with guidance on how to write it.
+FR-CHK-07
+Checklist Export
+🟡 MED
+Users shall be able to download their personalised document 
+checklist as a PDF or share it via WhatsApp and email for reference 
+offline.
+FR-CHK-08
+Admin Checklist 
+Management
+🔴 HIGH
+Admins shall be able to update document requirements for any 
+country or visa type via the admin panel without requiring a code 
+deployment, to accommodate immigration rule changes.
+2.4 AI Document Verification Engine
+ID
+Requirement
+Priority
+Description
+FR-VER-01
+Document Upload
+🔴 HIGH
+Users shall be able to upload documents in PDF, JPG, PNG, or DOCX 
+format. Maximum file size per document is 10 MB. The system shall 
+support bulk upload of up to 20 documents simultaneously.
+FR-VER-02
+Passport 
+Verification
+🔴 HIGH
+The AI shall scan the uploaded passport and verify: MRZ (Machine 
+Readable Zone) validity, expiry date (minimum 6 months beyond 
+course end date), name consistency with other documents, 
+nationality field, and photo presence.
+FR-VER-03
+Bank Statement 
+Verification
+🔴 HIGH
+The AI shall analyse bank statements and verify: minimum balance 
+requirement is met for the target country, statement is from the last 
+3 to 6 months, account holder name matches applicant, statement 
+covers the required period, and no unusual large deposits are 
+present.
+FR-VER-04
+Offer Letter / CAS 
+/ CoE Verification
+🔴 HIGH
+The AI shall read and verify university offer letters, CAS (UK), CoE 
+(Australia), and I-20 (USA) documents for: institution name, course 
+name, course start date, student name, course fees, and any 
+conditional requirements.
+FR-VER-05
+Academic 
+Transcript 
+Verification
+🔴 HIGH
+The AI shall verify academic transcripts for: institution letterhead, 
+student name consistency, degree and course match, academic 
+scores, and graduation date alignment with the profile.
+FR-VER-06
+Financial 
+Sufficiency Check
+🔴 HIGH
+The AI shall cross-reference bank statement balances against the 
+country-specific minimum financial requirement and flag if the funds 
+are insufficient, borderline, or sufficient with a traffic light indicator.
+FR-VER-07
+Document Expiry 
+Detection
+🔴 HIGH
+The AI shall detect and flag any uploaded document that is expired 
+or will expire before the expected visa decision date, including 
+passport, IELTS/TOEFL scores, and police clearance certificates.
+
+--- PAGE 6 ---
+ID
+Requirement
+Priority
+Description
+FR-VER-08
+Name Consistency 
+Check
+🔴 HIGH
+The AI shall cross-verify the applicant's name across all uploaded 
+documents and flag any spelling inconsistencies, missing middle 
+names, or surname mismatches between documents.
+FR-VER-09
+Verification 
+Report 
+Generation
+🔴 HIGH
+Upon completing verification of all uploaded documents, the system 
+shall generate a Document Verification Report showing each 
+document's status (Passed, Warning, Failed), issues found, and 
+recommended corrective actions.
+FR-VER-10
+Re-Upload and 
+Re-Verify
+🔴 HIGH
+After receiving verification feedback, users shall be able to upload a 
+corrected version of any document and trigger re-verification 
+instantly.
+FR-VER-11
+Document 
+Authenticity 
+Disclaimer
+🔴 HIGH
+All verification results shall be accompanied by a clear disclaimer 
+stating that the AI verification is a guidance tool and does not 
+guarantee visa approval. Users are advised to cross-check with the 
+official consulate or an immigration advisor.
+FR-VER-12
+Police Clearance 
+Certificate 
+Guidance
+🟡 MED
+For applicable countries (Australia, Canada), the system shall provide 
+guidance on how to obtain a Police Clearance Certificate and remind 
+users of typical processing timelines.
+2.5 Financial Sufficiency Calculator
+ID
+Requirement
+Priority
+Description
+FR-FIN-01
+Country-Wise 
+Minimum Funds 
+Display
+🔴 HIGH
+The system shall display the official minimum financial requirement 
+for each target country and visa type, including: tuition fees, living 
+costs per month, health insurance, and any additional surcharges 
+(e.g., UK NHS Surcharge).
+FR-FIN-02
+Student Funds 
+Input
+🔴 HIGH
+Students shall enter their available funds broken down by source: 
+personal savings, parents' savings, education loan amount, and 
+scholarship amount. All amounts in INR and auto-converted to target 
+currency using live exchange rates.
+FR-FIN-03
+Sufficiency Verdict
+🔴 HIGH
+The system shall compare total available funds against the minimum 
+requirement and display a clear verdict: Sufficient (Green), 
+Borderline — Additional Funds Recommended (Amber), or 
+Insufficient (Red) with the exact shortfall amount.
+FR-FIN-04
+NHS Surcharge 
+Calculator
+🔴 HIGH
+For UK visa applicants, the system shall calculate the exact NHS 
+Surcharge payable based on course duration, and display the current 
+rate per year with the total amount due.
+FR-FIN-05
+Living Cost 
+Breakdown
+🟡 MED
+The system shall provide a detailed monthly living cost breakdown 
+for major cities in each target country covering: accommodation, 
+food, transport, utilities, and miscellaneous, based on student-
+reported cost of living data.
+FR-FIN-06
+Education Loan 
+Guidance
+🟡 MED
+For students relying on education loans, the system shall provide 
+guidance on: loan sanction letter requirements for visa, accepted 
+banks, typical loan amounts approved for each country, and 
+collateral requirements.
+
+--- PAGE 7 ---
+ID
+Requirement
+Priority
+Description
+FR-FIN-07
+Exchange Rate 
+Updates
+🔴 HIGH
+Currency conversion shall use exchange rates updated every 24 
+hours from a reliable financial API. All converted amounts shall 
+display the rate and date used.
+2.6 Visa Statement of Purpose (SOP) Builder
+ID
+Requirement
+Priority
+Description
+FR-SOP-01
+Visa SOP Upload
+🔴 HIGH
+Users shall be able to upload their Visa SOP as a PDF or Word 
+document, or paste text directly into a rich text editor within the 
+platform.
+FR-SOP-02
+AI Visa SOP 
+Analysis
+🔴 HIGH
+The system shall analyse the uploaded Visa SOP using the Claude AI 
+API and return detailed feedback within 30 seconds covering: 
+structure, clarity, relevance to visa purpose, grammar, tone, 
+consistency with profile data, and word count compliance.
+FR-SOP-03
+SOP Score
+🔴 HIGH
+The system shall generate an overall SOP score out of 100 with sub-
+scores for: Academic Intent, Financial Clarity, Return Intent (ties to 
+home country), Career Plan, and Visa Officer Readiness.
+FR-SOP-04
+Return Intent 
+Check
+🔴 HIGH
+The AI shall specifically assess whether the SOP demonstrates clear 
+intent to return to India after studies — a critical factor in student 
+visa decisions — and flag weak return intent statements.
+FR-SOP-05
+Inline Feedback
+🔴 HIGH
+The system shall highlight specific sentences or paragraphs in the 
+SOP and attach contextual feedback comments. Each comment shall 
+explain the issue and provide a specific rewrite suggestion.
+FR-SOP-06
+Country-Specific 
+SOP 
+Customisation
+🔴 HIGH
+Users shall be able to select their target country and the AI shall 
+tailor SOP feedback to country-specific visa officer expectations. UK 
+SOPs require different emphasis than USA F-1 SOPs.
+FR-SOP-07
+AI SOP Draft 
+Generator
+🔴 HIGH
+If a user does not have an SOP, the AI shall generate a first draft 
+based on their profile data — academic background, target course, 
+career goals, and financial situation — which the user can then edit.
+FR-SOP-08
+Version History
+🟡 MED
+The system shall save all previous versions of the SOP with score and 
+date. Users can view, compare scores across versions, and restore 
+any previous version.
+FR-SOP-09
+SOP Download
+🔴 HIGH
+Users shall be able to download their SOP in PDF or Word format 
+from the platform after editing. The downloaded document shall be 
+professionally formatted.
+FR-SOP-10
+Unlimited 
+Resubmission
+🔴 HIGH
+Users on paid plans shall be able to resubmit their SOP for re-
+analysis as many times as needed. The system shall track score 
+progression across submissions in a visual chart.
+2.7 AI Mock Visa Interview Module
+
+--- PAGE 8 ---
+ID
+Requirement
+Priority
+Description
+FR-INT-01
+Country-Specific 
+Question Bank
+🔴 HIGH
+The platform shall maintain a question bank of real visa interview 
+questions categorised by country, visa type, and question type. 
+Minimum 300 questions at launch covering UK, Australia, USA, 
+Canada.
+FR-INT-02
+AI Mock Interview 
+Session
+🔴 HIGH
+Users shall be able to start a mock visa interview session where the 
+AI asks one question at a time. Users type or speak their answer and 
+receive AI feedback on each response before the next question is 
+presented.
+FR-INT-03
+Answer Quality 
+Feedback
+🔴 HIGH
+For each answer given, the AI shall evaluate: relevance to the 
+question, clarity, confidence level, length (too short or too long), 
+consistency with profile data, and whether return intent is clearly 
+demonstrated where applicable.
+FR-INT-04
+Voice Input 
+Support
+🟡 MED
+Users shall be able to respond to interview questions using voice 
+input via the browser microphone. The system shall transcribe the 
+spoken answer and run the same AI analysis.
+FR-INT-05
+Visa-Specific 
+Common 
+Questions
+🔴 HIGH
+The platform shall include specific guidance and sample answers for 
+the most common visa interview questions including: Why this 
+country? Why this university? How will you fund your studies? What 
+will you do after graduation? Do you plan to return to India?
+FR-INT-06
+Weak Answer 
+Rewrite 
+Suggestions
+🔴 HIGH
+Where the AI identifies a weak answer, it shall provide a rewritten 
+example of a stronger answer so the user can understand the 
+improvement expected.
+FR-INT-07
+Mock Interview 
+Summary Report
+🔴 HIGH
+At the end of each mock interview session, the system shall generate 
+a summary report showing: overall readiness score, strongest 
+answers, weakest answers, and top 3 areas to improve before the 
+real interview.
+FR-INT-08
+Interview 
+Etiquette Guide
+🟡 MED
+The platform shall include country-specific visa interview etiquette 
+guides covering: dress code, how to greet the officer, what to bring, 
+what not to say, and common mistakes made by Indian students.
+FR-INT-09
+Session History
+🟡 MED
+All completed mock interview sessions shall be saved. Users can 
+replay their previous sessions, compare scores over time, and track 
+improvement.
+2.8 Visa Refusal Risk Assessment
+ID
+Requirement
+Priority
+Description
+FR-RISK-01
+AI Risk Score 
+Calculation
+🔴 HIGH
+The system shall analyse the student's complete profile and calculate 
+a Visa Refusal Risk Score (Low / Medium / High) based on: financial 
+sufficiency, English proficiency, prior refusal history, travel history, 
+return intent strength, academic gaps, and course-qualification 
+alignment.
+FR-RISK-02
+Risk Factor 
+Breakdown
+🔴 HIGH
+The system shall display each risk factor individually with its 
+contribution to the overall risk score. Each factor shall show: current 
+status (Green / Amber / Red), why it is a risk, and what action can 
+reduce it.
+
+--- PAGE 9 ---
+ID
+Requirement
+Priority
+Description
+FR-RISK-03
+Improvement 
+Suggestions
+🔴 HIGH
+For each identified risk factor rated Amber or Red, the system shall 
+provide at least one specific, actionable recommendation the 
+student can take to improve their visa application strength.
+FR-RISK-04
+Prior Refusal 
+Impact 
+Assessment
+🔴 HIGH
+If a student has a prior visa refusal on record, the system shall 
+provide specific guidance on: how to address it in the SOP, what 
+additional documents are typically required, and whether a gap 
+period affects the new application.
+FR-RISK-05
+Risk Score Update 
+on Profile Change
+🔴 HIGH
+The risk score shall automatically recalculate whenever the student 
+updates their profile, uploads new documents, or changes their 
+target country. Students shall be notified if their score improves or 
+worsens.
+FR-RISK-06
+Consult 
+Recommended 
+Flag
+🟡 MED
+If the overall risk score is High, the system shall display a 
+recommendation to consult a licensed immigration advisor and 
+optionally connect the student with a verified consultant through 
+the platform.
+2.9 English Proficiency and Test Tracker
+ID
+Requirement
+Priority
+Description
+FR-ENG-01
+Minimum Score 
+Requirements 
+Display
+🔴 HIGH
+The system shall display the minimum English proficiency score 
+required for each target country visa and for the specific university 
+and course selected by the student, showing IELTS, TOEFL, and PTE 
+equivalents side by side.
+FR-ENG-02
+Score Eligibility 
+Check
+🔴 HIGH
+After the student enters their current test scores, the system shall 
+display a clear eligibility status: Eligible (meets both university and 
+visa requirement), Borderline (meets one but not the other), or Not 
+Eligible (falls short).
+FR-ENG-03
+Test Date and 
+Retake Reminder
+🔴 HIGH
+Students who have not yet taken their test or need to retake shall be 
+able to enter their scheduled test date. The system shall send 
+reminders at 30, 14, and 3 days before the test.
+FR-ENG-04
+Score Expiry 
+Tracking
+🔴 HIGH
+IELTS, TOEFL, and PTE scores are valid for 2 years. The system shall 
+track score expiry dates and alert students if their score will expire 
+before their intended visa application date.
+FR-ENG-05
+Test Centre 
+Guidance
+🟢 LOW
+The platform shall provide guidance on how to book the English 
+proficiency test including links to official booking portals for IELTS, 
+TOEFL, PTE, and Duolingo English Test.
+2.10 Visa Deadline and Appointment Tracker
+ID
+Requirement
+Priority
+Description
+FR-VDT-01
+Auto-Generated 
+Visa Timeline
+🔴 HIGH
+Based on the student's visa type, course start date, and university, 
+the system shall automatically generate a personalised visa 
+application timeline showing all critical dates, deadlines, and action 
+items in sequence.
+
+--- PAGE 10 ---
+ID
+Requirement
+Priority
+Description
+FR-VDT-02
+UK Visa Deadline 
+Tracking
+🔴 HIGH
+For UK Student Visa applicants, the system shall track: CAS 
+assignment date, earliest application date (3 months before course 
+start), application deadline, biometric appointment, expected 
+decision date, and BRP collection window.
+FR-VDT-03
+Australia Visa 
+Deadline Tracking
+🔴 HIGH
+For Australian Student Visa (Subclass 500) applicants, the system 
+shall track: CoE issue date, earliest application date, Genuine Student 
+statement submission, health examination deadline, OSHC purchase 
+deadline, and expected visa decision date.
+FR-VDT-04
+USA F-1 Visa 
+Tracking
+🟡 MED
+For F-1 visa applicants, the system shall track: I-20 issuance date, 
+SEVIS payment deadline, DS-160 form completion, Embassy 
+appointment booking, interview date, and earliest US entry date (30 
+days before course start).
+FR-VDT-05
+Canada Study 
+Permit Tracking
+🟡 MED
+For Canadian Study Permit applicants, the system shall track: GIC 
+purchase deadline, biometrics appointment, medical exam 
+requirement, application submission deadline, and permit expected 
+decision date.
+FR-VDT-06
+VFS / Embassy 
+Appointment 
+Tracker
+🔴 HIGH
+Users shall be able to log their VFS Global or Embassy appointment 
+date and time. The system shall send reminders at 7 days, 3 days, 
+and 1 day before the appointment with a document preparation 
+checklist.
+FR-VDT-07
+Biometrics 
+Appointment 
+Reminder
+🔴 HIGH
+Users shall be able to add their biometrics appointment details. The 
+system shall remind them 48 hours in advance with a checklist of 
+what to bring.
+FR-VDT-08
+Email Deadline 
+Alerts
+🔴 HIGH
+The system shall send email alerts for all visa deadlines at 90, 60, 30, 
+14, and 7 days before each critical date. Alerts shall include the 
+action required and a direct link to the official portal.
+FR-VDT-09
+WhatsApp 
+Deadline Alerts
+🔴 HIGH
+The system shall send WhatsApp messages for all critical visa 
+deadlines at 30, 7, and 1 day before the deadline. Messages shall 
+summarise the action required and provide the official portal link.
+FR-VDT-10
+Government 
+Portal Links
+🔴 HIGH
+Every visa deadline in the tracker shall link directly to the official 
+government immigration portal for that country. Links shall be 
+verified and updated at least quarterly by the admin team.
+FR-VDT-11
+Calendar Export
+🟡 MED
+Users shall be able to export their entire visa deadline calendar to 
+Google Calendar, Apple Calendar, or Outlook in ICS format with all 
+deadlines pre-loaded as events with reminders.
+2.11 AI University Shortlisting
+ID
+Requirement
+Priority
+Description
+FR-UNI-01
+AI Shortlist 
+Generation
+🔴 HIGH
+The system shall generate a personalised shortlist of 15 to 25 
+universities based on the student's academic profile, English scores, 
+target country, budget, and career goals. Shortlist shall be generated 
+within 10 seconds.
+FR-UNI-02
+University 
+Categorisation
+🔴 HIGH
+Each shortlisted university shall be categorised as Dream, Target, or 
+Safe based on the student's estimated acceptance probability and 
+profile alignment.
+
+--- PAGE 11 ---
+ID
+Requirement
+Priority
+Description
+FR-UNI-03
+Acceptance 
+Probability Score
+🔴 HIGH
+The system shall display an estimated acceptance probability 
+percentage for each shortlisted university, calculated from GPA, 
+English scores, and historical admission data for Indian students.
+FR-UNI-04
+University Detail 
+Page
+🔴 HIGH
+Each university shall have a detail page showing: QS ranking, annual 
+tuition fee, estimated living costs, post-study visa eligibility, average 
+graduate salary, Indian student community size, and scholarship 
+availability.
+FR-UNI-05
+Visa Sponsorship 
+Status
+🔴 HIGH
+Universities shall display a badge indicating whether they hold the 
+necessary authorisation to sponsor student visas in their country 
+(e.g., UK UKVI HTS status, Australian CRICOS registration).
+FR-UNI-06
+University 
+Comparison
+🟡 MED
+Users shall be able to select up to 4 universities and view a side-by-
+side comparison of key metrics including fees, ranking, visa options, 
+post-study salary data, and scholarship availability.
+FR-UNI-07
+ROI Score
+🟡 MED
+The system shall calculate and display an ROI score for each 
+university based on total estimated cost of study versus average 
+post-graduation salary in that country.
+2.12 Scholarship Matching Engine
+ID
+Requirement
+Priority
+Description
+FR-SCH-01
+Personalised 
+Scholarship List
+🔴 HIGH
+The system shall generate a personalised list of scholarships based 
+on: nationality (Indian), field of study, target country, academic 
+performance, and financial need. Minimum 500 scholarships in the 
+database at launch.
+FR-SCH-02
+Scholarship Detail 
+View
+🔴 HIGH
+Each scholarship shall display: name, awarding body, award amount, 
+coverage type (tuition, living, or partial), eligibility criteria, 
+application deadline, and a direct link to the official scholarship page.
+FR-SCH-03
+Eligibility Match 
+Score
+🔴 HIGH
+The system shall display an eligibility match percentage for each 
+scholarship indicating how closely the student's profile meets the 
+stated criteria, with specific eligibility gaps highlighted.
+FR-SCH-04
+Scholarship 
+Deadline Alerts
+🔴 HIGH
+The system shall send email and WhatsApp reminders for 
+scholarship application deadlines at 30, 14, and 3 days before the 
+deadline.
+FR-SCH-05
+Scholarship Save 
+and Track
+🟡 MED
+Users shall be able to save scholarships to a personal list and update 
+status as: Researching, Applied, Pending, Won, or Rejected.
+2.13 Post-Visa Approval Checklist
+ID
+Requirement
+Priority
+Description
+FR-POST-01
+Country-Specific 
+Post-Approval 
+Checklist
+🔴 HIGH
+Upon visa approval, the system shall activate a post-visa approval 
+checklist tailored to the target country. The checklist shall cover all 
+mandatory and recommended actions before departure.
+
+--- PAGE 12 ---
+ID
+Requirement
+Priority
+Description
+FR-POST-02
+UK Post-Approval 
+Tasks
+🔴 HIGH
+UK post-approval checklist shall include: BRP collection instructions, 
+NHS registration guidance, National Insurance Number process, 
+student bank account opening steps, pre-arrival accommodation 
+confirmation, and travel booking guidance.
+FR-POST-03
+Australia Post-
+Approval Tasks
+🔴 HIGH
+Australia post-approval checklist shall include: OSHC activation 
+confirmation, CoE confirmation, TFN (Tax File Number) pre-
+registration, bank account opening, accommodation confirmation, 
+and MATES program registration if applicable.
+FR-POST-04
+USA Post-
+Approval Tasks
+🔴 HIGH
+USA post-approval checklist shall include: SEVIS activation, university 
+check-in requirements, Social Security Number (SSN) process if 
+applicable, bank account opening guidance, and health insurance 
+confirmation.
+FR-POST-05
+Canada Post-
+Approval Tasks
+🔴 HIGH
+Canada post-approval checklist shall include: Study Permit collection 
+at Port of Entry, SIN Number registration, provincial health insurance 
+registration, university enrollment confirmation, and GIC activation.
+FR-POST-06
+Travel Preparation 
+Guide
+🟡 MED
+The system shall provide a travel preparation guide covering: what 
+to carry in hand luggage (original documents), expected questions at 
+Immigration, duty-free allowances, currency to carry on arrival, and 
+emergency contact numbers.
+FR-POST-07
+Task Completion 
+Tracking
+🔴 HIGH
+Users shall be able to mark each post-arrival task as complete. The 
+system shall show an overall departure readiness percentage.
+2.14 AI Chatbot — 24/7 Visa Query Assistant
+ID
+Requirement
+Priority
+Description
+FR-BOT-01
+AI Visa Chatbot
+🔴 HIGH
+The platform shall provide a 24/7 AI-powered chatbot capable of 
+answering visa-related questions in plain English. The chatbot shall 
+be powered by Claude AI and trained on current visa rules for all 
+supported countries.
+FR-BOT-02
+Context-Aware 
+Responses
+🔴 HIGH
+The chatbot shall have access to the user's profile and provide 
+context-specific answers. For example, a UK Tier 4 student asking 
+about work hours shall receive a response specific to their visa type 
+and whether they are currently in term time.
+FR-BOT-03
+Question 
+Categories 
+Supported
+🔴 HIGH
+The chatbot shall handle queries across: document requirements, 
+financial requirements, visa application process, interview 
+preparation, post-approval steps, work rights while studying, and 
+post-study visa options.
+FR-BOT-04
+Official Source 
+Links
+🔴 HIGH
+Every chatbot response that includes visa rules or requirements shall 
+provide a link to the official government source (UK UKVI, Home 
+Affairs Australia, USCIS, IRCC Canada) so users can verify the 
+information.
+FR-BOT-05
+Escalation to 
+Human Support
+🟡 MED
+If the chatbot cannot answer a query with confidence or if the user 
+asks to speak to a human, the chatbot shall escalate the 
+conversation to a human support agent during business hours or log 
+a support ticket outside business hours.
+
+--- PAGE 13 ---
+ID
+Requirement
+Priority
+Description
+FR-BOT-06
+Chatbot 
+Disclaimer
+🔴 HIGH
+The chatbot shall display a prominent disclaimer on every interaction 
+stating that AI responses are for guidance only, are not legal 
+immigration advice, and users should consult a licensed immigration 
+advisor for their specific situation.
+FR-BOT-07
+Conversation 
+History
+🟡 MED
+All chatbot conversations shall be saved in the user's account. Users 
+can refer back to previous conversations for up to 6 months.
+2.15 Payment and Subscription Management
+ID
+Requirement
+Priority
+Description
+FR-PAY-01
+Plan Selection 
+Page
+🔴 HIGH
+Users shall be able to view all available plans with a feature 
+comparison table and select a plan. The pricing page shall clearly 
+show what is included in each plan and what is not.
+FR-PAY-02
+Razorpay 
+Integration
+🔴 HIGH
+Primary payment processing shall use Razorpay API supporting UPI, 
+credit card, debit card, net banking, and EMI options for Indian users 
+paying in INR.
+FR-PAY-03
+Stripe Integration
+🟡 MED
+For international users paying in USD or GBP, Stripe API shall be 
+integrated supporting credit card and debit card payments.
+FR-PAY-04
+Payment 
+Confirmation
+🔴 HIGH
+The system shall send a payment confirmation email with a receipt 
+and downloadable PDF invoice within 2 minutes of successful 
+payment.
+FR-PAY-05
+Subscription Auto-
+Renewal
+🔴 HIGH
+Subscription plans (monthly or annual) shall auto-renew. Users shall 
+receive an email reminder 3 days before each renewal date with a 
+link to manage or cancel.
+FR-PAY-06
+Cancel 
+Subscription
+🔴 HIGH
+Users shall be able to cancel their subscription at any time from 
+account settings. Cancellation shall take effect at the end of the 
+current billing period. Access to paid features continues until the 
+billing period ends.
+FR-PAY-07
+Refund Policy
+🟡 MED
+First-time subscribers may request a refund within 7 days of initial 
+purchase. Refunds shall be processed within 5 to 7 business days via 
+the original payment method.
+FR-PAY-08
+Payment Failure 
+Handling
+🔴 HIGH
+If a subscription payment fails, the system shall retry after 24 hours 
+and 72 hours. After 3 failed attempts, the account shall be 
+downgraded to the free plan and the user notified via email and 
+WhatsApp.
+FR-PAY-09
+Payment History
+🔴 HIGH
+Users shall be able to view their complete payment history with 
+itemised invoices downloadable as PDF from account settings.
+FR-PAY-10
+GST Compliance
+🔴 HIGH
+All invoices for Indian users shall include GST breakdown (CGST + 
+SGST or IGST) as required by Indian tax law. The platform shall 
+maintain GST registration and file returns accordingly.
+2.16 Admin Dashboard
+
+--- PAGE 14 ---
+ID
+Requirement
+Priority
+Description
+FR-ADM-01
+User 
+Management
+🔴 HIGH
+Admins shall be able to view, search, filter, sort, and export all user 
+records including: name, email, mobile, target country, subscription 
+plan, registration date, last active date, and document verification 
+status.
+FR-ADM-02
+Revenue and 
+Subscription 
+Overview
+🔴 HIGH
+The admin dashboard shall display: total active subscribers per plan, 
+monthly recurring revenue, churn rate, trial-to-paid conversion rate, 
+and a revenue trend chart by month.
+FR-ADM-03
+Document 
+Verification Logs
+🔴 HIGH
+Admins shall be able to view a log of all AI document verification 
+requests including: user, document type, verification result, 
+timestamp, and any flags raised.
+FR-ADM-04
+Visa Rule 
+Management
+🔴 HIGH
+Admins shall be able to update visa rule parameters (document 
+requirements, financial thresholds, work hour limits, deadline 
+calculation rules) via the admin panel when immigration rules 
+change, without requiring a code deployment.
+FR-ADM-05
+Checklist 
+Template 
+Management
+🔴 HIGH
+Admins shall be able to add, edit, and deactivate document checklist 
+templates for any country or visa type from the admin panel without 
+requiring a code deployment.
+FR-ADM-06
+Scholarship 
+Database 
+Management
+🔴 HIGH
+Admins shall be able to add, edit, and archive scholarship records 
+from the admin panel. Bulk import via CSV shall be supported for 
+batch scholarship updates.
+FR-ADM-07
+University 
+Database 
+Management
+🔴 HIGH
+Admins shall be able to add, edit, verify, or deactivate university 
+records including tuition fees, visa sponsorship status, ranking, and 
+scholarship availability.
+FR-ADM-08
+Usage Analytics
+🔴 HIGH
+The admin dashboard shall show daily and monthly: active users, 
+documents verified, SOPs analysed, mock interviews conducted, 
+chatbot queries handled, visa timelines generated, and revenue 
+collected.
+FR-ADM-09
+AI Chatbot 
+Management
+🟡 MED
+Admins shall be able to review chatbot conversation logs, identify 
+unanswered or poorly handled queries, and update the AI 
+knowledge base accordingly.
+FR-ADM-10
+Broadcast 
+Notifications
+🟡 MED
+Admins shall be able to send broadcast messages to all users or a 
+filtered segment (by target country, plan type, or signup date) via 
+email or in-app notification — for example to announce immigration 
+rule changes.
+FR-ADM-11
+Support Ticket 
+Management
+🟡 MED
+Admins shall be able to view, assign, respond to, and close support 
+tickets. Tickets shall be categorised by type (Technical, Visa Query, 
+Payment, Other) and tracked by status (Open, In Progress, Resolved).
+
+--- PAGE 15 ---
+3. Non-Functional Requirements
+Non-functional requirements define the quality, performance, security, and operational standards that the AI 
+Student Visa Preparation Platform must meet. Given the enterprise scale of this product — designed to serve 
+hundreds of thousands of students — these requirements are held to the highest standard.
+3.1 Performance Requirements
+ID
+Category
+Target Metric
+Description
+NFR-PERF-
+01
+Page Load Time
+Under 2 seconds
+All primary pages including the dashboard, document 
+checklist, SOP editor, and visa tracker shall load within 2 
+seconds on a standard 4G mobile connection.
+NFR-PERF-
+02
+AI Document 
+Verification
+Under 60 seconds
+AI document verification for a single document shall 
+complete within 60 seconds. Full verification report for 
+all documents shall complete within 5 minutes.
+NFR-PERF-
+03
+SOP Analysis 
+Response
+Under 30 seconds
+AI SOP feedback analysis shall return results within 30 
+seconds of submission for a document up to 1,500 
+words.
+NFR-PERF-
+04
+Risk Score 
+Calculation
+Under 5 seconds
+Visa refusal risk score calculation shall complete and 
+display within 5 seconds of profile submission or update.
+NFR-PERF-
+05
+University 
+Shortlisting
+Under 10 seconds
+AI university shortlist generation shall complete and 
+render within 10 seconds.
+NFR-PERF-
+06
+API Response 
+Time
+Under 500ms
+95% of all backend API responses shall complete within 
+500 milliseconds under standard load conditions.
+NFR-PERF-
+07
+Concurrent Users 
+at Launch
+50,000 simultaneous
+The system shall support 50,000 concurrent users at 
+launch with no measurable degradation in response 
+time.
+NFR-PERF-
+08
+Peak Load 
+Capacity
+2,00,000 concurrent
+The system shall scale horizontally to support 2,00,000 
+concurrent users during peak periods such as visa 
+application season.
+NFR-PERF-
+09
+AI Queue 
+Processing
+500 parallel requests
+The AI processing layer shall use an async job queue 
+capable of handling 500 concurrent document 
+verification, SOP analysis, and shortlisting requests 
+without timeout.
+NFR-PERF-
+10
+Database Query 
+Performance
+Under 200ms
+All database read queries on indexed fields shall return 
+results within 200 milliseconds for datasets up to 10 
+million user records.
+3.2 Security Requirements
+ID
+Category
+Target Metric
+Description
+NFR-SEC-01
+Data Encryption in 
+Transit
+TLS 1.3
+All client-to-server communication shall be encrypted 
+using TLS 1.3. All HTTP requests shall be automatically 
+redirected to HTTPS.
+
+--- PAGE 16 ---
+ID
+Category
+Target Metric
+Description
+NFR-SEC-02
+Data Encryption at 
+Rest
+AES-256
+All student profile data, documents, SOP content, and 
+payment records stored in the database and file storage 
+shall be encrypted at rest using AES-256.
+NFR-SEC-03
+Password Hashing
+bcrypt cost factor 12
+User passwords shall be hashed using bcrypt with a 
+minimum cost factor of 12. Plain text passwords shall 
+never be stored or logged anywhere.
+NFR-SEC-04
+JWT Security
+RS256 signed tokens
+JWT tokens shall be signed using RS256. Access tokens 
+expire in 24 hours. Refresh token rotation shall be 
+implemented on every use.
+NFR-SEC-05
+Rate Limiting
+100 req/min per user
+All authenticated API endpoints shall enforce a rate limit 
+of 100 requests per minute per user. Unauthenticated 
+endpoints shall be limited to 20 requests per minute per 
+IP address.
+NFR-SEC-06
+Input Sanitisation
+Zero tolerance 
+XSS/SQLi
+All user inputs shall be sanitised server-side before 
+processing. Parameterised queries shall be used for all 
+database operations. No raw user input shall be used in 
+SQL statements.
+NFR-SEC-07
+Document Upload 
+Security
+Validated and 
+scanned
+Uploaded documents shall be validated for file type 
+(PDF, DOCX, JPG, PNG only) and maximum size (10MB). 
+Files shall be scanned for malware before AI processing.
+NFR-SEC-08
+PII Compliance
+GDPR + IT Act 2000
+All personally identifiable information shall be processed 
+in compliance with GDPR for European-linked users and 
+India's IT Act 2000 and upcoming DPDP Act for Indian 
+users.
+NFR-SEC-09
+Payment Security
+No card data stored
+No payment card data shall ever be stored on platform 
+servers. All payment data shall be tokenised and 
+processed entirely by Razorpay or Stripe.
+NFR-SEC-10
+Audit Logging
+All auth events 
+logged
+All authentication events including login, logout, failed 
+attempts, and password changes shall be logged with 
+timestamp, user ID, and IP address and retained for 12 
+months.
+NFR-SEC-11
+Penetration 
+Testing
+Bi-annual
+The platform shall undergo professional penetration 
+testing at least twice a year and after any major feature 
+release. All critical findings shall be resolved within 14 
+days.
+NFR-SEC-12
+Vulnerability 
+Scanning
+Monthly automated 
+scans
+The application shall undergo automated vulnerability 
+scanning monthly using OWASP ZAP and Snyk. Critical 
+security patches shall be applied within 48 hours of 
+disclosure.
+3.3 Reliability and Availability Requirements
+ID
+Category
+Target Metric
+Description
+NFR-REL-01
+Platform Uptime
+99.9% per month
+The platform shall maintain 99.9% uptime monthly, 
+equivalent to less than 43 minutes of unplanned 
+downtime per month.
+
+--- PAGE 17 ---
+ID
+Category
+Target Metric
+Description
+NFR-REL-02
+Scheduled 
+Maintenance
+Off-peak only
+Scheduled maintenance windows shall only occur 
+between 02:00 and 05:00 IST. Users shall be notified at 
+least 48 hours in advance via email and in-app banner.
+NFR-REL-03
+Database Backups
+Every 6 hours
+The production database shall be backed up 
+automatically every 6 hours. Backups shall be stored in a 
+separate geographic region and retained for 90 days 
+minimum.
+NFR-REL-04
+Disaster Recovery 
+RTO
+2 hours
+In the event of a critical infrastructure failure, the 
+platform shall be restored to a functional state within 2 
+hours.
+NFR-REL-05
+Disaster Recovery 
+RPO
+6 hours
+Maximum acceptable data loss in a disaster scenario 
+shall not exceed 6 hours of user activity.
+NFR-REL-06
+Error Monitoring
+Real-time Sentry 
+alerts
+All unhandled server-side errors shall be captured in 
+real-time by Sentry with immediate alerts to the on-call 
+developer. P1 incidents shall trigger PagerDuty 
+escalation.
+NFR-REL-07
+AI Service Fallback
+Queue and retry
+If the Claude AI API is unavailable, document verification 
+and SOP analysis requests shall be queued and 
+processed automatically when the service is restored. 
+Users shall be notified of the delay via email.
+NFR-REL-08
+Notification 
+Delivery Rate
+98% minimum
+Email and WhatsApp visa deadline alerts shall achieve a 
+minimum delivery rate of 98%. Failed notifications shall 
+be retried after 1 hour and again after 6 hours.
+NFR-REL-09
+Multi-Region 
+Deployment
+Active-Passive
+The platform shall be deployed in a primary region 
+(Mumbai, AWS ap-south-1) with a hot-standby replica in 
+a secondary region (Singapore, AWS ap-southeast-1) for 
+disaster recovery failover.
+3.4 Scalability Requirements
+ID
+Category
+Target Metric
+Description
+NFR-SCA-
+01
+Auto-Scaling
+CPU threshold 70%
+The application shall be deployed on auto-scaling 
+infrastructure (Kubernetes or AWS ECS). New instances 
+shall be provisioned automatically when CPU utilisation 
+exceeds 70% for more than 2 minutes.
+NFR-SCA-
+02
+Database Read 
+Scaling
+Read replicas
+The PostgreSQL database shall be configured with a 
+minimum of 2 read replicas for all search and listing 
+queries. All write operations shall route to the primary 
+instance only.
+NFR-SCA-
+03
+Storage Scaling
+Elastic S3 storage
+All document uploads shall be stored on AWS S3 with no 
+upper storage limit. Storage shall scale elastically and 
+costs shall be monitored monthly via AWS Cost Explorer.
+NFR-SCA-
+04
+AI Request 
+Queuing
+500 parallel requests
+The AI processing layer (document verification, SOP 
+analysis, chatbot) shall use an async job queue (Redis 
+Bull or AWS SQS) capable of handling 500 concurrent AI 
+requests without timeout or data loss.
+
+--- PAGE 18 ---
+ID
+Category
+Target Metric
+Description
+NFR-SCA-
+05
+Notification 
+Scaling
+10M alerts per 
+month
+The notification system shall scale to send up to 10 
+million email and WhatsApp messages per month as the 
+user base grows to hundreds of thousands of students.
+NFR-SCA-
+06
+CDN for Static 
+Assets
+Edge delivery
+All static assets (CSS, JS, images) shall be served via AWS 
+CloudFront CDN with edge locations in India, UK, 
+Australia, USA, and Canada to minimise load times for 
+global users.
+NFR-SCA-
+07
+University and 
+Scholarship DB
+500K records
+The database architecture shall support up to 500,000 
+university and scholarship records without performance 
+degradation in search or filtering operations.
+3.5 Usability Requirements
+ID
+Category
+Target Metric
+Description
+NFR-USE-
+01
+Onboarding Time
+Under 10 minutes
+A new student shall be able to complete full profile 
+onboarding, upload their first document, and view their 
+visa checklist within 10 minutes of creating an account.
+NFR-USE-
+02
+Mobile 
+Responsiveness
+320px to 2560px
+The web application shall be fully responsive and usable 
+on all device sizes from 320px mobile screens to 2560px 
+desktop monitors. A native mobile app (iOS and 
+Android) is planned for Phase 2.
+NFR-USE-
+03
+Browser 
+Compatibility
+Latest 2 versions
+Full functionality shall be guaranteed on the latest two 
+major versions of Chrome, Firefox, Safari, and Microsoft 
+Edge.
+NFR-USE-
+04
+Accessibility
+WCAG 2.1 Level AA
+The platform shall meet WCAG 2.1 Level AA accessibility 
+standards including keyboard navigation, ARIA labels, 
+and a minimum contrast ratio of 4.5:1.
+NFR-USE-
+05
+Language Support
+English + Hindi Phase 
+1
+The platform shall launch in English. Hindi language 
+support shall be introduced in Phase 2 as the primary 
+user base is Indian students.
+NFR-USE-
+06
+Visa Information 
+Clarity
+Plain language only
+All visa-related information displayed to users shall be 
+written in plain language with no legal jargon. Every visa 
+rule shall include a link to the official government source 
+for verification.
+NFR-USE-
+07
+Loading Indicators
+All async operations
+Every asynchronous operation including AI document 
+verification, SOP analysis, risk scoring, and payment 
+processing shall display a visible loading indicator with 
+estimated completion time.
+NFR-USE-
+08
+Error Messaging
+Actionable and 
+specific
+All error messages shall clearly explain what went wrong 
+and provide a specific action the user can take to resolve 
+the issue. Generic error messages are not acceptable.
+3.6 Compliance and Legal Requirements
+
+--- PAGE 19 ---
+ID
+Category
+Target Metric
+Description
+NFR-LEG-
+01
+Immigration 
+Advice Disclaimer
+Mandatory on all 
+visa content
+All visa-related information shall be accompanied by a 
+clear disclaimer: 'This platform provides general 
+guidance only and does not constitute legal immigration 
+advice. For your specific situation, consult a licensed 
+immigration solicitor or registered migration agent.'
+NFR-LEG-
+02
+Official Data 
+Sources Only
+No unofficial data
+Visa document requirements, financial thresholds, and 
+immigration rules shall be sourced exclusively from 
+official government websites (UKVI, Home Affairs AU, 
+USCIS, IRCC CA). No unofficial or community-sourced 
+rules shall be presented as fact.
+NFR-LEG-
+03
+GDPR Compliance
+Full compliance
+All personal data processing shall comply with GDPR 
+regulations. A Data Processing Agreement shall be 
+available and a Data Protection Officer shall be 
+designated.
+NFR-LEG-
+04
+India DPDP Act 
+Compliance
+Full compliance
+The platform shall be designed and operated in 
+compliance with India's Digital Personal Data Protection 
+Act 2023, including consent mechanisms, data principal 
+rights, and data localisation requirements where 
+applicable.
+NFR-LEG-
+05
+Terms of Service
+Available pre-signup
+Full terms of service and privacy policy shall be available 
+and linked on the signup page. Users shall confirm 
+acceptance before account creation. Terms shall be 
+updated whenever immigration-related disclaimers 
+change.
+NFR-LEG-
+06
+Data Residency
+India primary
+All user data for Indian users shall be stored in AWS ap-
+south-1 (Mumbai) as the primary data store. Cross-
+region replication for disaster recovery shall comply with 
+data residency requirements.
+NFR-LEG-
+07
+GST Registration
+Mandatory
+The platform shall maintain valid GST registration in 
+India and issue GST-compliant invoices for all 
+transactions with Indian users. GST returns shall be filed 
+monthly as required by law.
+3.7 Maintainability and Integration Requirements
+ID
+Category
+Target Metric
+Description
+NFR-MNT-
+01
+API 
+Documentation
+OpenAPI 3.0 spec
+All backend API endpoints shall be documented in 
+OpenAPI 3.0 specification and accessible via an internal 
+Swagger UI. Documentation shall be updated with every 
+API change.
+NFR-MNT-
+02
+Test Coverage
+80% backend 
+minimum
+The backend shall maintain a minimum of 80% unit test 
+coverage. Critical paths — document verification, 
+payment processing, AI integration, and visa rule engine 
+— shall maintain 95% coverage.
+NFR-MNT-
+03
+CI/CD Pipeline
+Automated on 
+merge
+All code merged to the main branch shall trigger: 
+automated linting, unit tests, integration tests, and 
+deployment to a staging environment. Production 
+
+--- PAGE 20 ---
+ID
+Category
+Target Metric
+Description
+deployment shall require a passing test suite and explicit 
+manual approval.
+NFR-MNT-
+04
+Visa Rule Update 
+Process
+No code deployment
+Updates to visa document requirements, work hour 
+limits, financial thresholds, and deadline calculation 
+rules shall be configurable via the admin panel without 
+requiring a code change or deployment.
+NFR-MNT-
+05
+Structured 
+Logging
+JSON format
+All application logs shall be written in structured JSON 
+format with fields for timestamp, log level, request ID, 
+user ID, event type, and event description. Logs shall be 
+shipped to a centralised logging system (e.g., AWS 
+CloudWatch or ELK Stack).
+NFR-MNT-
+06
+Claude AI API 
+Integration
+Retry + exponential 
+backoff
+All calls to the Anthropic Claude API shall include retry 
+logic with exponential backoff. The system shall handle 
+API rate limit responses gracefully by queuing the 
+request and notifying the user.
+NFR-MNT-
+07
+WhatsApp 
+Business API
+Official API only
+WhatsApp notifications shall use only the official 
+WhatsApp Business API through an approved Business 
+Solution Provider (BSP). No unofficial WhatsApp libraries 
+(e.g., Baileys) shall be used.
+NFR-MNT-
+08
+Email Service
+SendGrid API
+All transactional and notification emails shall be sent via 
+SendGrid API. Email delivery rate shall be monitored 
+daily and maintained above 98%.
+NFR-MNT-
+09
+Dependency 
+Management
+Monthly security 
+review
+All third-party dependencies shall be reviewed and 
+updated monthly. Critical security patches shall be 
+applied within 48 hours of public disclosure.
+
+--- PAGE 21 ---
+4. UI Design Standards & Prohibited Patterns
+This section defines the mandatory UI/UX standards for the AI Student Visa Preparation Platform. These rules 
+apply to every screen, component, and page built by any developer on this project. The goal is a clean, 
+professional, enterprise-grade product that looks and feels like a trusted financial or legal software — not a startup 
+landing page template.
+4.1 Absolutely Prohibited UI Patterns
+The following patterns are BANNED across the entire product — frontend, admin panel, landing page, emails, and 
+all documentation pages. No exceptions. Any PR introducing these patterns must be rejected in code review.
+Category
+Prohibited Pattern
+Reason
+Gradients
+Harsh gradients, rainbow 
+coloring, neon colors, radial 
+color orbs
+Looks cheap. Breaks visual trust for a product handling 
+passport and financial data.
+Backgrounds
+Pure white (#FFFFFF) full-page 
+backgrounds, dot grid 
+backgrounds, liquid glass effect, 
+purple-and-black color 
+schemes, basic pastel colors
+Pure white causes eye strain. Dot grids and liquid glass are 
+overused design trends. Use off-white (#F5F7FA) or light 
+gray surfaces.
+Typography
+Inter, Geist, Space Grotesk font 
+families
+Overused to the point of being invisible. Choose a typeface 
+that gives the product a distinct identity.
+Icons
+Lucide icon set, sparkle icons, 
+animated arrows, checkmark 
+bullets as list style
+Lucide is the default for every Next.js template. Sparkles and 
+animated arrows read as decorative, not functional. Use 
+simple, purposeful iconography.
+Layout
+3-feature-cards-in-a-row grid, 
+bento grid layouts, terminal 
+window UI blocks
+These are startup homepage clichés. The product is a 
+functional tool — layout should serve tasks, not aesthetic 
+trends.
+Shadows
+Drop shadows on cards and 
+components, colored glow 
+effects
+Heavy drop shadows add visual noise. Use subtle borders 
+and background contrast for depth instead.
+Border Radius
+Soft/large corner radius (above 
+8px on cards, above 4px on 
+inputs)
+Over-rounded corners make enterprise software look like a 
+mobile game. Keep corners sharp and precise.
+Animations
+Hover animations on static 
+content, scroll-triggered 
+entrance animations, animated 
+arrows
+Animation must serve a functional purpose (loading state, 
+transition). Decorative animations distract and slow the 
+interface.
+Copywriting
+The pattern: 'It is not X, it is Y' 
+headlines, fake testimonials 
+with stock photos, marketing 
+copy with no product demo
+Dishonest UX patterns. Every claim must be backed by the 
+actual product. No testimonials unless real and verifiable.
+Pricing
+Exactly 3 pricing tier layout (the 
+standard Free / Pro / Enterprise 
+template)
+Overused pattern that signals a template was used. Design 
+pricing to reflect the actual product structure.
+
+--- PAGE 22 ---
+Category
+Prohibited Pattern
+Reason
+Missing Legal 
+Pages
+Launching without a Terms of 
+Service page, without a Privacy 
+Policy page, without a Refund 
+Policy
+Legally required under Indian IT Act and GDPR. A platform 
+handling student data with no privacy policy is a compliance 
+and trust failure.
+Loading States
+No skeleton loaders — showing 
+blank space while content 
+loads, no loading states on AI 
+calls
+AI operations take 2-10 seconds. Every AI call must show a 
+skeleton loader or progress indicator. Blank space is never 
+acceptable.
+Emojis
+Emojis used as icons, decorative 
+emojis in headings, emoji bullet 
+points
+Emojis in product UI reduce perceived professionalism. Use 
+proper icons or typographic elements.
+Em Dashes
+Em dash (--) used in UI copy as a 
+stylistic separator in headings 
+or labels
+Use colons, pipes, or sentence breaks. Em dashes in UI copy 
+are a writing tic, not a design element.
+Highlighted 
+Elements
+Colored left border stripe on 
+info cards as the only visual 
+differentiator
+Overused pattern from every dashboard template. Use 
+background tints, iconography, or label tags instead.
+4.2 Mandatory UI Standards
+Every screen must meet the following positive requirements. These are not optional enhancements — they are 
+baseline requirements for every shipped screen.
+ID
+Requirement
+Priority
+Description
+UI-01
+Font: Instrument 
+Sans (Google 
+Fonts) for all UI 
+text — headings, 
+body, labels, 
+inputs. Self-host 
+the font files in 
+/public/fonts/ — 
+never load from 
+Google CDN in 
+production 
+(privacy + 
+performance). 
+Fallback stack: 
+'Instrument Sans', 
+ui-sans-serif, 
+system-ui, sans-
+serif. Rationale: 
+Instrument Sans is 
+used by a small 
+number of serious 
+products, has 
+excellent legibility 
+at small sizes, and 
+reads as 
+🟢 LOW
+undefined
+
+--- PAGE 23 ---
+ID
+Requirement
+Priority
+Description
+intentional rather 
+than template-
+chosen.
+UI-02
+Color system — 
+white theme with 
+navy and gold. 
+Background: 
+#F8F9FB (near-
+white, not pure 
+white). Card 
+surface: #FFFFFF. 
+Sidebar: #1B3A6B 
+(navy). Primary 
+text: #111827. 
+Secondary text: 
+#6B7280. Accent: 
+#C9A84C (gold). 
+Borders: #E5E7EB. 
+Success: #16A34A. 
+Warning: 
+#D97706. Danger: 
+#DC2626. Info: 
+#2563EB. Every 
+color used in the 
+product must map 
+to one of these 
+tokens. No ad-hoc 
+hex values in 
+components.
+🟢 LOW
+undefined
+UI-03
+Every status 
+(document 
+verified, risk level, 
+deadline urgency) 
+must 
+communicate 
+state via BOTH 
+color AND a text 
+label or icon. 
+Never color alone.
+🟢 LOW
+undefined
+UI-04
+Every AI operation 
+(document 
+verification, SOP 
+analysis, mock 
+interview scoring) 
+must show a 
+skeleton loader 
+while processing. 
+Minimum: pulsing 
+placeholder 
+matching the 
+result card 
+dimensions.
+🟢 LOW
+undefined
+UI-05
+Border radius: 6px 
+maximum on 
+🟢 LOW
+undefined
+
+--- PAGE 24 ---
+ID
+Requirement
+Priority
+Description
+cards, 4px on 
+inputs and 
+buttons. Sharp 
+and precise.
+UI-06
+Shadows: 0 1px 
+3px 
+rgba(0,0,0,0.08) 
+maximum. No 
+colored shadows. 
+No glow effects.
+🟢 LOW
+undefined
+UI-07
+All public-facing 
+pages (landing, 
+pricing, blog) 
+must link to a real 
+Terms of Service, 
+Privacy Policy, and 
+Refund Policy in 
+the footer. These 
+pages must exist 
+before beta 
+launch.
+🟢 LOW
+undefined
+UI-08
+Landing page 
+must show a real, 
+working product 
+demo or screen 
+recording. No 
+screenshots of 
+mockups. No 
+marketing copy 
+without a visible 
+product 
+demonstration.
+🟢 LOW
+undefined
+UI-09
+Mobile layout: 
+sidebar collapses 
+to bottom 
+navigation bar (5 
+items max). Touch 
+targets minimum 
+44x44px. No 
+horizontal scroll at 
+375px viewport 
+width.
+🟢 LOW
+undefined
+UI-10
+Form validation: 
+inline, field-level 
+error messages. 
+Errors appear on 
+blur, not on 
+submit. Error 
+message must 
+state what is 
+wrong and how to 
+fix it.
+🟢 LOW
+undefined
+
+--- PAGE 25 ---
+ID
+Requirement
+Priority
+Description
+UI-11
+All data tables 
+must support 
+pagination or 
+infinite scroll. 
+Never load more 
+than 50 rows at 
+once. Show total 
+count.
+🟢 LOW
+undefined
+UI-12
+Every destructive 
+action (delete 
+document, cancel 
+subscription) must 
+require a 
+confirmation step. 
+No single-click 
+deletes.
+🟢 LOW
+undefined
+UI-13
+Empty states: 
+every list and 
+table must have a 
+designed empty 
+state (not a blank 
+white box). Show 
+an illustration or 
+clear message 
+with a primary 
+CTA.
+🟢 LOW
+undefined
+UI-14
+Error states: every 
+API call must have 
+a visible error 
+state with a Retry 
+button. Never 
+show a blank 
+screen on API 
+failure.
+🟢 LOW
+undefined
+UI-15
+WCAG 2.1 Level 
+AA: minimum 
+4.5:1 contrast 
+ratio for all body 
+text. 3:1 for large 
+text. Verified with 
+automated 
+checker before 
+each release.
+🟢 LOW
+undefined
+4.3 Legal Pages — Mandatory Before Beta Launch
+The platform collects, processes, and stores highly sensitive personal data from students. The following legal pages 
+are not optional add-ons — they are legally required under the Information Technology Act 2000, the Digital 
+Personal Data Protection Act 2023 (India DPDP), and the General Data Protection Regulation (GDPR) for students 
+in the EU/UK. All pages must be written by or reviewed by a qualified legal professional before any public launch.
+
+--- PAGE 26 ---
+4.3.1 Privacy Policy — Required Data Disclosure
+The Privacy Policy must explicitly disclose every category of personal data the platform collects. The following is 
+the full list of data categories collected by this platform:
+Data Category
+Specific Data Points Collected
+Purpose
+Stored Where
+Identity Data
+Full legal name, date of birth, 
+gender, nationality, 
+photograph (if profile photo 
+enabled)
+Account creation, 
+document matching, 
+personalisation
+PostgreSQL — users table
+Contact Data
+Email address, mobile number 
+(with country code), 
+WhatsApp number (if 
+different)
+Account verification, OTP, 
+deadline alerts, support 
+communication
+PostgreSQL — users table
+Passport and Travel 
+Document Data
+Passport number, issue date, 
+expiry date, issuing country, 
+MRZ zone data extracted by 
+AI, visa history (prior visas, 
+refusals), travel history
+Document verification, 
+risk assessment, visa 
+eligibility check
+PostgreSQL (metadata) + S3 
+(original file, encrypted)
+Academic Records
+Institution name, 
+degree/qualification, field of 
+study, graduation year, CGPA 
+or percentage, academic gap 
+periods, English language test 
+scores 
+(IELTS/TOEFL/PTE/Duolingo)
+Profile building, university 
+shortlisting, SOP analysis, 
+visa eligibility
+PostgreSQL — 
+academic_profiles table
+Financial Data
+Bank name, account holder 
+name, approximate balance 
+range, transaction patterns 
+extracted by AI from uploaded 
+statements (not raw account 
+numbers)
+Financial sufficiency 
+verification for visa 
+application
+PostgreSQL (AI-extracted 
+summary only) + S3 (original 
+file, encrypted)
+Statement of 
+Purpose (SOP) 
+Content
+Full text of SOP drafts 
+uploaded or written by 
+student, AI analysis scores, 
+version history
+SOP quality assessment, 
+improvement suggestions, 
+draft generation
+MongoDB — sop_documents 
+collection
+Mock Interview Data
+Spoken or typed answers to 
+mock visa interview questions, 
+AI scoring and feedback per 
+answer, session timestamps
+Interview preparation, 
+performance tracking
+MongoDB — 
+interview_sessions collection 
++ S3 (audio, if voice mode 
+used)
+AI Conversation 
+History
+All messages sent to and 
+received from the AI visa 
+chatbot, timestamps
+Conversation continuity, 
+platform improvement 
+(anonymised only)
+MongoDB — chat_sessions 
+collection
+Device and Usage 
+Data
+IP address, browser type and 
+version, operating system, 
+device type, pages visited, 
+features used, session 
+duration, timestamps
+Security monitoring, fraud 
+detection, platform 
+analytics, rate limiting
+PostgreSQL — audit_logs 
+table + Sentry (errors only)
+
+--- PAGE 27 ---
+Data Category
+Specific Data Points Collected
+Purpose
+Stored Where
+Payment Data
+Transaction ID, amount, plan 
+purchased, payment status, 
+GST invoice details (name, 
+address, GSTIN if applicable). 
+Raw card/UPI details are 
+NEVER stored — processed 
+entirely by Razorpay/Stripe.
+Payment processing, 
+invoicing, refund handling
+PostgreSQL — payments 
+table (metadata only)
+Third-Party Login 
+Data
+Google account name and 
+email (OAuth only — 
+password not accessed or 
+stored)
+Single Sign-On 
+authentication
+PostgreSQL — 
+oauth_providers table
+Uploaded 
+Documents
+Passport scan/photo, bank 
+statements, offer letter/CAS, 
+IELTS certificate, academic 
+transcripts, birth certificate, 
+and any other documents 
+uploaded by the student
+AI document verification, 
+checklist completion 
+tracking
+AWS S3 (private bucket, AES-
+256 encrypted, access via 
+pre-signed URLs only)
+4.3.2 Privacy Policy — Third-Party Data Processors
+The Privacy Policy must name every third-party service that receives or processes student data, the basis for 
+sharing, and a link to that provider's own privacy policy. The following third-party processors receive student data:
+Third-Party Service
+Data Shared
+Purpose
+Their Privacy Policy
+Anthropic (Claude API)
+Document content, SOP text, 
+interview answers, chatbot 
+messages — submitted for AI 
+analysis. No name or 
+passport number is sent in 
+prompts unless required for 
+the specific task.
+AI document 
+verification, SOP 
+analysis, mock 
+interview, chatbot
+anthropic.com/privacy
+AWS (S3, RDS, 
+CloudFront, SES)
+All uploaded documents 
+(encrypted), database 
+backups, email delivery
+File storage, 
+database hosting, 
+email
+aws.amazon.com/privacy
+Razorpay
+Name, email, phone, 
+transaction amount — for 
+Indian payment processing
+Payment processing 
+(INR)
+razorpay.com/privacy
+Stripe
+Name, email, transaction 
+amount — for international 
+payment processing
+Payment processing 
+(international)
+stripe.com/privacy
+SendGrid (Twilio)
+Email address, email content 
+(transactional only: OTP, 
+invoice, deadline alerts)
+Transactional email 
+delivery
+sendgrid.com/policies/privacy
+WhatsApp Business API 
+(Meta)
+Mobile number, message 
+content (deadline alerts only)
+Deadline 
+notifications via 
+WhatsApp
+business.whatsapp.com/privacy
+
+--- PAGE 28 ---
+Third-Party Service
+Data Shared
+Purpose
+Their Privacy Policy
+OpenAI (Whisper API)
+Audio recording of spoken 
+mock interview answers — 
+for transcription only
+Voice-to-text for 
+mock interview voice 
+input
+openai.com/privacy
+Sentry (Functional 
+Software Inc.)
+Error stack traces, 
+anonymised user ID, 
+browser/OS info — PII 
+scrubbed before sending
+Error monitoring and 
+performance 
+tracking
+sentry.io/privacy
+Google (OAuth)
+Google account email and 
+name — for Sign in with 
+Google only
+Single Sign-On
+policies.google.com/privacy
+Google reCAPTCHA
+IP address, browser 
+fingerprint, interaction data 
+— for bot detection on forms
+CAPTCHA protection 
+on public forms
+policies.google.com/privacy
+4.3.3 Cookie Policy
+The platform must display a cookie consent banner on first visit for all users in the EU, UK, and any region where 
+cookie consent is legally required. The following cookies are used:
+Cookie Name / Category
+Type
+Purpose
+Expiry
+auth_token (HttpOnly, 
+Secure)
+Strictly 
+Necessary
+Refresh token for authenticated 
+sessions. Cannot be disabled.
+7 days (rotated on use)
+session_id
+Strictly 
+Necessary
+Maintains user session across pages. 
+Cannot be disabled.
+Session (cleared on 
+browser close)
+csrf_token
+Strictly 
+Necessary
+CSRF protection on all state-changing 
+requests. Cannot be disabled.
+Session
+cookie_consent
+Strictly 
+Necessary
+Records whether user has accepted or 
+rejected optional cookies.
+1 year
+_ga, _ga_XXXXXXXX 
+(Google Analytics)
+Analytics 
+(Optional)
+Anonymous usage analytics — pages 
+visited, feature usage, session duration. 
+Only set if user consents.
+2 years
+rc::a, rc::b (Google 
+reCAPTCHA)
+Strictly 
+Necessary
+Bot detection on public forms. Required 
+for security.
+Session / Persistent
+razorpay_*
+Strictly 
+Necessary 
+(Payment pages 
+only)
+Razorpay checkout session. Only active 
+during payment flow.
+Session
+4.3.4 Terms of Service — Key Clauses Required
+The Terms of Service must be drafted by a qualified legal professional and reviewed by a solicitor familiar with 
+Indian IT law before launch. The following clauses are mandatory:
+
+--- PAGE 29 ---
+ID
+Requirement
+Priority
+Description
+TOS-01
+Service 
+description: 
+clearly state the 
+platform provides 
+AI-powered 
+guidance and 
+preparation tools 
+only. It is NOT a 
+licensed 
+immigration 
+advisor, law firm, 
+or visa application 
+agent. All AI 
+outputs are 
+informational and 
+must be 
+independently 
+verified.
+🟢 LOW
+undefined
+TOS-02
+No guarantee 
+clause: the 
+platform does not 
+guarantee visa 
+approval, 
+university 
+admission, or 
+scholarship 
+awards. Visa 
+decisions are 
+made solely by 
+the relevant 
+immigration 
+authority.
+🟢 LOW
+undefined
+TOS-03
+User obligations: 
+student must 
+upload only their 
+own genuine 
+documents. 
+Uploading forged, 
+altered, or third-
+party documents 
+is a violation 
+resulting in 
+immediate 
+account 
+termination and 
+potential referral 
+to authorities.
+🟢 LOW
+undefined
+TOS-04
+AI disclaimer: AI 
+analysis is 
+automated and 
+may contain 
+errors. Students 
+must cross-check 
+all AI outputs 
+🟢 LOW
+undefined
+
+--- PAGE 30 ---
+ID
+Requirement
+Priority
+Description
+against official 
+government visa 
+guidance (gov.uk, 
+immi.homeaffairs.
+gov.au, 
+travel.state.gov, 
+etc.).
+TOS-05
+Data processing 
+consent: by using 
+the platform, the 
+student consents 
+to their 
+documents and 
+profile data being 
+processed by the 
+AI systems listed 
+in the Privacy 
+Policy for the 
+purposes 
+described.
+🟢 LOW
+undefined
+TOS-06
+Refund policy: 
+clearly state 
+refund eligibility 
+window 
+(recommended: 7 
+days from 
+purchase, no 
+verifications or AI 
+sessions 
+consumed), 
+process, and 
+timeline (5-7 
+business days to 
+original payment 
+method).
+🟢 LOW
+undefined
+TOS-07
+Account 
+termination: 
+platform reserves 
+the right to 
+suspend or 
+terminate 
+accounts that 
+misuse the 
+platform, provide 
+fraudulent 
+documents, or 
+violate these 
+terms.
+🟢 LOW
+undefined
+TOS-08
+Governing law: 
+disputes governed 
+by the laws of 
+India. Jurisdiction: 
+courts of Jaipur, 
+Rajasthan.
+🟢 LOW
+undefined
+
+--- PAGE 31 ---
+ID
+Requirement
+Priority
+Description
+TOS-09
+Age restriction: 
+platform is 
+intended for users 
+aged 18 and 
+above. Users 
+under 18 may 
+only use the 
+platform with 
+documented 
+parental or 
+guardian consent.
+🟢 LOW
+undefined
+TOS-10
+Data retention: 
+student data 
+retained for 36 
+months from last 
+active session, 
+then permanently 
+deleted or 
+anonymised. 
+Students may 
+request early 
+deletion via 
+written request.
+🟢 LOW
+undefined
+
+--- PAGE 32 ---
+5. Recommended Technology Stack
+This section defines the complete, enterprise-grade technology stack recommended for the AI-Powered Student 
+Visa Preparation Platform. The stack has been selected for scalability, maintainability, developer productivity, and 
+optimal AI integration capability. This is not a personal or college project — it is designed for LinkedIn-level 
+enterprise scale serving hundreds of thousands of students.
+4.1 Architecture Overview
+The platform adopts a microservices-lite architecture with two primary backend services: a NestJS main API service 
+handling all business logic, and a Python FastAPI AI service dedicated to all Claude API and AI model interactions. 
+These services communicate via internal HTTP. The frontend is a Next.js 14 application with Server-Side Rendering 
+for SEO.
+Layer
+Technology
+Version
+Rationale
+Frontend
+Next.js (App Router)
+v14+
+SSR for SEO — critical for student acquisition via 
+Google. React ecosystem. Streaming for AI 
+responses. TypeScript support.
+Main Backend
+NestJS (TypeScript)
+v10+
+Already used in DigiInk stack (SalesHunt). Modular, 
+enterprise-grade. Built-in WebSockets for real-time 
+interview. Microservice-ready.
+AI Service
+Python FastAPI
+v0.110+
+Best-in-class for AI/ML integration. Async support 
+for Claude API calls. Separate scaling from main 
+API. Clean separation of AI logic.
+Primary Database
+PostgreSQL
+v16
+Better JSON support than MySQL. Row-level 
+security for B2B multi-tenant. Superior complex 
+query handling. Better indexing options. ACID 
+compliant.
+Document Store
+MongoDB
+v7
+Flexible schema for AI conversation history, SOP 
+drafts (versioned), and unstructured AI analysis 
+results.
+Cache & Queue
+Redis + BullMQ
+Redis 7
+Session cache, JWT blacklist, rate limiting, OTP 
+cache, live exchange rates (1hr TTL), and async AI 
+job queue.
+File Storage
+AWS S3 + CloudFront
+Latest
+Elastic document storage for all student uploads. 
+CloudFront CDN for global edge delivery. No 
+storage ceiling.
+Containerisation
+Docker + Docker 
+Compose
+Latest
+All services containerised for consistent 
+environments across development, staging, and 
+production.
+Reverse Proxy
+Nginx
+Latest 
+stable
+Routes traffic to NestJS, FastAPI, and Next.js 
+services. SSL termination. Rate limiting at proxy 
+level.
+CI/CD Pipeline
+GitHub Actions
+Latest
+Automated on every push to main/develop. Runs 
+tests → builds Docker images → deploys to VPS or 
+ECS.
+
+--- PAGE 33 ---
+Layer
+Technology
+Version
+Rationale
+Hosting (Launch)
+Hostinger VPS (Ubuntu 
+22.04)
+Current
+Cost-effective launch platform. All services via 
+Docker Compose. Easy to manage. Migrate to AWS 
+ECS at scale.
+Hosting (Scale)
+AWS ECS + RDS + 
+ElastiCache
+Latest
+Auto-scaling container orchestration. RDS Postgres 
+with read replicas. ElastiCache for Redis. 
+CloudWatch monitoring.
+SSL
+Let's Encrypt (Certbot)
+Latest
+Free SSL certificates with auto-renewal via Certbot. 
+Nginx terminates TLS 1.3.
+Monitoring
+Sentry + UptimeRobot + 
+PM2
+Latest
+Sentry for real-time error tracking. UptimeRobot 
+for uptime monitoring and alerts. PM2 for process 
+management on VPS.
+4.2 AI and Machine Learning Stack
+The platform uses multiple AI providers for different use cases, each selected for optimal performance in its 
+specific task. Claude AI (Anthropic) is the primary AI engine for all document analysis and conversational tasks.
+Use Case
+AI Provider / Model
+Why This Choice
+Document Verification 
+(Passport, Bank Statements, 
+Offer Letters)
+Claude API — claude-
+sonnet (Anthropic)
+Best-in-class document understanding and OCR 
+analysis. Superior at extracting structured data from 
+complex financial documents. Context window large 
+enough for full documents.
+SOP Analysis and Feedback
+Claude API — claude-
+sonnet (Anthropic)
+Excellent at long-form text analysis. Understands 
+nuance, return intent signals, and immigration-
+specific SOP requirements. Structured JSON output 
+for inline feedback.
+AI Mock Visa Interview Q&A
+Claude API — claude-
+sonnet (Anthropic)
+Conversational intelligence. Context-aware follow-up 
+questions. Understands student profile data for 
+personalised interview sessions.
+24/7 Visa Chatbot
+Claude API — claude-
+haiku (Anthropic)
+Haiku model for high-volume, low-latency chatbot 
+queries. Cost-optimised for thousands of daily queries 
+while maintaining quality.
+Voice Input (Spoken Interview 
+Answers)
+OpenAI Whisper API
+Best speech-to-text accuracy for Indian English 
+accents. Supports browser microphone capture. 
+Transcription used as input for Claude analysis.
+Financial Document OCR 
+Fallback
+Claude Vision (Anthropic)
+For scanned or image-based bank statements that 
+cannot be parsed as text. Claude Vision extracts 
+tabular data from images.
+University Shortlisting 
+Algorithm
+Rule Engine + Claude API
+Profile-scoring rules engine for fast initial filtering. 
+Claude API for nuanced shortlist explanation and 
+recommendation rationale.
+Note: Google Gemini API is NOT recommended for this platform. Claude significantly outperforms Gemini in 
+document understanding, structured data extraction from financial documents, and long-context SOP analysis — 
+all of which are core to this platform's value proposition.
+
+--- PAGE 34 ---
+4.3 Frontend Technology Stack
+Technology
+Purpose
+Version
+Next.js 14 (App Router)
+Core framework — SSR, file-based routing, API 
+routes, Server Components
+v14+
+TypeScript
+Type safety across entire frontend codebase
+v5+
+Tailwind CSS
+Utility-first styling — rapid UI development, 
+responsive by default
+v3+
+shadcn/ui
+Pre-built accessible UI components built on Radix 
+UI — no third-party CSS conflicts
+Latest
+React Hook Form + Zod
+Form management with schema-based validation 
+for onboarding wizard and document forms
+Latest
+TanStack Query (React Query)
+Server state management — caching, background 
+refetch, pagination for listings
+v5
+Zustand
+Client state management — lightweight, no 
+boilerplate, perfect for auth state and UI state
+Latest
+Axios
+HTTP client for API calls with interceptors for auth 
+token injection and refresh
+Latest
+Chart.js / Recharts
+Data visualisation for risk score charts, SOP score 
+progression, admin analytics
+Latest
+Framer Motion
+Smooth animations for onboarding wizard steps, 
+loading states, and dashboard transitions
+Latest
+next-i18next
+Internationalisation for English launch with Hindi 
+support in Phase 2
+Latest
+4.4 Backend Technology Stack (NestJS)
+Technology
+Purpose
+NestJS 10 + TypeScript
+Core backend framework — modular feature modules, dependency 
+injection, guards, interceptors
+TypeORM / Prisma ORM
+Database ORM for PostgreSQL — migrations, entity definitions, query 
+builder
+Mongoose (ODM)
+MongoDB integration for AI conversation logs and SOP version store
+Passport.js + @nestjs/jwt
+Authentication strategy — local, Google OAuth 2.0, JWT guards
+BullMQ + Redis
+AI job queue — document verification, SOP analysis, university shortlisting 
+queued async
+@nestjs/throttler + Redis
+Rate limiting per user/IP using Redis as distributed store
+Multer + AWS SDK
+File upload handling and S3 integration for document storage
+Nodemailer + SendGrid SDK
+Transactional email delivery via SendGrid API
+twilio / Meta WhatsApp Business API
+Official WhatsApp Business API for deadline alerts via approved BSP
+
+--- PAGE 35 ---
+Technology
+Purpose
+Razorpay Node SDK
+INR payment processing — UPI, cards, net banking, EMI
+Stripe Node SDK
+International payment processing — USD, GBP via credit/debit card
+class-validator + class-transformer
+DTO validation and request payload sanitisation
+Swagger (@nestjs/swagger)
+Auto-generate OpenAPI 3.0 documentation from decorators
+Jest + Supertest
+Unit and integration testing — 80% coverage target, 95% for critical paths
+Sentry SDK
+Error tracking and performance monitoring
+4.5 AI Microservice Stack (Python FastAPI)
+Technology
+Purpose
+FastAPI
+High-performance async REST API framework for Python — OpenAPI docs 
+auto-generated
+Anthropic Python SDK
+Official SDK for Claude API — claude-sonnet and claude-haiku models
+OpenAI Python SDK
+Whisper API for voice-to-text transcription of interview answers
+Pydantic v2
+Request and response schema validation with TypeScript-like type safety
+aiohttp
+Async HTTP client for external API calls within Python service
+redis-py (async)
+Redis integration for AI job status, result caching, and deduplication
+python-multipart
+Multipart form data handling for document file uploads to AI analysis 
+endpoint
+uvicorn + gunicorn
+ASGI server for production deployment — multi-worker with auto-restart
+pytest + httpx
+Testing framework — async test support for FastAPI endpoints
+Sentry SDK for Python
+Error tracking and performance monitoring for AI service
+4.6 Database Architecture and Indexing Strategy
+PostgreSQL serves as the primary transactional database. MongoDB handles unstructured AI-generated content. 
+Redis handles caching and ephemeral data. The following indexing strategy is mandatory for performance at scale 
+(10M+ user records target).
+Database
+Table / Collection
+Critical Indexes
+PostgreSQL
+users
+idx_users_email (UNIQUE), idx_users_phone (UNIQUE), 
+idx_users_created_at, Partial: idx_active_users WHERE 
+is_active=true
+PostgreSQL
+visa_applications
+idx_applications_user_id, idx_applications_country_status 
+(composite), idx_applications_created_at
+PostgreSQL
+documents
+idx_documents_application_id, idx_documents_type_status 
+(composite)
+
+--- PAGE 36 ---
+Database
+Table / Collection
+Critical Indexes
+PostgreSQL
+payments
+idx_payments_user_id, idx_payments_status_created 
+(composite), idx_payments_razorpay_id (UNIQUE)
+PostgreSQL
+sop_versions
+idx_sop_user_id, idx_sop_score, GIN index on content for full-text 
+search
+PostgreSQL
+universities
+GIN index on name for text search, 
+idx_universities_country_ranking (composite)
+PostgreSQL
+scholarships
+idx_scholarships_country_deadline, GIN index on eligibility_tags
+MongoDB
+interview_sessions
+user_id (index), created_at (index), TTL index for 6-month auto-
+expiry
+MongoDB
+chatbot_conversations
+user_id (index), created_at (index), TTL index for 6-month auto-
+expiry
+Redis
+Keys
+JWT blacklist (TTL = token expiry), OTP (TTL = 10 min), 
+exchange_rates (TTL = 1hr), rate_limit (TTL = 60s window)
+4.7 CI/CD Pipeline (GitHub Actions)
+The CI/CD pipeline runs on every push to all branches and on every pull request. Production deployments require a 
+passing test suite and explicit manual approval in GitHub.
+Stage
+Trigger
+Steps
+Environment
+Lint & Type Check
+Every push
+ESLint + Prettier check on NestJS and Next.js. 
+mypy type check on Python FastAPI service.
+All branches
+Unit Tests
+Every push
+Jest (NestJS) — target 80% coverage. pytest 
+(Python AI service). Fail build if coverage drops 
+below threshold.
+All branches
+Integration Tests
+PR to develop / 
+main
+Supertest API integration tests. Docker Compose 
+spin-up for test DB and Redis. Teardown after 
+tests.
+develop, main
+Build Docker 
+Images
+PR merge to 
+develop / main
+Build NestJS, FastAPI, and Next.js Docker 
+images. Tag with commit SHA. Push to GitHub 
+Container Registry.
+develop, main
+Deploy to Staging
+Merge to develop
+SSH to staging VPS. docker-compose pull && 
+docker-compose up -d. Run health check 
+endpoint. Notify team on Slack.
+Staging VPS
+Deploy to 
+Production
+Merge to main 
+(manual gate)
+Require manual approval in GitHub Actions. SSH 
+to production VPS or AWS ECS update. Health 
+check. Rollback if health check fails. Notify team.
+Production
+Post-Deploy 
+Checks
+After production 
+deploy
+UptimeRobot status check. Sentry error rate 
+check for 5 minutes post-deploy. Smoke test on 
+critical endpoints.
+Production
+4.8 Deployment Architecture
+
+--- PAGE 37 ---
+Component
+Launch (Hostinger VPS)
+Scale-Up (AWS)
+NestJS API
+Docker container on VPS, PM2 
+managed, port 3000
+AWS ECS Fargate, auto-scaling at 70% CPU, 
+min 2 tasks
+Python FastAPI AI Service
+Docker container on VPS, port 8000, 
+gunicorn 4 workers
+AWS ECS Fargate, auto-scaling based on queue 
+depth
+Next.js Frontend
+Docker container on VPS, port 4000, 
+Next.js standalone build
+AWS ECS or Vercel for Next.js (recommended 
+at scale)
+PostgreSQL
+Docker container on VPS (daily 
+backup to S3)
+AWS RDS PostgreSQL 16, Multi-AZ, 2 read 
+replicas
+MongoDB
+Docker container on VPS
+MongoDB Atlas (M30+) or AWS DocumentDB
+Redis
+Docker container on VPS
+AWS ElastiCache (Redis 7), cluster mode
+Nginx
+Docker container on VPS, reverse 
+proxy, SSL termination
+AWS ALB (Application Load Balancer) at scale
+File Storage
+AWS S3 from day 1 (not local disk)
+AWS S3 + CloudFront CDN — same setup 
+scales infinitely
+Primary Region
+Hostinger VPS — Mumbai / 
+Hyderabad DC
+AWS ap-south-1 (Mumbai)
+DR Region
+S3 cross-region backup only at launch
+AWS ap-southeast-1 (Singapore) hot standby
+SSL
+Let's Encrypt via Certbot (auto-
+renew)
+AWS Certificate Manager (free, auto-renew)
+Monitoring
+UptimeRobot + Sentry + PM2 logs
+AWS CloudWatch + Sentry + PagerDuty for P1 
+alerts
+
+--- PAGE 38 ---
+6. Security Requirements
+The AI Student Visa Preparation Platform handles highly sensitive personal data — passport details, financial 
+statements, academic records, and biometric data. Security is not an afterthought: it is a first-class architectural 
+requirement. Every module must be built and reviewed against the following mandatory security controls before 
+any production deployment.
+5.1 Database & Data Layer Security
+Control
+Requirement
+Implementation
+Row-Level Security (RLS)
+MANDATORY — Day 1
+Enable PostgreSQL RLS on all tables containing student data. 
+Every query must be scoped to the authenticated user's 
+tenant/user ID. No student can ever read another student's 
+records — enforced at DB level, not just application level.
+Parameterized Queries
+MANDATORY — All DB 
+calls
+Zero raw SQL string concatenation anywhere in the 
+codebase. Use TypeORM query builder / prepared 
+statements exclusively. All NestJS repositories must go 
+through TypeORM — never use query() with string 
+interpolation.
+Input Sanitization
+MANDATORY — All 
+inputs
+Sanitize and validate every user-supplied value before it 
+reaches the database or AI service. Use class-validator + 
+class-transformer in NestJS DTOs. Strip HTML tags, control 
+characters, and null bytes from all string inputs. Reject 
+inputs exceeding defined max lengths.
+Storage Bucket Privacy
+MANDATORY — S3 
+config
+All AWS S3 buckets must be PRIVATE with Block Public 
+Access enabled on all four settings. Documents are never 
+served via direct S3 URL. All file access goes through pre-
+signed URLs with maximum 15-minute expiry. No public 
+bucket ACLs. Enable S3 server-side encryption (SSE-S3 or 
+SSE-KMS).
+Encryption at Rest
+MANDATORY
+AES-256 encryption for all data at rest. PostgreSQL RDS: 
+enable encryption at creation. MongoDB Atlas: enable 
+encryption at rest. Redis: enable AUTH + TLS. All S3 buckets: 
+SSE-AES256 minimum.
+5.2 Authentication & API Security
+Control
+Requirement
+Implementation
+Auth on Every API Route
+MANDATORY — No 
+exceptions
+Every NestJS controller route must have either 
+@UseGuards(JwtAuthGuard) or be explicitly marked 
+@Public() with a documented reason. No route is 
+unauthenticated by default. Use a global guard that requires 
+explicit opt-out — not opt-in.
+Never Trust Frontend
+MANDATORY — All 
+business logic on server
+Never use client-supplied values for authorization decisions. 
+Never trust userId, role, planType, or tenantId sent from the 
+frontend. Always re-derive these from the authenticated 
+JWT token on the server. Frontend state is display-only.
+
+--- PAGE 39 ---
+Control
+Requirement
+Implementation
+IDOR Prevention
+MANDATORY — All 
+resource endpoints
+Insecure Direct Object Reference (IDOR) check on every 
+resource endpoint. When a student requests /documents/:id 
+or /sop/:id, verify the resource belongs to the authenticated 
+user BEFORE returning data. Never rely solely on sequential 
+IDs — use UUIDs for all public-facing resource identifiers.
+Force HTTPS
+MANDATORY — All 
+environments
+Nginx config: redirect all HTTP (port 80) requests to HTTPS 
+(port 443) with 301 permanent redirect. HSTS header: Strict-
+Transport-Security: max-age=31536000; 
+includeSubDomains. Let's Encrypt / Certbot for SSL 
+certificates. NestJS: reject any non-HTTPS request at 
+application level if behind ALB.
+CORS Lockdown
+MANDATORY — 
+Production config
+Define strict CORS origin whitelist — only allow requests 
+from the registered frontend domain(s). No wildcard (*) 
+origins in production. Disable CORS for admin API. Separate 
+CORS policy for public API vs authenticated API. Review 
+CORS config before every production deploy.
+Rate Limiting
+MANDATORY — Redis-
+backed
+Implement Redis-backed rate limiting via @nestjs/throttler 
+on all endpoints. Auth endpoints: 5 requests/minute/IP. AI 
+endpoints: 10 requests/minute/user. Public endpoints: 100 
+requests/minute/IP. Chatbot: 30 messages/minute/user. 
+Return 429 Too Many Requests with Retry-After header.
+Webhook Signature 
+Verification
+MANDATORY — 
+Razorpay + Stripe
+Verify HMAC-SHA256 signature on ALL incoming webhooks 
+from Razorpay, Stripe, and any other provider before 
+processing. Reject any webhook without a valid signature. 
+Use timing-safe comparison (crypto.timingSafeEqual) — 
+never simple string equality. Log all webhook signature 
+failures.
+JWT Security
+MANDATORY
+RS256 algorithm (asymmetric keys). Access token expiry: 15 
+minutes. Refresh token expiry: 7 days with rotation. Store 
+refresh tokens in HttpOnly, Secure, SameSite=Strict cookies 
+— never in localStorage. Implement refresh token rotation 
+and revocation on logout. Maintain a JWT blacklist in Redis 
+for revoked tokens.
+5.3 Application Layer Security
+Control
+Requirement
+Implementation
+Security Headers
+MANDATORY — Nginx 
++ NestJS
+Set the following HTTP security headers on all responses: • 
+Content-Security-Policy (CSP) — restrict script/style sources 
+• X-Frame-Options: DENY (prevent clickjacking) • X-Content-
+Type-Options: nosniff • Referrer-Policy: strict-origin-when-
+cross-origin • Permissions-Policy — restrict camera/mic/geo 
+to required pages only • X-XSS-Protection: 1; mode=block 
+Use helmet() middleware in NestJS as baseline, then 
+customize.
+File Upload Security
+MANDATORY — 
+Document Vault
+Validate file type by magic bytes (not just file extension). 
+Allowed types: PDF, JPG, PNG, DOCX only. Maximum file 
+size: 10 MB per file. Virus scan every uploaded file using 
+ClamAV or AWS Macie before storing in S3. Re-name all 
+
+--- PAGE 40 ---
+Control
+Requirement
+Implementation
+uploaded files with UUID — never store original file name. 
+Never execute uploaded files. Store in isolated S3 prefix with 
+no execute permissions.
+CAPTCHA on Public Forms
+MANDATORY — 
+Registration + Contact
+Add Google reCAPTCHA v3 (invisible) on: student 
+registration form, forgot password, contact form, public API 
+endpoints. Score threshold: 0.5 minimum. Verify CAPTCHA 
+token on the server — never trust client-side validation.
+Debug Mode Off in 
+Production
+MANDATORY — Build 
+config
+NODE_ENV=production must be set in all production 
+environments. Disable NestJS debug logging in production. 
+No stack traces in API error responses — return generic 
+error messages to clients. Stack traces go to Sentry only. 
+Remove all console.log() statements before production 
+deploy. Disable Swagger UI (/api/docs) in production or 
+protect it behind admin auth.
+Admin Page Protection
+MANDATORY — Admin 
+routes
+Admin dashboard (/admin/*) must be on a separate 
+subdomain (admin.visaai.in) with IP whitelist restriction. 
+Require 2FA (TOTP) for all admin accounts. Separate JWT 
+with shorter expiry (30 minutes) for admin sessions. Admin 
+routes must have a separate AdminAuthGuard with role 
+check — never reuse student JWT.
+Vulnerable Package 
+Updates
+MANDATORY — CI/CD 
+pipeline
+Run npm audit --audit-level=high in CI pipeline. Block 
+production deploy if any HIGH or CRITICAL vulnerabilities 
+exist. Use Dependabot or Renovate Bot for automated 
+dependency PR alerts. Review and update all dependencies 
+before each production release. Keep a software bill of 
+materials (SBOM).
+5.4 Audit Logging & Monitoring
+Control
+Requirement
+Implementation
+Admin Action Logging
+MANDATORY
+Log every admin action with: admin user ID, action 
+performed, affected resource ID, IP address, timestamp. 
+Store admin audit logs in a separate, append-only log table 
+(no UPDATE/DELETE permissions). Retain for 24 months. 
+Surface in admin dashboard as searchable audit trail.
+User Activity Logging to 
+Admin
+MANDATORY
+Key student actions logged and visible to admin: account 
+created, document uploaded, payment made, plan 
+upgraded, AI verification triggered, mock interview 
+completed, account deleted. Admin can filter by user, date 
+range, action type. No PII in logs — use user IDs.
+Security Event Logging
+MANDATORY
+Log: failed login attempts (5+ = auto-alert), rate limit 
+breaches, CORS violations, JWT validation failures, webhook 
+signature failures, file upload rejections, IDOR attempt 
+detections. Alert on-call engineer via Sentry + email for 
+CRITICAL security events within 5 minutes.
+Sentry Error Monitoring
+MANDATORY
+Integrate Sentry in both NestJS and Next.js. Configure PII 
+scrubbing in Sentry — never send passport numbers, bank 
+account numbers, or raw document content to Sentry. Set 
+
+--- PAGE 41 ---
+Control
+Requirement
+Implementation
+up performance monitoring. Alert on error rate spikes above 
+1% of requests.
+5.5 Pre-Launch Security Review Checklist
+Before any production deployment, the following security review must be completed and signed off by the 
+Technical Lead. No exceptions.
+ID
+Requirement
+Priority
+Description
+SEC-01
+RLS enabled and 
+tested on all 
+PostgreSQL tables 
+— verified with 
+cross-user query 
+test
+🟢 LOW
+undefined
+SEC-02
+Every API route 
+has auth guard — 
+run automated 
+route audit script 
+in CI
+🟢 LOW
+undefined
+SEC-03
+IDOR test: 
+attempt to access 
+another user's 
+resources with 
+valid but wrong 
+JWT — all return 
+403
+🟢 LOW
+undefined
+SEC-04
+Rate limiting 
+verified with load 
+test — 429 
+returned 
+correctly, no 
+bypass possible
+🟢 LOW
+undefined
+SEC-05
+All S3 buckets: 
+Block Public 
+Access enabled, 
+no public ACLs, 
+SSE enabled — 
+verified in AWS 
+console
+🟢 LOW
+undefined
+SEC-06
+File upload: 
+attempt upload of 
+.exe, .php, .js files 
+— all rejected
+🟢 LOW
+undefined
+SEC-07
+File upload: 
+attempt upload of 
+oversized files 
+(>10MB) — 
+🟢 LOW
+undefined
+
+--- PAGE 42 ---
+ID
+Requirement
+Priority
+Description
+rejected with 
+correct error
+SEC-08
+HTTPS redirect 
+working — HTTP 
+requests return 
+301 to HTTPS
+🟢 LOW
+undefined
+SEC-09
+CORS: attempt 
+request from non-
+whitelisted origin 
+— rejected
+🟢 LOW
+undefined
+SEC-10
+Security headers 
+present on all 
+responses — 
+verify with 
+securityheaders.c
+om
+🟢 LOW
+undefined
+SEC-11
+CAPTCHA working 
+on registration 
+and forgot-
+password forms
+🟢 LOW
+undefined
+SEC-12
+Admin dashboard: 
+not accessible 
+without 2FA — 
+verified
+🟢 LOW
+undefined
+SEC-13
+Admin dashboard: 
+not accessible 
+from non-
+whitelisted IP — 
+verified
+🟢 LOW
+undefined
+SEC-14
+Debug mode off: 
+no stack traces in 
+API responses in 
+production build
+🟢 LOW
+undefined
+SEC-15
+Swagger UI 
+(/api/docs) 
+disabled or auth-
+protected in 
+production
+🟢 LOW
+undefined
+SEC-16
+npm audit: zero 
+HIGH or CRITICAL 
+vulnerabilities
+🟢 LOW
+undefined
+SEC-17
+Razorpay 
+webhook: 
+attempt request 
+with invalid 
+signature — 
+rejected
+🟢 LOW
+undefined
+SEC-18
+JWT: attempt 
+access with 
+🟢 LOW
+undefined
+
+--- PAGE 43 ---
+ID
+Requirement
+Priority
+Description
+expired token — 
+rejected with 401
+SEC-19
+JWT: attempt 
+access with 
+tampered payload 
+— rejected
+🟢 LOW
+undefined
+SEC-20
+Sentry configured 
+with PII scrubbing 
+— no 
+passport/bank 
+data in Sentry logs
+🟢 LOW
+undefined
+SEC-21
+Admin audit log: 
+perform admin 
+actions and verify 
+all are logged 
+correctly
+🟢 LOW
+undefined
+SEC-22
+SQL injection test: 
+attempt injection 
+via all form inputs 
+— all rejected
+🟢 LOW
+undefined
+SEC-23
+XSS test: attempt 
+script injection in 
+SOP text and 
+profile fields — all 
+sanitized
+🟢 LOW
+undefined
+SEC-24
+Storage bucket: 
+attempt direct S3 
+URL access — 
+denied (403)
+🟢 LOW
+undefined
+SEC-25
+Pre-signed URLs 
+expire: verify URL 
+is invalid after 15 
+minutes
+🟢 LOW
+undefined
+
+--- PAGE 44 ---
+7. Pricing Structure
+The platform offers a freemium subscription model for individual students and enterprise licensing for universities 
+and education agents. All pricing is shown in INR (Indian Rupees) as the primary market is Indian students.
+5.1 Individual Student Plans
+Plan
+Price
+Features Included
+Free Plan
+₹0 — Always Free
+• Profile creation and onboarding • Basic document checklist 
+(up to 1 country) • 3 document verifications per month • 1 SOP 
+analysis per month • Visa deadline tracker (basic) • AI Chatbot 
+(10 queries/month) • University shortlist (up to 10 universities) 
+• Scholarship list (top 10 matches)
+Standard Plan
+₹2,999 / one-time per 
+season
+• Everything in Free Plan + • Unlimited document verifications 
+• Unlimited SOP analysis and resubmissions • AI Visa SOP Draft 
+Generator • Full Refusal Risk Assessment with improvement 
+plan • Financial Sufficiency Calculator • Mock Visa Interview 
+(50 sessions/month) • WhatsApp deadline alerts • Checklist 
+export (PDF) • University comparison tool (up to 4 universities) 
+• Full scholarship database (500+) • Calendar export (ICS 
+format) • Email support within 48 hours
+Premium Plan
+₹6,999 / one-time per 
+season
+• Everything in Standard Plan + • Unlimited mock visa interview 
+sessions • AI Answer improvement suggestions (detailed) • 2 
+sessions with a human immigration advisor for SOP and 
+document review • Post-visa approval checklist (all countries) • 
+Priority chatbot queue • Priority customer support within 4 
+hours • Extended platform access for 18 months • Hindi 
+language interface (on release)
+University / B2B 
+License
+Contact Sales
+• Full platform access for entire international student cohort • 
+Branded experience with university logo • Bulk student 
+onboarding via CSV • Admin dashboard for university career / 
+visa services team • Dedicated onboarding support and training 
+• Custom SLA and data processing agreements • Quarterly 
+immigration rule update briefings
+5.2 Add-On Services
+Add-On
+Price
+Description
+Extra Human Advisor Session
+₹1,500 per session
+Book additional 45-minute sessions with a verified 
+immigration advisor for SOP review, document review, or 
+strategy consultation.
+Document Translation 
+Review
+₹999 per document
+AI-assisted review of translated documents to verify 
+accuracy before submission to the visa authority.
+Priority Document 
+Verification
+₹299 per document
+Expedited AI verification with results within 5 minutes 
+instead of the standard queue time.
+
+--- PAGE 45 ---
+Add-On
+Price
+Description
+Multi-Country Package
+₹1,999 add-on
+Extend Standard or Premium plan to cover applications to 3 
+additional countries simultaneously.
+Note: All one-time plans provide platform access for a single application season (12 months from date of 
+purchase). Students reapplying in the following year will need to renew their plan. Subscription-based monthly 
+pricing will be introduced in Phase 2.
+Note: GST applicable as per Indian tax regulations. Invoices shall include GST breakdowns as per the billing address 
+provided.
+END OF DOCUMENT  |  AI Student Visa Preparation Platform  |  Requirements v5.0  |  CONFIDENTIAL
+DigiInk Solutions LLP  |  October 2026
