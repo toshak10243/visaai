@@ -97,7 +97,7 @@ async function main() {
       `/documents/${docId}/confirm`,
       'POST',
       { fields: { name: 'Asha Sharma' } },
-      400,
+      409,
     );
     const extracted = await call(`/documents/${docId}/verify`, 'POST', {}, 201);
     assert.equal(extracted.status, 'warning');

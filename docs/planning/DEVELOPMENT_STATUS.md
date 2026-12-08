@@ -67,3 +67,7 @@ No live deployment, external email, payment or production account changes were p
 ## Document extraction prototype
 
 See DOCUMENT_VERIFICATION_PROGRESS.md for the working upload/OCR/confirmation flow, local setup, test evidence and remaining production work. Real OCR replaces the previous hard-coded success simulation. Student correction saves a review request; consultant decisions and eligibility rules are still pending.
+
+## 9 December 2026: consultant review workflow
+
+Implemented consultant/admin role-gated review queue, private original/OCR/corrected-field comparison, reasoned decisions, student feedback/dashboard actions and separate audit history. Pending/accepted details are locked; corrections resubmit with a new revision. Real PostgreSQL row locks and expected revisions reject conflicting reviewer decisions. Document soft deletion retains audit events while deleting the stored file. See CONSULTANT_REVIEW_PROGRESS.md for migration, setup, test evidence and remaining production limitations. OCR accuracy benchmarking and eligibility remain separate next work.

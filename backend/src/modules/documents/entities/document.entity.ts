@@ -7,6 +7,7 @@ import {
   ManyToOne,
   JoinColumn,
   Index,
+  DeleteDateColumn,
 } from 'typeorm'
 import { User } from '../../users/entities/user.entity'
 import { VisaApplication } from '../../applications/entities/application.entity'
@@ -23,6 +24,7 @@ export enum DocumentStatus {
 }
 
 @Entity('documents')
+@Index('document_review_queue_stage_updated', { synchronize: false })
 export class VisaDocument {
   @PrimaryGeneratedColumn('uuid')
   id: string
@@ -88,4 +90,10 @@ export class VisaDocument {
 
   @UpdateDateColumn()
   updatedAt: Date
+
+  @Column({ type: 'int', default: 0 })
+  reviewRevision: number
+
+  @DeleteDateColumn({ type: 'timestamptz', nullable: true })
+  deletedAt: Date | null
 }

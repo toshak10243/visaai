@@ -2,8 +2,13 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { api } from '@/lib/axios'
+import { useAuthStore } from '@/store/auth.store'
+import { DocumentOriginal } from '@/components/documents/DocumentOriginal'
+import { ReviewHistory } from '@/components/documents/ReviewHistory'
+import { reviewLabels, documentNextAction } from '@/lib/document-review'
+import type { ReviewEvent, ReviewReport } from '@/lib/document-review'
 
-type Report = {
+type Report = ReviewReport & {
   stage?: string
   rawText?: string
   fields?: Record<string, string>
@@ -19,6 +24,7 @@ type Document = {
   documentType: string
   status: string
   originalFileName: string
+  reviewRevision: number
   verificationReport: Report | null
 }
 const categories = [
@@ -38,6 +44,7 @@ const message = (error: unknown) =>
   (error as { response?: { data?: { message?: string } } })?.response?.data
     ?.message || 'Request failed. Please retry.'
 export default function DocumentsPage() {
+  const user = useAuthStore(s => s.user)
   const [docs, setDocs] = useState<Document[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -46,6 +53,15 @@ export default function DocumentsPage() {
   const [file, setFile] = useState<File | null>(null)
   const [selected, setSelected] = useState<Document | null>(null)
   const [fields, setFields] = useState<Record<string, string>>({})
+  const [history, setHistory] = useState<ReviewEvent[]>([])
+  const [historyError, setHistoryError] = useState('')
+  useEffect(() => {
+    if (!selected) return
+    let active = true
+    api.get<ReviewEvent[]>(`/documents/${selected.id}/history`).then(r => { if (active) setHistory(r.data) })
+      .catch(() => { if (active) setHistoryError('Could not load review history. Close and reopen this document to retry.') })
+    return () => { active = false }
+  }, [selected])
   function load() {
     return api
       .get('/documents/my-docs')
@@ -70,6 +86,8 @@ export default function DocumentsPage() {
     }
   }
   function review(doc: Document) {
+    setHistory([])
+    setHistoryError('')
     setSelected(doc)
     setFields(
       doc.verificationReport?.confirmedFields ||
@@ -88,6 +106,7 @@ export default function DocumentsPage() {
           authenticity or visa eligibility.
         </p>
         <Link href="/checklist">View preparation checklist</Link>
+        {['admin', 'consultant'].includes(user?.role || '') && <Link className="ws-button secondary" href="/reviews">Open consultant review queue</Link>}
       </div>
       {error && (
         <div role="alert" className="p-4 border border-red-300 text-red-800">
@@ -171,9 +190,11 @@ export default function DocumentsPage() {
               </p>
               <p>
                 Status:{' '}
-                {doc.verificationReport?.stage?.replaceAll('_', ' ') ||
+                {reviewLabels[doc.verificationReport?.stage || ''] || doc.verificationReport?.stage?.replaceAll('_', ' ') ||
                   doc.status.replaceAll('_', ' ')}
               </p>
+              <p>{documentNextAction(doc.verificationReport?.stage)}</p>
+              {doc.verificationReport?.latestDecision && <div className="review-reason"><strong>Consultant feedback</strong><p>{doc.verificationReport.latestDecision.reason}</p><small>{doc.verificationReport.latestDecision.reviewerName} · {new Date(doc.verificationReport.latestDecision.reviewedAt).toLocaleString()}</small></div>}
               {doc.verificationReport?.error && (
                 <p role="alert">{doc.verificationReport.error}</p>
               )}
@@ -181,7 +202,7 @@ export default function DocumentsPage() {
                 {doc.originalFileName && (
                   <>
                     <button
-                      disabled={!!busy}
+                      disabled={!!busy || ['review_requested','accepted','processing'].includes(doc.verificationReport?.stage || '')}
                       className="border p-3 rounded"
                       onClick={() =>
                         void action(doc.id, async () => {
@@ -232,7 +253,7 @@ export default function DocumentsPage() {
                   onClick={() => {
                     if (
                       window.confirm(
-                        'Delete this document and its stored file?',
+                        'Remove this document and delete its stored file? Review history is retained for audit.',
                       )
                     )
                       void action('delete', async () => {
@@ -251,6 +272,8 @@ export default function DocumentsPage() {
       {selected && (
         <section className="bg-white border rounded-md p-5 space-y-4">
           <h2>Review: {selected.title}</h2>
+          <p>{documentNextAction(selected.verificationReport?.stage)}</p>
+          {selected.originalFileName && <DocumentOriginal key={selected.id} endpoint={`/documents/${selected.id}/file`} filename={selected.originalFileName}/>}
           <p>
             Provider: {selected.verificationReport?.provider}; pages:{' '}
             {selected.verificationReport?.pageCount}. OCR confidence is
@@ -287,6 +310,7 @@ export default function DocumentsPage() {
                   className="block border p-3 w-full"
                   value={fields[key] || ''}
                   maxLength={150}
+                  readOnly={!['awaiting_confirmation','correction_required'].includes(selected.verificationReport?.stage || '')}
                   required={key === 'name'}
                   onChange={(e) =>
                     setFields({ ...fields, [key]: e.target.value })
@@ -296,13 +320,12 @@ export default function DocumentsPage() {
             ))}
             <p>
               Confirm only information visible on the document. Corrections are
-              stored separately from OCR output. Review is requested in the
-              database; consultant assignment/notification is not yet enabled.
+              stored separately from OCR output. Once submitted, these details are locked until a consultant requests corrections. Review outcomes appear here; email notifications are not yet enabled.
             </p>
             <button
               disabled={
                 !!busy ||
-                !['awaiting_confirmation', 'review_requested'].includes(
+                !['awaiting_confirmation', 'correction_required'].includes(
                   selected.verificationReport?.stage || '',
                 )
               }
@@ -318,6 +341,7 @@ export default function DocumentsPage() {
               Close
             </button>
           </form>
+          {historyError ? <p role="alert">{historyError}</p> : <ReviewHistory events={history}/>}
         </section>
       )}
     </div>

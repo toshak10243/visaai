@@ -1,4 +1,4 @@
-﻿import {
+import {
   Injectable,
   NotFoundException,
   BadRequestException,
@@ -11,6 +11,8 @@ import { createHash, randomUUID } from 'crypto'
 import { mkdir, readFile, writeFile, unlink } from 'fs/promises'
 import { resolve } from 'path'
 import { VisaDocument, DocumentStatus } from './entities/document.entity'
+import { DocumentReviewEvent } from './entities/document-review-event.entity'
+import { recordDocumentEvent } from './document-review-event'
 import {
   DOCUMENT_TYPES,
   documentMime,
@@ -146,25 +148,55 @@ export class DocumentsService {
   }
 
   async verifyDocument(userId: string, id: string, applicant = '') {
-    const doc = await this.owned(userId, id)
     const key = process.env.OCR_SERVICE_KEY
     if (!key)
       throw new ServiceUnavailableException(
         'OCR service is not configured. Your uploaded document is saved.',
       )
-    if (this.busy.has(id))
-      throw new ConflictException('This document is already processing')
-    this.busy.add(id)
-    const previous = doc.verificationReport || {}
-    try {
-      const { buffer, mime } = await this.download(userId, id)
+    const processingId = randomUUID()
+    const actor = {
+      id: userId,
+      name: applicant || 'Document owner',
+      role: 'owner',
+    }
+    await this.docRepo.manager.transaction(async (manager) => {
+      const repo = manager.getRepository(VisaDocument)
+      const doc = await repo.findOne({
+        where: { id, userId },
+        lock: { mode: 'pessimistic_write' },
+      })
+      if (!doc) throw new NotFoundException('Document not found')
+      const previous = doc.verificationReport || {}
+      if (['review_requested', 'accepted'].includes(previous.stage))
+        throw new ConflictException(
+          'Submitted or accepted documents cannot be reprocessed. Wait for the review outcome.',
+        )
+      if (
+        previous.stage === 'processing' &&
+        Date.now() -
+          Date.parse(previous.startedAt || new Date().toISOString()) <
+          180000
+      )
+        throw new ConflictException('Document is already processing')
+      this.storagePath(doc.s3Key)
+      doc.reviewRevision++
       doc.status = DocumentStatus.VERIFYING
+      doc.verifiedAt = null
       doc.verificationReport = {
         fileHash: previous.fileHash,
         stage: 'processing',
+        processingId,
+        startedAt: new Date().toISOString(),
         attempts: (previous.attempts || 0) + 1,
+        latestDecision: previous.latestDecision || null,
+        authenticityVerified: false,
       }
-      await this.docRepo.save(doc)
+      await repo.save(doc)
+      await recordDocumentEvent(manager, doc, actor, 'extraction_started')
+    })
+    this.busy.add(id)
+    try {
+      const { buffer, mime } = await this.download(userId, id)
       const form = new FormData()
       form.append(
         'file',
@@ -180,10 +212,7 @@ export class DocumentsService {
           signal: AbortSignal.timeout(120000),
         },
       )
-      if (!response.ok)
-        throw new Error(
-          'OCR temporarily unavailable or file unreadable. Check the scan and retry.',
-        )
+      if (!response.ok) throw new Error('OCR unavailable or file unreadable')
       const result = (await response.json()) as {
         rawText: string
         pageCount: number
@@ -194,32 +223,69 @@ export class DocumentsService {
         typeof result.rawText !== 'string' ||
         result.rawText.length > 60000 ||
         !Number.isInteger(result.pageCount) ||
+        result.pageCount < 1 ||
         result.pageCount > 5
       )
         throw new Error('Invalid OCR response')
-      doc.verificationReport = {
-        ...doc.verificationReport,
-        ...result,
-        ...extractionReport(result.rawText, applicant),
-        stage: result.rawText.trim()
-          ? 'awaiting_confirmation'
-          : 'needs_clearer_scan',
-        authenticityVerified: false,
-        processedAt: new Date().toISOString(),
-        requiresHumanReview: true,
-      }
-      doc.status = DocumentStatus.WARNING
-      doc.verifiedAt = null
-      return this.publicDocument(await this.docRepo.save(doc))
+      const doc = await this.docRepo.manager.transaction(async (manager) => {
+        const repo = manager.getRepository(VisaDocument)
+        const current = await repo.findOne({
+          where: { id, userId },
+          lock: { mode: 'pessimistic_write' },
+        })
+        if (
+          !current ||
+          current.verificationReport?.processingId !== processingId ||
+          current.verificationReport?.stage !== 'processing'
+        )
+          throw new ConflictException('Processing attempt was superseded')
+        current.reviewRevision++
+        current.verificationReport = {
+          ...current.verificationReport,
+          ...result,
+          ...extractionReport(result.rawText, applicant),
+          stage: result.rawText.trim()
+            ? 'awaiting_confirmation'
+            : 'needs_clearer_scan',
+          authenticityVerified: false,
+          processedAt: new Date().toISOString(),
+          requiresHumanReview: true,
+        }
+        current.status = DocumentStatus.WARNING
+        await repo.save(current)
+        await recordDocumentEvent(
+          manager,
+          current,
+          actor,
+          'extraction_completed',
+        )
+        return current
+      })
+      return this.publicDocument(doc)
     } catch {
-      doc.status = DocumentStatus.FAILED
-      doc.verificationReport = {
-        ...doc.verificationReport,
-        stage: 'failed',
-        error:
-          'Extraction failed. Check your scan and retry; no verification decision was made.',
-      }
-      await this.docRepo.save(doc)
+      await this.docRepo.manager.transaction(async (manager) => {
+        const repo = manager.getRepository(VisaDocument)
+        const current = await repo.findOne({
+          where: { id, userId },
+          lock: { mode: 'pessimistic_write' },
+        })
+        if (
+          !current ||
+          current.verificationReport?.processingId !== processingId ||
+          current.verificationReport?.stage !== 'processing'
+        )
+          return
+        current.reviewRevision++
+        current.status = DocumentStatus.FAILED
+        current.verificationReport = {
+          ...current.verificationReport,
+          stage: 'failed',
+          error:
+            'Extraction failed. Check the scan and retry; no verification decision was made.',
+        }
+        await repo.save(current)
+        await recordDocumentEvent(manager, current, actor, 'extraction_failed')
+      })
       throw new ServiceUnavailableException(
         'Extraction failed. Your file is saved; check the scan and retry.',
       )
@@ -228,16 +294,12 @@ export class DocumentsService {
     }
   }
 
-  async confirm(userId: string, id: string, fields: Record<string, string>) {
-    const doc = await this.owned(userId, id)
-    if (
-      !['awaiting_confirmation', 'review_requested'].includes(
-        doc.verificationReport?.stage,
-      )
-    )
-      throw new BadRequestException(
-        'Extract the document before confirming details',
-      )
+  async confirm(
+    userId: string,
+    id: string,
+    fields: Record<string, string>,
+    name = 'Document owner',
+  ) {
     const allowed = ['name', 'dateOfBirth', 'passportNumber', 'marks']
     if (
       !fields ||
@@ -249,28 +311,112 @@ export class DocumentsService {
       throw new BadRequestException('Invalid confirmation fields')
     if (!fields.name?.trim())
       throw new BadRequestException('Confirm the document holder name')
-    doc.verificationReport = {
-      ...doc.verificationReport,
-      confirmedFields: fields,
-      confirmedAt: new Date().toISOString(),
-      stage: 'review_requested',
-      authenticityVerified: false,
-    }
-    doc.status = DocumentStatus.WARNING
-    return this.publicDocument(await this.docRepo.save(doc))
+    const doc = await this.docRepo.manager.transaction(async (manager) => {
+      const repo = manager.getRepository(VisaDocument)
+      const current = await repo.findOne({
+        where: { id, userId },
+        lock: { mode: 'pessimistic_write' },
+      })
+      if (!current) throw new NotFoundException('Document not found')
+      if (
+        !['awaiting_confirmation', 'correction_required'].includes(
+          current.verificationReport?.stage,
+        )
+      )
+        throw new ConflictException(
+          'Details cannot be changed while submitted or accepted. Reload the document status.',
+        )
+      current.reviewRevision++
+      current.verificationReport = {
+        ...current.verificationReport,
+        confirmedFields: fields,
+        confirmedAt: new Date().toISOString(),
+        stage: 'review_requested',
+        authenticityVerified: false,
+      }
+      current.status = DocumentStatus.WARNING
+      current.verifiedAt = null
+      await repo.save(current)
+      await recordDocumentEvent(
+        manager,
+        current,
+        { id: userId, name, role: 'owner' },
+        'review_requested',
+      )
+      return current
+    })
+    return this.publicDocument(doc)
+  }
+
+  async history(userId: string, id: string) {
+    await this.owned(userId, id)
+    const events = await this.docRepo.manager
+      .getRepository(DocumentReviewEvent)
+      .find({
+        where: { documentId: id, ownerId: userId },
+        order: { revision: 'DESC' },
+        take: 100,
+      })
+    return events.map(
+      ({
+        id: eventId,
+        action,
+        reason,
+        actorName,
+        createdAt,
+        revision,
+        snapshot,
+      }) => ({
+        id: eventId,
+        action,
+        reason,
+        actorName,
+        createdAt,
+        revision,
+        snapshot,
+      }),
+    )
   }
 
   async deleteDocument(userId: string, id: string) {
-    if (this.busy.has(id))
-      throw new ConflictException('Wait for processing to finish')
-    const doc = await this.owned(userId, id)
-    if (doc.s3Key && /^[a-f0-9-]{36}\.(pdf|png|jpg)$/.test(doc.s3Key))
-      await unlink(this.storagePath(doc.s3Key)).catch(
-        (e: NodeJS.ErrnoException) => {
-          if (e.code !== 'ENOENT') throw e
+    let storageKey: string | null = null
+    await this.docRepo.manager.transaction(async (manager) => {
+      const repo = manager.getRepository(VisaDocument)
+      const doc = await repo.findOne({
+        where: { id, userId },
+        lock: { mode: 'pessimistic_write' },
+      })
+      if (!doc) throw new NotFoundException('Document not found')
+      if (
+        doc.verificationReport?.stage === 'processing' &&
+        Date.now() -
+          Date.parse(
+            doc.verificationReport.startedAt || new Date().toISOString(),
+          ) <
+          180000
+      )
+        throw new ConflictException('Wait for processing to finish')
+      doc.reviewRevision++
+      await recordDocumentEvent(
+        manager,
+        doc,
+        { id: userId, name: 'Document owner', role: 'owner' },
+        'document_deleted',
+      )
+      storageKey = doc.s3Key
+      await repo.save(doc)
+      await repo.softRemove(doc)
+    })
+    if (storageKey && /^[a-f0-9-]{36}\.(pdf|png|jpg)$/.test(storageKey))
+      await unlink(this.storagePath(storageKey)).catch(
+        (error: NodeJS.ErrnoException) => {
+          // File cleanup failure must not expose a deleted document again. Operators can reconcile orphan files.
+          if (error.code !== 'ENOENT')
+            console.error(
+              'Private document file cleanup failed; reconciliation required',
+            )
         },
       )
-    await this.docRepo.remove(doc)
     return { success: true }
   }
 }

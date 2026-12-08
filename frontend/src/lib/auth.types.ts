@@ -5,7 +5,7 @@ export interface AuthUser {
   email: string
   phone?: string | null
   targetCountry?: string | null
-  role: 'student' | 'admin'
+  role: 'student' | 'admin' | 'consultant'
   provider: 'local' | 'google'
   plan: 'free' | 'starter' | 'pro' | 'premium'
   avatarUrl: string | null

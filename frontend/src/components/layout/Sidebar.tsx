@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useAuthStore } from '@/store/auth.store'
@@ -15,9 +15,9 @@ export function Sidebar() {
   const pathname = usePathname()
   const user = useAuthStore(s => s.user)
   return <><a className="skip-link" href="#main-content">Skip to content</a><aside className="workspace-sidebar">
-    <Link className="sidebar-brand" href="/dashboard"><span>A</span><div><strong>Abroad<span>OS</span></strong><small>STUDENT WORKSPACE</small></div></Link>
+    <Link className="sidebar-brand" href="/dashboard"><span>A</span><div><strong>Abroad<span>OS</span></strong><small>{['admin','consultant'].includes(user?.role || '') ? 'REVIEW WORKSPACE' : 'STUDENT WORKSPACE'}</small></div></Link>
     <p className="sidebar-label">YOUR JOURNEY</p>
-    <nav aria-label="Student navigation">{links.map(item => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d={item.path} strokeLinecap="round" strokeLinejoin="round"/></svg><span>{item.label}</span></Link>)}</nav>
+    <nav aria-label="Workspace navigation">{(user?.role === 'admin' || user?.role === 'consultant' ? links.map(item => item.href === '/onboarding' ? {...item,href:'/reviews',label:'Review queue'} : item) : links).map(item => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d={item.path} strokeLinecap="round" strokeLinejoin="round"/></svg><span>{item.label}</span></Link>)}</nav>
     <div className="sidebar-footer"><span>MEMBERSHIP</span><strong>{PLAN_NAMES[user?.plan || 'free']}</strong><Link href="/settings">Manage account</Link></div>
   </aside></>
 }

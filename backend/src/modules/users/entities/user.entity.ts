@@ -10,6 +10,7 @@ import {
 export enum UserRole {
   STUDENT = 'student',
   ADMIN = 'admin',
+  CONSULTANT = 'consultant',
 }
 
 export enum AuthProvider {

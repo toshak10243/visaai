@@ -48,6 +48,7 @@ export class DocumentsController {
   }
 
   @Post('upload')
+  @Header('Cache-Control', 'no-store')
   @UseInterceptors(
     FileInterceptor('file', {
       storage: memoryStorage(),
@@ -64,6 +65,7 @@ export class DocumentsController {
   }
 
   @Post(':id/verify')
+  @Header('Cache-Control', 'no-store')
   verify(@CurrentUser() user: User, @Param('id', ParseUUIDPipe) id: string) {
     return this.docsService.verifyDocument(
       user.id,
@@ -73,12 +75,24 @@ export class DocumentsController {
   }
 
   @Post(':id/confirm')
+  @Header('Cache-Control', 'no-store')
   confirm(
     @CurrentUser() user: User,
     @Param('id', ParseUUIDPipe) id: string,
     @Body('fields') fields: Record<string, string>,
   ) {
-    return this.docsService.confirm(user.id, id, fields)
+    return this.docsService.confirm(
+      user.id,
+      id,
+      fields,
+      `${user.firstName} ${user.lastName}`,
+    )
+  }
+
+  @Get(':id/history')
+  @Header('Cache-Control', 'no-store')
+  history(@CurrentUser() user: User, @Param('id', ParseUUIDPipe) id: string) {
+    return this.docsService.history(user.id, id)
   }
 
   @Delete(':id')

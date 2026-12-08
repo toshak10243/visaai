@@ -7,8 +7,10 @@ import { apiErrorMessage } from '@/lib/api-error'
 import { PLAN_NAMES } from '@/lib/student-profile'
 import type { StudentProfile } from '@/lib/student-profile'
 import { useAuthStore } from '@/store/auth.store'
+import { reviewLabels } from '@/lib/document-review'
 
 interface Summary {
+  documentReviews?: { pending:number; accepted:number; needsAction:number; items:{id:string;title:string;stage:string;reason:string|null}[] }
   profile: StudentProfile
   stats: { uploadedDocuments: number; checklistItems: number; completedChecklistItems: number }
   recentDocuments: {id: string; title: string; status: string; updatedAt: string}[]
@@ -38,6 +40,7 @@ export default function DashboardPage() {
       <div><span>Checklist progress</span><strong>{stats.completedChecklistItems} / {stats.checklistItems}</strong><small>Collected or uploaded items</small></div>
       <div><span>Membership</span><strong>{PLAN_NAMES[user?.plan || 'free']}</strong><Link href="/settings">Account settings</Link></div>
     </section>
+    <section className="workspace-panel"><div className="section-row"><h2>Document reviews</h2><Link className="ws-button secondary" href="/documents">Open documents</Link></div><p>{data.documentReviews?.pending || 0} awaiting review · {data.documentReviews?.needsAction || 0} need your action · {data.documentReviews?.accepted || 0} accepted for preparation</p>{data.documentReviews?.items.length ? <ul className="record-list">{data.documentReviews.items.map(item => <li key={item.id}><div><strong>{item.title}</strong><p>{reviewLabels[item.stage] || item.stage}</p>{item.reason && <p>{item.reason}</p>}</div><Link href="/documents">{['correction_required','unreadable'].includes(item.stage) ? 'Fix and resubmit' : 'View details'}</Link></li>)}</ul> : <p>Submit your extracted document details to request consultant review.</p>}</section>
     <div className="dashboard-columns">
       <section className="workspace-panel"><div className="section-row"><h2>Your next steps</h2><span className="ws-tag">{data.nextSteps.length ? 'Profile in progress' : 'Profile complete'}</span></div>
         {data.nextSteps.length ? <ol className="next-steps">{data.nextSteps.map((item,index) => <li key={item.href}><span className="section-number">{index+1}</span><div><Link href={item.href}>{item.label}</Link><p>{item.detail}</p></div><Link className="ws-text-button" href={item.href}>Open</Link></li>)}</ol>
