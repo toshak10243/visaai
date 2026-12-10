@@ -1,4 +1,5 @@
-﻿'use client'
+'use client'
+import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
@@ -121,7 +122,7 @@ export default function ReviewsPage() {
       <header className="workspace-title">
         <div>
           <p className="ws-eyebrow">CONSULTANT WORKSPACE</p>
-          <h1>Document reviews</h1>
+          <h1>Document reviews</h1><Link className="ws-button secondary" href="/eligibility/rules">Manage eligibility rules</Link>
           <p>
             Compare original evidence, OCR and student corrections. Acceptance
             covers preparation review; it does not guarantee authenticity,

@@ -13,6 +13,7 @@ import { VisaDeadline } from '../modules/deadlines/entities/deadline.entity'
 import { Payment } from '../modules/payments/entities/payment.entity'
 import { AuditLog } from '../modules/audit/entities/audit-log.entity'
 import { DocumentReviewEvent } from '../modules/documents/entities/document-review-event.entity'
+import { EligibilityRuleSet, EligibilityAssessment } from '../modules/eligibility/eligibility.entity'
 
 @Module({
   imports: [
@@ -39,6 +40,8 @@ import { DocumentReviewEvent } from '../modules/documents/entities/document-revi
           Payment,
           AuditLog,
           DocumentReviewEvent,
+          EligibilityRuleSet,
+          EligibilityAssessment,
         ],
         synchronize: config.get('NODE_ENV') === 'development',
         logging: config.get('NODE_ENV') === 'development',

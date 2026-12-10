@@ -9,6 +9,7 @@ import { ProfilesModule } from './modules/profiles/profiles.module'
 import { ChecklistModule } from './modules/checklist/checklist.module'
 import { DocumentsModule } from './modules/documents/documents.module'
 import { PaymentsModule } from './modules/payments/payments.module'
+import { EligibilityModule } from './modules/eligibility/eligibility.module'
 
 @Module({
   imports: [
@@ -34,6 +35,7 @@ import { PaymentsModule } from './modules/payments/payments.module'
     ChecklistModule,
     DocumentsModule,
     PaymentsModule,
+    EligibilityModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
