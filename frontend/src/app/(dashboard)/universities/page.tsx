@@ -1,6 +1,7 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
 import { useAuthStore } from '@/store/auth.store'
@@ -50,6 +51,7 @@ function ProgrammeDetails({ item }: { item: ProgrammeResult }) {
   )
 }
 export default function UniversitiesPage() {
+  const router = useRouter()
   const user = useAuthStore((s) => s.user),
     staff = ['admin', 'consultant'].includes(user?.role || '')
   const [country, setCountry] = useState<EligibilityCountry>('CA'),
@@ -129,6 +131,22 @@ export default function UniversitiesPage() {
     } catch (e) {
       setError(apiErrorMessage(e, 'Could not update your shortlist. Refresh and retry.'))
     } finally {
+      setBusy(false)
+    }
+  }
+  async function createApplication(shortlistId: string) {
+    setBusy(true)
+    setError('')
+    try {
+      await api.post('/programme-applications', { shortlistId })
+      router.push('/applications')
+    } catch (e) {
+      setError(
+        apiErrorMessage(
+          e,
+          'Could not create the tracking record. Refresh programme data and retry.'
+        )
+      )
       setBusy(false)
     }
   }
@@ -354,6 +372,13 @@ export default function UniversitiesPage() {
                   <strong>{outcomeLabels[item.assessment.outcome]}</strong>
                   <ProgrammeDetails item={item} />
                 </div>
+                <button
+                  className="ws-button secondary"
+                  disabled={busy || item.availability !== 'current'}
+                  onClick={() => void createApplication(item.id)}
+                >
+                  Create application record
+                </button>
                 <button
                   className="ws-button secondary"
                   disabled={busy}

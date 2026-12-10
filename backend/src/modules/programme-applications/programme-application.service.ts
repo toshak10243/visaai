@@ -1,0 +1,313 @@
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { EntityManager, Repository } from 'typeorm';
+import {
+  ProgrammeApplication,
+  ProgrammeApplicationEvent,
+  ProgrammeApplicationTask,
+  ProgrammeStatus,
+} from './programme-application.entity';
+import { ProgrammeShortlist } from '../shortlisting/shortlist.entity';
+import { EligibilityRuleSet } from '../eligibility/eligibility.entity';
+import {
+  currentRule,
+  publicProgramme,
+} from '../shortlisting/shortlist.service';
+import {
+  AddApplicationTaskDto,
+  AddCommunicationDto,
+  ChangeProgrammeStatusDto,
+  CompleteApplicationTaskDto,
+  RecordOfferDto,
+  RevisionDto,
+} from './programme-application.dto';
+export const transitions: Record<ProgrammeStatus, ProgrammeStatus[]> = {
+  preparing: ['submitted', 'withdrawn'],
+  submitted: ['additional_documents_required', 'rejected', 'withdrawn'],
+  additional_documents_required: ['submitted', 'rejected', 'withdrawn'],
+  offer_received: ['withdrawn'],
+  rejected: [],
+  withdrawn: [],
+};
+export function validateOffer(input: RecordOfferDto) {
+  if (input.type === 'conditional' && !input.conditions.length)
+    throw new BadRequestException(
+      'A conditional offer must list its conditions',
+    );
+  if (input.type === 'unconditional' && input.conditions.length)
+    throw new BadRequestException(
+      'Use conditional offer when outstanding conditions exist',
+    );
+  if (input.conditions.some((c) => !c.trim()))
+    throw new BadRequestException('Conditions must not be blank');
+}
+@Injectable()
+export class ProgrammeApplicationService {
+  constructor(
+    @InjectRepository(ProgrammeApplication)
+    private readonly apps: Repository<ProgrammeApplication>,
+  ) {}
+  private async owned(
+    manager: EntityManager,
+    userId: string,
+    id: string,
+    lock = false,
+  ) {
+    const app = await manager
+      .getRepository(ProgrammeApplication)
+      .findOne({
+        where: { id, userId },
+        ...(lock ? { lock: { mode: 'pessimistic_write' as const } } : {}),
+      });
+    if (!app) throw new NotFoundException('Application not found');
+    return app;
+  }
+  async list(userId: string) {
+    return this.apps.find({
+      where: { userId },
+      order: { updatedAt: 'DESC', id: 'DESC' },
+      take: 50,
+    });
+  }
+  async detail(userId: string, id: string) {
+    const app = await this.owned(this.apps.manager, userId, id);
+    const tasks = await this.apps.manager
+      .getRepository(ProgrammeApplicationTask)
+      .find({
+        where: { applicationId: id },
+        order: { createdAt: 'ASC', id: 'ASC' },
+        take: 100,
+      });
+    return { ...app, tasks };
+  }
+  async events(userId: string, id: string, page = 1) {
+    await this.owned(this.apps.manager, userId, id);
+    const [items, total] = await this.apps.manager
+      .getRepository(ProgrammeApplicationEvent)
+      .findAndCount({
+        where: { applicationId: id },
+        order: { revision: 'DESC' },
+        skip: (page - 1) * 30,
+        take: 30,
+      });
+    return { items, total, page, pageSize: 30 };
+  }
+  async create(userId: string, shortlistId: string) {
+    return this.apps.manager.transaction(async (manager) => {
+      await manager.query(
+        'SELECT pg_advisory_xact_lock(hashtextextended($1,0))',
+        ['applications:' + userId],
+      );
+      const saved = await manager
+        .getRepository(ProgrammeShortlist)
+        .findOne({ where: { id: shortlistId, userId } });
+      if (!saved) throw new NotFoundException('Saved programme not found');
+      const existing = await manager
+        .getRepository(ProgrammeApplication)
+        .findOne({ where: { userId, scopeKey: saved.scopeKey } });
+      if (existing) return existing;
+      const rule = await manager
+        .getRepository(EligibilityRuleSet)
+        .findOne({
+          where: { scopeKey: saved.scopeKey, state: 'published' },
+          lock: { mode: 'pessimistic_read' },
+        });
+      if (!rule || !currentRule(rule))
+        throw new BadRequestException(
+          'Updated verified programme rules are required before creating a new application',
+        );
+      const repo = manager.getRepository(ProgrammeApplication);
+      if ((await repo.count({ where: { userId } })) >= 50)
+        throw new BadRequestException(
+          'Application tracking is limited to 50 programme scopes',
+        );
+      const app = await repo.save(
+        repo.create({
+          userId,
+          scopeKey: saved.scopeKey,
+          sourceRuleId: rule.id,
+          programme: publicProgramme(rule),
+          status: 'preparing',
+          revision: 1,
+          offer: null,
+        }),
+      );
+      await manager
+        .getRepository(ProgrammeApplicationEvent)
+        .save({
+          applicationId: app.id,
+          actorId: userId,
+          revision: 1,
+          type: 'created',
+          reason: 'Created a manual tracking record from the saved programme.',
+          payload: {
+            status: 'preparing',
+            sourceRuleId: rule.id,
+            programmeVersion: rule.version,
+          },
+        });
+      return app;
+    });
+  }
+  private async mutate(
+    userId: string,
+    id: string,
+    input: RevisionDto,
+    action: (
+      manager: EntityManager,
+      app: ProgrammeApplication,
+    ) => Promise<{ type: string; payload: Record<string, unknown> }>,
+  ) {
+    return this.apps.manager.transaction(async (manager) => {
+      const app = await this.owned(manager, userId, id, true);
+      if (app.revision !== input.revision)
+        throw new ConflictException(
+          'This application changed. Refresh before retrying your update.',
+        );
+      const event = await action(manager, app);
+      app.revision++;
+      await manager.getRepository(ProgrammeApplication).save(app);
+      await manager
+        .getRepository(ProgrammeApplicationEvent)
+        .save({
+          applicationId: app.id,
+          actorId: userId,
+          revision: app.revision,
+          type: event.type,
+          reason: input.reason,
+          payload: event.payload,
+        });
+      return app;
+    });
+  }
+  async status(userId: string, id: string, input: ChangeProgrammeStatusDto) {
+    return this.mutate(userId, id, input, async (_, app) => {
+      if (!transitions[app.status].includes(input.status))
+        throw new BadRequestException(
+          'This status transition is not allowed. Record offers using the offer form.',
+        );
+      const previous = app.status;
+      app.status = input.status;
+      return {
+        type: 'status',
+        payload: { previous, status: app.status, manualTrackingOnly: true },
+      };
+    });
+  }
+  async task(userId: string, id: string, input: AddApplicationTaskDto) {
+    return this.mutate(userId, id, input, async (manager, app) => {
+      if (['withdrawn', 'rejected'].includes(app.status))
+        throw new BadRequestException(
+          'Cannot add tasks to a closed application',
+        );
+      if (input.kind === 'deadline' && !input.dueDate)
+        throw new BadRequestException('A deadline needs a due date');
+      const repo = manager.getRepository(ProgrammeApplicationTask);
+      if ((await repo.count({ where: { applicationId: id } })) >= 100)
+        throw new BadRequestException(
+          'An application can have up to 100 checklist/deadline items',
+        );
+      const task = await repo.save({
+        applicationId: id,
+        title: input.title,
+        kind: input.kind,
+        dueDate: input.dueDate || null,
+        completed: false,
+      });
+      return {
+        type: 'task_added',
+        payload: {
+          taskId: task.id,
+          title: task.title,
+          kind: task.kind,
+          dueDate: task.dueDate,
+        },
+      };
+    });
+  }
+  async complete(
+    userId: string,
+    id: string,
+    taskId: string,
+    input: CompleteApplicationTaskDto,
+  ) {
+    return this.mutate(userId, id, input, async (manager, app) => {
+      if (['withdrawn', 'rejected'].includes(app.status))
+        throw new BadRequestException(
+          'Cannot change tasks on a closed application',
+        );
+      const repo = manager.getRepository(ProgrammeApplicationTask),
+        task = await repo.findOne({ where: { id: taskId, applicationId: id } });
+      if (!task) throw new NotFoundException('Application task not found');
+      if (task.completed === input.completed)
+        throw new BadRequestException('Task already has that completion state');
+      task.completed = input.completed;
+      await repo.save(task);
+      return {
+        type: 'task_updated',
+        payload: {
+          taskId: task.id,
+          title: task.title,
+          completed: task.completed,
+        },
+      };
+    });
+  }
+  async communication(userId: string, id: string, input: AddCommunicationDto) {
+    return this.mutate(userId, id, input, async () => {
+      if (input.occurredOn > new Date().toISOString().slice(0, 10))
+        throw new BadRequestException(
+          'A recorded communication cannot be future-dated',
+        );
+      return {
+        type: 'communication',
+        payload: {
+          channel: input.channel,
+          direction: input.direction,
+          occurredOn: input.occurredOn,
+          subject: input.subject,
+          body: input.body,
+          delivery: 'manual_record_only',
+        },
+      };
+    });
+  }
+  async offer(userId: string, id: string, input: RecordOfferDto) {
+    validateOffer(input);
+    return this.mutate(userId, id, input, async (_, app) => {
+      if (
+        ![
+          'submitted',
+          'additional_documents_required',
+          'offer_received',
+        ].includes(app.status)
+      )
+        throw new BadRequestException(
+          'Record submission before recording an offer; closed applications cannot be changed',
+        );
+      const previous = app.offer;
+      app.offer = {
+        type: input.type,
+        conditions: input.conditions,
+        acceptanceDeadline: input.acceptanceDeadline || null,
+        reference: input.reference,
+        notes: input.notes,
+      };
+      app.status = 'offer_received';
+      return {
+        type: 'offer',
+        payload: {
+          previous,
+          offer: app.offer,
+          status: app.status,
+          manualTrackingOnly: true,
+        },
+      };
+    });
+  }
+}

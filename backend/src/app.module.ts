@@ -1,3 +1,4 @@
+import { ProgrammeApplicationModule } from './modules/programme-applications/programme-application.module'
 import { ShortlistModule } from './modules/shortlisting/shortlist.module'
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
@@ -38,6 +39,7 @@ import { EligibilityModule } from './modules/eligibility/eligibility.module'
     PaymentsModule,
     EligibilityModule,
     ShortlistModule,
+    ProgrammeApplicationModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

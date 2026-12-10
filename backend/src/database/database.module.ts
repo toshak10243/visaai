@@ -1,3 +1,4 @@
+import { ProgrammeApplication, ProgrammeApplicationEvent, ProgrammeApplicationTask } from '../modules/programme-applications/programme-application.entity'
 import { ProgrammeShortlist } from '../modules/shortlisting/shortlist.entity'
 import { Module } from '@nestjs/common'
 import { TypeOrmModule } from '@nestjs/typeorm'
@@ -44,6 +45,7 @@ import { EligibilityRuleSet, EligibilityAssessment } from '../modules/eligibilit
           EligibilityRuleSet,
           EligibilityAssessment,
           ProgrammeShortlist,
+          ProgrammeApplication, ProgrammeApplicationEvent, ProgrammeApplicationTask,
         ],
         synchronize: config.get('NODE_ENV') === 'development',
         logging: config.get('NODE_ENV') === 'development',

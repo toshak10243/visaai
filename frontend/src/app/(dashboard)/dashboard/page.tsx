@@ -55,7 +55,7 @@ export default function DashboardPage() {
     </section>
     <div className="dashboard-columns">
       <section className="workspace-panel"><h2>Recent document uploads</h2>{data.recentDocuments.length ? <ul className="record-list">{data.recentDocuments.map(doc => <li key={doc.id}><strong>{doc.title}</strong><span className="ws-tag">{doc.status.replaceAll('_',' ')}</span></li>)}</ul> : <div className="ws-empty compact"><p>You have not uploaded any documents yet.</p><Link className="ws-text-button" href="/checklist">Review your checklist</Link></div>}</section>
-      <section className="workspace-panel"><h2>Saved applications</h2>{data.applications.length ? <ul className="record-list">{data.applications.map(item => <li key={item.id}><div><strong>{item.targetCountry}</strong><p>{item.targetCourse || 'Course not linked yet'}</p></div><span className="ws-tag">{item.status.replaceAll('_',' ')}</span></li>)}</ul> : <div className="ws-empty compact"><p>No application records yet. Start by completing your study plans.</p></div>}</section>
+      <section className="workspace-panel"><h2>University applications</h2><Link className="ws-button secondary" href="/applications">Open applications and offers</Link><h3>Visa preparation records</h3>{data.applications.length ? <ul className="record-list">{data.applications.map(item => <li key={item.id}><div><strong>{item.targetCountry}</strong><p>{item.targetCourse || 'Course not linked yet'}</p></div><span className="ws-tag">{item.status.replaceAll('_',' ')}</span></li>)}</ul> : <div className="ws-empty compact"><p>No visa preparation records yet. Use applications and offers above for university tracking.</p></div>}</section>
     </div>
   </div>
 }
