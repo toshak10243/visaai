@@ -1,3 +1,4 @@
+import { ShortlistModule } from './modules/shortlisting/shortlist.module'
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
@@ -36,6 +37,7 @@ import { EligibilityModule } from './modules/eligibility/eligibility.module'
     DocumentsModule,
     PaymentsModule,
     EligibilityModule,
+    ShortlistModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

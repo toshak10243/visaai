@@ -77,7 +77,7 @@ export default function EligibilityPage() {
       <header className="workspace-title">
         <div>
           <p className="ws-eyebrow">PRELIMINARY ASSESSMENT</p>
-          <h1>Programme requirements check</h1>
+          <h1>Programme requirements check</h1><Link className="ws-button secondary" href="/universities">Explore university programmes</Link>
           <p>
             Compare your saved profile with a specific verified programme rule. This is not a visa
             prediction or an admission decision.
