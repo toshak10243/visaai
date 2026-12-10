@@ -1,23 +1,25 @@
-﻿import {
+import { assertConsultantAccess } from '../consultants/consultant-access';
+import { emitNotification } from '../notifications/notification-events';
+import {
   BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
-} from '@nestjs/common'
-import { InjectRepository } from '@nestjs/typeorm'
-import { Repository } from 'typeorm'
-import { VisaDocument, DocumentStatus } from './entities/document.entity'
-import { DocumentReviewEvent } from './entities/document-review-event.entity'
-import { ReviewDecisionDto, ReviewQueueDto } from './document-review.dto'
-import { recordDocumentEvent } from './document-review-event'
-import { User } from '../users/entities/user.entity'
+} from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { VisaDocument, DocumentStatus } from './entities/document.entity';
+import { DocumentReviewEvent } from './entities/document-review-event.entity';
+import { ReviewDecisionDto, ReviewQueueDto } from './document-review.dto';
+import { recordDocumentEvent } from './document-review-event';
+import { User, UserRole } from '../users/entities/user.entity';
 
 const REVIEW_STAGES = [
   'review_requested',
   'accepted',
   'correction_required',
   'unreadable',
-]
+];
 
 @Injectable()
 export class DocumentReviewService {
@@ -28,11 +30,12 @@ export class DocumentReviewService {
     private readonly events: Repository<DocumentReviewEvent>,
   ) {}
 
-  async queue(reviewerId: string, query: ReviewQueueDto) {
+  async queue(reviewer: User, query: ReviewQueueDto) {
+    const reviewerId = reviewer.id;
     const page = query.page || 1,
       pageSize = 20,
-      stage = query.stage || 'review_requested'
-    const [docs, total] = await this.documents
+      stage = query.stage || 'review_requested';
+    const builder = this.documents
       .createQueryBuilder('doc')
       .leftJoin('doc.user', 'student')
       .select([
@@ -52,8 +55,18 @@ export class DocumentReviewService {
       .orderBy('doc.updatedAt', 'ASC')
       .addOrderBy('doc.id', 'ASC')
       .skip((page - 1) * pageSize)
-      .take(pageSize)
-      .getManyAndCount()
+      .take(pageSize);
+
+    if (reviewer.role !== UserRole.ADMIN)
+      builder
+        .andWhere('student."isActive" = true AND student.role = :role', {
+          role: UserRole.STUDENT,
+        })
+        .andWhere(
+          'EXISTS (SELECT 1 FROM student_consultant_assignments a WHERE a."studentId" = doc."userId" AND a."consultantId" = :reviewerId)',
+          { reviewerId },
+        );
+    const [docs, total] = await builder.getManyAndCount();
     return {
       items: docs.map((doc) => ({
         id: doc.id,
@@ -71,27 +84,28 @@ export class DocumentReviewService {
       total,
       page,
       pageSize,
-    }
+    };
   }
 
-  async reviewable(id: string, reviewerId: string) {
+  async reviewable(id: string, reviewer: User) {
     const doc = await this.documents.findOne({
       where: { id },
       relations: { user: true },
-    })
+    });
     if (
       !doc ||
-      doc.userId === reviewerId ||
+      doc.userId === reviewer.id ||
       !REVIEW_STAGES.includes(doc.verificationReport?.stage)
     ) {
-      throw new NotFoundException('Submitted document not found')
+      throw new NotFoundException('Submitted document not found');
     }
-    return doc
+    await assertConsultantAccess(this.documents.manager, reviewer, doc.userId);
+    return doc;
   }
 
-  async detail(id: string, reviewerId: string) {
-    const doc = await this.reviewable(id, reviewerId)
-    const { s3Key: _storageKey, user, ...safe } = doc
+  async detail(id: string, reviewer: User) {
+    const doc = await this.reviewable(id, reviewer);
+    const { s3Key: _storageKey, user, ...safe } = doc;
     return {
       ...safe,
       fileUrl: `/document-reviews/${id}/file`,
@@ -105,35 +119,36 @@ export class DocumentReviewService {
         order: { revision: 'DESC' },
         take: 100,
       }),
-    }
+    };
   }
 
   async decide(id: string, reviewer: User, input: ReviewDecisionDto) {
     return this.documents.manager.transaction(async (manager) => {
       const doc = await manager
         .getRepository(VisaDocument)
-        .findOne({ where: { id }, lock: { mode: 'pessimistic_write' } })
+        .findOne({ where: { id }, lock: { mode: 'pessimistic_write' } });
       if (!doc || doc.userId === reviewer.id)
-        throw new NotFoundException('Submitted document not found')
+        throw new NotFoundException('Submitted document not found');
+      await assertConsultantAccess(manager, reviewer, doc.userId, true);
       if (doc.reviewRevision !== input.expectedRevision)
         throw new ConflictException(
           'Document changed. Reload and review the latest details before deciding.',
-        )
+        );
       if (doc.verificationReport?.stage !== 'review_requested')
         throw new ConflictException(
           'Only pending review requests can receive a decision',
-        )
+        );
       if (!doc.verificationReport?.confirmedFields?.name || !doc.s3Key)
         throw new BadRequestException(
           'A stored document and confirmed details are required',
-        )
-      doc.reviewRevision++
-      const at = new Date()
+        );
+      doc.reviewRevision++;
+      const at = new Date();
       doc.status =
         input.decision === 'accepted'
           ? DocumentStatus.PASSED
-          : DocumentStatus.WARNING
-      doc.verifiedAt = input.decision === 'accepted' ? at : null
+          : DocumentStatus.WARNING;
+      doc.verifiedAt = input.decision === 'accepted' ? at : null;
       doc.verificationReport = {
         ...doc.verificationReport,
         stage: input.decision,
@@ -147,8 +162,8 @@ export class DocumentReviewService {
           scope:
             'Document preparation review; no issuer authenticity or visa approval guarantee.',
         },
-      }
-      await manager.getRepository(VisaDocument).save(doc)
+      };
+      await manager.getRepository(VisaDocument).save(doc);
       await recordDocumentEvent(
         manager,
         doc,
@@ -159,12 +174,21 @@ export class DocumentReviewService {
         },
         input.decision,
         input.reason,
-      )
+      );
+      await emitNotification(
+        manager,
+        doc.userId,
+        'doc-review:' + doc.id + ':' + doc.reviewRevision,
+        'document',
+        'Document review updated',
+        'Your document review status has changed. Open documents to see the decision and next steps.',
+        '/documents',
+      );
       const student = await manager.getRepository(User).findOneOrFail({
         where: { id: doc.userId },
         select: { id: true, firstName: true, lastName: true, email: true },
-      })
-      const { s3Key: _storageKey, ...safe } = doc
+      });
+      const { s3Key: _storageKey, ...safe } = doc;
       return {
         ...safe,
         fileUrl: `/document-reviews/${id}/file`,
@@ -178,7 +202,7 @@ export class DocumentReviewService {
           order: { revision: 'DESC' },
           take: 100,
         }),
-      }
-    })
+      };
+    });
   }
 }

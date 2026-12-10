@@ -1,3 +1,9 @@
+import { User } from '../users/entities/user.entity';
+import { assertConsultantAccess } from '../consultants/consultant-access';
+import {
+  emitNotification,
+  notifyAssignedConsultant,
+} from '../notifications/notification-events';
 import {
   BadRequestException,
   ConflictException,
@@ -57,14 +63,14 @@ export class ProgrammeApplicationService {
     userId: string,
     id: string,
     lock = false,
+    actor?: User,
   ) {
-    const app = await manager
-      .getRepository(ProgrammeApplication)
-      .findOne({
-        where: { id, userId },
-        ...(lock ? { lock: { mode: 'pessimistic_write' as const } } : {}),
-      });
+    const app = await manager.getRepository(ProgrammeApplication).findOne({
+      where: actor ? { id } : { id, userId },
+      ...(lock ? { lock: { mode: 'pessimistic_write' as const } } : {}),
+    });
     if (!app) throw new NotFoundException('Application not found');
+    if (actor) await assertConsultantAccess(manager, actor, app.userId, lock);
     return app;
   }
   async list(userId: string) {
@@ -74,8 +80,8 @@ export class ProgrammeApplicationService {
       take: 50,
     });
   }
-  async detail(userId: string, id: string) {
-    const app = await this.owned(this.apps.manager, userId, id);
+  async detail(userId: string, id: string, actor?: User) {
+    const app = await this.owned(this.apps.manager, userId, id, false, actor);
     const tasks = await this.apps.manager
       .getRepository(ProgrammeApplicationTask)
       .find({
@@ -85,8 +91,8 @@ export class ProgrammeApplicationService {
       });
     return { ...app, tasks };
   }
-  async events(userId: string, id: string, page = 1) {
-    await this.owned(this.apps.manager, userId, id);
+  async events(userId: string, id: string, page = 1, actor?: User) {
+    await this.owned(this.apps.manager, userId, id, false, actor);
     const [items, total] = await this.apps.manager
       .getRepository(ProgrammeApplicationEvent)
       .findAndCount({
@@ -111,12 +117,10 @@ export class ProgrammeApplicationService {
         .getRepository(ProgrammeApplication)
         .findOne({ where: { userId, scopeKey: saved.scopeKey } });
       if (existing) return existing;
-      const rule = await manager
-        .getRepository(EligibilityRuleSet)
-        .findOne({
-          where: { scopeKey: saved.scopeKey, state: 'published' },
-          lock: { mode: 'pessimistic_read' },
-        });
+      const rule = await manager.getRepository(EligibilityRuleSet).findOne({
+        where: { scopeKey: saved.scopeKey, state: 'published' },
+        lock: { mode: 'pessimistic_read' },
+      });
       if (!rule || !currentRule(rule))
         throw new BadRequestException(
           'Updated verified programme rules are required before creating a new application',
@@ -137,20 +141,26 @@ export class ProgrammeApplicationService {
           offer: null,
         }),
       );
-      await manager
-        .getRepository(ProgrammeApplicationEvent)
-        .save({
-          applicationId: app.id,
-          actorId: userId,
-          revision: 1,
-          type: 'created',
-          reason: 'Created a manual tracking record from the saved programme.',
-          payload: {
-            status: 'preparing',
-            sourceRuleId: rule.id,
-            programmeVersion: rule.version,
-          },
-        });
+      await manager.getRepository(ProgrammeApplicationEvent).save({
+        applicationId: app.id,
+        actorId: userId,
+        revision: 1,
+        type: 'created',
+        reason: 'Created a manual tracking record from the saved programme.',
+        payload: {
+          status: 'preparing',
+          sourceRuleId: rule.id,
+          programmeVersion: rule.version,
+        },
+      });
+      await notifyAssignedConsultant(
+        manager,
+        userId,
+        'app:' + app.id + ':1',
+        'application',
+        'New application tracking record',
+        '/consultants',
+      );
       return app;
     });
   }
@@ -158,13 +168,14 @@ export class ProgrammeApplicationService {
     userId: string,
     id: string,
     input: RevisionDto,
+    actor: User | undefined,
     action: (
       manager: EntityManager,
       app: ProgrammeApplication,
     ) => Promise<{ type: string; payload: Record<string, unknown> }>,
   ) {
     return this.apps.manager.transaction(async (manager) => {
-      const app = await this.owned(manager, userId, id, true);
+      const app = await this.owned(manager, userId, id, true, actor);
       if (app.revision !== input.revision)
         throw new ConflictException(
           'This application changed. Refresh before retrying your update.',
@@ -172,21 +183,43 @@ export class ProgrammeApplicationService {
       const event = await action(manager, app);
       app.revision++;
       await manager.getRepository(ProgrammeApplication).save(app);
-      await manager
-        .getRepository(ProgrammeApplicationEvent)
-        .save({
-          applicationId: app.id,
-          actorId: userId,
-          revision: app.revision,
-          type: event.type,
-          reason: input.reason,
-          payload: event.payload,
-        });
+      await manager.getRepository(ProgrammeApplicationEvent).save({
+        applicationId: app.id,
+        actorId: actor?.id || userId,
+        revision: app.revision,
+        type: event.type,
+        reason: input.reason,
+        payload: event.payload,
+      });
+      if (actor)
+        await emitNotification(
+          manager,
+          app.userId,
+          'app:' + id + ':' + app.revision,
+          'application',
+          'Application tracking updated',
+          'Your application record was updated. Open applications to review the details.',
+          '/applications',
+        );
+      else
+        await notifyAssignedConsultant(
+          manager,
+          app.userId,
+          'app:' + id + ':' + app.revision,
+          'application',
+          'Assigned application updated',
+          '/consultants',
+        );
       return app;
     });
   }
-  async status(userId: string, id: string, input: ChangeProgrammeStatusDto) {
-    return this.mutate(userId, id, input, async (_, app) => {
+  async status(
+    userId: string,
+    id: string,
+    input: ChangeProgrammeStatusDto,
+    actor?: User,
+  ) {
+    return this.mutate(userId, id, input, actor, async (_, app) => {
       if (!transitions[app.status].includes(input.status))
         throw new BadRequestException(
           'This status transition is not allowed. Record offers using the offer form.',
@@ -199,8 +232,13 @@ export class ProgrammeApplicationService {
       };
     });
   }
-  async task(userId: string, id: string, input: AddApplicationTaskDto) {
-    return this.mutate(userId, id, input, async (manager, app) => {
+  async task(
+    userId: string,
+    id: string,
+    input: AddApplicationTaskDto,
+    actor?: User,
+  ) {
+    return this.mutate(userId, id, input, actor, async (manager, app) => {
       if (['withdrawn', 'rejected'].includes(app.status))
         throw new BadRequestException(
           'Cannot add tasks to a closed application',
@@ -235,8 +273,9 @@ export class ProgrammeApplicationService {
     id: string,
     taskId: string,
     input: CompleteApplicationTaskDto,
+    actor?: User,
   ) {
-    return this.mutate(userId, id, input, async (manager, app) => {
+    return this.mutate(userId, id, input, actor, async (manager, app) => {
       if (['withdrawn', 'rejected'].includes(app.status))
         throw new BadRequestException(
           'Cannot change tasks on a closed application',
@@ -258,8 +297,13 @@ export class ProgrammeApplicationService {
       };
     });
   }
-  async communication(userId: string, id: string, input: AddCommunicationDto) {
-    return this.mutate(userId, id, input, async () => {
+  async communication(
+    userId: string,
+    id: string,
+    input: AddCommunicationDto,
+    actor?: User,
+  ) {
+    return this.mutate(userId, id, input, actor, async () => {
       if (input.occurredOn > new Date().toISOString().slice(0, 10))
         throw new BadRequestException(
           'A recorded communication cannot be future-dated',
@@ -277,9 +321,9 @@ export class ProgrammeApplicationService {
       };
     });
   }
-  async offer(userId: string, id: string, input: RecordOfferDto) {
+  async offer(userId: string, id: string, input: RecordOfferDto, actor?: User) {
     validateOffer(input);
-    return this.mutate(userId, id, input, async (_, app) => {
+    return this.mutate(userId, id, input, actor, async (_, app) => {
       if (
         ![
           'submitted',

@@ -1,3 +1,4 @@
+import {notifyAssignedConsultant} from '../notifications/notification-events'
 import {
   Injectable,
   NotFoundException,
@@ -343,6 +344,7 @@ export class DocumentsService {
         { id: userId, name, role: 'owner' },
         'review_requested',
       )
+      await notifyAssignedConsultant(manager,userId,'review-request:'+id+':'+current.reviewRevision,'document','Document ready for review','/reviews')
       return current
     })
     return this.publicDocument(doc)

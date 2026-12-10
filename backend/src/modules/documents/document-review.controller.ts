@@ -29,19 +29,19 @@ export class DocumentReviewController {
   @Get()
   @Header('Cache-Control', 'no-store')
   queue(@CurrentUser() user: User, @Query() query: ReviewQueueDto) {
-    return this.reviews.queue(user.id, query)
+    return this.reviews.queue(user, query)
   }
   @Get(':id')
   @Header('Cache-Control', 'no-store')
   detail(@CurrentUser() user: User, @Param('id', ParseUUIDPipe) id: string) {
-    return this.reviews.detail(id, user.id)
+    return this.reviews.detail(id, user)
   }
   @Get(':id/file') async file(
     @CurrentUser() user: User,
     @Param('id', ParseUUIDPipe) id: string,
     @Res() response: Response,
   ) {
-    const doc = await this.reviews.reviewable(id, user.id)
+    const doc = await this.reviews.reviewable(id, user)
     const file = await this.documents.download(doc.userId, id)
     response
       .set({

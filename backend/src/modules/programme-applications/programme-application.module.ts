@@ -21,5 +21,6 @@ import { ProgrammeApplicationService } from './programme-application.service';
   ],
   controllers: [ProgrammeApplicationController],
   providers: [ProgrammeApplicationService],
+  exports: [ProgrammeApplicationService],
 })
 export class ProgrammeApplicationModule {}

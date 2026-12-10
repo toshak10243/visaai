@@ -1,3 +1,5 @@
+import { ConsultantModule } from './modules/consultants/consultant.module'
+import { NotificationModule } from './modules/notifications/notification.module'
 import { ProgrammeApplicationModule } from './modules/programme-applications/programme-application.module'
 import { ShortlistModule } from './modules/shortlisting/shortlist.module'
 import { Module } from '@nestjs/common'
@@ -40,6 +42,7 @@ import { EligibilityModule } from './modules/eligibility/eligibility.module'
     EligibilityModule,
     ShortlistModule,
     ProgrammeApplicationModule,
+    ConsultantModule, NotificationModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

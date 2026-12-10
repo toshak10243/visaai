@@ -122,7 +122,7 @@ export default function ReviewsPage() {
       <header className="workspace-title">
         <div>
           <p className="ws-eyebrow">CONSULTANT WORKSPACE</p>
-          <h1>Document reviews</h1><Link className="ws-button secondary" href="/eligibility/rules">Manage eligibility rules</Link>
+          <h1>Document reviews</h1><Link className="ws-button secondary" href="/consultants">Assigned student workspace</Link><Link className="ws-button secondary" href="/eligibility/rules">Manage eligibility rules</Link>
           <p>
             Compare original evidence, OCR and student corrections. Acceptance
             covers preparation review; it does not guarantee authenticity,

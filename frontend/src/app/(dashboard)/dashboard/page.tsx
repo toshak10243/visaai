@@ -1,4 +1,5 @@
 'use client'
+import {AssignedConsultant} from '@/components/layout/AssignedConsultant'
 
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -34,13 +35,14 @@ export default function DashboardPage() {
   const {profile,stats} = data
   return <div className="workspace-page">
     <header className="workspace-title"><div><p className="ws-eyebrow">YOUR STUDY JOURNEY</p><h1>Welcome, {user?.firstName}</h1><p>{profile.targetCountry ? 'Your destination: '+profile.targetCountry+'. Keep your profile and preparation up to date.' : 'Start with your study plans. Your next steps will appear here.'}</p></div><Link className="ws-button" href={'/onboarding?step='+profile.onboardingStep}>{profile.onboardingCompletedAt ? 'Review your profile' : 'Continue onboarding'}</Link></header>
+    <AssignedConsultant/>
     <section className="workspace-panel overview-strip" aria-label="Journey overview">
       <div><span>Profile completion</span><strong>{profile.profileCompletionPercentage}%</strong><progress value={profile.profileCompletionPercentage} max={100} aria-label="Profile completion"/></div>
       <div><span>Files uploaded</span><strong>{stats.uploadedDocuments}</strong><small>Stored documents</small></div>
       <div><span>Checklist progress</span><strong>{stats.completedChecklistItems} / {stats.checklistItems}</strong><small>Collected or uploaded items</small></div>
       <div><span>Membership</span><strong>{PLAN_NAMES[user?.plan || 'free']}</strong><Link href="/settings">Account settings</Link></div>
     </section>
-    <section className="workspace-panel"><div className="section-row"><h2>Document reviews</h2><Link className="ws-button secondary" href="/documents">Open documents</Link></div><p>{data.documentReviews?.pending || 0} awaiting review · {data.documentReviews?.needsAction || 0} need your action · {data.documentReviews?.accepted || 0} accepted for preparation</p>{data.documentReviews?.items.length ? <ul className="record-list">{data.documentReviews.items.map(item => <li key={item.id}><div><strong>{item.title}</strong><p>{reviewLabels[item.stage] || item.stage}</p>{item.reason && <p>{item.reason}</p>}</div><Link href="/documents">{['correction_required','unreadable'].includes(item.stage) ? 'Fix and resubmit' : 'View details'}</Link></li>)}</ul> : <p>Submit your extracted document details to request consultant review.</p>}</section>
+    <section className="workspace-panel"><div className="section-row"><h2>Document reviews</h2>{['admin','consultant'].includes(user?.role||'')&&<Link className="ws-button secondary" href="/consultants">Consultant workspace</Link>}<Link className="ws-button secondary" href="/documents">Open documents</Link></div><p>{data.documentReviews?.pending || 0} awaiting review · {data.documentReviews?.needsAction || 0} need your action · {data.documentReviews?.accepted || 0} accepted for preparation</p>{data.documentReviews?.items.length ? <ul className="record-list">{data.documentReviews.items.map(item => <li key={item.id}><div><strong>{item.title}</strong><p>{reviewLabels[item.stage] || item.stage}</p>{item.reason && <p>{item.reason}</p>}</div><Link href="/documents">{['correction_required','unreadable'].includes(item.stage) ? 'Fix and resubmit' : 'View details'}</Link></li>)}</ul> : <p>Submit your extracted document details to request consultant review.</p>}</section>
     <section className="workspace-panel"><div className="section-row"><h2>Preliminary programme eligibility</h2><Link className="ws-button secondary" href="/eligibility">Check programme requirements</Link></div><p>Compare your saved profile with verified programme rules for Canada, Australia and Germany. Results explain configured gaps and missing information.</p></section>
     <div className="dashboard-columns">
       <section className="workspace-panel"><div className="section-row"><h2>Your next steps</h2><span className="ws-tag">{data.nextSteps.length ? 'Profile in progress' : 'Profile complete'}</span></div>
