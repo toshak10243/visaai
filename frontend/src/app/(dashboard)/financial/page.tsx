@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { api } from '@/lib/axios';
 import { apiErrorMessage } from '@/lib/api-error';
+import CountryRequirements from '@/components/CountryRequirements';
 
 type Cost = { label: string; amount: string };
 type Fund = Cost & { reference: string; kind: string; confirmed: boolean };
@@ -112,6 +113,7 @@ export default function FinancialPage() {
         </div>
         <Link href="/dashboard">Back to dashboard</Link>
       </header>
+      <CountryRequirements />
       {error && (
         <p role="alert" className="workspace-panel">
           {error}
@@ -416,7 +418,7 @@ export default function FinancialPage() {
                     </div>
                   ))}
                 </dl>
-                <p>Country requirements: rules/data pending</p>
+                <p>Personal budget snapshot only. Use the separate official country comparison above to assess a supported funding route.</p>
                 <ul>
                   {s.result.reasons.map((r) => (
                     <li key={r}>{r}</li>

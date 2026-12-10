@@ -1,22 +1,22 @@
-'use client'
+'use client';
 
-import { useCallback, useEffect, useState } from 'react'
-import Link from 'next/link'
-import { toast } from 'sonner'
-import { api } from '@/lib/axios'
+import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { toast } from 'sonner';
+import { api } from '@/lib/axios';
 
 interface DocumentItem {
-  id: string
-  documentType: string
-  title: string
-  category: string
-  whyRequired: string
-  formatRequirements: string
-  whereToObtain: string
-  typicalProcessingTime: string
-  countryNotes: string
-  isMandatory: boolean
-  originalFileName?: string | null
+  id: string;
+  documentType: string;
+  title: string;
+  category: string;
+  whyRequired: string;
+  formatRequirements: string;
+  whereToObtain: string;
+  typicalProcessingTime: string;
+  countryNotes: string;
+  isMandatory: boolean;
+  originalFileName?: string | null;
   status:
     | 'not_started'
     | 'in_progress'
@@ -25,63 +25,64 @@ interface DocumentItem {
     | 'verifying'
     | 'passed'
     | 'warning'
-    | 'failed'
+    | 'failed';
 }
 
 interface ChecklistData {
-  targetCountry: string
-  visaType: string
-  totalDocuments: number
-  readinessPercentage: number
-  collectedCount: number
-  checklist: DocumentItem[]
+  targetCountry: string;
+  visaType: string;
+  totalDocuments: number;
+  readinessPercentage: number;
+  collectedCount: number;
+  checklist: DocumentItem[];
+  countryGuidance?: { version: string; checkedOn: string; freshness: string };
 }
 
 export default function DocumentChecklistPage() {
-  const [data, setData] = useState<ChecklistData | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [selectedFilter, setSelectedFilter] = useState('All')
-  const [expandedId, setExpandedId] = useState<string | null>(null)
+  const [data, setData] = useState<ChecklistData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [selectedFilter, setSelectedFilter] = useState('All');
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  const [error, setError] = useState('')
-  const [savingId, setSavingId] = useState<string | null>(null)
+  const [error, setError] = useState('');
+  const [savingId, setSavingId] = useState<string | null>(null);
   const fetchChecklist = useCallback(
     () =>
       api
         .get<ChecklistData>('/checklist')
         .then((res) => {
-          setData(res.data)
-          setError('')
+          setData(res.data);
+          setError('');
         })
         .catch(() =>
           setError('Could not load your document checklist. Please retry.'),
         )
         .finally(() => setLoading(false)),
     [],
-  )
+  );
   useEffect(() => {
-    void fetchChecklist()
-  }, [fetchChecklist])
+    void fetchChecklist();
+  }, [fetchChecklist]);
 
   const handleStatusChange = async (docId: string, newStatus: string) => {
-    setSavingId(docId)
+    setSavingId(docId);
     try {
-      await api.patch(`/checklist/${docId}/status`, { status: newStatus })
-      toast.success('Document status updated')
-      await fetchChecklist()
+      await api.patch(`/checklist/${docId}/status`, { status: newStatus });
+      toast.success('Document status updated');
+      await fetchChecklist();
     } catch {
-      toast.error('Failed to update status')
+      toast.error('Failed to update status');
     } finally {
-      setSavingId(null)
+      setSavingId(null);
     }
-  }
+  };
 
   if (loading) {
     return (
       <div className="p-8 text-center text-xs text-[#6B7280]">
         Generating personalized visa checklist...
       </div>
-    )
+    );
   }
 
   if (error)
@@ -95,13 +96,13 @@ export default function DocumentChecklistPage() {
           Retry
         </button>
       </div>
-    )
+    );
 
-  const items: DocumentItem[] = data?.checklist || []
+  const items: DocumentItem[] = data?.checklist || [];
   const filtered =
     selectedFilter === 'All'
       ? items
-      : items.filter((item) => item.category === selectedFilter)
+      : items.filter((item) => item.category === selectedFilter);
 
   const statusColors: Record<
     string,
@@ -119,7 +120,7 @@ export default function DocumentChecklistPage() {
     },
     failed: { bg: '#FEE2E2', text: '#991B1B', label: 'Extraction failed' },
     passed: { bg: '#DCFCE7', text: '#16A34A', label: 'Reviewed' },
-  }
+  };
 
   return (
     <div className="space-y-6">
@@ -133,8 +134,22 @@ export default function DocumentChecklistPage() {
             {data?.targetCountry} {data?.visaType}
           </h1>
           <p className="text-xs text-[#6B7280] mt-0.5">
-            Suggested preparation items based on your profile. Official country requirements,
-            exceptions and mandatory evidence are pending verified rules. {data?.totalDocuments} preparation items.
+            Suggested preparation items based on your profile. Applicable
+            exceptions and mandatory evidence require consultant review.{' '}
+            {data?.totalDocuments} preparation items.
+          </p>
+          <p className="text-xs mt-2">
+            <Link className="underline" href="/financial">
+              Official country guidance and financial comparison
+            </Link>
+            {data?.countryGuidance && (
+              <>
+                {' '}
+                · {data.countryGuidance.version} · checked{' '}
+                {data.countryGuidance.checkedOn} ·{' '}
+                {data.countryGuidance.freshness.replaceAll('_', ' ')}
+              </>
+            )}
           </p>
         </div>
         <div className="flex items-center gap-4">
@@ -196,14 +211,14 @@ export default function DocumentChecklistPage() {
       {/* Checklist List */}
       <div className="space-y-3">
         {filtered.map((item) => {
-          const isExpanded = expandedId === item.id
+          const isExpanded = expandedId === item.id;
           const workflowManaged =
             !!item.originalFileName ||
             ['uploaded', 'verifying', 'passed', 'warning', 'failed'].includes(
               item.status,
-            )
+            );
           const currentStatus =
-            statusColors[item.status] || statusColors.not_started
+            statusColors[item.status] || statusColors.not_started;
 
           return (
             <div
@@ -220,8 +235,8 @@ export default function DocumentChecklistPage() {
                   aria-controls={`checklist-details-${item.id}`}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault()
-                      setExpandedId(isExpanded ? null : item.id)
+                      event.preventDefault();
+                      setExpandedId(isExpanded ? null : item.id);
                     }
                   }}
                   onClick={() => setExpandedId(isExpanded ? null : item.id)}
@@ -335,9 +350,9 @@ export default function DocumentChecklistPage() {
                 </div>
               )}
             </div>
-          )
+          );
         })}
       </div>
     </div>
-  )
+  );
 }

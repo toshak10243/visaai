@@ -1,4 +1,4 @@
-import { FinancialReadinessSnapshot } from '../modules/financial/readiness.entity'
+import { FinancialReadinessSnapshot, CountryFinancialSnapshot } from '../modules/financial/readiness.entity'
 import { PrivateFileAccessEvent } from '../modules/documents/file-access.entity'
 import {DocumentUsagePolicy,DocumentUsageEntitlement,DocumentUsageEvent} from '../modules/documents/usage.entity'
 import { DocumentExtractionJob } from '../modules/documents/extraction-job.entity'
@@ -45,6 +45,7 @@ import { EligibilityRuleSet, EligibilityAssessment } from '../modules/eligibilit
           SopRecord,
           FinancialAssessment,
           FinancialReadinessSnapshot,
+          CountryFinancialSnapshot,
           PrivateFileAccessEvent,
           DocumentUsagePolicy,DocumentUsageEntitlement,DocumentUsageEvent,
           DocumentExtractionJob,

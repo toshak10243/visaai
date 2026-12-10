@@ -10,6 +10,10 @@ The follow-up implementation is documented in [DOCUMENT_CONTROLS_AND_QUOTAS.md](
 
 On 10 December the user explicitly deferred further visual verification. It remains unverified; do not claim desktop/mobile acceptance. Representative real-document OCR samples, actual Razorpay test credentials/public webhook, actual malware scanner deployment/signature checks, verified country-specific rules and production key/volume/database backup/restore configuration are still outstanding. Local key configuration and protocol/fake-provider tests do not close these operational gates.
 
+## Official-country funding follow-up
+
+See [COUNTRY_RULES_RESEARCH.md](COUNTRY_RULES_RESEARCH.md). Reviewed Canada/Australia/Germany bundles now power a separate native-currency financial comparison, dated/versioned owner-scoped snapshots and checklist guidance. 141 backend unit tests and 31 new HTTP/storage checks pass. This supersedes blanket statements below that all country funding rules are pending: the explicitly documented routes are implemented; individual exceptions, document-evidence acceptance, university admission data and dated FX remain separate. Source freshness is gated after 31 December 2026. Visual verification remains deferred.
+
 ## Added in this checkpoint
 
 - Financial readiness at `/financial`, linked from dashboard: explicit cost period labels, one currency per assessment, integer minor-unit calculations, separate confirmed/unconfirmed funding, unique funding source references, transfer reconciliation acknowledgment, shortfall/surplus, incomplete-input states and owner-scoped immutable snapshots. This is user-input budget arithmetic. Country thresholds, proof-of-funds acceptance and FX are not automatically verified.

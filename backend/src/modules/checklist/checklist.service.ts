@@ -4,6 +4,7 @@ import { Repository } from 'typeorm'
 import { VisaDocument, DocumentStatus } from '../documents/entities/document.entity'
 import { ApplicationStatus, VisaApplication } from '../applications/entities/application.entity'
 import { ProfilesService } from '../profiles/profiles.service'
+import { countryRuleCatalogue } from '../financial/country-rules'
 
 export interface ChecklistItemDef {
   documentType: string
@@ -92,7 +93,8 @@ export class ChecklistService {
 
     return {
       targetCountry,
-      requirementsStatus: 'rules_pending',
+      requirementsStatus: 'personalized_review_pending',
+      countryGuidance: countryRuleCatalogue().find(r=>({CA:'Canada',AU:'Australia',DE:'Germany'}[r.country])===targetCountry),
       visaType: 'Student document preparation',
       readinessPercentage,
       totalDocuments: definitions.length,
@@ -112,7 +114,7 @@ export class ChecklistService {
   }
 
   private generateChecklistDefinitions(country: string, sourceOfFunds: string, hasGap: boolean): ChecklistItemDef[] {
-    const item=(documentType:string,title:string,category:ChecklistItemDef['category'],whyRequired:string):ChecklistItemDef=>({documentType,title,category,whyRequired,formatRequirements:'Upload a clear PDF, JPG or PNG. Final format and evidence requirements require consultant confirmation.',whereToObtain:'Obtain the document from its original issuer.',typicalProcessingTime:'Confirm with the issuer.',countryNotes:`${country}: official requirements, exceptions, financial amounts and validity periods are pending verified rules.`,isMandatory:false})
+    const item=(documentType:string,title:string,category:ChecklistItemDef['category'],whyRequired:string):ChecklistItemDef=>({documentType,title,category,whyRequired,formatRequirements:'Upload a clear PDF, JPG or PNG. Final format and evidence requirements require consultant confirmation.',whereToObtain:'Obtain the document from its original issuer.',typicalProcessingTime:'Confirm with the issuer.',countryNotes:`${country}: source-linked country guidance and financial comparisons are available in Financial readiness. Your applicable document requirements and exemptions require consultant review.`,isMandatory:false})
     const list=[item('passport','Passport','Identity','Prepare identity details for consultant review.'),item('transcript','Academic transcripts and marksheets','Academic','Prepare previous study records relevant to your programme.'),item('ielts_trf','English test results, if applicable','Academic','Accepted tests, exemptions and score requirements depend on verified programme rules.'),item('bank_statement','Funding evidence','Financial','Prepare evidence of the funds declared in your budget. Reconcile transfers to avoid double counting.')]
     if(sourceOfFunds==='loan')list.push(item('loan_letter','Education loan confirmation','Financial','Prepare the lender letter and disclose unresolved approval or disbursement conditions.'))
     if(hasGap)list.push(item('gap_letter','Study or employment gap explanation','Academic','Explain your actual history with supporting records for consultant review.'))
