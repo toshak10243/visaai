@@ -11,6 +11,7 @@
   Res,
   ParseUUIDPipe,
   Header,
+  GoneException,
 } from '@nestjs/common'
 import { FileInterceptor } from '@nestjs/platform-express'
 import { memoryStorage } from 'multer'
@@ -19,15 +20,25 @@ import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard'
 import { CurrentUser } from '../../common/decorators/current-user.decorator'
 import { User } from '../users/entities/user.entity'
 import { DocumentsService } from './documents.service'
+import { renderDocumentReport } from './document-report'
+import { ExtractionQueueService } from './extraction-queue.service'
 
 @Controller('documents')
 @UseGuards(JwtAuthGuard)
 export class DocumentsController {
-  constructor(private readonly docsService: DocumentsService) {}
+  constructor(private readonly docsService: DocumentsService, private readonly queue:ExtractionQueueService) {}
+  @Get('extraction-jobs') @Header('Cache-Control','no-store') jobs(@CurrentUser() user:User){return this.queue.history(user.id)}
+  @Post(':id/extract') @Header('Cache-Control','no-store') enqueue(@CurrentUser() user:User,@Param('id',ParseUUIDPipe) id:string){return this.queue.enqueue(user.id,id)}
   @Get('my-docs')
   @Header('Cache-Control', 'no-store')
   list(@CurrentUser() user: User) {
     return this.docsService.getMyDocuments(user.id)
+  }
+
+  @Get(':id/report')
+  async report(@CurrentUser() user:User,@Param('id',ParseUUIDPipe) id:string,@Res() response:Response) {
+    const report=await this.docsService.exportReport(user.id,id)
+    response.set({'Content-Type':'text/html; charset=utf-8','Content-Disposition':`attachment; filename="AbroadOS-report-${id}.html"`,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; sandbox"}).send(renderDocumentReport(report))
   }
 
   @Get(':id/file')
@@ -67,6 +78,7 @@ export class DocumentsController {
   @Post(':id/verify')
   @Header('Cache-Control', 'no-store')
   verify(@CurrentUser() user: User, @Param('id', ParseUUIDPipe) id: string) {
+    if(process.env.NODE_ENV!=='development')throw new GoneException('Use the durable /extract endpoint. Synchronous extraction is development-only.')
     return this.docsService.verifyDocument(
       user.id,
       id,

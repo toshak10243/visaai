@@ -1,3 +1,4 @@
+import { EmailNotificationOutbox } from './email-outbox.entity';
 import { EntityManager } from 'typeorm';
 import { User } from '../users/entities/user.entity';
 import { StudentConsultantAssignment } from '../consultants/consultant.entity';
@@ -15,7 +16,30 @@ export async function emitNotification(
     where: { id: userId, isActive: true },
     select: { id: true, notificationPreferences: true },
   });
-  if (!user || user.notificationPreferences?.inApp === false) return;
+  if (!user) return;
+  if (user.notificationPreferences?.email !== false)
+    await manager
+      .getRepository(EmailNotificationOutbox)
+      .createQueryBuilder()
+      .insert()
+      .values({
+        userId,
+        dedupeKey,
+        type,
+        title,
+        body,
+        href,
+        status: 'pending',
+        attempts: 0,
+        nextAttemptAt: new Date(),
+        lockedAt: null,
+        claimToken: null,
+        lastErrorCode: null,
+        acceptedAt: null,
+      })
+      .orIgnore()
+      .execute();
+  if (user.notificationPreferences?.inApp === false) return;
   await manager
     .getRepository(InAppNotification)
     .createQueryBuilder()

@@ -86,6 +86,9 @@ export class User {
   @Column({ type: 'varchar', length: 100, default: 'Asia/Kolkata' })
   timezone: string
 
+  @Column({type:'timestamptz',nullable:true}) planStartedAt:Date|null
+  @Column({type:'timestamptz',nullable:true}) planExpiresAt:Date|null
+
   // ── OTP for email verification ──────────────────────────────
   @Column({ type: 'varchar', length: 10, nullable: true, select: false })
   emailOtp: string | null

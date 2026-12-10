@@ -127,20 +127,20 @@ export default function DocumentChecklistPage() {
       <div className="bg-white border border-[#E5E7EB] rounded-md p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C9A84C]">
-            Official Visa Requirement Checklist
+            Document preparation checklist
           </span>
           <h1 className="text-xl font-bold text-[#111827] mt-1">
             {data?.targetCountry} {data?.visaType}
           </h1>
           <p className="text-xs text-[#6B7280] mt-0.5">
-            Auto-generated based on your funding method and academic background.
-            Total {data?.totalDocuments} documents required.
+            Suggested preparation items based on your profile. Official country requirements,
+            exceptions and mandatory evidence are pending verified rules. {data?.totalDocuments} preparation items.
           </p>
         </div>
         <div className="flex items-center gap-4">
           <div className="text-right">
             <span className="text-[11px] block font-medium text-[#6B7280]">
-              Readiness Progress
+              Collection progress
             </span>
             <span className="text-sm font-bold text-[#1B3A6B]">
               {data?.readinessPercentage}% ({data?.collectedCount}/

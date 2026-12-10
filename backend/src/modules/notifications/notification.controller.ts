@@ -1,3 +1,4 @@
+import { BusinessEmailService } from './business-email.service';
 import {
   Controller,
   Get,
@@ -16,7 +17,16 @@ import { NotificationService } from './notification.service';
 @Controller('notifications')
 @UseGuards(JwtAuthGuard)
 export class NotificationController {
-  constructor(private readonly service: NotificationService) {}
+  constructor(
+    private readonly service: NotificationService,
+    private readonly email: BusinessEmailService,
+  ) {}
+  @Get('email-history') @Header('Cache-Control', 'no-store') emailHistory(
+    @CurrentUser() user: User,
+    @Query() q: ConsultantPageDto,
+  ) {
+    return this.email.history(user.id, q.page);
+  }
   @Get() @Header('Cache-Control', 'no-store') list(
     @CurrentUser() user: User,
     @Query() q: ConsultantPageDto,

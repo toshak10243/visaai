@@ -1,6 +1,7 @@
 'use client'
 import { useState, useCallback, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { EmailHistory } from '@/components/notifications/EmailHistory'
 import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
 type Inbox = {
@@ -57,8 +58,8 @@ export default function NotificationsPage() {
           <p className="ws-eyebrow">YOUR INBOX</p>
           <h1>Notifications</h1>
           <p>
-            In-app updates only. Configure your preference in settings. Email notification delivery
-            is not connected.
+            View your workspace updates and business email status. Configure your notification
+            preferences in settings.
           </p>
         </div>
         <Link href="/settings" className="ws-button secondary">
@@ -145,6 +146,7 @@ export default function NotificationsPage() {
           </button>
         </div>
       </section>
+      <EmailHistory />
     </div>
   )
 }

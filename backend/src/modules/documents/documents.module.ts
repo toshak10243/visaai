@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common'
+import { DocumentExtractionJob } from './extraction-job.entity'
+import { ExtractionQueueService } from './extraction-queue.service'
 import { TypeOrmModule } from '@nestjs/typeorm'
 import { VisaDocument } from './entities/document.entity'
 import { DocumentsService } from './documents.service'
@@ -9,9 +11,9 @@ import { DocumentReviewController } from './document-review.controller'
 import { DocumentReviewGuard } from './document-review.guard'
 
 @Module({
-  imports: [TypeOrmModule.forFeature([VisaDocument, DocumentReviewEvent])],
+  imports: [TypeOrmModule.forFeature([VisaDocument, DocumentReviewEvent, DocumentExtractionJob])],
   controllers: [DocumentsController, DocumentReviewController],
-  providers: [DocumentsService, DocumentReviewService, DocumentReviewGuard],
+  providers: [DocumentsService, DocumentReviewService, DocumentReviewGuard, ExtractionQueueService],
   exports: [DocumentsService],
 })
 export class DocumentsModule {}

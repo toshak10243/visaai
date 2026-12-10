@@ -85,6 +85,7 @@ async function main() {
       )
     ).accessToken
     const bad = new FormData()
+    await db.query('INSERT INTO student_consultant_assignments("studentId","consultantId",revision,"assignedBy","updatedAt") VALUES($1,$2,1,$2,now())',[id,reviewerId])
     bad.append('file', new Blob(['MZ bad'], { type: 'image/png' }), 'fake.png')
     bad.append('documentType', 'passport')
     await call('/documents/upload', 'POST', bad, 400)
@@ -112,7 +113,19 @@ async function main() {
       { fields: { name: 'TEST STUDENT' } },
       409,
     )
-    const extracted = await call(`/documents/${docId}/verify`, 'POST', {}, 201)
+    const extractionJob=await call(`/documents/${docId}/extract`, 'POST', {}, 201)
+    const repeatedJob=await call(`/documents/${docId}/extract`, 'POST', {}, 201)
+    assert.equal(extractionJob.id,repeatedJob.id)
+    await call(`/documents/${docId}/extract`,'POST',{},404,second)
+    let extracted
+    for(let attempt=0;attempt<36;attempt++){
+      const savedJobs=await call('/documents/extraction-jobs')
+      const job=savedJobs.find(j=>j.id===extractionJob.id)
+      if(job?.status==='succeeded'){extracted=(await call('/documents/my-docs')).find(d=>d.id===docId);break}
+      if(['failed','cancelled'].includes(job?.status))throw Error('Queued OCR failed: '+job.errorCode)
+      await new Promise(resolve=>setTimeout(resolve,5000))
+    }
+    assert.ok(extracted,'Queued OCR must finish within the synthetic test window')
     assert.equal(extracted.status, 'warning')
     assert.equal(extracted.verificationReport.authenticityVerified, false)
     assert.match(extracted.verificationReport.rawText, /TEST STUDENT/)

@@ -1,3 +1,7 @@
+import { FinancialReadinessSnapshot } from '../modules/financial/readiness.entity'
+import { DocumentExtractionJob } from '../modules/documents/extraction-job.entity'
+import {RazorpayCheckout} from '../modules/payments/razorpay-checkout.entity'
+import {EmailNotificationOutbox,EmailNotificationAttempt} from '../modules/notifications/email-outbox.entity'
 import { StudentConsultantAssignment, ConsultantAssignmentEvent } from '../modules/consultants/consultant.entity'
 import { InAppNotification } from '../modules/notifications/notification.entity'
 import { ProgrammeApplication, ProgrammeApplicationEvent, ProgrammeApplicationTask } from '../modules/programme-applications/programme-application.entity'
@@ -38,6 +42,8 @@ import { EligibilityRuleSet, EligibilityAssessment } from '../modules/eligibilit
           VisaDocument,
           SopRecord,
           FinancialAssessment,
+          FinancialReadinessSnapshot,
+          DocumentExtractionJob,
           University,
           Scholarship,
           VisaDeadline,
@@ -47,6 +53,8 @@ import { EligibilityRuleSet, EligibilityAssessment } from '../modules/eligibilit
           EligibilityRuleSet,
           EligibilityAssessment,
           ProgrammeShortlist,
+          RazorpayCheckout,
+          EmailNotificationOutbox,EmailNotificationAttempt,
           StudentConsultantAssignment, ConsultantAssignmentEvent, InAppNotification,
           ProgrammeApplication, ProgrammeApplicationEvent, ProgrammeApplicationTask,
         ],

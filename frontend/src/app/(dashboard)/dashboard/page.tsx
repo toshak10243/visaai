@@ -36,6 +36,7 @@ export default function DashboardPage() {
   return <div className="workspace-page">
     <header className="workspace-title"><div><p className="ws-eyebrow">YOUR STUDY JOURNEY</p><h1>Welcome, {user?.firstName}</h1><p>{profile.targetCountry ? 'Your destination: '+profile.targetCountry+'. Keep your profile and preparation up to date.' : 'Start with your study plans. Your next steps will appear here.'}</p></div><Link className="ws-button" href={'/onboarding?step='+profile.onboardingStep}>{profile.onboardingCompletedAt ? 'Review your profile' : 'Continue onboarding'}</Link></header>
     <AssignedConsultant/>
+    <section className="workspace-panel"><h2>Financial readiness</h2><p>Plan costs, reconcile funding sources and identify budget gaps before consultant review.</p><Link className="ws-button secondary" href="/financial">Check your funding budget</Link></section>
     <section className="workspace-panel overview-strip" aria-label="Journey overview">
       <div><span>Profile completion</span><strong>{profile.profileCompletionPercentage}%</strong><progress value={profile.profileCompletionPercentage} max={100} aria-label="Profile completion"/></div>
       <div><span>Files uploaded</span><strong>{stats.uploadedDocuments}</strong><small>Stored documents</small></div>

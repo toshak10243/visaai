@@ -59,6 +59,18 @@ export class DocumentsService {
     return doc
   }
 
+  async exportReport(userId: string, id: string) {
+    // A shared row lock keeps the document and its audit history in one revision.
+    return this.docRepo.manager.transaction(async manager => {
+      const doc = await manager.getRepository(VisaDocument).findOne({where:{id,userId},lock:{mode:'pessimistic_read'}})
+      if(!doc) throw new NotFoundException('Document not found')
+      const safe=this.publicDocument(doc)
+      const events=await manager.getRepository(DocumentReviewEvent).find({where:{documentId:id,ownerId:userId},order:{revision:'ASC'}})
+      const report=safe.verificationReport || {}
+      return {reportVersion:'document-preparation-v1',exportedAt:new Date().toISOString(),document:{id:doc.id,title:doc.title,type:doc.documentType,revision:doc.reviewRevision,status:safe.status},stage:report.stage || 'not_extracted',authenticityVerified:false,ocr:{provider:report.provider||null,pageCount:report.pageCount||null,processedAt:report.processedAt||null,fields:report.fields||{},pages:report.pages||[],rawText:report.rawText||''},studentCorrections:report.confirmedFields||{},findings:report.findings||[],latestDecision:report.latestDecision||null,history:events.map(e=>({revision:e.revision,action:e.action,reason:e.reason,actorName:e.actorName,actorRole:e.actorRole,createdAt:e.createdAt}))}
+    })
+  }
+
   private storagePath(key: string | null) {
     if (!key || !/^[a-f0-9-]{36}\.(pdf|png|jpg)$/.test(key))
       throw new BadRequestException(

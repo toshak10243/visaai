@@ -1,5 +1,5 @@
 ﻿'use client'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { api } from '@/lib/axios'
 import { useAuthStore } from '@/store/auth.store'
@@ -46,6 +46,7 @@ const message = (error: unknown) =>
 export default function DocumentsPage() {
   const user = useAuthStore(s => s.user)
   const [docs, setDocs] = useState<Document[]>([])
+  const [jobs,setJobs]=useState<{id:string;documentId:string;status:string;attempts:number;errorCode:string|null}[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState('')
@@ -62,16 +63,21 @@ export default function DocumentsPage() {
       .catch(() => { if (active) setHistoryError('Could not load review history. Close and reopen this document to retry.') })
     return () => { active = false }
   }, [selected])
-  function load() {
-    return api
-      .get('/documents/my-docs')
-      .then((r) => setDocs(r.data))
+  const load=useCallback(() => {
+    return Promise.all([api.get<Document[]>('/documents/my-docs'),api.get<typeof jobs>('/documents/extraction-jobs')])
+      .then(([r,j]) => {setDocs(r.data);setJobs(j.data)})
       .catch((e) => setError(message(e)))
       .finally(() => setLoading(false))
-  }
+  },[])
   useEffect(() => {
     void load()
-  }, [])
+  }, [load])
+  const hasActiveJobs=jobs.some(j=>['pending','processing'].includes(j.status))
+  useEffect(()=>{
+    if(!hasActiveJobs)return
+    const timer=setInterval(()=>{void Promise.all([api.get<Document[]>('/documents/my-docs'),api.get<typeof jobs>('/documents/extraction-jobs')]).then(([d,j])=>{setDocs(d.data);setJobs(j.data)}).catch(e=>setError(message(e)))},5000)
+    return()=>clearInterval(timer)
+  },[hasActiveJobs])
   async function action(key: string, run: () => Promise<unknown>) {
     setBusy(key)
     setError('')
@@ -194,6 +200,7 @@ export default function DocumentsPage() {
                   doc.status.replaceAll('_', ' ')}
               </p>
               <p>{documentNextAction(doc.verificationReport?.stage)}</p>
+              {jobs.filter(j=>j.documentId===doc.id).slice(0,1).map(j=><p key={j.id} role="status">Extraction job: {j.status} · attempts {j.attempts}{j.errorCode?` · ${j.errorCode}`:''}. {j.status==='pending'?'Your file is saved. Processing will continue in the background.':''}</p>)}
               {doc.verificationReport?.latestDecision && <div className="review-reason"><strong>Consultant feedback</strong><p>{doc.verificationReport.latestDecision.reason}</p><small>{doc.verificationReport.latestDecision.reviewerName} · {new Date(doc.verificationReport.latestDecision.reviewedAt).toLocaleString()}</small></div>}
               {doc.verificationReport?.error && (
                 <p role="alert">{doc.verificationReport.error}</p>
@@ -202,12 +209,12 @@ export default function DocumentsPage() {
                 {doc.originalFileName && (
                   <>
                     <button
-                      disabled={!!busy || ['review_requested','accepted','processing'].includes(doc.verificationReport?.stage || '')}
+                      disabled={!!busy || jobs.some(j=>j.documentId===doc.id&&['pending','processing'].includes(j.status)) || ['review_requested','accepted','processing'].includes(doc.verificationReport?.stage || '')}
                       className="border p-3 rounded"
                       onClick={() =>
                         void action(doc.id, async () => {
                           await api.post(
-                            `/documents/${doc.id}/verify`,
+                            `/documents/${doc.id}/extract`,
                             {},
                             { timeout: 140000 },
                           )
@@ -237,6 +244,11 @@ export default function DocumentsPage() {
                     >
                       Download original
                     </button>
+                    <button className="border p-3 rounded" disabled={!!busy} onClick={()=>void action('report',async()=>{
+                      const response=await api.get(`/documents/${doc.id}/report`,{responseType:'blob'})
+                      const url=URL.createObjectURL(response.data)
+                      const anchor=document.createElement('a');anchor.href=url;anchor.download=`AbroadOS-report-${doc.id}.html`;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+                    })}>Download preparation report</button>
                   </>
                 )}
                 {doc.verificationReport?.rawText !== undefined && (
