@@ -17,6 +17,9 @@ type Checkout = {
 type Billing = {
   currentPlan: 'free' | 'starter' | 'pro' | 'premium'
   checkoutReady: boolean
+  checkoutBlockedReason?:string|null
+  policiesRequired?:boolean
+  policies?:Record<PaidPlan,{version:string;policyUrl:string;limits:Record<string,number>}|null>
   mode: string
   legacyReview: boolean
   planStartedAt: string | null
@@ -24,6 +27,7 @@ type Billing = {
   checkouts: Checkout[]
 }
 type Order = {
+  policyVersion:string|null
   keyId: string
   orderId: string
   amount: number
@@ -99,6 +103,13 @@ export default function PlansPage() {
         return
       }
       const order = r.data
+      if(order.policyVersion!==(billing?.policies?.[plan]?.version||null)){
+        delete requestKeys.current[plan]
+        await load()
+        setError('Service terms changed. Review the refreshed policy before starting checkout again.')
+        setBusy(false)
+        return
+      }
       const checkout = new window.Razorpay({
         key: order.keyId,
         order_id: order.orderId,
@@ -212,8 +223,7 @@ export default function PlansPage() {
         )}
         {billing && !billing.checkoutReady && (
           <p>
-            Razorpay keys are not configured yet. Payments are unavailable; no simulated upgrade
-            will occur.
+            {billing.checkoutBlockedReason || 'Checkout is currently unavailable.'}
           </p>
         )}
         <button
@@ -235,6 +245,7 @@ export default function PlansPage() {
               INR {p.price} / {p.months} months
             </strong>
             <p>{p.description}</p>
+            {billing?.policies?.[p.id]&&<div><p>Service policy: {billing.policies[p.id]!.version}</p><ul>{Object.entries(billing.policies[p.id]!.limits).map(([metric,value])=><li key={metric}>{metric.replace(/([A-Z])/g,' $1')}: {value}</li>)}</ul><a href={billing.policies[p.id]!.policyUrl} target="_blank" rel="noopener noreferrer">Read approved service terms</a></div>}
             <p>
               Validity starts when the captured payment is confirmed. Both plans start at purchase,
               including the 30-month plan. Session/page limits and service terms require the
@@ -246,6 +257,7 @@ export default function PlansPage() {
                 busy ||
                 !ready ||
                 !billing?.checkoutReady ||
+                !!billing?.policiesRequired&&!billing?.policies?.[p.id] ||
                 billing.legacyReview ||
                 billing.currentPlan === p.id ||
                 billing.currentPlan === 'pro' ||

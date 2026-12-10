@@ -23,6 +23,23 @@ class DocumentOcrTests(unittest.TestCase):
     def test_invalid_file_does_not_pass(self):
         self.assertEqual(self.client.post('/api/v1/documents/extract', headers=self.headers, files={'file': ('x.png', b'bad')}).status_code, 422)
 
+    def test_structural_inspection_requires_key_and_parses_pages(self):
+        route = '/api/v1/documents/inspect'
+        self.assertEqual(self.client.post(route, files={'file': ('fake.pdf', b'%PDF-1.4')}).status_code, 403)
+        self.assertEqual(self.client.post(route, headers=self.headers, files={'file': ('fake.pdf', b'%PDF-1.4')}).status_code, 422)
+        with Image.new('RGB', (200, 100), 'white') as image:
+            png = io.BytesIO()
+            image.save(png, format='PNG')
+            result = self.client.post(route, headers=self.headers, files={'file': ('sample.png', png.getvalue())})
+            self.assertEqual(result.json(), {'mime': 'image/png', 'pageCount': 1})
+            pdf = io.BytesIO()
+            image.save(pdf, format='PDF', save_all=True, append_images=[image])
+            result = self.client.post(route, headers=self.headers, files={'file': ('two.pdf', pdf.getvalue())})
+            self.assertEqual(result.json(), {'mime': 'application/pdf', 'pageCount': 2})
+            long_pdf = io.BytesIO()
+            image.save(long_pdf, format='PDF', save_all=True, append_images=[image] * 5)
+            self.assertEqual(self.client.post(route, headers=self.headers, files={'file': ('six.pdf', long_pdf.getvalue())}).status_code, 422)
+
     def test_real_image_extraction(self):
         image = Image.new('RGB', (1400, 600), 'white')
         draw = ImageDraw.Draw(image)

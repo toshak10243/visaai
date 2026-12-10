@@ -2,6 +2,14 @@
 
 Checkpoint: 10 December 2026. This is an implementation and acceptance tracker, not a claim that the commercial launch gates have passed. Countries: Canada, Australia, Germany. The user deferred final commercial quotas on this date; no quota values have been invented. Authenticator MFA remains excluded at the user's request.
 
+## Latest follow-up: document controls and quotas
+
+The follow-up implementation is documented in [DOCUMENT_CONTROLS_AND_QUOTAS.md](DOCUMENT_CONTROLS_AND_QUOTAS.md). It adds evidence-linked TD3 MRZ/calendar/marks/bank-arithmetic checks, structural file inspection, AES-GCM encrypted binary storage, a ClamD scan adapter that fails closed in production, access events, retryable deleted-file cleanup, administrator policy publishing, purchase-version-pinned entitlements and concurrent usage reservations/releases. Actual company quota values remain undecided and unseeded. Production/live checkout is gated on approved policies. Development records usage without enforcing commercial limits unless explicitly configured.
+
+110 backend unit tests, thirteen Python tests, nineteen isolated quota/recovery checks, forty-two isolated email/payment checks and updated encrypted document/HTTP security flows pass. This supersedes the older "usage enforcement not implemented" description below for the document metrics implemented here; provider pricing/cost accounting, academic session quotas and add-on/refund fulfillment are still separate work.
+
+On 10 December the user explicitly deferred further visual verification. It remains unverified; do not claim desktop/mobile acceptance. Representative real-document OCR samples, actual Razorpay test credentials/public webhook, actual malware scanner deployment/signature checks, verified country-specific rules and production key/volume/database backup/restore configuration are still outstanding. Local key configuration and protocol/fake-provider tests do not close these operational gates.
+
 ## Added in this checkpoint
 
 - Financial readiness at `/financial`, linked from dashboard: explicit cost period labels, one currency per assessment, integer minor-unit calculations, separate confirmed/unconfirmed funding, unique funding source references, transfer reconciliation acknowledgment, shortfall/surplus, incomplete-input states and owner-scoped immutable snapshots. This is user-input budget arithmetic. Country thresholds, proof-of-funds acceptance and FX are not automatically verified.

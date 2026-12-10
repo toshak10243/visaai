@@ -5,6 +5,7 @@ import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
 import { useAuthStore } from '@/store/auth.store'
 import { DocumentOriginal } from '@/components/documents/DocumentOriginal'
+import { EvidenceChecks } from '@/components/documents/EvidenceChecks'
 import { ReviewHistory } from '@/components/documents/ReviewHistory'
 import { reviewLabels } from '@/lib/document-review'
 import type { ReviewDocument, ReviewDecision } from '@/lib/document-review'
@@ -308,6 +309,7 @@ export default function ReviewsPage() {
                 </table>
               </div>
               <h3>Automated findings</h3>
+              <EvidenceChecks checks={selected.verificationReport?.checks}/>
               <ul>
                 {selected.verificationReport?.findings?.map((finding, i) => (
                   <li key={i}>{finding}</li>

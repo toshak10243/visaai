@@ -42,7 +42,7 @@ export class DocumentReviewController {
     @Res() response: Response,
   ) {
     const doc = await this.reviews.reviewable(id, user)
-    const file = await this.documents.download(doc.userId, id)
+    const file = await this.documents.download(doc.userId, id,user.id,'consultant_download')
     response
       .set({
         'Content-Type': file.mime,

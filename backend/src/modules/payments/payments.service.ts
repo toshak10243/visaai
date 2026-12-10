@@ -13,6 +13,11 @@ import { RazorpayCheckout } from './razorpay-checkout.entity';
 import { RazorpayClient, validSignature } from './razorpay.client';
 import { CreateOrderDto, VerifyOrderDto } from './razorpay.dto';
 import { emitNotification } from '../notifications/notification-events';
+import {
+  DocumentUsagePolicy,
+  DocumentUsageEntitlement,
+} from '../documents/usage.entity';
+import { enforcementEnabled } from '../documents/usage-policy';
 export const paidPlans = {
   starter: { amount: 99900, months: 6, name: 'Document preparation' },
   pro: { amount: 199900, months: 30, name: 'Visa and university preparation' },
@@ -41,12 +46,47 @@ export class PaymentsService {
     if (!user) throw new NotFoundException('User not found');
     const legacyReview = user.plan !== 'free' && !user.planExpiresAt;
     const active = !!user.planExpiresAt && user.planExpiresAt > new Date();
+    const policyRepo =
+      this.paymentRepo.manager.getRepository(DocumentUsagePolicy);
+    const policyRows = await Promise.all(
+      ['starter', 'pro'].map((plan) =>
+        policyRepo.findOne({
+          where: { plan },
+          order: { createdAt: 'DESC', id: 'DESC' },
+        }),
+      ),
+    );
+    const policies = Object.fromEntries(
+      ['starter', 'pro'].map((plan, index) => [
+        plan,
+        policyRows[index]
+          ? {
+              version: policyRows[index]!.version,
+              policyUrl: policyRows[index]!.policyUrl,
+              limits: policyRows[index]!.limits,
+            }
+          : null,
+      ]),
+    );
+    const policiesRequired =
+      enforcementEnabled() ||
+      (this.razorpay.ready() && this.razorpay.key().startsWith('rzp_live_'));
+    const checkoutReady =
+      this.razorpay.ready() &&
+      (!policiesRequired || policyRows.some((p) => !!p));
     return {
       currentPlan: active ? user.plan : 'free',
       planStartedAt: user.planStartedAt,
       planExpiresAt: user.planExpiresAt,
       legacyReview,
-      checkoutReady: this.razorpay.ready(),
+      checkoutReady,
+      policies,
+      policiesRequired,
+      checkoutBlockedReason: !this.razorpay.ready()
+        ? 'Payment setup is pending. Checkout is currently unavailable.'
+        : !checkoutReady
+          ? 'Company-approved service limits are pending. Checkout is currently unavailable.'
+          : null,
       mode: this.razorpay.ready()
         ? this.razorpay.key().startsWith('rzp_test_')
           ? 'test'
@@ -73,12 +113,21 @@ export class PaymentsService {
         'Razorpay keys are not configured. No payment has been initiated.',
       );
     return this.paymentRepo.manager.transaction(async (manager) => {
-      const user = await manager
-        .getRepository(User)
-        .findOne({
-          where: { id: userId, isActive: true },
-          lock: { mode: 'pessimistic_write' },
-        });
+      const policy = await manager.getRepository(DocumentUsagePolicy).findOne({
+        where: { plan: input.plan },
+        order: { createdAt: 'DESC', id: 'DESC' },
+      });
+      if (
+        (enforcementEnabled() || this.razorpay.key().startsWith('rzp_live_')) &&
+        !policy
+      )
+        throw new ServiceUnavailableException(
+          'Commercial document limits must be approved before checkout.',
+        );
+      const user = await manager.getRepository(User).findOne({
+        where: { id: userId, isActive: true },
+        lock: { mode: 'pessimistic_write' },
+      });
       if (!user) throw new NotFoundException('User not found');
       const repo = manager.getRepository(RazorpayCheckout),
         existing = await repo.findOne({
@@ -109,7 +158,7 @@ export class PaymentsService {
         where: { userId, plan: input.plan, status: 'created' },
         order: { createdAt: 'DESC' },
       });
-      if (recent && Date.now() - recent.createdAt.getTime() < 15 * 60000)
+      if (recent && recent.policyVersion===(policy?.version||null) && Date.now() - recent.createdAt.getTime() < 15 * 60000)
         return this.orderResponse(recent);
       const amount = paidPlans[input.plan].amount;
       const order = await this.razorpay.create(amount, input.requestKey);
@@ -128,6 +177,7 @@ export class PaymentsService {
             requestKey: input.requestKey,
             plan: input.plan,
             amountPaise: amount,
+            policyVersion: policy?.version || null,
             orderId: order.id,
             paymentId: null,
             status: 'created',
@@ -145,6 +195,7 @@ export class PaymentsService {
       currency: 'INR',
       plan: order.plan,
       status: order.status,
+      policyVersion:order.policyVersion,
     };
   }
   async verify(userId: string, input: VerifyOrderDto) {
@@ -201,12 +252,10 @@ export class PaymentsService {
     )
       return { status: 'pending' };
     return this.paymentRepo.manager.transaction(async (manager) => {
-      const user = await manager
-        .getRepository(User)
-        .findOne({
-          where: { id: checkout.userId, isActive: true },
-          lock: { mode: 'pessimistic_write' },
-        });
+      const user = await manager.getRepository(User).findOne({
+        where: { id: checkout.userId, isActive: true },
+        lock: { mode: 'pessimistic_write' },
+      });
       if (!user) throw new NotFoundException('Active account not found');
       const repo = manager.getRepository(RazorpayCheckout),
         current = await repo.findOneOrFail({
@@ -215,26 +264,30 @@ export class PaymentsService {
         });
       if (current.status !== 'created') return { status: current.status };
       const active = !!user.planExpiresAt && user.planExpiresAt > new Date();
+      const policy = current.policyVersion
+        ? await manager.getRepository(DocumentUsagePolicy).findOne({
+            where: { version: current.policyVersion, plan: current.plan },
+          })
+        : null;
       const duplicate =
-        active &&
-        (user.plan === current.plan ||
-          user.plan === 'pro' ||
-          user.plan === 'premium');
+        (enforcementEnabled() && !policy) ||
+        (active &&
+          (user.plan === current.plan ||
+            user.plan === 'pro' ||
+            user.plan === 'premium'));
       current.status = duplicate ? 'needs_review' : 'succeeded';
       current.paymentId = paymentId;
       current.appliedAt = duplicate ? null : new Date();
       await repo.save(current);
-      await manager
-        .getRepository(Payment)
-        .save({
-          userId: user.id,
-          plan: current.plan,
-          amount: current.amountPaise / 100,
-          currency: 'INR',
-          status: PaymentStatus.SUCCESS,
-          razorpayOrderId: current.orderId,
-          razorpayPaymentId: paymentId,
-        });
+      await manager.getRepository(Payment).save({
+        userId: user.id,
+        plan: current.plan,
+        amount: current.amountPaise / 100,
+        currency: 'INR',
+        status: PaymentStatus.SUCCESS,
+        razorpayOrderId: current.orderId,
+        razorpayPaymentId: paymentId,
+      });
       if (!duplicate) {
         user.plan =
           current.plan === 'starter'
@@ -246,6 +299,13 @@ export class PaymentsService {
           paidPlans[current.plan].months,
         );
         await manager.getRepository(User).save(user);
+        if (policy)
+          await manager.getRepository(DocumentUsageEntitlement).save({
+            userId: user.id,
+            period: user.planStartedAt!.toISOString(),
+            policyVersion: policy.version,
+            limits: policy.limits,
+          });
       }
       await emitNotification(
         manager,

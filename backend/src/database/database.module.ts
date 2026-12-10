@@ -1,4 +1,6 @@
 import { FinancialReadinessSnapshot } from '../modules/financial/readiness.entity'
+import { PrivateFileAccessEvent } from '../modules/documents/file-access.entity'
+import {DocumentUsagePolicy,DocumentUsageEntitlement,DocumentUsageEvent} from '../modules/documents/usage.entity'
 import { DocumentExtractionJob } from '../modules/documents/extraction-job.entity'
 import {RazorpayCheckout} from '../modules/payments/razorpay-checkout.entity'
 import {EmailNotificationOutbox,EmailNotificationAttempt} from '../modules/notifications/email-outbox.entity'
@@ -43,6 +45,8 @@ import { EligibilityRuleSet, EligibilityAssessment } from '../modules/eligibilit
           SopRecord,
           FinancialAssessment,
           FinancialReadinessSnapshot,
+          PrivateFileAccessEvent,
+          DocumentUsagePolicy,DocumentUsageEntitlement,DocumentUsageEvent,
           DocumentExtractionJob,
           University,
           Scholarship,

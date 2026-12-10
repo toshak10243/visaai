@@ -14,6 +14,7 @@ import { DocumentExtractionJob } from './extraction-job.entity';
 import { DocumentsService } from './documents.service';
 import { VisaDocument } from './entities/document.entity';
 import { User } from '../users/entities/user.entity';
+import { usageContext } from './usage-policy';
 @Injectable()
 export class ExtractionQueueService implements OnModuleInit, OnModuleDestroy {
   private timer: ReturnType<typeof setInterval> | undefined;
@@ -63,6 +64,7 @@ export class ExtractionQueueService implements OnModuleInit, OnModuleDestroy {
         ],
       });
       if (active) return { id: active.id, status: active.status };
+      await usageContext(m,userId);
       if (
         doc.verificationReport?.stage === 'processing' &&
         Date.now() - Date.parse(doc.verificationReport.startedAt || '') < 180000
@@ -136,10 +138,10 @@ export class ExtractionQueueService implements OnModuleInit, OnModuleDestroy {
           );
       } catch (e) {
         const code = (e as { getStatus?: () => number }).getStatus?.();
-        if (code === 404 || code === 409) {
+        if (code === 404 || code === 409 || code === 403) {
           status = 'cancelled';
           errorCode =
-            code === 404 ? 'DOCUMENT_UNAVAILABLE' : 'DOCUMENT_STATE_CHANGED';
+            code === 403 ? 'USAGE_ACCESS_BLOCKED' : code === 404 ? 'DOCUMENT_UNAVAILABLE' : 'DOCUMENT_STATE_CHANGED';
         } else {
           status = job.attempts >= 3 ? 'failed' : 'pending';
           errorCode = 'EXTRACTION_FAILED';

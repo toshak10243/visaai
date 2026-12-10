@@ -9,7 +9,54 @@ from app.core.config import settings
 router = APIRouter()
 _lock = threading.Lock()
 _engine = None
+_inspect_lock = threading.BoundedSemaphore(2)
 MAX_BYTES = 10 * 1024 * 1024
+
+
+def inspect_document_bytes(data: bytes):
+    """Bounded structural parsing only; not malware detection or authenticity."""
+    if not data or len(data) > MAX_BYTES:
+        raise ValueError("File size limit")
+    if data.startswith(b"%PDF-"):
+        import pypdfium2 as pdfium
+        pdf = pdfium.PdfDocument(data)
+        try:
+            count = len(pdf)
+            if not 1 <= count <= 5:
+                raise ValueError("PDF page limit")
+            for page in pdf:
+                try:
+                    width, height = page.get_size()
+                    if width <= 0 or height <= 0:
+                        raise ValueError("Invalid PDF page")
+                finally:
+                    page.close()
+            return {"mime": "application/pdf", "pageCount": count}
+        finally:
+            pdf.close()
+    with Image.open(io.BytesIO(data)) as image:
+        if image.format not in ("PNG", "JPEG") or image.width * image.height > 20_000_000:
+            raise ValueError("Unsupported image")
+        image.load()
+        return {"mime": "image/png" if image.format == "PNG" else "image/jpeg", "pageCount": 1}
+
+
+@router.post("/inspect")
+def inspect_document(file: UploadFile = File(...), x_service_key: str = Header(default="")):
+    expected = settings.OCR_SERVICE_KEY or ""
+    if not expected or not secrets.compare_digest(expected, x_service_key):
+        raise HTTPException(403, "Internal OCR authentication required")
+    data = file.file.read(MAX_BYTES + 1)
+    if not _inspect_lock.acquire(blocking=False):
+        raise HTTPException(429, "File inspection busy; retry shortly")
+    try:
+        return inspect_document_bytes(data)
+    except ImportError:
+        raise HTTPException(503, "File inspection dependencies unavailable")
+    except Exception:
+        raise HTTPException(422, "Use a readable unencrypted PDF of 1-5 pages or a valid JPG/PNG under 20 megapixels")
+    finally:
+        _inspect_lock.release()
 
 
 def extract(data: bytes):

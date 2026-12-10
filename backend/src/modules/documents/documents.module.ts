@@ -1,4 +1,7 @@
 import { Module } from '@nestjs/common'
+import { PrivateFileSecurity } from './private-file-security'
+import { DocumentUsagePolicy } from './usage.entity'
+import { DocumentUsageController } from './usage.controller'
 import { DocumentExtractionJob } from './extraction-job.entity'
 import { ExtractionQueueService } from './extraction-queue.service'
 import { TypeOrmModule } from '@nestjs/typeorm'
@@ -11,9 +14,9 @@ import { DocumentReviewController } from './document-review.controller'
 import { DocumentReviewGuard } from './document-review.guard'
 
 @Module({
-  imports: [TypeOrmModule.forFeature([VisaDocument, DocumentReviewEvent, DocumentExtractionJob])],
-  controllers: [DocumentsController, DocumentReviewController],
-  providers: [DocumentsService, DocumentReviewService, DocumentReviewGuard, ExtractionQueueService],
+  imports: [TypeOrmModule.forFeature([VisaDocument, DocumentReviewEvent, DocumentExtractionJob,DocumentUsagePolicy])],
+  controllers: [DocumentsController, DocumentReviewController,DocumentUsageController],
+  providers: [PrivateFileSecurity, DocumentsService, DocumentReviewService, DocumentReviewGuard, ExtractionQueueService],
   exports: [DocumentsService],
 })
 export class DocumentsModule {}

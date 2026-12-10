@@ -770,7 +770,9 @@ async function main() {
       fileKey,
     );
     fs.mkdirSync(require('path').dirname(syntheticFile), { recursive: true });
-    fs.writeFileSync(syntheticFile, '%PDF-1.4 synthetic fixture');
+    const {PrivateFileSecurity}=require('../dist/modules/documents/private-file-security');
+    const {ConfigService}=require('@nestjs/config');
+    fs.writeFileSync(syntheticFile, new PrivateFileSecurity(new ConfigService(process.env)).encrypt(Buffer.from('%PDF-1.4 synthetic fixture'),fileKey,student));
     await db.query(
       'INSERT INTO documents(id,"userId","documentType",title,status,"s3Key","mimeType","verificationReport","reviewRevision") VALUES($1,$2,$3,$4,$5,$6,$7,$8::jsonb,1)',
       [

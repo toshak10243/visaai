@@ -5,6 +5,8 @@ import { api } from '@/lib/axios'
 import { useAuthStore } from '@/store/auth.store'
 import { DocumentOriginal } from '@/components/documents/DocumentOriginal'
 import { ReviewHistory } from '@/components/documents/ReviewHistory'
+import { EvidenceChecks } from '@/components/documents/EvidenceChecks'
+import { DocumentUsage } from '@/components/documents/DocumentUsage'
 import { reviewLabels, documentNextAction } from '@/lib/document-review'
 import type { ReviewEvent, ReviewReport } from '@/lib/document-review'
 
@@ -103,6 +105,7 @@ export default function DocumentsPage() {
   }
   return (
     <div className="space-y-6">
+      <DocumentUsage/>
       <div>
         <p className="eyebrow">DOCUMENT PREPARATION</p>
         <h1>Document extraction & review</h1>
@@ -285,6 +288,7 @@ export default function DocumentsPage() {
         <section className="bg-white border rounded-md p-5 space-y-4">
           <h2>Review: {selected.title}</h2>
           <p>{documentNextAction(selected.verificationReport?.stage)}</p>
+          <EvidenceChecks checks={selected.verificationReport?.checks}/>
           {selected.originalFileName && <DocumentOriginal key={selected.id} endpoint={`/documents/${selected.id}/file`} filename={selected.originalFileName}/>}
           <p>
             Provider: {selected.verificationReport?.provider}; pages:{' '}

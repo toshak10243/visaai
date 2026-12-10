@@ -105,6 +105,10 @@ async function main() {
     const uploaded = await call('/documents/upload', 'POST', form(), 201)
     docId = uploaded.id
     assert.equal(uploaded.s3Key, undefined)
+    const storedKey=(await db.query('SELECT "s3Key" FROM documents WHERE id=$1',[docId])).rows[0].s3Key;
+    assert.match(storedKey,/^[a-f0-9-]{36}\.png$/);
+    const ciphertext=await readFile(require('node:path').resolve(process.env.PRIVATE_DOCUMENT_ROOT||'private-storage/documents',storedKey));
+    assert.equal(ciphertext.subarray(0,8).toString(),'ABRDOC01');assert.notDeepEqual(ciphertext,bytes);checks+=2;
     await call('/documents/upload', 'POST', form(), 409)
     await call(`/documents/${docId}/verify`, 'POST', {}, 404, second)
     await call(

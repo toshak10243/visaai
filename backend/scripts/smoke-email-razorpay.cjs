@@ -151,10 +151,16 @@ async function main() {
     };
     await fails(async () => service.upgradePlan(user.id, 'pro'), /Simulated/);
     ok((await users.findOneByOrFail({ id: user.id })).plan === 'free');
+    const {DocumentUsagePolicy,DocumentUsageEntitlement}=require('../dist/modules/documents/usage.entity');
+    const policyRepo=ds.getRepository(DocumentUsagePolicy);
+    await policyRepo.save({plan:'starter',version:'synthetic-purchase-v1',approvedBy:user.id,policyUrl:'https://example.test/terms',limits:{documents:4,ocrAttempts:5,ocrPages:10,correctionRounds:2}});
     const order = await create('starter');
+    ok((await checkouts.findOneByOrFail({orderId:order.orderId})).policyVersion==='synthetic-purchase-v1');
     ok(order.amount === 99900 && order.currency === 'INR');
     const duplicateOrder = await create('starter');
     ok(order.orderId === duplicateOrder.orderId);
+    await policyRepo.save({plan:'starter',version:'synthetic-purchase-v2',approvedBy:user.id,policyUrl:'https://example.test/terms-v2',limits:{documents:40,ocrAttempts:50,ocrPages:100,correctionRounds:20},createdAt:new Date(Date.now()+1000)});
+    const refreshedOrder=await create('starter');ok(refreshedOrder.orderId!==order.orderId);ok(refreshedOrder.policyVersion==='synthetic-purchase-v2');
     const authorized = capture(order, false);
     ok(
       (await service.verify(user.id, sign(order, authorized))).status ===
@@ -189,6 +195,8 @@ async function main() {
         'succeeded',
     );
     const purchased = await users.findOneByOrFail({ id: user.id });
+    const entitlement=await ds.getRepository(DocumentUsageEntitlement).findOneByOrFail({userId:user.id,period:purchased.planStartedAt.toISOString()});
+    ok(entitlement.policyVersion==='synthetic-purchase-v1');ok(entitlement.limits.documents===4);
     ok(
       purchased.plan === 'starter' &&
         purchased.planExpiresAt > purchased.planStartedAt,

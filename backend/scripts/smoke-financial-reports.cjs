@@ -72,6 +72,9 @@ async function main() {
         ).accessToken,
       );
     token = tokens[0];
+    await call('/document-usage');
+    await call('/document-usage/policies','GET',undefined,403);
+    await call('/document-usage/policies','POST',{plan:'starter',version:'not-approved-by-student',policyUrl:'https://example.test/terms',documents:1,ocrAttempts:1,ocrPages:1,correctionRounds:1,companyApproved:true},403);
     await call('/financial-readiness', 'GET', undefined, 401, '');
     const input = {
       country: 'DE',
@@ -156,13 +159,11 @@ async function main() {
       'file',
       new Blob(
         [
-          Buffer.from(
-            '%PDF-1.4\n% synthetic signature-only report fixture; not an OCR input',
-          ),
+          await require('node:fs/promises').readFile('../private-storage/ocr-benchmark/synthetic/passport.png'),
         ],
-        { type: 'application/pdf' },
+        { type: 'image/png' },
       ),
-      'synthetic.pdf',
+      'synthetic.png',
     );
     const doc = await call('/documents/upload', 'POST', form, 201);
     docId = doc.id;

@@ -57,7 +57,7 @@ export function extractionReport(rawText: string, applicant: string) {
     }
   }
   const normalize = (value: string) =>
-    value.toLowerCase().replace(/[^a-z]/g, '')
+    value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
   const findings: string[] = []
   if (!text.trim())
     findings.push('No readable text found. Upload a clearer scan.')

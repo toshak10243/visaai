@@ -19,6 +19,7 @@ export class RazorpayCheckout {
   @Column({ type: 'uuid' }) requestKey: string;
   @Column({ type: 'varchar', length: 20 }) plan: 'starter' | 'pro';
   @Column({ type: 'int' }) amountPaise: number;
+  @Column({type:'varchar',length:80,nullable:true}) policyVersion:string|null;
   @Index({ unique: true })
   @Column({ type: 'varchar', length: 100 })
   orderId: string;

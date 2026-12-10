@@ -14,6 +14,7 @@ export interface ReviewEvent {
   }
 }
 export interface ReviewReport {
+  checks?:{code:string;status:'consistent'|'mismatch'|'unknown';reason:string;evidence:{line:number;text:string}[]}[]
   stage?: string
   rawText?: string
   fields?: Record<string, string>
