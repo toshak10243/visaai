@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     
     # OpenAI Whisper API
     OPENAI_API_KEY: Optional[str] = None
+    INTERVIEW_AI_ENABLED: bool = False
+    INTERVIEW_MODEL: Optional[str] = None
     
     # Redis
     REDIS_HOST: str = "localhost"

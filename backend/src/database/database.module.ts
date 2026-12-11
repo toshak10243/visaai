@@ -1,4 +1,5 @@
 import { FinancialReadinessSnapshot, CountryFinancialSnapshot } from '../modules/financial/readiness.entity'
+import { InterviewSession } from '../modules/interviews/interview.entity'
 import { PrivateFileAccessEvent } from '../modules/documents/file-access.entity'
 import {DocumentUsagePolicy,DocumentUsageEntitlement,DocumentUsageEvent} from '../modules/documents/usage.entity'
 import { DocumentExtractionJob } from '../modules/documents/extraction-job.entity'
@@ -46,6 +47,7 @@ import { EligibilityRuleSet, EligibilityAssessment } from '../modules/eligibilit
           FinancialAssessment,
           FinancialReadinessSnapshot,
           CountryFinancialSnapshot,
+          InterviewSession,
           PrivateFileAccessEvent,
           DocumentUsagePolicy,DocumentUsageEntitlement,DocumentUsageEvent,
           DocumentExtractionJob,
@@ -64,7 +66,8 @@ import { EligibilityRuleSet, EligibilityAssessment } from '../modules/eligibilit
           ProgrammeApplication, ProgrammeApplicationEvent, ProgrammeApplicationTask,
         ],
         synchronize: config.get('NODE_ENV') === 'development',
-        logging: config.get('NODE_ENV') === 'development',
+        // Queries can contain private answers, OCR and financial data.
+        logging: false,
         ssl:
           config.get('NODE_ENV') === 'production'
             ? { rejectUnauthorized: true }

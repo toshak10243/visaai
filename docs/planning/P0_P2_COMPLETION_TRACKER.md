@@ -2,6 +2,10 @@
 
 Checkpoint: 10 December 2026. This is an implementation and acceptance tracker, not a claim that the commercial launch gates have passed. Countries: Canada, Australia, Germany. The user deferred final commercial quotas on this date; no quota values have been invented. Authenticator MFA remains excluded at the user's request.
 
+## AI interview follow-up: 11 December 2026
+
+Initial interview studio implemented at `/interviews`; see [AI_MOCK_INTERVIEW.md](AI_MOCK_INTERVIEW.md). Persistent practice/AI session flow, consent-gated provider adapter, evidence-linked rubric feedback, bounded follow-ups, private transcript/history, browser voice controls and generic completion notifications are implemented. Live AI remains configuration/quality-validation pending. This does not complete SOP/LOR or post-arrival support, and does not close the earlier P0–P2 operational gates.
+
 ## Latest follow-up: document controls and quotas
 
 The follow-up implementation is documented in [DOCUMENT_CONTROLS_AND_QUOTAS.md](DOCUMENT_CONTROLS_AND_QUOTAS.md). It adds evidence-linked TD3 MRZ/calendar/marks/bank-arithmetic checks, structural file inspection, AES-GCM encrypted binary storage, a ClamD scan adapter that fails closed in production, access events, retryable deleted-file cleanup, administrator policy publishing, purchase-version-pinned entitlements and concurrent usage reservations/releases. Actual company quota values remain undecided and unseeded. Production/live checkout is gated on approved policies. Development records usage without enforcing commercial limits unless explicitly configured.

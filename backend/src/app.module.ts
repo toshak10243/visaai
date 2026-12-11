@@ -1,4 +1,5 @@
 import { ReadinessModule } from './modules/financial/readiness.module'
+import { InterviewModule } from './modules/interviews/interview.module'
 import { ConsultantModule } from './modules/consultants/consultant.module'
 import { NotificationModule } from './modules/notifications/notification.module'
 import { ProgrammeApplicationModule } from './modules/programme-applications/programme-application.module'
@@ -35,6 +36,7 @@ import { EligibilityModule } from './modules/eligibility/eligibility.module'
 
     DatabaseModule,
     ReadinessModule,
+    InterviewModule,
     AuthModule,
     UsersModule,
     ProfilesModule,
