@@ -1,5 +1,7 @@
 # Phase 4 acceptance report — owner review pending
 
+**Current status:** [Phase 4.1 updated complete 35-requirement tracker and evidence](PHASE41_ACCEPTANCE.md) supersedes the baseline compatibility/backlog entries below. The original report is retained as historical delivery evidence; its Paddle blocker and earlier counts are not current classifications. Phase 5 remains on hold and all prior gates remain open.
+
 Date: 15 December 2026. Existing baseline `16d5a73`; Phase 3 core/live local ClamAV remain accepted. Phase 4 local functional implementation is delivered with the classifications below. Phase 5 has not started. No production readiness or universal document authenticity/accuracy claim is made.
 
 ## Acceptance tracker — all 35 requirements

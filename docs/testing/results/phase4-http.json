@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-14T18:58:46.260Z",
-  "checks": 104,
+  "timestamp": "2026-12-14T20:00:56.108Z",
+  "checks": 117,
   "scope": "Actual loopback NestJS/PostgreSQL/ClamAV/private FastAPI spawned hybrid worker; safe SPECIMEN PDF",
   "scenarioResults": [
     {
@@ -29,6 +29,13 @@
       "status": "passed",
       "methods": [
         "pdf-text"
+      ]
+    },
+    {
+      "fixture": "resume-nested.docx",
+      "status": "passed",
+      "methods": [
+        "docx-text"
       ]
     },
     {

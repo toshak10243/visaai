@@ -1,0 +1,677 @@
+{
+  "$defs": {
+    "ExtractedField": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Original"
+        },
+        "normalized": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Normalized"
+        },
+        "dataType": {
+          "default": "text",
+          "title": "Datatype",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "origin": {
+          "default": "extracted",
+          "enum": [
+            "extracted",
+            "calculated",
+            "missing"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "reviewRequired": {
+          "default": true,
+          "title": "Reviewrequired",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "original",
+        "normalized"
+      ],
+      "title": "ExtractedField",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "ruleId": {
+          "title": "Ruleid",
+          "type": "string"
+        },
+        "ruleVersion": {
+          "default": "1",
+          "title": "Ruleversion",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "INFO",
+            "WARNING",
+            "ERROR",
+            "REVIEW_REQUIRED"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "ruleId",
+        "severity",
+        "message"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Page": {
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height"
+        },
+        "text": {
+          "maxLength": 50000,
+          "title": "Text",
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "maxItems": 5000,
+          "title": "Lines",
+          "type": "array"
+        },
+        "quality": {
+          "additionalProperties": true,
+          "title": "Quality",
+          "type": "object"
+        },
+        "durationMs": {
+          "title": "Durationms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "number",
+        "method",
+        "text",
+        "lines",
+        "durationMs"
+      ],
+      "title": "Page",
+      "type": "object"
+    },
+    "Resume": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "default": "resume-v1",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "education": {
+          "items": {
+            "$ref": "#/$defs/ResumeRecord"
+          },
+          "maxItems": 30,
+          "title": "Education",
+          "type": "array"
+        },
+        "employment": {
+          "items": {
+            "$ref": "#/$defs/ResumeRecord"
+          },
+          "maxItems": 30,
+          "title": "Employment",
+          "type": "array"
+        },
+        "skills": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Skills",
+          "type": "array"
+        },
+        "projects": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Projects",
+          "type": "array"
+        },
+        "certifications": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Certifications",
+          "type": "array"
+        },
+        "awards": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Awards",
+          "type": "array"
+        },
+        "languages": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Languages",
+          "type": "array"
+        },
+        "experienceMonths": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Experiencemonths"
+        },
+        "experienceAsOf": {
+          "title": "Experienceasof",
+          "type": "string"
+        },
+        "experienceMethod": {
+          "default": "union-of-explicit-month-intervals; inclusive printed end month; excludes current incomplete month",
+          "title": "Experiencemethod",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "experienceAsOf"
+      ],
+      "title": "Resume",
+      "type": "object"
+    },
+    "ResumeRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "organization": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Organization"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "qualification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qualification"
+        },
+        "specialization": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Specialization"
+        },
+        "startMonth": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Startmonth"
+        },
+        "endMonth": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Endmonth"
+        },
+        "current": {
+          "default": false,
+          "title": "Current",
+          "type": "boolean"
+        },
+        "dateText": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Datetext"
+        },
+        "responsibilities": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Responsibilities",
+          "type": "array"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "reviewRequired": {
+          "default": true,
+          "title": "Reviewrequired",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "ResumeRecord",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "text": {
+          "maxLength": 2000,
+          "title": "Text",
+          "type": "string"
+        },
+        "bbox": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bbox"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "method"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "default": "ocr-v2",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "selectedType": {
+      "title": "Selectedtype",
+      "type": "string"
+    },
+    "detectedType": {
+      "title": "Detectedtype",
+      "type": "string"
+    },
+    "classificationEvidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Classificationevidence",
+      "type": "array"
+    },
+    "classificationConfidence": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Classificationconfidence"
+    },
+    "language": {
+      "default": "undetermined",
+      "title": "Language",
+      "type": "string"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/Page"
+      },
+      "maxItems": 50,
+      "title": "Pages",
+      "type": "array"
+    },
+    "pageCount": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Pagecount"
+    },
+    "rawText": {
+      "maxLength": 250000,
+      "title": "Rawtext",
+      "type": "string"
+    },
+    "fields": {
+      "items": {
+        "$ref": "#/$defs/ExtractedField"
+      },
+      "maxItems": 160,
+      "title": "Fields",
+      "type": "array"
+    },
+    "tables": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "maxItems": 100,
+      "title": "Tables",
+      "type": "array"
+    },
+    "resume": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Resume"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "maxItems": 1000,
+      "title": "Findings",
+      "type": "array"
+    },
+    "engines": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Engines",
+      "type": "array"
+    },
+    "durationMs": {
+      "title": "Durationms",
+      "type": "number"
+    },
+    "status": {
+      "enum": [
+        "COMPLETED",
+        "PARTIAL"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "aiFallback": {
+      "additionalProperties": true,
+      "title": "Aifallback",
+      "type": "object"
+    },
+    "authenticityVerified": {
+      "const": false,
+      "default": false,
+      "title": "Authenticityverified",
+      "type": "boolean"
+    },
+    "issuerVerification": {
+      "const": "NOT_PERFORMED",
+      "default": "NOT_PERFORMED",
+      "title": "Issuerverification",
+      "type": "string"
+    }
+  },
+  "required": [
+    "selectedType",
+    "detectedType",
+    "classificationEvidence",
+    "pages",
+    "pageCount",
+    "rawText",
+    "fields",
+    "tables",
+    "findings",
+    "engines",
+    "durationMs",
+    "status",
+    "limitations"
+  ],
+  "title": "Result",
+  "type": "object"
+}

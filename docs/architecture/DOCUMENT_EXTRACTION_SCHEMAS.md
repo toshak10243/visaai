@@ -1,5 +1,11 @@
 # Extraction schema ocr-v2
 
+Phase 4.1 adds an optional strictly typed `resume-v1` payload: bounded education/employment records, organization/role/qualification, explicit month intervals/current status, responsibilities and source anchors; skills/projects/certifications/awards/languages; estimated union month coverage and limitations. Original field contracts remain compatible. Nested records are review candidates, never automatic profile imports or trusted interview inputs. Source text spanning multiple pages has no invented single-page/box anchor.
+
+The actual Pydantic model schema is exported as [OCR_RESULT_SCHEMA.json](OCR_RESULT_SCHEMA.json); it describes contracts, not actual extracted student data.
+
+Supported MRZ consistency now includes TD1 and TD2 as well as the original TD3. Two-digit date centuries and extended/nonconforming numbers remain unresolved. Table metadata adds normalized headers, explicit semester context, review-required continuation links, DOCX merged-cell positions and uncertain numeric columns. It does not assert universal table reconstruction. Indian and English grouping are supported; ambiguous decimal-comma formats remain review-required.
+
 Canonical Python Pydantic extra=forbid contracts live in app/document_intelligence/contracts.py; frontend matching TypeScript contracts in src/lib/document-intelligence.ts. Result has selected/detected type and evidence, unknown language where unmeasured, per-page methods/text/quality/real OCR regions, engine/model metadata, fields, tables, deterministic findings, limitations and closed AI fallback status. NestJS binds immutable document/version/job/result IDs and validates bounded responses before publication.
 
 Each field retains stable key/label, original and normalized strings/null, data type, extracted/calculated/missing origin and source text/page/span/box/confidence where actually available. PDF direct text has no recognition confidence; DOCX has no invented rendered coordinates. Table reconstruction from actual detected rows has coarse source regions, not guaranteed cell-level coordinates. DOCX real cells retain table structure. Missing values stay null. Calculated academic percentage is separate from printed percentage.

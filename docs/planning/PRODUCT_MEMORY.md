@@ -122,3 +122,7 @@ Owner conditionally accepted Phase 3 core and authorized live local ClamAV verif
 ## Phase 4 authorization - 14 December 2026
 
 Owner accepted Phase 3 core/live scanner at 16d5a73 and supplied the detailed Phase 4 master requirements. Real local hybrid extraction, encrypted immutable results, validation, authorized student/expert review and explicit profile reconciliation are authorized. Same fonts/navy/gold/light shell. Real security-approved clean versions only; no development-unscanned OCR, no automatic historical backfill or paid provider calls. Retain RapidOCR; Paddle must be benchmarked or compatibility blocker documented. All eight prior gates plus Phase 3 production operations remain open. See PHASE4_AUDIT.md and Phase 4 implementation/acceptance reports. No Phase 5 without owner review.
+
+## Phase 4.1 authorization — 15 December 2026
+
+Owner conditionally accepted Phase 4 core at ff2c175 and authorized OCR hardening before Phase 5. Isolated project-local Python 3.13/Paddle inference and comparison, nested resumes, additional templates/MRZ, geometry/evidence, tables, closed provider adapters/budgets, safe legacy migration preparation and usage settlement are in scope. Paid calls remain prohibited without authorization; real documents require authorized protected samples. Do not migrate existing reports automatically or rotate keys. Keep all eight prior/Phase 3 operational gates open, browser deferred and Phase 5 on hold. Current evidence/classifications: [Phase 4.1 acceptance](PHASE41_ACCEPTANCE.md).

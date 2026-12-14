@@ -1,0 +1,2243 @@
+{
+  "timestamp": "2026-12-14T19:52:28.136191+00:00",
+  "dataset": "Generated SPECIMEN documents; no representative real student or mobile-camera dataset",
+  "sampleCount": 45,
+  "hardware": {
+    "platform": "Windows",
+    "python": "3.13.11",
+    "logicalCpuCount": 8,
+    "totalRamBytes": 16889188352
+  },
+  "engine": {
+    "engine": "paddleocr",
+    "packageVersion": "3.7.0",
+    "available": true,
+    "initialized": true,
+    "device": "CPU",
+    "models": [
+      {
+        "name": "PP-OCRv5_mobile_det",
+        "available": true
+      },
+      {
+        "name": "en_PP-OCRv5_mobile_rec",
+        "available": true
+      }
+    ],
+    "paddle": {
+      "available": true,
+      "routingEnabled": true
+    },
+    "aiFallback": {
+      "enabled": false,
+      "status": "DISABLED"
+    }
+  },
+  "paddleStatus": "Actual isolated cp313 Paddle inference verified; compare phase41 engine artifacts",
+  "limitations": [
+    "Variants share development templates; no independent real-world accuracy claim.",
+    "RSS sampled every 10 ms; not an OS-enforced memory limit.",
+    "No 10,000-user capacity evidence.",
+    "Mixed Hindi/mobile photos/multi-column table cell calibration pending.",
+    "New-layout split labels corrected to development because these fixtures were exercised during implementation; outcomes unchanged."
+  ],
+  "results": [
+    {
+      "type": "marksheet_12",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 4,
+      "fieldCount": 4,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true,
+        "percentage": true
+      },
+      "annotatedTableCells": 6,
+      "matchingTableCells": 6,
+      "annotatedNumericFields": 3,
+      "matchingNumericFields": 3,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 1,
+      "findings": 12,
+      "engineInitializationMs": null,
+      "durationMs": 708.08,
+      "cpuSeconds": 0.328,
+      "peakSampledRssBytes": 87814144
+    },
+    {
+      "type": "degree",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "qualification": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 14,
+      "engineInitializationMs": null,
+      "durationMs": 15.81,
+      "cpuSeconds": 0.016,
+      "peakSampledRssBytes": 87900160
+    },
+    {
+      "type": "ielts_trf",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "overall": true,
+        "writing": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 2,
+      "matchingNumericFields": 2,
+      "detectedType": "ielts",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 3,
+      "engineInitializationMs": null,
+      "durationMs": 17.76,
+      "cpuSeconds": 0.0,
+      "peakSampledRssBytes": 87924736
+    },
+    {
+      "type": "pte_score",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "overall": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "pte",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 4,
+      "engineInitializationMs": null,
+      "durationMs": 16.14,
+      "cpuSeconds": 0.016,
+      "peakSampledRssBytes": 84996096
+    },
+    {
+      "type": "toefl_score",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "overall": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "toefl",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 4,
+      "engineInitializationMs": null,
+      "durationMs": 14.21,
+      "cpuSeconds": 0.016,
+      "peakSampledRssBytes": 85078016
+    },
+    {
+      "type": "duolingo",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "overall": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "duolingo",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 8,
+      "engineInitializationMs": null,
+      "durationMs": 12.5,
+      "cpuSeconds": 0.016,
+      "peakSampledRssBytes": 85078016
+    },
+    {
+      "type": "resume",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "email": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "resume",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 2,
+      "engineInitializationMs": null,
+      "durationMs": 23.98,
+      "cpuSeconds": 0.016,
+      "peakSampledRssBytes": 88129536
+    },
+    {
+      "type": "experience_letter",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "organization": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "employment",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 2,
+      "engineInitializationMs": null,
+      "durationMs": 17.99,
+      "cpuSeconds": 0.016,
+      "peakSampledRssBytes": 85422080
+    },
+    {
+      "type": "bank_statement",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.026755852842809364,
+      "wordErrorRate": 0.02127659574468085,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "closingBalance": true,
+        "accountNumber": true
+      },
+      "annotatedTableCells": 5,
+      "matchingTableCells": 5,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "financial",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 1,
+      "findings": 2,
+      "engineInitializationMs": null,
+      "durationMs": 39.28,
+      "cpuSeconds": 0.031,
+      "peakSampledRssBytes": 88412160
+    },
+    {
+      "type": "loan_letter",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "loanAmount": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "funding",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 5,
+      "engineInitializationMs": null,
+      "durationMs": 14.23,
+      "cpuSeconds": 0.0,
+      "peakSampledRssBytes": 85438464
+    },
+    {
+      "type": "offer_letter",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "course": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "university",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 9,
+      "engineInitializationMs": null,
+      "durationMs": 25.64,
+      "cpuSeconds": 0.031,
+      "peakSampledRssBytes": 85352448
+    },
+    {
+      "type": "visa_refusal",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "refusalReasons": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "immigration",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 5,
+      "engineInitializationMs": null,
+      "durationMs": 17.6,
+      "cpuSeconds": 0.016,
+      "peakSampledRssBytes": 88457216
+    },
+    {
+      "type": "passport",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "passportNumber": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "passport",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 13,
+      "engineInitializationMs": null,
+      "durationMs": 28.85,
+      "cpuSeconds": 0.031,
+      "peakSampledRssBytes": 89632768
+    },
+    {
+      "type": "unknown",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "PARTIAL",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 0,
+      "fieldCount": 0,
+      "fieldOutcomes": {},
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "UNKNOWN",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 0,
+      "engineInitializationMs": null,
+      "durationMs": 16.13,
+      "cpuSeconds": 0.016,
+      "peakSampledRssBytes": 88514560
+    },
+    {
+      "type": "marksheet_12",
+      "modelColdStartIncluded": true,
+      "quality": "clear_scan",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 4,
+      "fieldCount": 4,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true,
+        "percentage": true
+      },
+      "annotatedTableCells": 6,
+      "matchingTableCells": 6,
+      "annotatedNumericFields": 3,
+      "matchingNumericFields": 3,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9996,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9991,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9815,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9993,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9836,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9833,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.998,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9956,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 1,
+      "findings": 12,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 32592.07,
+      "cpuSeconds": 38.875,
+      "peakSampledRssBytes": 595681280
+    },
+    {
+      "type": "passport",
+      "modelColdStartIncluded": false,
+      "quality": "clear_scan",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "passportNumber": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "passport",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9953,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9847,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9948,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9741,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9899,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9848,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9974,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 0,
+      "findings": 13,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 19669.52,
+      "cpuSeconds": 32.469,
+      "peakSampledRssBytes": 601640960
+    },
+    {
+      "type": "bank_statement",
+      "modelColdStartIncluded": false,
+      "quality": "clear_scan",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.030303030303030304,
+      "wordErrorRate": 0.0425531914893617,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "closingBalance": true,
+        "accountNumber": true
+      },
+      "annotatedTableCells": 5,
+      "matchingTableCells": 4,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "financial",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.98,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9998,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9974,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9992,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9629,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9937,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9994,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9998,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9827,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9891,
+          "exactLineMatch": false
+        }
+      ],
+      "tables": 1,
+      "findings": 2,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 14434.26,
+      "cpuSeconds": 25.188,
+      "peakSampledRssBytes": 601169920
+    },
+    {
+      "type": "resume",
+      "modelColdStartIncluded": false,
+      "quality": "clear_scan",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "email": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "resume",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9907,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9978,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9786,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9877,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9996,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9771,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9663,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9987,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 0,
+      "findings": 2,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 16812.21,
+      "cpuSeconds": 24.594,
+      "peakSampledRssBytes": 601591808
+    },
+    {
+      "type": "ielts_trf",
+      "modelColdStartIncluded": false,
+      "quality": "clear_scan",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "overall": true,
+        "writing": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 2,
+      "matchingNumericFields": 2,
+      "detectedType": "ielts",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9998,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9557,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9998,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9996,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9998,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9997,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9997,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 0,
+      "findings": 3,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 11051.82,
+      "cpuSeconds": 20.062,
+      "peakSampledRssBytes": 591024128
+    },
+    {
+      "type": "marksheet_12",
+      "modelColdStartIncluded": false,
+      "quality": "blurred",
+      "split": "heldout-synthetic-variant",
+      "status": "PARTIAL",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.07981220657276995,
+      "wordErrorRate": 0.2857142857142857,
+      "fieldMatches": 1,
+      "fieldCount": 4,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": false,
+        "maximumMarks": false,
+        "percentage": false
+      },
+      "annotatedTableCells": 6,
+      "matchingTableCells": 6,
+      "annotatedNumericFields": 3,
+      "matchingNumericFields": 0,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9795,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9783,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9679,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9992,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9998,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.0,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9753,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9573,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9875,
+          "exactLineMatch": false
+        }
+      ],
+      "tables": 1,
+      "findings": 17,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 20067.57,
+      "cpuSeconds": 35.75,
+      "peakSampledRssBytes": 596213760
+    },
+    {
+      "type": "marksheet_12",
+      "modelColdStartIncluded": false,
+      "quality": "rotated",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.6666666666666666,
+      "wordErrorRate": 0.8,
+      "fieldMatches": 4,
+      "fieldCount": 4,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true,
+        "percentage": true
+      },
+      "annotatedTableCells": 6,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 3,
+      "matchingNumericFields": 3,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9998,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9997,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9728,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9997,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9798,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9995,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9833,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9997,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9961,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 0,
+      "findings": 12,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 73698.49,
+      "cpuSeconds": 120.891,
+      "peakSampledRssBytes": 602853376
+    },
+    {
+      "type": "marksheet_12",
+      "modelColdStartIncluded": false,
+      "quality": "skewed",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.004694835680751174,
+      "wordErrorRate": 0.05714285714285714,
+      "fieldMatches": 4,
+      "fieldCount": 4,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true,
+        "percentage": true
+      },
+      "annotatedTableCells": 6,
+      "matchingTableCells": 6,
+      "annotatedNumericFields": 3,
+      "matchingNumericFields": 3,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9904,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9978,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9845,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9843,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9804,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9776,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9856,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9872,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9911,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9846,
+          "exactLineMatch": false
+        }
+      ],
+      "tables": 1,
+      "findings": 12,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 13282.17,
+      "cpuSeconds": 25.094,
+      "peakSampledRssBytes": 460582912
+    },
+    {
+      "type": "marksheet_12",
+      "modelColdStartIncluded": false,
+      "quality": "low_resolution",
+      "split": "heldout-synthetic-variant",
+      "status": "PARTIAL",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.009389671361502348,
+      "wordErrorRate": 0.11428571428571428,
+      "fieldMatches": 4,
+      "fieldCount": 4,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true,
+        "percentage": true
+      },
+      "annotatedTableCells": 6,
+      "matchingTableCells": 6,
+      "annotatedNumericFields": 3,
+      "matchingNumericFields": 3,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9995,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9824,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9857,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9862,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9805,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9993,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9786,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9941,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9685,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9803,
+          "exactLineMatch": false
+        }
+      ],
+      "tables": 1,
+      "findings": 12,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 4440.97,
+      "cpuSeconds": 8.625,
+      "peakSampledRssBytes": 257331200
+    },
+    {
+      "type": "marksheet_cbse",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-digital",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 1,
+      "findings": 13,
+      "engineInitializationMs": null,
+      "durationMs": 53.25,
+      "cpuSeconds": 0.094,
+      "peakSampledRssBytes": 251932672
+    },
+    {
+      "type": "transcript_semester",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-digital",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "cgpa": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 1,
+      "findings": 15,
+      "engineInitializationMs": null,
+      "durationMs": 42.97,
+      "cpuSeconds": 0.094,
+      "peakSampledRssBytes": 244015104
+    },
+    {
+      "type": "bank_indian",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-digital",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.031746031746031744,
+      "wordErrorRate": 0.0625,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "closingBalance": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "financial",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 1,
+      "findings": 2,
+      "engineInitializationMs": null,
+      "durationMs": 71.54,
+      "cpuSeconds": 0.141,
+      "peakSampledRssBytes": 242958336
+    },
+    {
+      "type": "loan_scholarship",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-digital",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "scholarshipAmount": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "funding",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 4,
+      "engineInitializationMs": null,
+      "durationMs": 45.7,
+      "cpuSeconds": 0.047,
+      "peakSampledRssBytes": 243482624
+    },
+    {
+      "type": "employment_reference",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-digital",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "organization": true,
+        "jobTitle": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "employment",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 2,
+      "engineInitializationMs": null,
+      "durationMs": 41.13,
+      "cpuSeconds": 0.047,
+      "peakSampledRssBytes": 243617792
+    },
+    {
+      "type": "offer_conditions",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-digital",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "course": true,
+        "tuitionFee": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "university",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 8,
+      "engineInitializationMs": null,
+      "durationMs": 52.51,
+      "cpuSeconds": 0.047,
+      "peakSampledRssBytes": 244518912
+    },
+    {
+      "type": "immigration_decision",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-digital",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "applicationReference": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "immigration",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 4,
+      "engineInitializationMs": null,
+      "durationMs": 43.8,
+      "cpuSeconds": 0.047,
+      "peakSampledRssBytes": 245080064
+    },
+    {
+      "type": "resume_nested",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-digital",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "email": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "resume",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 3,
+      "engineInitializationMs": null,
+      "durationMs": 259.21,
+      "cpuSeconds": 0.25,
+      "peakSampledRssBytes": 245174272
+    },
+    {
+      "type": "ielts_layout_b",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-digital",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "overall": true,
+        "writing": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 2,
+      "matchingNumericFields": 2,
+      "detectedType": "ielts",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 4,
+      "engineInitializationMs": null,
+      "durationMs": 33.59,
+      "cpuSeconds": 0.047,
+      "peakSampledRssBytes": 244129792
+    },
+    {
+      "type": "pte_layout_b",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-digital",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "overall": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "pte",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 4,
+      "engineInitializationMs": null,
+      "durationMs": 36.0,
+      "cpuSeconds": 0.031,
+      "peakSampledRssBytes": 244195328
+    },
+    {
+      "type": "toefl_layout_b",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-digital",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "overall": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "toefl",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 4,
+      "engineInitializationMs": null,
+      "durationMs": 31.93,
+      "cpuSeconds": 0.031,
+      "peakSampledRssBytes": 244215808
+    },
+    {
+      "type": "duolingo_layout_b",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-digital",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "overall": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "duolingo",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [],
+      "tables": 0,
+      "findings": 7,
+      "engineInitializationMs": null,
+      "durationMs": 29.18,
+      "cpuSeconds": 0.031,
+      "peakSampledRssBytes": 243179520
+    },
+    {
+      "type": "marksheet_cbse",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-scan",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9997,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9927,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.97,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9988,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9879,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9983,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.991,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9954,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9731,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 1,
+      "findings": 13,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 15211.25,
+      "cpuSeconds": 27.953,
+      "peakSampledRssBytes": 414908416
+    },
+    {
+      "type": "transcript_semester",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-scan",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "cgpa": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9783,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9917,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9998,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9527,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9622,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.994,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9561,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9845,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 1,
+      "findings": 15,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 12082.84,
+      "cpuSeconds": 23.297,
+      "peakSampledRssBytes": 399433728
+    },
+    {
+      "type": "bank_indian",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-scan",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.031746031746031744,
+      "wordErrorRate": 0.0625,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "closingBalance": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "financial",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9818,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9957,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9953,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9747,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.964,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9894,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9923,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9797,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9844,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9873,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.988,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 1,
+      "findings": 2,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 18410.71,
+      "cpuSeconds": 33.672,
+      "peakSampledRssBytes": 388608000
+    },
+    {
+      "type": "resume_nested",
+      "modelColdStartIncluded": false,
+      "quality": "new-layout-scan",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "email": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "resume",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9866,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9878,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9927,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 1.0,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 1.0,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9894,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9992,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9837,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9973,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9997,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9823,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.989,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9988,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9918,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9971,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.998,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9997,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9997,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9996,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9403,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.997,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 1.0,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9994,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 1.0,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9973,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 1.0,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9995,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 0,
+      "findings": 3,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 27360.25,
+      "cpuSeconds": 49.125,
+      "peakSampledRssBytes": 386134016
+    },
+    {
+      "type": "marksheet_cbse",
+      "modelColdStartIncluded": false,
+      "quality": "perspective",
+      "split": "heldout-camera-simulation",
+      "status": "PARTIAL",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9995,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9998,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.992,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9766,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.98,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9981,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9808,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9861,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 1,
+      "findings": 13,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 25203.64,
+      "cpuSeconds": 32.312,
+      "peakSampledRssBytes": 372305920
+    },
+    {
+      "type": "marksheet_cbse",
+      "modelColdStartIncluded": false,
+      "quality": "shadow",
+      "split": "heldout-camera-simulation",
+      "status": "PARTIAL",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9876,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9886,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9703,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9984,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9782,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9898,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9824,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9889,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9991,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 1,
+      "findings": 13,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 28781.51,
+      "cpuSeconds": 37.531,
+      "peakSampledRssBytes": 372137984
+    },
+    {
+      "type": "marksheet_cbse",
+      "modelColdStartIncluded": false,
+      "quality": "glare",
+      "split": "heldout-camera-simulation",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "detectedType": "academic",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9997,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9927,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.97,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9988,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9879,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9983,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.991,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9954,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9731,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 1,
+      "findings": 13,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 19998.81,
+      "cpuSeconds": 31.016,
+      "peakSampledRssBytes": 308928512
+    },
+    {
+      "type": "marksheet_cbse",
+      "modelColdStartIncluded": false,
+      "quality": "cropped",
+      "split": "heldout-camera-simulation",
+      "status": "PARTIAL",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.3470319634703196,
+      "wordErrorRate": 0.42105263157894735,
+      "fieldMatches": 0,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": false,
+        "obtainedMarks": false
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 0,
+      "detectedType": "UNKNOWN",
+      "classificationCorrect": false,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9746,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9958,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9965,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9919,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9917,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9949,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9041,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.9794,
+          "exactLineMatch": false
+        }
+      ],
+      "tables": 1,
+      "findings": 0,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 11815.52,
+      "cpuSeconds": 21.531,
+      "peakSampledRssBytes": 272134144
+    },
+    {
+      "type": "marksheet_hindi",
+      "modelColdStartIncluded": false,
+      "quality": "hindi-print",
+      "split": "heldout-language-synthetic",
+      "status": "PARTIAL",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.7704918032786885,
+      "wordErrorRate": 0.9,
+      "fieldMatches": 0,
+      "fieldCount": 0,
+      "fieldOutcomes": {},
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "UNKNOWN",
+      "classificationCorrect": false,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.6995,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.6594,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.7031,
+          "exactLineMatch": false
+        },
+        {
+          "confidence": 0.7196,
+          "exactLineMatch": false
+        }
+      ],
+      "tables": 0,
+      "findings": 0,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 39284.02,
+      "cpuSeconds": 64.656,
+      "peakSampledRssBytes": 253255680
+    },
+    {
+      "type": "resume_multicolumn",
+      "modelColdStartIncluded": false,
+      "quality": "two-column-scan",
+      "split": "expanded-development-layout",
+      "status": "COMPLETED",
+      "methods": [
+        "paddleocr"
+      ],
+      "characterErrorRate": 0.6486486486486487,
+      "wordErrorRate": 0.7555555555555555,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "fullName": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "detectedType": "resume",
+      "classificationCorrect": true,
+      "recognitionCalibrationProxy": [
+        {
+          "confidence": 1.0,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9971,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9875,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9995,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9684,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9999,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9985,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.997,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9956,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9839,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9998,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9919,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9974,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9908,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9998,
+          "exactLineMatch": true
+        },
+        {
+          "confidence": 0.9858,
+          "exactLineMatch": true
+        }
+      ],
+      "tables": 0,
+      "findings": 4,
+      "engineInitializationMs": 8006.81,
+      "durationMs": 24412.4,
+      "cpuSeconds": 38.938,
+      "peakSampledRssBytes": 292589568
+    }
+  ]
+}

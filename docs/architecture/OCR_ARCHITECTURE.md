@@ -1,5 +1,7 @@
 # Local hybrid document intelligence
 
+Phase 4.1 update: native RapidOCR remains the measured default; an isolated Python 3.13/Paddle CPU alternative now executes actual inference and the same private router. See [current acceptance](../planning/PHASE41_ACCEPTANCE.md). The original cp314 blocker below describes Phase 4 history, not current isolated compatibility. No automatic language/model routing or paid fallback is enabled.
+
 The existing vault/security worker and PostgreSQL extraction queue remain authoritative. Request -> authenticated NestJS ownership/current clean version -> durable job -> decrypted authenticated bytes -> private FastAPI -> persistent spawned CPU worker -> bounded per-page direct extraction/OCR -> validated contract -> fenced transactional encrypted publication -> student/expert review. OCR does not execute in the student HTTP handler. No second Redis/Celery/Kafka queue was introduced.
 
 PDF pages use PDFium embedded text only when sufficiently printable and with visible ink. A large raster background under a text layer is routed through rendered-page OCR. Blank/hidden text layers are not blindly accepted. These checks are conservative, not comprehensive PDF text-layer forensic validation. Scans use existing RapidOCR 3.10.1/ONNX Runtime 1.32.0 with existing PP-OCRv6 small models. DOCX uses python-docx after the existing bounded ZIP/XML security inspection. Paragraph/table reading order is retained; headers/footers are supported, embedded images remain manual review. DOCX page count and page coordinates remain null.

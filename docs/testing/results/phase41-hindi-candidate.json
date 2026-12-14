@@ -1,0 +1,33 @@
+{
+  "dataset": "One generated Hindi SPECIMEN, not representative real-world language accuracy",
+  "engine": [
+    {
+      "name": "paddleocr",
+      "version": "3.7.0",
+      "runtime": "paddlepaddle-3.3.1",
+      "device": "CPU",
+      "models": [
+        "devanagari_PP-OCRv5_mobile_rec",
+        "PP-OCRv5_mobile_det"
+      ],
+      "initializationMs": 4370.8
+    }
+  ],
+  "detectedType": "academic",
+  "status": "COMPLETED",
+  "characterErrorRate": 0.01639344262295082,
+  "wordErrorRate": 0.1,
+  "durationMs": 22321.88,
+  "cpuSeconds": 21.766,
+  "rssAtCompletionBytes": 382005248,
+  "fields": {
+    "fullName": "\u092e\u0940\u0930\u093e \u0936\u0930\u094d\u092e\u093e",
+    "obtainedMarks": "420",
+    "maximumMarks": "500",
+    "calculatedPercentage": "84.00"
+  },
+  "limitations": [
+    "No representative Hindi/camera dataset; completion RSS is not sampled peak.",
+    "Hindi routing is explicit isolated-runtime opt-in; not automatic language detection."
+  ]
+}

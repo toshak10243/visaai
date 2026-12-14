@@ -1,0 +1,243 @@
+{
+  "scope": "Local generated SPECIMEN evaluation only; default decision applies to tested engine/model/runtime combinations",
+  "defaultEngine": "rapidocr",
+  "reason": "Higher annotated field/table matches and lower process CPU in the measured expanded run; working native runtime preserved. Paddle remains an explicit isolated alternative.",
+  "limitations": [
+    "Engines use different models and Python/dependency environments; not an isolated framework comparison.",
+    "Sequential engine runs on a shared development host with other verification activity; elapsed timings are not controlled production capacity evidence.",
+    "Confidence proxy evaluates exact OCR-line matches on synthetic templates, not calibrated field probabilities.",
+    "Expanded development layouts were exercised during implementation. Five separate first-use evaluation layouts were not used for parser tuning after results."
+  ],
+  "engines": {
+    "rapidocr": {
+      "documents": 45,
+      "fieldMatches": 76,
+      "fieldCount": 79,
+      "tableCellMatches": 46,
+      "tableCellCount": 46,
+      "classificationMatches": 43,
+      "failedDocuments": 0,
+      "peakSampledRssBytes": 837681152,
+      "totalCpuSeconds": 232.64000000000001,
+      "minimumWallMs": 29.38,
+      "maximumWallMs": 11903.95,
+      "qualityBreakdown": {
+        "digital": {
+          "documents": 14,
+          "fieldMatches": 20,
+          "fieldCount": 20
+        },
+        "clear_scan": {
+          "documents": 5,
+          "fieldMatches": 11,
+          "fieldCount": 11
+        },
+        "blurred": {
+          "documents": 1,
+          "fieldMatches": 4,
+          "fieldCount": 4
+        },
+        "rotated": {
+          "documents": 1,
+          "fieldMatches": 4,
+          "fieldCount": 4
+        },
+        "skewed": {
+          "documents": 1,
+          "fieldMatches": 4,
+          "fieldCount": 4
+        },
+        "low_resolution": {
+          "documents": 1,
+          "fieldMatches": 4,
+          "fieldCount": 4
+        },
+        "new-layout-digital": {
+          "documents": 12,
+          "fieldMatches": 17,
+          "fieldCount": 17
+        },
+        "new-layout-scan": {
+          "documents": 4,
+          "fieldMatches": 6,
+          "fieldCount": 6
+        },
+        "perspective": {
+          "documents": 1,
+          "fieldMatches": 2,
+          "fieldCount": 2
+        },
+        "shadow": {
+          "documents": 1,
+          "fieldMatches": 1,
+          "fieldCount": 2
+        },
+        "glare": {
+          "documents": 1,
+          "fieldMatches": 2,
+          "fieldCount": 2
+        },
+        "cropped": {
+          "documents": 1,
+          "fieldMatches": 0,
+          "fieldCount": 2
+        },
+        "hindi-print": {
+          "documents": 1,
+          "fieldMatches": 0,
+          "fieldCount": 0
+        },
+        "two-column-scan": {
+          "documents": 1,
+          "fieldMatches": 1,
+          "fieldCount": 1
+        }
+      },
+      "confidenceProxyBins": [
+        {
+          "minimum": 0.7,
+          "maximum": 0.9,
+          "observations": 2,
+          "meanConfidence": 0.7212000000000001,
+          "exactLineRate": 0.0
+        },
+        {
+          "minimum": 0.9,
+          "maximum": 1,
+          "observations": 195,
+          "meanConfidence": 0.9877333333333334,
+          "exactLineRate": 0.9435897435897436
+        }
+      ],
+      "firstUseEvaluation": {
+        "documents": 5,
+        "fieldMatches": 7,
+        "fieldCount": 12,
+        "employmentRelationshipsMatched": 2,
+        "employmentRelationshipsAnnotated": 2
+      }
+    },
+    "paddleocr": {
+      "documents": 45,
+      "fieldMatches": 74,
+      "fieldCount": 79,
+      "tableCellMatches": 39,
+      "tableCellCount": 46,
+      "classificationMatches": 43,
+      "failedDocuments": 0,
+      "peakSampledRssBytes": 602853376,
+      "totalCpuSeconds": 693.035,
+      "minimumWallMs": 12.5,
+      "maximumWallMs": 73698.49,
+      "qualityBreakdown": {
+        "digital": {
+          "documents": 14,
+          "fieldMatches": 20,
+          "fieldCount": 20
+        },
+        "clear_scan": {
+          "documents": 5,
+          "fieldMatches": 11,
+          "fieldCount": 11
+        },
+        "blurred": {
+          "documents": 1,
+          "fieldMatches": 1,
+          "fieldCount": 4
+        },
+        "rotated": {
+          "documents": 1,
+          "fieldMatches": 4,
+          "fieldCount": 4
+        },
+        "skewed": {
+          "documents": 1,
+          "fieldMatches": 4,
+          "fieldCount": 4
+        },
+        "low_resolution": {
+          "documents": 1,
+          "fieldMatches": 4,
+          "fieldCount": 4
+        },
+        "new-layout-digital": {
+          "documents": 12,
+          "fieldMatches": 17,
+          "fieldCount": 17
+        },
+        "new-layout-scan": {
+          "documents": 4,
+          "fieldMatches": 6,
+          "fieldCount": 6
+        },
+        "perspective": {
+          "documents": 1,
+          "fieldMatches": 2,
+          "fieldCount": 2
+        },
+        "shadow": {
+          "documents": 1,
+          "fieldMatches": 2,
+          "fieldCount": 2
+        },
+        "glare": {
+          "documents": 1,
+          "fieldMatches": 2,
+          "fieldCount": 2
+        },
+        "cropped": {
+          "documents": 1,
+          "fieldMatches": 0,
+          "fieldCount": 2
+        },
+        "hindi-print": {
+          "documents": 1,
+          "fieldMatches": 0,
+          "fieldCount": 0
+        },
+        "two-column-scan": {
+          "documents": 1,
+          "fieldMatches": 1,
+          "fieldCount": 1
+        }
+      },
+      "confidenceProxyBins": [
+        {
+          "minimum": 0,
+          "maximum": 0.5,
+          "observations": 1,
+          "meanConfidence": 0.0,
+          "exactLineRate": 0.0
+        },
+        {
+          "minimum": 0.5,
+          "maximum": 0.7,
+          "observations": 2,
+          "meanConfidence": 0.67945,
+          "exactLineRate": 0.0
+        },
+        {
+          "minimum": 0.7,
+          "maximum": 0.9,
+          "observations": 2,
+          "meanConfidence": 0.7113499999999999,
+          "exactLineRate": 0.0
+        },
+        {
+          "minimum": 0.9,
+          "maximum": 1,
+          "observations": 194,
+          "meanConfidence": 0.9892670103092783,
+          "exactLineRate": 0.9020618556701031
+        }
+      ],
+      "firstUseEvaluation": {
+        "documents": 5,
+        "fieldMatches": 7,
+        "fieldCount": 12,
+        "employmentRelationshipsMatched": 2,
+        "employmentRelationshipsAnnotated": 2
+      }
+    }
+  }
+}

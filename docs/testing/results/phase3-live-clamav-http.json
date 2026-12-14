@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-14T18:51:56.459Z",
+  "timestamp": "2026-12-14T19:47:39.897Z",
   "checks": 23,
   "scope": "Actual running NestJS API, normal PostgreSQL queue/worker, local ClamD and private Python parser",
   "cleanPdf": "QUARANTINED -> READY; authorized preview/download byte-identical",
