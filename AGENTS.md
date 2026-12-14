@@ -17,3 +17,5 @@ Phase 1 continuation: read `docs/planning/PHASE1_AUTH_ACCEPTANCE.md` for the cur
 Phase 2 is explicitly authorized by the owner (14 December 2026). Preserve existing Instrument Sans and navy/gold colours. Read PHASE2_AUDIT.md and PHASE2_ACCEPTANCE.md for current implementation and pending gates. Browser/visual checks were explicitly deferred again by the owner; do not launch a browser without renewed authorization. Phase 3 still requires owner review.
 
 Phase 3 is explicitly authorized after conditional acceptance of Phase 2. Read PHASE3_AUDIT.md and its implementation/acceptance reports. All eight Phase 2 verification/production gates stay open. Preserve bounded profile records and UI. Do not start Phase 4 without owner review.
+
+Phase 3 core conditionally accepted; live local ClamAV follow-up authorized and verified with synthetic fixtures. Consult PHASE3_ACCEPTANCE.md and docs/security/CLAMAV_LOCAL_SETUP.md. Keep scanner bypass disabled, all eight earlier gates open and Phase 4 on hold until owner approval plus detailed requirements. Native local scanner needs manual update/start after reboot; no production readiness.

@@ -49,3 +49,6 @@ ai-service/.ocr-models/
 
 # Private performance-test credentials
 *.tokens.local.json
+
+# Local scanner binaries, signatures and logs
+.local-tools/

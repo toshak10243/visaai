@@ -114,3 +114,7 @@ Owner explicitly authorized Student Onboarding & Profile, shared shell and scala
 ## Phase 3 authorization - 14 December 2026
 
 Phase 2 core conditionally accepted for continued development; Phase 3 document vault, secure storage and OCR-ready infrastructure authorized. Preserve current UI/font/colours and bounded profile architecture. All eight acceptance gates in the Phase 2 conditional acceptance remain open. Browser checks remain deferred. See PHASE3_AUDIT.md. No automatic Phase 4 start, new paid AI, country/pricing change or production-readiness claim.
+
+## Phase 3 local scanner follow-up - 14 December 2026
+
+Owner conditionally accepted Phase 3 core and authorized live local ClamAV verification before Phase 4. Native portable Windows ClamAV 1.4.7 with verified official signatures now runs loopback-only; clean PDF, harmless direct EICAR, unavailable scanner, bounded retries, recovery and prior accepted metadata preservation verified with synthetic data. See PHASE3_ACCEPTANCE.md and ../security/CLAMAV_LOCAL_SETUP.md. No Docker, paid APIs, new UI, credential/key rotation or real student test documents. One-shot updates tested; automatic startup/update supervision remains open. All eight earlier gates and live S3/ACL/backup/streaming/staging/retention gates remain open. No Phase 4 until owner approval and detailed requirements.

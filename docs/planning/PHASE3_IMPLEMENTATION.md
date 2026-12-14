@@ -28,4 +28,4 @@ Rollback/recovery: stop new writes/workers, retain all added tables, files and o
 
 ## Verification interpretation
 
-Tests distinguish real PostgreSQL/filesystem/HTTP/structural parsing from controlled scanner/parser transports. No live antivirus or S3 certification, browser screenshot, approved legal policy, rotated external secret or 10,000-user capacity is claimed. See [acceptance](PHASE3_ACCEPTANCE.md).
+Tests distinguish real PostgreSQL/filesystem/HTTP/structural parsing from controlled scanner/parser transports. The initial core lacked a live scanner; the subsequent local ClamAV clean-PDF/EICAR/failure/recovery verification is recorded in acceptance. No production antivirus certification, live S3 validation, browser screenshot, approved legal policy, rotated external secret or 10,000-user capacity is claimed. See [acceptance](PHASE3_ACCEPTANCE.md).
