@@ -1,5 +1,5 @@
-import { DocumentFailureFilter } from './document-failure.filter'
-import { UseFilters } from '@nestjs/common'
+import { DocumentFailureFilter } from './document-failure.filter';
+import { UseFilters } from '@nestjs/common';
 import { DocumentVaultService } from './document-vault.service';
 import {
   DocumentUploadGate,
@@ -98,15 +98,13 @@ export class DocumentsController {
 
   @Post(':id/verify')
   @Header('Cache-Control', 'no-store')
-  verify(@CurrentUser() user: User, @Param('id', ParseUUIDPipe) id: string) {
+  verify(@CurrentUser() _user: User, @Param('id', ParseUUIDPipe) _id: string) {
     if (process.env.NODE_ENV !== 'development')
       throw new GoneException(
         'Use the durable /extract endpoint. Synchronous extraction is development-only.',
       );
-    return this.docsService.verifyDocument(
-      user.id,
-      id,
-      `${user.firstName} ${user.lastName}`,
+    throw new GoneException(
+      'Use the durable /extract endpoint and encrypted extraction review.',
     );
   }
 

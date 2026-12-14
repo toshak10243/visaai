@@ -130,6 +130,11 @@ export class DocumentReviewService {
       if (!doc || doc.userId === reviewer.id)
         throw new NotFoundException('Submitted document not found');
       await assertConsultantAccess(manager, reviewer, doc.userId, true);
+      if (doc?.verificationReport?.intelligenceSchema === 'ocr-v2')
+        throw new ConflictException(
+          'Use the encrypted structured review endpoint for this extraction',
+        );
+
       if (doc.reviewRevision !== input.expectedRevision)
         throw new ConflictException(
           'Document changed. Reload and review the latest details before deciding.',

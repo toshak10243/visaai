@@ -1,0 +1,725 @@
+// Live ClamAV HTTP acceptance with disposable synthetic identities and a safe PDF.
+const assert = require('node:assert/strict'),
+  { randomUUID } = require('node:crypto'),
+  { Client } = require('pg'),
+  { ConfigService } = require('@nestjs/config'),
+  sharp = require('sharp');
+const { hashPassword } = require('../dist/auth/passwords'),
+  { DocumentStorage } = require('../dist/modules/documents/document-storage');
+(async () => {
+  if (
+    process.env.NODE_ENV !== 'development' ||
+    !['localhost', '127.0.0.1'].includes(process.env.DB_HOST || 'localhost') ||
+    (process.env.DOCUMENT_STORAGE_PROVIDER || 'local') !== 'local'
+  )
+    throw Error('Loopback development/local storage only');
+  const db = new Client({
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT || 5432),
+    user: process.env.DB_USERNAME,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+  });
+  await db.connect();
+  const ids = [randomUUID(), randomUUID(), randomUUID()];
+  let checks = 0;
+  const call = async (p, method = 'GET', body, token, expected = 200) => {
+    const r = await fetch('http://localhost:4000/api/v1' + p, {
+      method,
+      headers: {
+        Origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+        ...(token ? { Authorization: 'Bearer ' + token } : {}),
+        ...(body instanceof FormData
+          ? {}
+          : { 'Content-Type': 'application/json' }),
+      },
+      ...(body === undefined
+        ? {}
+        : { body: body instanceof FormData ? body : JSON.stringify(body) }),
+    });
+    assert.equal(r.status, expected, p + ' returned ' + r.status);
+    checks++;
+    return r;
+  };
+  const storage = new DocumentStorage(new ConfigService(process.env));
+  await storage.onModuleInit();
+  try {
+    const policies = await (await call('/auth/policies')).json(),
+      pass = 'Synthetic document vault acceptance phrase 4927',
+      hash = await hashPassword(pass),
+      tokens = [];
+    for (const id of ids) {
+      const email = 'vault-http-' + id + '@example.test';
+      await db.query(
+        'INSERT INTO users(id,"firstName","lastName",email,phone,"passwordHash",role,provider,"isEmailVerified","isPhoneVerified","isActive")VALUES($1,$2,$3,$4,$5,$6,$7,$8,true,false,true)',
+        [
+          id,
+          'Synthetic',
+          'Vault',
+          email,
+          '+14165550123',
+          hash,
+          id === ids[2] ? 'consultant' : 'student',
+          'local',
+        ],
+      );
+      await db.query(
+        'INSERT INTO auth_account_controls(user_id,consents)VALUES($1,$2)',
+        [
+          id,
+          JSON.stringify({
+            termsVersion: policies.termsVersion,
+            privacyVersion: policies.privacyVersion,
+            acceptedAt: new Date().toISOString(),
+          }),
+        ],
+      );
+      tokens.push(
+        (
+          await (
+            await call(
+              '/auth/login',
+              'POST',
+              { email, password: pass },
+              undefined,
+              200,
+            )
+          ).json()
+        ).accessToken,
+      );
+    }
+    await db.query(
+      'UPDATE users SET "notificationPreferences"=$2 WHERE id=ANY($1::uuid[])',
+      [ids, JSON.stringify({ email: false, inApp: false })],
+    );
+    function pdf(label) {
+      const objects = [
+        '<< /Type /Catalog /Pages 2 0 R >>',
+        '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+        '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+        '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+      ];
+      const stream =
+        'BT /F1 12 Tf 40 780 Td ' +
+        label
+          .split('\n')
+          .map(
+            (line, index) => (index ? '0 -22 Td ' : '') + '(' + line + ') Tj',
+          )
+          .join('\n') +
+        ' ET';
+      objects.push(
+        '<< /Length ' +
+          Buffer.byteLength(stream) +
+          ' >>\nstream\n' +
+          stream +
+          '\nendstream',
+      );
+      let text = '%PDF-1.4\n',
+        offsets = [0];
+      for (let i = 0; i < objects.length; i++) {
+        offsets.push(Buffer.byteLength(text));
+        text += i + 1 + ' 0 obj\n' + objects[i] + '\nendobj\n';
+      }
+      const xref = Buffer.byteLength(text);
+      text +=
+        'xref\n0 6\n0000000000 65535 f \n' +
+        offsets
+          .slice(1)
+          .map((x) => String(x).padStart(10, '0') + ' 00000 n \n')
+          .join('') +
+        'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' +
+        xref +
+        '\n%%EOF\n';
+      return Buffer.from(text);
+    }
+
+    const text =
+      'SPECIMEN MARKSHEET\nStudent Name: Asha Sharma\nInstitution: Example School\nObtained Marks: 391\nMaximum Marks: 500\nPercentage: 78.20%\nPassing Year: 2021';
+    const bytes = pdf(text),
+      f = new FormData();
+    f.append(
+      'file',
+      new Blob([bytes], { type: 'application/pdf' }),
+      'SPECIMEN-marksheet.pdf',
+    );
+    f.append('documentType', 'marksheet_12');
+    const doc = await (
+      await call('/documents/upload', 'POST', f, tokens[0], 201)
+    ).json();
+    await call(
+      '/documents/' + doc.id + '/extract',
+      'POST',
+      undefined,
+      tokens[0],
+      409,
+    );
+    let ready = false;
+    for (let i = 0; i < 180; i++) {
+      await new Promise((r) => setTimeout(r, 500));
+      const row = await db.query(
+        'SELECT state FROM document_file_versions WHERE id=$1',
+        [doc.versions[0].id],
+      );
+      if (row.rows[0].state === 'READY') {
+        ready = true;
+        break;
+      }
+    }
+    assert.ok(ready, 'Security worker did not release synthetic PDF');
+    checks++;
+    const job = await (
+      await call(
+        '/documents/' + doc.id + '/extract',
+        'POST',
+        undefined,
+        tokens[0],
+        201,
+      )
+    ).json();
+    const duplicate = await (
+      await call(
+        '/documents/' + doc.id + '/extract',
+        'POST',
+        undefined,
+        tokens[0],
+        201,
+      )
+    ).json();
+    assert.equal(duplicate.id, job.id);
+    checks++;
+    await call(
+      '/documents/' + doc.id + '/extract',
+      'POST',
+      undefined,
+      tokens[1],
+      404,
+    );
+    let done = false;
+    for (let i = 0; i < 240; i++) {
+      await new Promise((r) => setTimeout(r, 500));
+      const q = await db.query(
+        'SELECT status,stage,"errorCode" FROM document_extraction_jobs WHERE id=$1',
+        [job.id],
+      );
+      if (q.rows[0].status === 'succeeded') {
+        done = true;
+        break;
+      }
+      if (['failed', 'cancelled'].includes(q.rows[0].status))
+        throw Error('OCR job ' + q.rows[0].status + ' ' + q.rows[0].errorCode);
+    }
+    assert.ok(done, 'OCR job did not complete');
+    checks++;
+    const history = await (
+      await call(
+        '/documents/' + doc.id + '/extractions',
+        'GET',
+        undefined,
+        tokens[0],
+      )
+    ).json();
+    assert.equal(history.length, 1);
+    checks++;
+    const id = history[0].id,
+      path = '/documents/' + doc.id + '/extractions/' + id;
+    let result = await (await call(path, 'GET', undefined, tokens[0])).json();
+    assert.equal(
+      result.data.fields.find((f) => f.key === 'obtainedMarks').normalized,
+      '391',
+    );
+    checks++;
+    assert.equal(
+      result.data.fields.find((f) => f.key === 'calculatedPercentage')
+        .normalized,
+      '78.20',
+    );
+    checks++;
+    assert.equal(result.data.pages[0].method, 'pdf-text');
+    checks++;
+    assert.equal(
+      result.data.profileComparisons.find((f) => f.field === 'fullName')
+        .outcome,
+      'MISMATCH',
+    );
+    checks++;
+    await call(
+      '/documents/' + doc.id + '/confirm',
+      'POST',
+      { fields: { name: 'Synthetic correction' } },
+      tokens[0],
+      409,
+    );
+    assert.equal(result.data.aiFallback.externalRequests, 0);
+    checks++;
+    const encrypted = (
+      await db.query(
+        'SELECT payload FROM document_extraction_results WHERE id=$1',
+        [id],
+      )
+    ).rows[0].payload;
+    assert.ok(
+      !encrypted.includes(Buffer.from('Asha Sharma')) &&
+        encrypted.subarray(0, 8).toString() === 'ABRDOC01',
+    );
+    checks++;
+    await call(path, 'GET', undefined, tokens[1], 404);
+    await call(
+      path + '/review',
+      'POST',
+      { revision: 0, action: 'DRAFT', corrections: { obtainedMarks: '390' } },
+      tokens[0],
+      201,
+    );
+    await call(
+      path + '/review',
+      'POST',
+      { revision: 0, action: 'DRAFT', corrections: {} },
+      tokens[0],
+      409,
+    );
+    result = await (await call(path, 'GET', undefined, tokens[0])).json();
+    assert.equal(
+      result.data.fields.find((f) => f.key === 'obtainedMarks').original,
+      '391',
+    );
+    checks++;
+    assert.equal(result.review.corrections.obtainedMarks, '390');
+    checks++;
+    await call(
+      path + '/review',
+      'POST',
+      {
+        revision: result.revision,
+        action: 'STUDENT_CONFIRMED',
+        corrections: { obtainedMarks: '390' },
+      },
+      tokens[0],
+      201,
+    );
+    await call(
+      path + '/reconcile',
+      'POST',
+      {
+        profileRevision: 0,
+        reviewRevision: 2,
+        section: 'personal',
+        recordId: randomUUID(),
+        fieldKey: 'fullName',
+      },
+      tokens[0],
+      400,
+    );
+    const persisted = await db.query(
+      'SELECT count(*)::int AS count FROM document_extraction_reviews WHERE result_id=$1',
+      [id],
+    );
+    assert.equal(persisted.rows[0].count, 2);
+    checks++;
+    const reviewHistoryResponse = await call(
+      path + '/reviews',
+      'GET',
+      undefined,
+      tokens[0],
+    );
+    const reviewHistory = await reviewHistoryResponse.json();
+    assert.equal(reviewHistory.length, 2);
+    checks++;
+    await call(path + '/reviews', 'GET', undefined, tokens[1], 404);
+    await call(
+      path + '/review',
+      'POST',
+      {
+        revision: 2,
+        action: 'HUMAN_REVIEWED',
+        corrections: {},
+        note: 'Unauthorized student escalation',
+      },
+      tokens[0],
+      400,
+    );
+
+    // Actual image OCR, DOCX, hybrid PDF and financial masking through all running services.
+    const fixtureRoot = require('path').resolve('../ai-service');
+    const fixtureCases = JSON.parse(
+      require('child_process').execFileSync(
+        'python',
+        ['scripts/export_intelligence_fixtures.py'],
+        {
+          cwd: fixtureRoot,
+          env: {
+            ...process.env,
+            PYTHONPATH: [
+              require('path').join(fixtureRoot, '.packages'),
+              fixtureRoot,
+              require('path').join(fixtureRoot, 'tests'),
+            ].join(';'),
+          },
+          encoding: 'utf8',
+          maxBuffer: 20 * 1024 * 1024,
+        },
+      ),
+    );
+    const scenarioResults = [];
+    for (const fixture of fixtureCases) {
+      const form = new FormData();
+      form.append(
+        'file',
+        new Blob([Buffer.from(fixture.base64, 'base64')], {
+          type: fixture.mime,
+        }),
+        fixture.name,
+      );
+      form.append('documentType', fixture.type);
+      const document = await (
+        await call('/documents/upload', 'POST', form, tokens[0], 201)
+      ).json();
+      let secured = false;
+      for (let i = 0; i < 180; i++) {
+        await new Promise((r) => setTimeout(r, 500));
+        const q = await db.query(
+          'SELECT state FROM document_file_versions WHERE id=$1',
+          [document.versions[0].id],
+        );
+        if (q.rows[0].state === 'READY') {
+          secured = true;
+          break;
+        }
+        if (['REJECTED', 'SCAN_FAILED'].includes(q.rows[0].state))
+          throw Error('Fixture security failed: ' + fixture.name);
+      }
+      assert.ok(secured);
+      checks++;
+      const requested = await (
+        await call(
+          '/documents/' + document.id + '/extract',
+          'POST',
+          undefined,
+          tokens[0],
+          201,
+        )
+      ).json();
+      let completed = false;
+      for (let i = 0; i < 240; i++) {
+        await new Promise((r) => setTimeout(r, 500));
+        const q = await db.query(
+          'SELECT status,"errorCode" FROM document_extraction_jobs WHERE id=$1',
+          [requested.id],
+        );
+        if (q.rows[0].status === 'succeeded') {
+          completed = true;
+          break;
+        }
+        if (['failed', 'cancelled'].includes(q.rows[0].status))
+          throw Error(
+            'Fixture processing failed: ' +
+              fixture.name +
+              ' ' +
+              q.rows[0].errorCode,
+          );
+      }
+      assert.ok(completed);
+      checks++;
+      const h = await (
+        await call(
+          '/documents/' + document.id + '/extractions',
+          'GET',
+          undefined,
+          tokens[0],
+        )
+      ).json();
+      const extraction = await (
+        await call(
+          '/documents/' + document.id + '/extractions/' + h[0].id,
+          'GET',
+          undefined,
+          tokens[0],
+        )
+      ).json();
+      if (fixture.expect.field) {
+        assert.equal(
+          extraction.data.fields.find((f) => f.key === fixture.expect.field)
+            .normalized,
+          fixture.expect.value,
+        );
+        checks++;
+      }
+      if (fixture.expect.method) {
+        assert.equal(extraction.data.pages[0].method, fixture.expect.method);
+        checks++;
+      }
+      if (fixture.expect.methods) {
+        assert.deepEqual(
+          extraction.data.pages.map((p) => p.method),
+          fixture.expect.methods,
+        );
+        checks++;
+      }
+      if (fixture.type === 'bank_statement') {
+        assert.ok(!JSON.stringify(extraction).includes('123456789012'));
+        checks++;
+      }
+      if (fixture.type === 'resume') {
+        assert.equal(extraction.data.pageCount, null);
+        checks++;
+      }
+
+      if (fixture.type === 'ielts_trf') {
+        let portfolio = await (
+          await call('/profiles/portfolio', 'GET', undefined, tokens[0])
+        ).json();
+        const recordId = randomUUID();
+        portfolio = await (
+          await call(
+            '/profiles/portfolio/language',
+            'PUT',
+            {
+              revision: portfolio.revision,
+              step: 4,
+              records: [
+                {
+                  id: recordId,
+                  testType: 'IELTS',
+                  status: 'Completed',
+                  overall: 6.5,
+                  testDate: '2026-01-15',
+                },
+              ],
+            },
+            tokens[0],
+            200,
+          )
+        ).json();
+        const reviewPath =
+          '/documents/' + document.id + '/extractions/' + extraction.id;
+        await call(
+          reviewPath + '/review',
+          'POST',
+          { revision: 0, action: 'STUDENT_CONFIRMED', corrections: {} },
+          tokens[0],
+          201,
+        );
+        await call(
+          reviewPath + '/reconcile',
+          'POST',
+          {
+            profileRevision: portfolio.revision,
+            reviewRevision: 1,
+            section: 'language',
+            recordId,
+            fieldKey: 'overall',
+          },
+          tokens[0],
+          201,
+        );
+        const updated = await (
+          await call('/profiles/portfolio', 'GET', undefined, tokens[0])
+        ).json();
+        assert.equal(
+          updated.records.language.find((r) => r.id === recordId).overall,
+          7.5,
+        );
+        checks++;
+        await call(
+          reviewPath + '/reconcile',
+          'POST',
+          {
+            profileRevision: portfolio.revision,
+            reviewRevision: 1,
+            section: 'language',
+            recordId,
+            fieldKey: 'overall',
+          },
+          tokens[0],
+          409,
+        );
+      }
+      if (fixture.type === 'resume' && extraction.data.tables.length) {
+        const reviewPath =
+          '/documents/' + document.id + '/extractions/' + extraction.id;
+        await call(
+          reviewPath + '/review',
+          'POST',
+          {
+            revision: 0,
+            action: 'DRAFT',
+            corrections: {},
+            tableCorrections: { '0:0:1': 'SQL' },
+          },
+          tokens[0],
+          201,
+        );
+        const reviewed = await (
+          await call(reviewPath, 'GET', undefined, tokens[0])
+        ).json();
+        assert.equal(reviewed.data.tables[0].rows[0].cells[1], 'Python');
+        checks++;
+        assert.equal(reviewed.review.tableCorrections['0:0:1'], 'SQL');
+        checks++;
+      }
+      scenarioResults.push({
+        fixture: fixture.name,
+        status: 'passed',
+        methods: extraction.data.pages.map((p) => p.method),
+      });
+    }
+
+    await call(
+      path + '/review',
+      'POST',
+      { revision: 2, action: 'REQUESTED', corrections: {} },
+      tokens[0],
+      201,
+    );
+    await call(path, 'GET', undefined, tokens[2], 404);
+    await db.query(
+      'INSERT INTO student_consultant_assignments("studentId","consultantId",revision,"assignedBy","updatedAt")VALUES($1,$2,1,$2,now())',
+      [ids[0], ids[2]],
+    );
+    const expert = await (await call(path, 'GET', undefined, tokens[2])).json();
+    assert.equal(expert.review.corrections.obtainedMarks, '390');
+    checks++;
+    await call(
+      path + '/review',
+      'POST',
+      {
+        revision: expert.revision,
+        action: 'HUMAN_REVIEWED',
+        corrections: {},
+        note: 'Synthetic review: extraction checked, issuer authenticity not established.',
+      },
+      tokens[2],
+      201,
+    );
+    const expertDone = await (
+      await call(path, 'GET', undefined, tokens[0])
+    ).json();
+    assert.equal(expertDone.reviewStatus, 'HUMAN_REVIEWED');
+    checks++;
+    assert.equal(expertDone.review.corrections.obtainedMarks, '390');
+    checks++;
+    const mail = await db.query(
+      'SELECT count(*)::int AS count FROM email_notification_outbox WHERE "userId"=ANY($1::uuid[])',
+      [ids],
+    );
+    assert.equal(mail.rows[0].count, 0);
+    checks++;
+    const report = {
+      timestamp: new Date().toISOString(),
+      checks,
+      scope:
+        'Actual loopback NestJS/PostgreSQL/ClamAV/private FastAPI spawned hybrid worker; safe SPECIMEN PDF',
+      scenarioResults,
+      directExtraction: true,
+      arithmetic: true,
+      profileMismatch: true,
+      encryptedPayload: true,
+      immutableMachineValues: true,
+      reviewConcurrency: true,
+      foreignAccessDenied: true,
+      identityReconciliationDenied: true,
+      paidAiCalls: 0,
+      browser: 'Deferred',
+      productionReady: false,
+    };
+    require('fs').writeFileSync(
+      require('path').resolve('../docs/testing/results/phase4-http.json'),
+      JSON.stringify(report, null, 2),
+    );
+    console.log(checks + ' real hybrid OCR API checks passed.');
+  } finally {
+    await db.query(
+      'DELETE FROM student_consultant_assignments WHERE "studentId"=ANY($1::uuid[]) OR "consultantId"=ANY($1::uuid[])',
+      [ids],
+    );
+    await db.query(
+      'DELETE FROM document_profile_reconciliations WHERE owner_id=ANY($1::uuid[])',
+      [ids],
+    );
+    await db.query(
+      'DELETE FROM document_extraction_reviews WHERE result_id IN(SELECT id FROM document_extraction_results WHERE owner_id=ANY($1::uuid[]))',
+      [ids],
+    );
+    await db.query(
+      'DELETE FROM document_extraction_results WHERE owner_id=ANY($1::uuid[])',
+      [ids],
+    );
+    await db.query(
+      'DELETE FROM document_extraction_jobs WHERE "userId"=ANY($1::uuid[])',
+      [ids],
+    );
+    const versions = (
+      await db.query(
+        'SELECT storage_key,storage_provider FROM document_file_versions WHERE owner_id=ANY($1::uuid[])',
+        [ids],
+      )
+    ).rows;
+    for (const v of versions)
+      await storage.delete(v.storage_key, v.storage_provider).catch(() => {});
+    await db.query(
+      'DELETE FROM document_security_jobs WHERE owner_id=ANY($1::uuid[])',
+      [ids],
+    );
+    await db.query(
+      'DELETE FROM document_file_versions WHERE owner_id=ANY($1::uuid[])',
+      [ids],
+    );
+    await db.query(
+      'DELETE FROM document_checklist_preferences WHERE owner_id=ANY($1::uuid[])',
+      [ids],
+    );
+    await db.query('DELETE FROM documents WHERE "userId"=ANY($1::uuid[])', [
+      ids,
+    ]);
+    await db.query('DELETE FROM audit_logs WHERE "userId"=ANY($1::uuid[])', [
+      ids,
+    ]);
+    for (const section of [
+      'personal',
+      'education',
+      'language',
+      'experience',
+      'destinations',
+      'preferences',
+      'finances',
+      'consents',
+    ]) {
+      try {
+        await db.query(
+          'DELETE FROM student_profile_' +
+            section +
+            ' WHERE "userId"=ANY($1::uuid[])',
+          [ids],
+        );
+      } catch {}
+    }
+    for (const table of [
+      'document_usage_events',
+      'document_usage_entitlements',
+      'student_profiles',
+    ])
+      await db.query(
+        'DELETE FROM ' + table + ' WHERE "userId"=ANY($1::uuid[])',
+        [ids],
+      );
+    for (const table of [
+      'auth_sessions',
+      'auth_challenges',
+      'auth_mail_jobs',
+      'auth_account_controls',
+    ])
+      await db.query(
+        'DELETE FROM ' + table + ' WHERE user_id=ANY($1::uuid[])',
+        [ids],
+      );
+    await db.query(
+      'DELETE FROM auth_events WHERE user_id=ANY($1::uuid[]) OR actor_id=ANY($1::uuid[])',
+      [ids],
+    );
+    await db.query('DELETE FROM users WHERE id=ANY($1::uuid[])', [ids]);
+    await db.end();
+  }
+})().catch((e) => {
+  console.error(e.message);
+  process.exitCode = 1;
+});

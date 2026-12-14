@@ -7,9 +7,13 @@ import { apiErrorMessage } from '@/lib/api-error'
 export function DocumentOriginal({
   endpoint,
   filename,
+  pageNumber = 1,
+  imageRegion,
 }: {
   endpoint: string
   filename: string
+  pageNumber?: number
+  imageRegion?: { width: number; height: number; bbox: number[][] } | null
 }) {
   const [file, setFile] = useState<{ url: string; type: string } | null>(null)
   const [error, setError] = useState('')
@@ -22,11 +26,7 @@ export function DocumentOriginal({
       .get<Blob>(endpoint, { responseType: 'blob', signal: abort.signal })
       .then((response) => {
         if (!active) return
-        if (
-          !['application/pdf', 'image/png', 'image/jpeg'].includes(
-            response.data.type,
-          )
-        )
+        if (!['application/pdf', 'image/png', 'image/jpeg'].includes(response.data.type))
           throw new Error('Unsupported preview format')
         url = URL.createObjectURL(response.data)
         setFile({ url, type: response.data.type })
@@ -37,8 +37,8 @@ export function DocumentOriginal({
           setError(
             apiErrorMessage(
               cause,
-              'Could not load the private original. Retry or download from the document list.',
-            ),
+              'Could not load the private original. Retry or download from the document list.'
+            )
           )
       })
     return () => {
@@ -53,10 +53,7 @@ export function DocumentOriginal({
       {error ? (
         <div role="alert">
           <p>{error}</p>
-          <button
-            className="ws-button secondary"
-            onClick={() => setRetry((value) => value + 1)}
-          >
+          <button className="ws-button secondary" onClick={() => setRetry((value) => value + 1)}>
             Retry preview
           </button>
         </div>
@@ -64,29 +61,49 @@ export function DocumentOriginal({
         <p role="status">Loading private document…</p>
       ) : (
         <>
-          <a
-            className="ws-button secondary"
-            href={file.url}
-            download={filename}
-          >
+          <a className="ws-button secondary" href={file.url} download={filename}>
             Download original
           </a>
           {file.type === 'application/pdf' ? (
             <>
-              <iframe title="Original PDF document" src={file.url} sandbox="" />
-              <p>
-                If the browser cannot display this PDF, download it for
-                inspection.
-              </p>
+              <iframe
+                title="Original PDF document"
+                src={`${file.url}#page=${pageNumber}`}
+                sandbox=""
+              />
+              <p>If the browser cannot display this PDF, download it for inspection.</p>
             </>
           ) : (
-            <Image
-              unoptimized
-              src={file.url}
-              alt="Uploaded document for comparison"
-              width={1200}
-              height={1600}
-            />
+            <div style={{ position: 'relative' }}>
+              <Image
+                unoptimized
+                src={file.url}
+                alt="Uploaded document for comparison"
+                width={1200}
+                height={1600}
+              />
+              {imageRegion && imageRegion.width > 0 && imageRegion.height > 0 && (
+                <svg
+                  role="img"
+                  aria-label="Detected source region"
+                  viewBox={`0 0 ${imageRegion.width} ${imageRegion.height}`}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    pointerEvents: 'none',
+                  }}
+                >
+                  <polygon
+                    points={imageRegion.bbox.map((p) => p.join(',')).join(' ')}
+                    fill="rgba(210,169,63,.15)"
+                    stroke="#a87916"
+                    strokeWidth={Math.max(imageRegion.width / 400, 2)}
+                  />
+                </svg>
+              )}
+            </div>
           )}
         </>
       )}

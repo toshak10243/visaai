@@ -12,7 +12,13 @@ import { VisaDocument } from './entities/document.entity';
 @Entity('document_extraction_jobs')
 @Index(['status', 'nextAttemptAt'])
 export class DocumentExtractionJob {
-  @Column({type:'uuid',nullable:true}) versionId:string|null;
+  @Column({ type: 'text', default: 'legacy-v1' }) pipeline: string;
+  @Column({ type: 'text', default: 'QUEUED' }) stage: string;
+  @Column({ type: 'int', default: 0 }) progress_page: number;
+  @Column({ type: 'int', nullable: true }) total_pages: number | null;
+  @Column({ type: 'boolean', default: false }) cancel_requested: boolean;
+  @Column({ type: 'timestamptz', nullable: true }) completed_at: Date | null;
+  @Column({ type: 'uuid', nullable: true }) versionId: string | null;
   @PrimaryGeneratedColumn('uuid') id: string;
   @Column('uuid') documentId: string;
   @ManyToOne(() => VisaDocument, { onDelete: 'CASCADE' })

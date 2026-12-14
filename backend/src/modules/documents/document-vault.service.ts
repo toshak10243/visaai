@@ -166,7 +166,10 @@ export class DocumentVaultService {
   async adoptLegacy(m: EntityManager, doc: VisaDocument) {
     if (doc.currentVersionId || !doc.s3Key || !safeDocumentKey(doc.s3Key))
       return;
-    if(!doc.fileSize || doc.fileSize<1)throw new ServiceUnavailableException('Earlier file size metadata requires storage reconciliation before replacement or cleanup');
+    if (!doc.fileSize || doc.fileSize < 1)
+      throw new ServiceUnavailableException(
+        'Earlier file size metadata requires storage reconciliation before replacement or cleanup',
+      );
     let legacyKeyId: string | null = null;
     try {
       const envelope = await this.storage.get(doc.s3Key, 'local');
@@ -331,7 +334,14 @@ export class DocumentVaultService {
             }),
           );
         }
-        const [{unknown}]=await m.query('SELECT COUNT(*) AS unknown FROM documents WHERE "userId"=$1 AND "currentVersionId" IS NULL AND "s3Key" IS NOT NULL AND "fileSize" IS NULL',[owner]);if(Number(unknown)>0)throw new ServiceUnavailableException('Earlier file metadata requires reconciliation before storage limits can be enforced safely');
+        const [{ unknown }] = await m.query(
+          'SELECT COUNT(*) AS unknown FROM documents WHERE "userId"=$1 AND "currentVersionId" IS NULL AND "s3Key" IS NOT NULL AND "fileSize" IS NULL',
+          [owner],
+        );
+        if (Number(unknown) > 0)
+          throw new ServiceUnavailableException(
+            'Earlier file metadata requires reconciliation before storage limits can be enforced safely',
+          );
         const [usage] = await m.query(
           `SELECT COALESCE((SELECT SUM(bytes) FROM document_file_versions WHERE owner_id=$1 AND purged_at IS NULL),0)+COALESCE((SELECT SUM("fileSize") FROM documents WHERE "userId"=$1 AND "currentVersionId" IS NULL AND "s3Key" IS NOT NULL),0) AS bytes`,
           [owner],
@@ -478,7 +488,11 @@ export class DocumentVaultService {
     const page = q.page || 1,
       limit = q.limit || 20,
       params: unknown[] = [owner],
-      clauses = ['d."userId"=$1', 'd."deletedAt" IS NULL', '(d."currentVersionId" IS NOT NULL OR d."pendingVersionId" IS NOT NULL OR d."s3Key" IS NOT NULL)'];
+      clauses = [
+        'd."userId"=$1',
+        'd."deletedAt" IS NULL',
+        '(d."currentVersionId" IS NOT NULL OR d."pendingVersionId" IS NOT NULL OR d."s3Key" IS NOT NULL)',
+      ];
     if (q.search) {
       params.push('%' + q.search.replace(/[\\%_]/g, '\\$&') + '%');
       clauses.push(`d.title ILIKE $${params.length}`);
@@ -499,7 +513,7 @@ export class DocumentVaultService {
       const [{ count }] = await m.query(`SELECT COUNT(*) ` + base, params);
       const direction = q.sort === 'oldest' ? 'ASC' : 'DESC';
       const rows = await m.query(
-        `SELECT d.id,d.title,d."documentType",d."updatedAt",d."fileRevision",d."currentVersionId",d."pendingVersionId",COALESCE(p.state,c.state,'LEGACY') AS "storageState",COALESCE(p.scan_result,c.scan_result) AS "scanResult",COALESCE(p.original_name,c.original_name,d."originalFileName") AS "originalFileName",COALESCE(p.bytes,c.bytes,d."fileSize") AS bytes ` +
+        `SELECT d.id,d.title,d."documentType",d."updatedAt",d."fileRevision",d."currentVersionId",d."pendingVersionId",COALESCE(p.state,c.state,'LEGACY') AS "storageState",COALESCE(p.scan_result,c.scan_result) AS "scanResult",COALESCE(p.original_name,c.original_name,d."originalFileName") AS "originalFileName",COALESCE(p.bytes,c.bytes,d."fileSize") AS bytes,c.processing_status AS "processingStatus",c.review_status AS "reviewStatus" ` +
           base +
           ` ORDER BY d."updatedAt" ${direction},d.id ${direction} LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
         [...params, limit, (page - 1) * limit],
@@ -635,6 +649,10 @@ export class DocumentVaultService {
       );
       await m.query(
         `UPDATE document_security_jobs SET status='failed',error_code='CANCELLED_DELETION',lease_until=NULL WHERE version_id IN(SELECT id FROM document_file_versions WHERE document_id=$1) AND status IN('pending','processing')`,
+        [id],
+      );
+      await m.query(
+        `UPDATE document_extraction_jobs SET status='cancelled',"claimToken"=NULL,"lockedAt"=NULL,"errorCode"='DOCUMENT_DELETED' WHERE "documentId"=$1 AND status IN('pending','processing')`,
         [id],
       );
       const versions = await m.query(

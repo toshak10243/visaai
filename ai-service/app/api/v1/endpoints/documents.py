@@ -174,3 +174,7 @@ def extract_document(file: UploadFile = File(...), x_service_key: str = Header(d
 @router.post("/verify")
 def obsolete_verify():
     raise HTTPException(410, "Metadata-only verification removed; upload a document for extraction and review")
+
+# Phase 4 reuses this authenticated document service; legacy endpoints remain compatible.
+from app.document_intelligence.transport import register
+register(router)

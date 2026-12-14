@@ -502,6 +502,10 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
         lock: { mode: 'pessimistic_write' },
       });
       if (!current) throw new NotFoundException('Document not found');
+      if (current.verificationReport?.intelligenceSchema === 'ocr-v2')
+        throw new ConflictException(
+          'Use structured extraction review; new corrections are stored encrypted',
+        );
       if (
         !['awaiting_confirmation', 'correction_required'].includes(
           current.verificationReport?.stage,

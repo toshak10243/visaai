@@ -1,4 +1,5 @@
 'use client'
+import { IntelligenceExpertReview } from '@/components/documents/IntelligenceExpertReview'
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '@/lib/axios'
@@ -45,12 +46,10 @@ export default function ReviewsPage() {
               setQueue(r.data)
               setError('')
             })
-            .catch((e) =>
-              setError(apiErrorMessage(e, 'Could not load the review queue.')),
-            )
+            .catch((e) => setError(apiErrorMessage(e, 'Could not load the review queue.')))
             .finally(() => setLoading(false))
         : Promise.resolve(),
-    [allowed, stage, page],
+    [allowed, stage, page]
   )
   useEffect(() => {
     void load()
@@ -60,9 +59,7 @@ export default function ReviewsPage() {
     setError('')
     setNotice('')
     try {
-      setSelected(
-        (await api.get<ReviewDocument>(`/document-reviews/${id}`)).data,
-      )
+      setSelected((await api.get<ReviewDocument>(`/document-reviews/${id}`)).data)
       setReason('')
       setDecision('accepted')
     } catch (e) {
@@ -75,7 +72,7 @@ export default function ReviewsPage() {
     if (!selected) return
     if (
       !window.confirm(
-        `Record “${reviewLabels[decision]}” for ${selected.student.name}? This decision will be retained in review history.`,
+        `Record “${reviewLabels[decision]}” for ${selected.student.name}? This decision will be retained in review history.`
       )
     )
       return
@@ -83,27 +80,17 @@ export default function ReviewsPage() {
     setError('')
     setNotice('')
     try {
-      const r = await api.post<ReviewDocument>(
-        `/document-reviews/${selected.id}/decision`,
-        {
-          decision,
-          reason: reason.trim(),
-          expectedRevision: selected.reviewRevision,
-        },
-      )
+      const r = await api.post<ReviewDocument>(`/document-reviews/${selected.id}/decision`, {
+        decision,
+        reason: reason.trim(),
+        expectedRevision: selected.reviewRevision,
+      })
       setSelected(r.data)
       setReason('')
       await load()
-      setNotice(
-        'Decision recorded. The student can see the outcome and your reason.',
-      )
+      setNotice('Decision recorded. The student can see the outcome and your reason.')
     } catch (e) {
-      setError(
-        apiErrorMessage(
-          e,
-          'Decision was not saved. Reload the document before retrying.',
-        ),
-      )
+      setError(apiErrorMessage(e, 'Decision was not saved. Reload the document before retrying.'))
     } finally {
       setBusy(false)
     }
@@ -113,8 +100,8 @@ export default function ReviewsPage() {
       <section className="workspace-panel">
         <h1>Consultant access required</h1>
         <p>
-          This workspace is available only to provisioned consultants and
-          administrators. Student accounts cannot review documents.
+          This workspace is available only to provisioned consultants and administrators. Student
+          accounts cannot review documents.
         </p>
       </section>
     )
@@ -123,11 +110,16 @@ export default function ReviewsPage() {
       <header className="workspace-title">
         <div>
           <p className="ws-eyebrow">CONSULTANT WORKSPACE</p>
-          <h1>Document reviews</h1><Link className="ws-button secondary" href="/consultants">Assigned student workspace</Link><Link className="ws-button secondary" href="/eligibility/rules">Manage eligibility rules</Link>
+          <h1>Document reviews</h1>
+          <Link className="ws-button secondary" href="/consultants">
+            Assigned student workspace
+          </Link>
+          <Link className="ws-button secondary" href="/eligibility/rules">
+            Manage eligibility rules
+          </Link>
           <p>
-            Compare original evidence, OCR and student corrections. Acceptance
-            covers preparation review; it does not guarantee authenticity,
-            admission or a visa.
+            Compare original evidence, OCR and student corrections. Acceptance covers preparation
+            review; it does not guarantee authenticity, admission or a visa.
           </p>
         </div>
       </header>
@@ -163,12 +155,7 @@ export default function ReviewsPage() {
                 setLoading(true)
               }}
             >
-              {[
-                'review_requested',
-                'correction_required',
-                'unreadable',
-                'accepted',
-              ].map((s) => (
+              {['review_requested', 'correction_required', 'unreadable', 'accepted'].map((s) => (
                 <option key={s} value={s}>
                   {reviewLabels[s]}
                 </option>
@@ -195,9 +182,7 @@ export default function ReviewsPage() {
                       <p>
                         {item.title} · {item.documentType.replaceAll('_', ' ')}
                       </p>
-                      <small>
-                        Updated {new Date(item.updatedAt).toLocaleString()}
-                      </small>
+                      <small>Updated {new Date(item.updatedAt).toLocaleString()}</small>
                     </div>
                     <button
                       className="ws-button secondary"
@@ -265,6 +250,12 @@ export default function ReviewsPage() {
               filename={selected.originalFileName}
             />
             <div>
+              {selected.verificationReport?.intelligenceResultId && (
+                <IntelligenceExpertReview
+                  documentId={selected.id}
+                  resultId={selected.verificationReport.intelligenceResultId}
+                />
+              )}
               <h3>Extracted text</h3>
               <pre className="ocr-text">
                 {selected.verificationReport?.rawText || 'No text available'}
@@ -280,36 +271,26 @@ export default function ReviewsPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {['name', 'dateOfBirth', 'passportNumber', 'marks'].map(
-                      (field) => (
-                        <tr key={field}>
-                          <th>{field.replace(/([A-Z])/g, ' $1')}</th>
-                          <td>
-                            {selected.verificationReport?.fields?.[field] ||
-                              'Not identified'}
-                          </td>
-                          <td>
-                            {selected.verificationReport?.confirmedFields?.[
-                              field
-                            ] || 'Not provided'}
-                            {(selected.verificationReport?.confirmedFields?.[
-                              field
-                            ] || '') !==
-                              (selected.verificationReport?.fields?.[field] ||
-                                '') && (
-                              <small className="block font-semibold">
-                                Changed by student — check original
-                              </small>
-                            )}
-                          </td>
-                        </tr>
-                      ),
-                    )}
+                    {['name', 'dateOfBirth', 'passportNumber', 'marks'].map((field) => (
+                      <tr key={field}>
+                        <th>{field.replace(/([A-Z])/g, ' $1')}</th>
+                        <td>{selected.verificationReport?.fields?.[field] || 'Not identified'}</td>
+                        <td>
+                          {selected.verificationReport?.confirmedFields?.[field] || 'Not provided'}
+                          {(selected.verificationReport?.confirmedFields?.[field] || '') !==
+                            (selected.verificationReport?.fields?.[field] || '') && (
+                            <small className="block font-semibold">
+                              Changed by student — check original
+                            </small>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
               <h3>Automated findings</h3>
-              <EvidenceChecks checks={selected.verificationReport?.checks}/>
+              <EvidenceChecks checks={selected.verificationReport?.checks} />
               <ul>
                 {selected.verificationReport?.findings?.map((finding, i) => (
                   <li key={i}>{finding}</li>
@@ -323,64 +304,56 @@ export default function ReviewsPage() {
               <p>{selected.verificationReport.latestDecision.reason}</p>
               <p>
                 {selected.verificationReport.latestDecision.reviewerName} ·{' '}
-                {new Date(
-                  selected.verificationReport.latestDecision.reviewedAt,
-                ).toLocaleString()}
+                {new Date(selected.verificationReport.latestDecision.reviewedAt).toLocaleString()}
               </p>
             </div>
           )}
-          {selected.verificationReport?.stage === 'review_requested' && (
-            <form
-              className="review-decision"
-              onSubmit={(e) => {
-                e.preventDefault()
-                void submit()
-              }}
-            >
-              <h3>Record your decision</h3>
-              <label>
-                Outcome
-                <select
-                  value={decision}
-                  disabled={busy}
-                  onChange={(e) =>
-                    setDecision(e.target.value as ReviewDecision)
-                  }
-                >
-                  {(
-                    ['accepted', 'correction_required', 'unreadable'] as const
-                  ).map((value) => (
-                    <option key={value} value={value}>
-                      {reviewLabels[value]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Reason and next action for the student
-                <textarea
-                  value={reason}
-                  onChange={(e) => setReason(e.target.value)}
-                  minLength={10}
-                  maxLength={2000}
-                  required
-                  disabled={busy}
-                  rows={4}
-                />
-              </label>
-              <p>
-                Check the original before accepting. Explain exactly what needs
-                correction or why the file cannot be read. Reasons are visible
-                to the student and retained in history.
-              </p>
-              <button
-                className="ws-button"
-                disabled={busy || reason.trim().length < 10}
+          {selected.verificationReport?.stage === 'review_requested' &&
+            !selected.verificationReport.intelligenceResultId && (
+              <form
+                className="review-decision"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  void submit()
+                }}
               >
-                {busy ? 'Saving…' : 'Record decision'}
-              </button>
-            </form>
-          )}
+                <h3>Record your decision</h3>
+                <label>
+                  Outcome
+                  <select
+                    value={decision}
+                    disabled={busy}
+                    onChange={(e) => setDecision(e.target.value as ReviewDecision)}
+                  >
+                    {(['accepted', 'correction_required', 'unreadable'] as const).map((value) => (
+                      <option key={value} value={value}>
+                        {reviewLabels[value]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Reason and next action for the student
+                  <textarea
+                    value={reason}
+                    onChange={(e) => setReason(e.target.value)}
+                    minLength={10}
+                    maxLength={2000}
+                    required
+                    disabled={busy}
+                    rows={4}
+                  />
+                </label>
+                <p>
+                  Check the original before accepting. Explain exactly what needs correction or why
+                  the file cannot be read. Reasons are visible to the student and retained in
+                  history.
+                </p>
+                <button className="ws-button" disabled={busy || reason.trim().length < 10}>
+                  {busy ? 'Saving…' : 'Record decision'}
+                </button>
+              </form>
+            )}
           <ReviewHistory events={selected.history} />
         </section>
       )}

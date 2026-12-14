@@ -16,5 +16,7 @@ export default function(){
  if(Math.random()<0.25)check(http.get(base+'/documents/planning-checklist',{headers,tags:{operation:'checklist'}}),{'checklist read succeeds':r=>r.status===200});
  if(identity.documentId)check(http.get(base+'/documents/'+identity.documentId+'/details',{headers,tags:{operation:'metadata'}}),{'details read succeeds':r=>r.status===200});
  if(__ENV.ALLOW_DOWNLOADS==='true'&&identity.documentId&&identity.versionId)check(http.get(base+'/documents/'+identity.documentId+'/versions/'+identity.versionId+'/file',{headers,tags:{operation:'download'},responseType:'none'}),{'released synthetic download succeeds':r=>r.status===200});
+ if(identity.documentId&&identity.extractionResultId)check(http.get(base+'/documents/'+identity.documentId+'/extractions/'+identity.extractionResultId,{headers,tags:{operation:'ocr-result'},responseType:'none'}),{'authorized OCR result succeeds':r=>r.status===200});
+ if(__ENV.ALLOW_OCR_REQUESTS==='true'&&identity.documentId)check(http.post(base+'/documents/'+identity.documentId+'/extract',null,{headers,tags:{operation:'ocr-request'}}),{'idempotent OCR request accepted':r=>r.status===201});
  sleep(3+Math.random()*5);
 }

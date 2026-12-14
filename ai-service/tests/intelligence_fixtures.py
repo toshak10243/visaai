@@ -1,0 +1,142 @@
+"""Reproducible SPECIMEN fixtures; never real personal/official documents."""
+
+import io
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+CASES = {
+    "marksheet_12": (
+        "SPECIMEN MARKSHEET\nStudent Name: Asha Sharma\nInstitution: Example School\nPassing Year: 2021\nObtained Marks: 391\nMaximum Marks: 500\nPercentage: 78.20%\nSubject | Maximum | Obtained\nEnglish | 100 | 80\nMath | 100 | 79",
+        {
+            "fullName": "Asha Sharma",
+            "obtainedMarks": "391",
+            "maximumMarks": "500",
+            "percentage": "78.20",
+        },
+    ),
+    "degree": (
+        "SPECIMEN DEGREE CERTIFICATE\nStudent Name: Ravi Kumar\nUniversity: Example University\nQualification: Bachelor of Science\nAward Date: 2024-06-20",
+        {"fullName": "Ravi Kumar", "qualification": "Bachelor of Science"},
+    ),
+    "ielts_trf": (
+        "SPECIMEN IELTS REPORT\nCandidate Name: Asha Sharma\nTest Date: 2026-01-15\nOverall Band: 7.5\nListening: 8.0\nReading: 7.5\nWriting: 7.0\nSpeaking: 7.0",
+        {"overall": "7.5", "writing": "7.0"},
+    ),
+    "pte_score": (
+        "SPECIMEN PTE ACADEMIC\nCandidate Name: Asha Sharma\nOverall Score: 72\nListening: 70\nReading: 73\nWriting: 72\nSpeaking: 74",
+        {"overall": "72"},
+    ),
+    "toefl_score": (
+        "SPECIMEN TOEFL\nCandidate Name: Asha Sharma\nTotal Score: 104\nReading: 27\nListening: 26\nSpeaking: 25\nWriting: 26",
+        {"overall": "104"},
+    ),
+    "duolingo": (
+        "SPECIMEN DUOLINGO ENGLISH TEST\nCandidate Name: Asha Sharma\nOverall Score: 125",
+        {"overall": "125"},
+    ),
+    "resume": (
+        "SPECIMEN RESUME\nFull Name: Asha Sharma\nEmail: asha@example.test\nPhone: +14165550123\nSkills\nPython, SQL\nEducation\nExample University - BSc\nExperience\nExample Company - Analyst",
+        {"fullName": "Asha Sharma", "email": "asha@example.test"},
+    ),
+    "experience_letter": (
+        "SPECIMEN EMPLOYMENT CERTIFICATE\nEmployee Name: Ravi Kumar\nOrganization: Example Company\nDesignation: Analyst\nStart Date: 2023-01-01\nEnd Date: 2025-01-01",
+        {"organization": "Example Company"},
+    ),
+    "bank_statement": (
+        "SPECIMEN BANK STATEMENT\nAccount Holder: Asha Sharma\nBank Name: Example Bank\nAccount Number: 123456789012\nCurrency: INR\nOpening Balance: 1000.00\nTotal Credits: 200.00\nTotal Debits: 50.00\nClosing Balance: 1150.00\nDate | Description | Debit | Credit | Balance\n2026-01-01 | TEST deposit | 0 | 200 | 1200",
+        {"closingBalance": "1150.00", "accountNumber": "****9012"},
+    ),
+    "loan_letter": (
+        "SPECIMEN LOAN SANCTION LETTER\nApplicant Name: Ravi Kumar\nLoan Amount: 200000.00\nCurrency: INR\nSanction Date: 2026-01-01",
+        {"loanAmount": "200000.00"},
+    ),
+    "offer_letter": (
+        "SPECIMEN UNIVERSITY OFFER LETTER\nStudent Name: Asha Sharma\nUniversity: Example University\nCourse: Master of Computing\nIntake: September 2027\nTuition Fee: 20000.00\nCurrency: CAD",
+        {"course": "Master of Computing"},
+    ),
+    "visa_refusal": (
+        "SPECIMEN VISA REFUSAL LETTER\nApplicant Name: Ravi Kumar\nDecision Date: 2026-01-01\nRefusal Reasons: Required evidence was not supplied.",
+        {"refusalReasons": "Required evidence was not supplied."},
+    ),
+    "passport": (
+        "SPECIMEN PASSPORT\nFull Name: ANNA MARIA ERIKSSON\nPassport Number: L898902C3\nDate of Birth: 1974-08-12\nNationality: UTO\nP<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10",
+        {"passportNumber": "L898902C3"},
+    ),
+    "unknown": (
+        "SPECIMEN supporting note\nThe blue rectangle measures fourteen units.",
+        {},
+    ),
+}
+
+
+def image_fixture(text, variation="clear"):
+    image = Image.new("RGB", (1800, 2200), "white")
+    draw = ImageDraw.Draw(image)
+    try:
+        font = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 38)
+    except OSError:
+        font = ImageFont.load_default(size=38)
+    draw.multiline_text((80, 70), text, fill="black", font=font, spacing=28)
+    if variation == "blurred":
+        image = image.filter(ImageFilter.GaussianBlur(3))
+    if variation == "rotated":
+        image = image.rotate(90, expand=True)
+    if variation == "skewed":
+        image = image.rotate(4, expand=True, fillcolor="white")
+    if variation == "low_resolution":
+        image = image.resize((450, 550))
+    output = io.BytesIO()
+    image.save(output, format="PNG")
+    image.close()
+    return output.getvalue()
+
+
+def pdf_fixture(text, white=False):
+    # Real searchable PDF, no actions/external resources.
+    commands = [("1 g " if white else "") + "BT /F1 12 Tf 40 780 Td"]
+    for i, line in enumerate(text.splitlines()):
+        if i:
+            commands.append("0 -22 Td")
+        escaped = line.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+        commands.append("(" + escaped + ") Tj")
+    commands.append("ET")
+    stream = "\n".join(commands)
+    objects = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        "<< /Length "
+        + str(len(stream.encode("ascii")))
+        + " >>\nstream\n"
+        + stream
+        + "\nendstream",
+    ]
+    output = "%PDF-1.4\n"
+    offsets = []
+    for i, obj in enumerate(objects, 1):
+        offsets.append(len(output.encode("ascii")))
+        output += f"{i} 0 obj\n{obj}\nendobj\n"
+    xref = len(output.encode("ascii"))
+    output += (
+        "xref\n0 6\n0000000000 65535 f \n"
+        + "".join(f"{o:010d} 00000 n \n" for o in offsets)
+        + f"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n"
+    )
+    return output.encode("ascii")
+
+
+def docx_fixture():
+    from docx import Document
+
+    document = Document()
+    for line in CASES["resume"][0].splitlines():
+        document.add_paragraph(line)
+    table = document.add_table(rows=1, cols=2)
+    table.rows[0].cells[0].text = "Project"
+    table.rows[0].cells[1].text = "Tools"
+    cells = table.add_row().cells
+    cells[0].text = "SPECIMEN data project"
+    cells[1].text = "Python"
+    output = io.BytesIO()
+    document.save(output)
+    return output.getvalue()

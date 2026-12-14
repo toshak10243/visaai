@@ -29,6 +29,7 @@ const path = require('path');
       '20261214-document-vault',
       '20261214-document-vault-followup',
       '20261214-document-legacy-keys',
+      '20261214-document-intelligence',
     ]) {
       const exists = await c.query(
         'SELECT 1 FROM auth_schema_migrations WHERE name=$1',

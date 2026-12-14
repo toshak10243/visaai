@@ -23,6 +23,8 @@ type Version = {
   purged_at: string | null
 }
 type Doc = {
+  processingStatus?: string
+  reviewStatus?: string
   id: string
   title: string
   documentType: string
@@ -178,7 +180,10 @@ export default function DocumentsPage() {
       )
   }
   function addFiles(files: File[], replace?: Doc) {
-    if(uploading){setError('Wait for the current upload batch to finish or cancel it before adding files.');return;}
+    if (uploading) {
+      setError('Wait for the current upload batch to finish or cancel it before adding files.')
+      return
+    }
     if (files.length + (replace ? 0 : uploads.length) > 10) {
       setError(
         'Choose up to 10 files per upload batch. Clear completed files before starting another batch.'
@@ -327,7 +332,7 @@ export default function DocumentsPage() {
         { params: { before: doc.versionNextCursor } }
       )
       setSelected((previous) =>
-        previous?.id === doc.id && previous.versionNextCursor===doc.versionNextCursor
+        previous?.id === doc.id && previous.versionNextCursor === doc.versionNextCursor
           ? {
               ...previous,
               versions: [...(previous.versions || []), ...r.data.items],
@@ -629,6 +634,7 @@ export default function DocumentsPage() {
                   <th scope="col">Document</th>
                   <th scope="col">Category</th>
                   <th scope="col">Security status</th>
+                  <th scope="col">Processing & review</th>
                   <th scope="col">Updated</th>
                   <th scope="col">Action</th>
                 </tr>
@@ -653,6 +659,10 @@ export default function DocumentsPage() {
                         <small>Previous released version retained</small>
                       )}
                     </td>
+                    <td>
+                      {(doc.processingStatus || 'NOT_REQUESTED').replaceAll('_', ' ')}
+                      <small>{(doc.reviewStatus || 'NOT_REVIEWED').replaceAll('_', ' ')}</small>
+                    </td>
                     <td>{new Date(doc.updatedAt).toLocaleDateString()}</td>
                     <td>
                       <button
@@ -662,6 +672,9 @@ export default function DocumentsPage() {
                       >
                         Details & versions
                       </button>
+                      <Link className="ws-text-button" href={`/documents/${doc.id}/review`}>
+                        Extraction & review
+                      </Link>
                     </td>
                   </tr>
                 ))}
@@ -689,7 +702,12 @@ export default function DocumentsPage() {
           </button>
         </nav>
       </section>
-      {checklist && <PlanningChecklist data={checklist} onChange={(type,value)=>void disposition(type,value)}/>}
+      {checklist && (
+        <PlanningChecklist
+          data={checklist}
+          onChange={(type, value) => void disposition(type, value)}
+        />
+      )}
       <dialog
         ref={dialog}
         className="vault-dialog"
@@ -718,7 +736,7 @@ export default function DocumentsPage() {
                 <button
                   className="ws-button secondary"
                   disabled={uploading}
-              onClick={() => replacementInput.current?.click()}
+                  onClick={() => replacementInput.current?.click()}
                 >
                   Replace document
                 </button>

@@ -11,6 +11,14 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
     PORT: int = 8000
     OCR_SERVICE_KEY: Optional[str] = None
+    OCR_ENABLED: bool = True
+    OCR_DEFAULT_ENGINE: str = 'rapidocr'
+    OCR_MAX_PAGES: int = 50
+    OCR_MAX_RENDER_PIXELS: int = 12000000
+    OCR_MAX_TOTAL_PIXELS: int = 120000000
+    OCR_JOB_TIMEOUT_SECONDS: int = 180
+    OCR_WORKER_CONCURRENCY: int = 1
+    OCR_AI_FALLBACK_ENABLED: bool = False
     
     # Anthropic Claude API
     ANTHROPIC_API_KEY: Optional[str] = None

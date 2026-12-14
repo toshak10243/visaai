@@ -1,3 +1,5 @@
+import { DocumentIntelligenceService } from './document-intelligence.service';
+import { DocumentIntelligenceController } from './document-intelligence.controller';
 import { DocumentVaultService } from './document-vault.service';
 import { DocumentStorage } from './document-storage';
 import { DocumentSecurityWorker } from './document-security-worker';
@@ -30,12 +32,14 @@ import { DocumentReviewGuard } from './document-review.guard';
     ]),
   ],
   controllers: [
+    DocumentIntelligenceController,
     DocumentVaultController,
     DocumentsController,
     DocumentReviewController,
     DocumentUsageController,
   ],
   providers: [
+    DocumentIntelligenceService,
     DocumentVaultService,
     DocumentStorage,
     DocumentSecurityWorker,

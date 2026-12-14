@@ -1,0 +1,83 @@
+"""Emit only generated SPECIMEN fixture bytes for local integration tests."""
+
+import sys, io, json, base64
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+from intelligence_fixtures import CASES, pdf_fixture, image_fixture, docx_fixture
+import pypdfium2 as pdfium
+from PIL import Image
+
+rows = []
+
+
+def add(name, kind, mime, data, expect):
+    rows.append(
+        {
+            "name": name,
+            "type": kind,
+            "mime": mime,
+            "base64": base64.b64encode(data).decode(),
+            "expect": expect,
+        }
+    )
+
+
+add(
+    "scanned-marksheet.png",
+    "marksheet_12",
+    "image/png",
+    image_fixture(CASES["marksheet_12"][0]),
+    {"field": "obtainedMarks", "value": "391", "method": "rapidocr"},
+)
+add(
+    "passport.png",
+    "passport",
+    "image/png",
+    image_fixture(CASES["passport"][0]),
+    {"field": "passportNumber", "value": "L898902C3", "method": "rapidocr"},
+)
+add(
+    "resume.docx",
+    "resume",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    docx_fixture(),
+    {"field": "email", "value": "asha@example.test", "method": "docx-text"},
+)
+add(
+    "bank.pdf",
+    "bank_statement",
+    "application/pdf",
+    pdf_fixture(CASES["bank_statement"][0]),
+    {"field": "accountNumber", "value": "****9012", "method": "pdf-text"},
+)
+add(
+    "ielts.pdf",
+    "ielts_trf",
+    "application/pdf",
+    pdf_fixture(CASES["ielts_trf"][0]),
+    {"field": "overall", "value": "7.5", "method": "pdf-text"},
+)
+first = pdfium.PdfDocument(pdf_fixture(CASES["marksheet_12"][0]))
+b = io.BytesIO()
+with Image.open(io.BytesIO(image_fixture(CASES["ielts_trf"][0]))) as im:
+    im.save(b, format="PDF")
+second = pdfium.PdfDocument(b.getvalue())
+merged = pdfium.PdfDocument.new()
+try:
+    merged.import_pages(first)
+    merged.import_pages(second)
+    out = io.BytesIO()
+    merged.save(out)
+    add(
+        "hybrid.pdf",
+        "transcript",
+        "application/pdf",
+        out.getvalue(),
+        {"methods": ["pdf-text", "rapidocr"]},
+    )
+finally:
+    merged.close()
+    first.close()
+    second.close()
+print(json.dumps(rows))

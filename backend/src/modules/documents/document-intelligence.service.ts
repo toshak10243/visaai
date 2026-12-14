@@ -1,0 +1,1023 @@
+import {
+  emitNotification,
+  notifyAssignedConsultant,
+} from '../notifications/notification-events';
+import {
+  Injectable,
+  BadRequestException,
+  ConflictException,
+  NotFoundException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
+import { DataSource, EntityManager } from 'typeorm';
+import { randomUUID } from 'crypto';
+import { DocumentVaultService } from './document-vault.service';
+import { VisaDocument } from './entities/document.entity';
+import { User } from '../users/entities/user.entity';
+import { assertConsultantAccess } from '../consultants/consultant-access';
+import {
+  PROFILE_SECTIONS,
+  normalizeRecords,
+} from '../profiles/portfolio-schema';
+import { usageContext, reserveUsage, releaseUsage } from './usage-policy';
+
+export function normalizedCompare(a: unknown, b: unknown, dataType?: string) {
+  if (a == null || a === '') return 'MISSING_IN_DOCUMENT';
+  if (b == null || b === '') return 'MISSING_IN_PROFILE';
+  if (String(a) === String(b)) return 'EXACT_MATCH';
+  if (
+    dataType === 'decimal' &&
+    [a, b].every((v) => /^-?\d+(?:\.\d+)?$/.test(String(v)))
+  ) {
+    const normalize = (value: unknown) => {
+      let text = String(value),
+        negative = text.startsWith('-');
+      if (negative) text = text.slice(1);
+      let [integer, fraction = ''] = text.split('.');
+      integer = integer.replace(/^0+(?=\d)/, '');
+      fraction = fraction.replace(/0+$/, '');
+      return (
+        (negative && (integer !== '0' || fraction) ? '-' : '') +
+        integer +
+        (fraction ? '.' + fraction : '')
+      );
+    };
+    return normalize(a) === normalize(b) ? 'NORMALIZED_MATCH' : 'MISMATCH';
+  }
+
+  const norm = (v: unknown) =>
+    String(v)
+      .normalize('NFKC')
+      .toLocaleLowerCase('en')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim();
+  return norm(a) === norm(b) ? 'NORMALIZED_MATCH' : 'MISMATCH';
+}
+export function validateIntelligenceResult(r: any) {
+  if (
+    !r ||
+    r.schemaVersion !== 'ocr-v2' ||
+    !['COMPLETED', 'PARTIAL'].includes(r.status) ||
+    r.authenticityVerified !== false ||
+    r.issuerVerification !== 'NOT_PERFORMED' ||
+    typeof r.rawText !== 'string' ||
+    r.rawText.length > 250000 ||
+    !Array.isArray(r.pages) ||
+    r.pages.length > 50 ||
+    !Array.isArray(r.fields) ||
+    r.fields.length > 160 ||
+    !Array.isArray(r.findings) ||
+    r.findings.length > 1000 ||
+    !Array.isArray(r.tables) ||
+    r.tables.length > 100 ||
+    r.aiFallback?.enabled !== false ||
+    r.aiFallback?.externalRequests !== 0 ||
+    JSON.stringify(r).length > 2500000
+  )
+    throw new ServiceUnavailableException('Invalid private OCR result');
+  const seen = new Set();
+  for (const f of r.fields) {
+    if (
+      !/^[A-Za-z][A-Za-z0-9]{0,79}$/.test(f.key) ||
+      seen.has(f.key) ||
+      ![f.original, f.normalized].every(
+        (v) => v === null || (typeof v === 'string' && v.length <= 2000),
+      )
+    )
+      throw new ServiceUnavailableException('Invalid field contract');
+    seen.add(f.key);
+  }
+  for (const p of r.pages)
+    if (
+      !Number.isInteger(p.number) ||
+      p.number < 1 ||
+      p.number > 50 ||
+      typeof p.text !== 'string' ||
+      p.text.length > 50000
+    )
+      throw new ServiceUnavailableException('Invalid page contract');
+  return r;
+}
+@Injectable()
+export class DocumentIntelligenceService {
+  constructor(
+    readonly db: DataSource,
+    private readonly vault: DocumentVaultService,
+  ) {}
+  async onModuleInit() {
+    const [schema] = await this.db.query(
+      "SELECT to_regclass('document_extraction_results') IS NOT NULL AS ready",
+    );
+    if (!schema.ready)
+      throw new Error(
+        'Apply the Phase 4 document intelligence migration before starting',
+      );
+    if (
+      process.env.OCR_AI_FALLBACK_ENABLED &&
+      process.env.OCR_AI_FALLBACK_ENABLED !== 'false'
+    )
+      throw new Error(
+        'External OCR AI fallback is not authorized; keep it disabled',
+      );
+    for (const key of ['OCR_ENABLED', 'OCR_WORKER_ENABLED'])
+      if (process.env[key] && !['true', 'false'].includes(process.env[key]!))
+        throw new Error('Invalid OCR boolean configuration');
+  }
+  private seal(value: unknown, context: string, owner: string) {
+    return this.vault.security.encrypt(
+      Buffer.from(JSON.stringify(value)),
+      context,
+      owner,
+    );
+  }
+  private open(value: Buffer, context: string, owner: string) {
+    return JSON.parse(
+      this.vault.security.decrypt(value, context, owner).toString('utf8'),
+    );
+  }
+  private async document(
+    m: EntityManager,
+    owner: string,
+    id: string,
+    lock = false,
+  ) {
+    const doc = await m.getRepository(VisaDocument).findOne({
+      where: { id, userId: owner },
+      ...(lock ? { lock: { mode: 'pessimistic_write' as const } } : {}),
+    });
+    if (!doc) throw new NotFoundException('Document not found');
+    return doc;
+  }
+  private async eligible(
+    m: EntityManager,
+    owner: string,
+    id: string,
+    versionId?: string,
+    lock = false,
+  ) {
+    const [account] = await m.query(
+      `SELECT id FROM users WHERE id=$1 AND "isActive"=true AND role='student'`,
+      [owner],
+    );
+    if (!account) throw new NotFoundException('Student unavailable');
+    const doc = await this.document(m, owner, id, lock);
+    if (
+      !doc.currentVersionId ||
+      (versionId && doc.currentVersionId !== versionId)
+    )
+      throw new ConflictException(
+        'Current security-approved document version required',
+      );
+    const [v] = await m.query(
+      'SELECT * FROM document_file_versions WHERE id=$1 AND document_id=$2 AND owner_id=$3',
+      [doc.currentVersionId, id, owner],
+    );
+    if (
+      !v ||
+      v.state !== 'READY' ||
+      v.scan_result !== 'clean' ||
+      v.deleted_at ||
+      v.purged_at
+    )
+      throw new ConflictException(
+        'Security approval with a real clean scan is required',
+      );
+    return { doc, v };
+  }
+  async capabilities() {
+    const key = process.env.OCR_SERVICE_KEY;
+    if (!key)
+      throw new ServiceUnavailableException('Private OCR not configured');
+    const r = await fetch(
+      (process.env.OCR_SERVICE_URL || 'http://127.0.0.1:8000') +
+        '/api/v1/documents/capabilities',
+      { headers: { 'X-Service-Key': key }, signal: AbortSignal.timeout(5000) },
+    ).catch(() => null);
+    if (!r?.ok)
+      throw new ServiceUnavailableException('Private OCR service unavailable');
+    return r.json();
+  }
+  async enqueue(owner: string, id: string, reprocess = false) {
+    if (process.env.OCR_ENABLED === 'false')
+      throw new ServiceUnavailableException('Local OCR is disabled');
+    if (!process.env.OCR_SERVICE_KEY)
+      throw new ServiceUnavailableException(
+        'Private OCR configuration pending',
+      );
+    return this.db.transaction(async (m) => {
+      // Owner lock enforces per-account backpressure in addition to document serialization.
+      const [user] = await m.query(
+        'SELECT id FROM users WHERE id=$1 AND role=\'student\' AND "isActive"=true FOR UPDATE',
+        [owner],
+      );
+      if (!user) throw new NotFoundException('Student unavailable');
+      const { doc, v } = await this.eligible(m, owner, id, undefined, true);
+      const active = await m.query(
+        "SELECT id,status FROM document_extraction_jobs WHERE \"documentId\"=$1 AND status IN('pending','processing') LIMIT 1",
+        [id],
+      );
+      if (active.length) return active[0];
+      const [last] = await m.query(
+        'SELECT id,review_status FROM document_extraction_results WHERE version_id=$1 AND owner_id=$2 ORDER BY created_at DESC LIMIT 1',
+        [v.id, owner],
+      );
+      if (last && !reprocess) return { resultId: last.id, status: 'succeeded' };
+      if (
+        ['review_requested', 'accepted'].includes(doc.verificationReport?.stage)
+      )
+        throw new ConflictException(
+          'Wait for the existing review outcome before reprocessing',
+        );
+      const [{ count }] = await m.query(
+        "SELECT count(*)::int AS count FROM document_extraction_jobs WHERE \"userId\"=$1 AND status IN('pending','processing')",
+        [owner],
+      );
+      if (count >= 3)
+        throw new ConflictException(
+          'Three processing jobs are already queued; wait before adding more',
+        );
+      await m.query('SELECT pg_advisory_xact_lock(78421904)');
+      const [{ count: globalCount }] = await m.query(
+        "SELECT count(*)::int AS count FROM document_extraction_jobs WHERE status IN('pending','processing')",
+      );
+      if (globalCount >= 1000)
+        throw new ServiceUnavailableException(
+          'Processing queue is full; retry later',
+        );
+      await usageContext(m, owner);
+      const jobId = randomUUID();
+      await reserveUsage(m, owner, 'ocrAttempts', 1, 'ocr-v2-attempt:' + jobId);
+      const pages = Number(v.page_count) || 1;
+      const reservation = await reserveUsage(
+        m,
+        owner,
+        'ocrPages',
+        pages,
+        'ocr-v2-pages:' + jobId,
+      );
+      // Reservation stays private in audit-safe encrypted result lifecycle; pages are known from inspection except DOCX logical block.
+      await m.query(
+        'INSERT INTO document_extraction_jobs(id,"documentId","versionId","userId",status,attempts,"nextAttemptAt",pipeline,stage,total_pages)VALUES($1,$2,$3,$4,\'pending\',0,now(),\'ocr-v2\',\'QUEUED\',$5)',
+        [jobId, id, v.id, owner, v.page_count],
+      );
+      await m.query(
+        "UPDATE document_file_versions SET processing_status='QUEUED' WHERE id=$1",
+        [v.id],
+      );
+      await this.vault.event(
+        m,
+        owner,
+        id,
+        reprocess ? 'ocr.reprocessing.requested' : 'ocr.requested',
+        { jobId, versionId: v.id, pagesReserved: reservation.amount },
+      );
+      return { id: jobId, status: 'pending' };
+    });
+  }
+  async releaseFailedPages(job: any) {
+    await this.db.transaction(async (m) => {
+      const [usage] = await m.query(
+        'SELECT * FROM document_usage_events WHERE "userId"=$1 AND metric=\'ocrPages\' AND reference=$2',
+        [job.userId, 'ocr-v2-pages:' + job.id],
+      );
+      if (usage)
+        await releaseUsage(
+          m,
+          {
+            userId: job.userId,
+            period: usage.period,
+            metric: 'ocrPages',
+            reference: usage.reference,
+            amount: usage.delta,
+          },
+          usage.delta,
+        );
+    });
+  }
+  async jobs(owner: string, id: string) {
+    await this.document(this.db.manager, owner, id);
+    return this.db.query(
+      'SELECT id,"versionId",status,stage,progress_page,total_pages,attempts,"errorCode","createdAt",completed_at FROM document_extraction_jobs WHERE "userId"=$1 AND "documentId"=$2 ORDER BY "createdAt" DESC,id DESC LIMIT 20',
+      [owner, id],
+    );
+  }
+  async history(actor: User, id: string, page = 1) {
+    await this.document(this.db.manager, actor.id, id);
+    return this.db.query(
+      'SELECT id,version_id,review_revision,review_status,created_at FROM document_extraction_results WHERE owner_id=$1 AND document_id=$2 ORDER BY created_at DESC,id DESC LIMIT 20 OFFSET $3',
+      [actor.id, id, (page - 1) * 20],
+    );
+  }
+  async result(actor: User, id: string, resultId: string) {
+    return this.db.transaction(async (m) => {
+      const [r] = await m.query(
+        'SELECT * FROM document_extraction_results WHERE id=$1 AND document_id=$2',
+        [resultId, id],
+      );
+      if (!r) throw new NotFoundException('Extraction not found');
+      const doc = await this.document(m, r.owner_id, id);
+      if (actor.id !== r.owner_id) {
+        if (
+          !['REQUESTED', 'HUMAN_REVIEWED', 'CORRECTION_REQUIRED'].includes(
+            r.review_status,
+          )
+        )
+          throw new NotFoundException('Submitted extraction not found');
+        await assertConsultantAccess(m, actor, r.owner_id);
+      }
+      const [v] = await m.query(
+        'SELECT state,scan_result,mime FROM document_file_versions WHERE id=$1 AND owner_id=$2',
+        [r.version_id, r.owner_id],
+      );
+      if (!v || v.state !== 'READY' || v.scan_result !== 'clean')
+        throw new ConflictException('Extraction source is no longer available');
+      const [review] = await m.query(
+        'SELECT * FROM document_extraction_reviews WHERE result_id=$1 ORDER BY revision DESC LIMIT 1',
+        [r.id],
+      );
+      await this.vault.event(m, actor.id, id, 'ocr.result.viewed', {
+        resultId: r.id,
+        versionId: r.version_id,
+      });
+      return {
+        id: r.id,
+        documentId: id,
+        versionId: r.version_id,
+        mime: v.mime,
+        currentVersion:
+          doc.currentVersionId === r.version_id &&
+          doc.verificationReport?.intelligenceResultId === r.id,
+        createdAt: r.created_at,
+        revision: r.review_revision,
+        reviewStatus: r.review_status,
+        data: this.open(r.payload, 'ocr:' + r.id, r.owner_id),
+        review: review
+          ? this.open(review.payload, 'ocr-review:' + review.id, r.owner_id)
+          : { corrections: {}, action: 'DRAFT' },
+      };
+    });
+  }
+  async reviewHistory(actor: User, id: string, resultId: string, page = 1) {
+    await this.result(actor, id, resultId);
+    const rows = await this.db.query(
+      'SELECT e.*,r.owner_id,u.role AS actor_role FROM document_extraction_reviews e JOIN document_extraction_results r ON r.id=e.result_id JOIN users u ON u.id=e.actor_id JOIN documents d ON d.id=r.document_id WHERE e.result_id=$1 AND d."deletedAt" IS NULL ORDER BY e.revision DESC LIMIT 20 OFFSET $2',
+      [resultId, (page - 1) * 20],
+    );
+    return rows.map((row: any) => {
+      const review = this.open(
+        row.payload,
+        'ocr-review:' + row.id,
+        row.owner_id,
+      );
+      return {
+        revision: row.revision,
+        action: row.action,
+        actorRole: review.actorRole || row.actor_role,
+        createdAt: row.created_at,
+        review,
+      };
+    });
+  }
+  async cancel(owner: string, id: string, jobId: string) {
+    return this.db.transaction(async (m) => {
+      await this.document(m, owner, id, true);
+      const rows = await m.query(
+        'UPDATE document_extraction_jobs SET cancel_requested=true,status=\'cancelled\',stage=\'CANCELLED\',"claimToken"=NULL,"lockedAt"=NULL,completed_at=now() WHERE id=$1 AND "documentId"=$2 AND "userId"=$3 AND status IN(\'pending\',\'processing\') RETURNING "versionId"',
+        [jobId, id, owner],
+      );
+      if (!rows[0]?.length)
+        throw new ConflictException('Job cannot be cancelled');
+      await this.vault.event(m, owner, id, 'ocr.cancelled', { jobId });
+      return { status: 'cancelled' };
+    });
+  }
+  private async comparisons(
+    m: EntityManager,
+    owner: string,
+    doc: any,
+    result: any,
+  ) {
+    const [account] = await m.query(
+      'SELECT "firstName","lastName",email,phone FROM users WHERE id=$1',
+      [owner],
+    );
+    const [personal] = await m.query(
+      'SELECT "dateOfBirth"::text AS "dateOfBirth" FROM student_profile_personal WHERE "userId"=$1 LIMIT 1',
+      [owner],
+    );
+    const profile: any = {
+      fullName: [account.firstName, account.lastName].filter(Boolean).join(' '),
+      email: account.email,
+      phone: account.phone,
+      dateOfBirth: personal?.dateOfBirth,
+    };
+    if (
+      doc.associationId &&
+      ['education', 'language', 'experience'].includes(doc.associationKind)
+    ) {
+      // Association is looked up again under the same owner. Never merge an arbitrary record.
+      const [record] = await m.query(
+        'SELECT * FROM student_profile_' +
+          doc.associationKind +
+          ' WHERE id=$1 AND "userId"=$2',
+        [doc.associationId, owner],
+      );
+      if (record)
+        Object.assign(profile, record, {
+          percentage:
+            record.gradingSystem === 'Percentage' ? record.score : null,
+          cgpa: record.gradingSystem === 'CGPA' ? record.score : null,
+          gradingScale: ['CGPA', 'GPA'].includes(record.gradingSystem)
+            ? record.maximumScore
+            : null,
+          fullName: profile.fullName,
+        });
+    }
+    const comparisons = result.fields.map((f: any) => ({
+      field: f.key,
+      documentValue: f.normalized,
+      profileValue: profile[f.key] ?? null,
+      outcome: normalizedCompare(f.normalized, profile[f.key], f.dataType),
+      sourceVersionId: doc.currentVersionId,
+    }));
+    const previous = await m.query(
+      'SELECT r.id,r.version_id,r.payload FROM document_extraction_results r JOIN documents d ON d.id=r.document_id JOIN document_file_versions v ON v.id=r.version_id WHERE r.owner_id=$1 AND r.document_id<>$2 AND d."deletedAt" IS NULL AND d."currentVersionId"=r.version_id AND v.state=\'READY\' AND v.scan_result=\'clean\' AND d."verificationReport"->>\'intelligenceResultId\'=r.id::text ORDER BY r.created_at DESC LIMIT 20',
+      [owner, doc.id],
+    );
+    const cross = [];
+    for (const r of previous) {
+      const data = this.open(r.payload, 'ocr:' + r.id, owner);
+      for (const key of ['fullName', 'dateOfBirth']) {
+        const a = result.fields.find((f: any) => f.key === key)?.normalized,
+          b = data.fields.find((f: any) => f.key === key)?.normalized;
+        if (a && b)
+          cross.push({
+            field: key,
+            otherResultId: r.id,
+            otherVersionId: r.version_id,
+            outcome: normalizedCompare(a, b),
+          });
+      }
+    }
+    return { profileComparisons: comparisons, crossDocumentComparisons: cross };
+  }
+  async run(job: any) {
+    const [claim] = await this.db.query(
+      'SELECT id FROM document_extraction_jobs WHERE id=$1 AND "claimToken"=$2 AND status=\'processing\' AND cancel_requested=false',
+      [job.id, job.claimToken],
+    );
+    if (!claim) throw new ConflictException('Job lease was superseded');
+    const { doc, v } = await this.eligible(
+      this.db.manager,
+      job.userId,
+      job.documentId,
+      job.versionId,
+    );
+    const { buffer, mime } = await this.vault.download(
+      job.userId,
+      job.documentId,
+      v.id,
+      job.userId,
+      'ocr.read',
+    );
+    await this.vault.event(
+      this.db.manager,
+      job.userId,
+      job.documentId,
+      'ocr.started',
+      { jobId: job.id, versionId: job.versionId, actorRole: 'system' },
+    );
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), 195000);
+    let lost = false;
+    const heartbeat = setInterval(() => {
+      void this.db
+        .query(
+          'UPDATE document_extraction_jobs SET "lockedAt"=now() WHERE id=$1 AND "claimToken"=$2 AND status=\'processing\' AND cancel_requested=false RETURNING id',
+          [job.id, job.claimToken],
+        )
+        .then((rows) => {
+          if (!rows[0]?.length) {
+            lost = true;
+            abort.abort();
+          }
+        })
+        .catch(() => {
+          lost = true;
+          abort.abort();
+        });
+    }, 10000);
+    try {
+      const form = new FormData();
+      form.append(
+        'file',
+        new Blob([new Uint8Array(buffer)], { type: mime }),
+        'document',
+      );
+      form.append('selected_type', doc.documentType);
+      const response = await fetch(
+        (process.env.OCR_SERVICE_URL || 'http://127.0.0.1:8000') +
+          '/api/v1/documents/analyze',
+        {
+          method: 'POST',
+          headers: { 'X-Service-Key': process.env.OCR_SERVICE_KEY! },
+          body: form,
+          signal: abort.signal,
+        },
+      );
+      if ([413, 422].includes(response.status))
+        throw new BadRequestException(
+          'Document exceeds processing limits or cannot be read; upload a supported clearer version',
+        );
+      if (!response.ok || !response.body)
+        throw new ServiceUnavailableException('OCR worker unavailable');
+      let pending = '',
+        result: any = null;
+      const decoder = new TextDecoder();
+      const reader = response.body.getReader();
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        pending += decoder.decode(value, { stream: true });
+        if (pending.length > 2600000) throw new Error('Response limit');
+        let position;
+        while ((position = pending.indexOf('\n')) >= 0) {
+          const line = pending.slice(0, position);
+          pending = pending.slice(position + 1);
+          if (!line) continue;
+          const event = JSON.parse(line);
+          if (event.event === 'error') {
+            if (['RESOURCE_LIMIT', 'UNREADABLE_DOCUMENT'].includes(event.code))
+              throw new BadRequestException(
+                'Document exceeds processing limits or is unreadable; upload a supported clearer version',
+              );
+            throw new ServiceUnavailableException('OCR processing incomplete');
+          }
+          if (event.event === 'result')
+            result = validateIntelligenceResult(event.result);
+          if (event.event === 'progress') {
+            if (
+              ![
+                'PREPARING',
+                'QUALITY_ANALYSIS',
+                'EXTRACTING',
+                'VALIDATING',
+              ].includes(event.stage) ||
+              !Number.isInteger(event.page) ||
+              event.page < 0 ||
+              event.page > 50
+            )
+              throw new Error('Progress contract');
+            if (
+              v.mime ===
+              'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            ) {
+              event.page = 0;
+              event.total = null;
+            }
+            const updated = await this.db.query(
+              'UPDATE document_extraction_jobs SET stage=$3,progress_page=$4,total_pages=$5,"lockedAt"=now() WHERE id=$1 AND "claimToken"=$2 AND status=\'processing\' AND cancel_requested=false RETURNING id',
+              [job.id, job.claimToken, event.stage, event.page, event.total],
+            );
+            if (!updated[0]?.length) {
+              lost = true;
+              abort.abort();
+              throw new ConflictException('Job superseded');
+            }
+          }
+        }
+      }
+      if (!result || lost)
+        throw new ConflictException('Processing did not finish');
+      await this.db.transaction(async (m) => {
+        const { doc: current } = await this.eligible(
+          m,
+          job.userId,
+          job.documentId,
+          job.versionId,
+          true,
+        );
+        const [active] = await m.query(
+          'SELECT id FROM document_extraction_jobs WHERE id=$1 AND "claimToken"=$2 AND status=\'processing\' AND cancel_requested=false FOR UPDATE',
+          [job.id, job.claimToken],
+        );
+        if (!active) throw new ConflictException('Job lease lost');
+        const comparisons = await this.comparisons(
+          m,
+          job.userId,
+          {
+            ...current,
+            associationKind: v.association_kind,
+            associationId: v.association_id,
+          },
+          result,
+        );
+        Object.assign(result, comparisons);
+        const id = randomUUID();
+        await m.query(
+          "INSERT INTO document_extraction_results(id,document_id,version_id,owner_id,job_id,schema_version,payload)VALUES($1,$2,$3,$4,$5,'ocr-v2',$6)",
+          [
+            id,
+            current.id,
+            v.id,
+            job.userId,
+            job.id,
+            this.seal(result, 'ocr:' + id, job.userId),
+          ],
+        );
+        current.verificationReport = {
+          ...current.verificationReport,
+          stage: 'awaiting_confirmation',
+          intelligenceResultId: id,
+          intelligenceSchema: 'ocr-v2',
+          processedAt: new Date().toISOString(),
+          authenticityVerified: false,
+        };
+        current.reviewRevision++;
+        await m.getRepository(VisaDocument).save(current);
+        await m.query(
+          'UPDATE document_extraction_jobs SET status=\'succeeded\',stage=$3,"claimToken"=NULL,"lockedAt"=NULL,completed_at=now() WHERE id=$1 AND "claimToken"=$2',
+          [
+            job.id,
+            job.claimToken,
+            result.status === 'PARTIAL' ? 'PARTIAL' : 'AWAITING_REVIEW',
+          ],
+        );
+        await m.query(
+          "UPDATE document_file_versions SET processing_status='COMPLETED',processing_engine='hybrid-local',processing_engine_version='ocr-v2' WHERE id=$1",
+          [v.id],
+        );
+        await this.vault.event(m, job.userId, current.id, 'ocr.completed', {
+          jobId: job.id,
+          resultId: id,
+          versionId: v.id,
+          status: result.status,
+        });
+        await emitNotification(
+          m,
+          job.userId,
+          'ocr-completed:' + id,
+          'document',
+          'Document extraction ready',
+          'Your document information is ready for review. Open the secure workspace to inspect it.',
+          '/documents/' + current.id + '/review',
+        );
+      });
+    } finally {
+      clearTimeout(timer);
+      clearInterval(heartbeat);
+      abort.abort();
+    }
+  }
+  async review(
+    actor: User,
+    id: string,
+    resultId: string,
+    body: {
+      revision: number;
+      action: string;
+      corrections: Record<string, string | null>;
+      note?: string;
+      tableCorrections?: Record<string, string | null>;
+    },
+  ) {
+    const existing = await this.result(actor, id, resultId);
+    const ownerId = (
+      await this.db.query(
+        'SELECT owner_id FROM document_extraction_results WHERE id=$1',
+        [resultId],
+      )
+    )[0].owner_id;
+    const owner = actor.id === ownerId;
+    const studentActions = ['DRAFT', 'STUDENT_CONFIRMED', 'REQUESTED'];
+    if (
+      owner
+        ? !studentActions.includes(body.action)
+        : !['HUMAN_REVIEWED', 'CORRECTION_REQUIRED'].includes(body.action)
+    )
+      throw new BadRequestException('Review action is not permitted');
+    if (!owner && !body.note?.trim())
+      throw new BadRequestException('Reviewer reason is required');
+    body.corrections = {
+      ...existing.review.corrections,
+      ...body.corrections,
+    };
+    const tableCorrections = {
+      ...existing.review.tableCorrections,
+      ...body.tableCorrections,
+    };
+    if (Object.keys(tableCorrections).length > 500)
+      throw new BadRequestException('Too many table corrections');
+    for (const [key, value] of Object.entries(tableCorrections)) {
+      if (
+        !/^\d+:\d+:\d+$/.test(key) ||
+        (value !== null && (typeof value !== 'string' || value.length > 2000))
+      )
+        throw new BadRequestException('Invalid table correction');
+      const [t, r, c] = key.split(':').map(Number);
+      if (existing.data.tables[t]?.rows[r]?.cells[c] === undefined)
+        throw new BadRequestException('Table source cell not found');
+    }
+    if (
+      Buffer.byteLength(
+        JSON.stringify({
+          corrections: body.corrections,
+          tableCorrections,
+          note: body.note,
+        }),
+      ) > 180000
+    )
+      throw new BadRequestException(
+        'Review draft is too large; reduce the correction payload',
+      );
+    const keys = new Set(existing.data.fields.map((f: any) => f.key));
+    if (
+      !body.corrections ||
+      Object.keys(body.corrections).length > 160 ||
+      Object.entries(body.corrections).some(
+        ([k, v]) =>
+          !keys.has(k) ||
+          (v !== null && (typeof v !== 'string' || v.length > 2000)),
+      )
+    )
+      throw new BadRequestException('Invalid correction fields');
+    if (
+      body.corrections.accountNumber != null &&
+      !/^\*{4}\d{0,4}$/.test(body.corrections.accountNumber)
+    )
+      throw new BadRequestException(
+        'Keep account identifiers masked; use only the last four digits',
+      );
+    for (const field of existing.data.fields) {
+      if (
+        field.origin === 'calculated' &&
+        Object.hasOwn(body.corrections, field.key) &&
+        body.corrections[field.key] !== field.normalized
+      )
+        throw new BadRequestException(
+          'Calculated machine values are retained; correct the printed input fields instead',
+        );
+    }
+    if (owner && ['STUDENT_CONFIRMED', 'REQUESTED'].includes(body.action)) {
+      for (const field of existing.data.fields) {
+        const changed = Object.hasOwn(body.corrections, field.key),
+          value = changed ? body.corrections[field.key] : field.normalized;
+        if (value == null) {
+          if (field.original != null && !changed)
+            throw new BadRequestException(
+              'Correct or mark unavailable: ' + field.label,
+            );
+          continue;
+        }
+        if (field.dataType === 'decimal' && !/^-?\d+(?:\.\d+)?$/.test(value))
+          throw new BadRequestException(
+            'Confirm a normalized numeric value: ' + field.label,
+          );
+        if (
+          field.dataType === 'date' &&
+          (!/^\d{4}-\d{2}-\d{2}$/.test(value) ||
+            Number.isNaN(Date.parse(value)) ||
+            new Date(value).toISOString().slice(0, 10) !== value)
+        )
+          throw new BadRequestException(
+            'Confirm an unambiguous ISO date: ' + field.label,
+          );
+      }
+    }
+    return this.db.transaction(async (m) => {
+      const doc = await this.document(m, ownerId, id, true);
+      const [r] = await m.query(
+        'SELECT * FROM document_extraction_results WHERE id=$1 AND document_id=$2 FOR UPDATE',
+        [resultId, id],
+      );
+      if (!r || r.review_revision !== body.revision)
+        throw new ConflictException('Review changed; reload before saving');
+      if (
+        doc.currentVersionId !== r.version_id ||
+        doc.verificationReport?.intelligenceResultId !== r.id
+      )
+        throw new ConflictException(
+          'Historical extraction cannot change current review',
+        );
+      if (!owner) await assertConsultantAccess(m, actor, r.owner_id, true);
+      if (['REQUESTED', 'HUMAN_REVIEWED'].includes(r.review_status) && owner)
+        throw new ConflictException(
+          'Wait for expert review before changing this result',
+        );
+      const reviewId = randomUUID(),
+        revision = r.review_revision + 1;
+      await m.query(
+        'INSERT INTO document_extraction_reviews(id,result_id,actor_id,revision,action,payload)VALUES($1,$2,$3,$4,$5,$6)',
+        [
+          reviewId,
+          r.id,
+          actor.id,
+          revision,
+          body.action,
+          this.seal(
+            {
+              corrections: body.corrections,
+              tableCorrections,
+              action: body.action,
+              actorRole: actor.role,
+              actorId: actor.id,
+              note: body.note || null,
+              at: new Date().toISOString(),
+            },
+            'ocr-review:' + reviewId,
+            r.owner_id,
+          ),
+        ],
+      );
+      await m.query(
+        'UPDATE document_extraction_results SET review_revision=$2,review_status=$3 WHERE id=$1',
+        [r.id, revision, body.action],
+      );
+      if (body.action === 'REQUESTED')
+        doc.verificationReport = {
+          ...doc.verificationReport,
+          stage: 'review_requested',
+        };
+      else if (body.action === 'CORRECTION_REQUIRED')
+        doc.verificationReport = {
+          ...doc.verificationReport,
+          stage: 'correction_required',
+        };
+      else if (body.action === 'HUMAN_REVIEWED')
+        doc.verificationReport = {
+          ...doc.verificationReport,
+          stage: 'accepted',
+          authenticityVerified: false,
+        };
+      await m.query(
+        'UPDATE document_file_versions SET review_status=$2 WHERE id=$1',
+        [
+          r.version_id,
+          body.action === 'REQUESTED'
+            ? 'NEEDS_REVIEW'
+            : body.action === 'DRAFT'
+              ? 'NOT_REVIEWED'
+              : body.action,
+        ],
+      );
+      if (body.action === 'REQUESTED')
+        await notifyAssignedConsultant(
+          m,
+          r.owner_id,
+          'ocr-review-request:' + r.id + ':' + revision,
+          'document',
+          'Document ready for expert review',
+          '/reviews',
+        );
+      if (!owner)
+        await emitNotification(
+          m,
+          r.owner_id,
+          'ocr-expert-review:' + r.id + ':' + revision,
+          'document',
+          'Document review updated',
+          'A reviewer updated your document review. Open the secure workspace for details.',
+          '/documents/' + id + '/review',
+        );
+      doc.reviewRevision++;
+      await m.getRepository(VisaDocument).save(doc);
+      await this.vault.event(
+        m,
+        actor.id,
+        id,
+        'ocr.review.' + body.action.toLowerCase(),
+        { resultId, revision },
+      );
+      return { revision, reviewStatus: body.action };
+    });
+  }
+  async reconcile(actor: User, id: string, resultId: string, body: any) {
+    // Only existing non-identity records are eligible; never create or silently merge records.
+    const viewed = await this.result(actor, id, resultId);
+    const allowed: any = {
+      education: {
+        institution: 'institution',
+        course: 'programme',
+        specialization: 'specialization',
+        percentage: 'score',
+        cgpa: 'score',
+        gradingScale: 'maximumScore',
+      },
+      language: {
+        testDate: 'testDate',
+        overall: 'overall',
+        reading: 'reading',
+        listening: 'listening',
+        speaking: 'speaking',
+        writing: 'writing',
+      },
+      experience: {
+        organization: 'organization',
+        jobTitle: 'jobTitle',
+        startDate: 'startDate',
+        endDate: 'endDate',
+      },
+    };
+    if (!allowed[body.section] || !allowed[body.section][body.fieldKey])
+      throw new BadRequestException(
+        'Identity updates and unsupported profile fields are not allowed',
+      );
+    if (
+      !['STUDENT_CONFIRMED', 'REQUESTED', 'HUMAN_REVIEWED'].includes(
+        viewed.reviewStatus,
+      ) ||
+      viewed.revision !== body.reviewRevision
+    )
+      throw new ConflictException(
+        'Confirm the current extraction review first',
+      );
+    const f = viewed.data.fields.find((x: any) => x.key === body.fieldKey);
+    const value = Object.hasOwn(viewed.review.corrections, body.fieldKey)
+      ? viewed.review.corrections[body.fieldKey]
+      : f?.normalized;
+    if (value == null)
+      throw new BadRequestException(
+        'Unavailable value cannot update a profile',
+      );
+    return this.db.transaction(async (m) => {
+      const doc = await this.document(m, actor.id, id, true);
+      if (
+        doc.currentVersionId !== viewed.versionId ||
+        doc.verificationReport?.intelligenceResultId !== resultId
+      )
+        throw new ConflictException('Document changed');
+      const [review] = await m.query(
+        'SELECT review_revision FROM document_extraction_results WHERE id=$1 AND owner_id=$2 FOR UPDATE',
+        [resultId, actor.id],
+      );
+      if (!review || review.review_revision !== body.reviewRevision)
+        throw new ConflictException('Review changed');
+      const [profile] = await m.query(
+        'SELECT "portfolioRevision" AS revision FROM student_profiles WHERE "userId"=$1 FOR UPDATE',
+        [actor.id],
+      );
+      if (profile?.revision !== body.profileRevision)
+        throw new ConflictException('Profile changed; reload');
+      const section = PROFILE_SECTIONS.find((s) => s.key === body.section)!;
+      const rows = await m.query(
+        'SELECT * FROM student_profile_' +
+          section.key +
+          ' WHERE "userId"=$1 ORDER BY position,id LIMIT 50',
+        [actor.id],
+      );
+      const record = rows.find((r: any) => r.id === body.recordId);
+      if (!record)
+        throw new NotFoundException('Choose an existing owned profile record');
+      const target = allowed[section.key][body.fieldKey];
+      const definition = section.fields.find((f) => f.key === target)!;
+      if (
+        (body.fieldKey === 'percentage' &&
+          record.gradingSystem !== 'Percentage') ||
+        (body.fieldKey === 'cgpa' && record.gradingSystem !== 'CGPA')
+      )
+        throw new BadRequestException(
+          'Existing grading system differs; edit the profile explicitly',
+        );
+      const selected: Record<string, unknown> = { id: record.id };
+      for (const f of section.fields) {
+        let v = record[f.key];
+        if (v instanceof Date) v = v.toISOString().slice(0, 10);
+        if (f.type === 'number' && v != null) v = Number(v);
+        selected[f.key] = v;
+      }
+      selected[target] = definition.type === 'number' ? Number(value) : value;
+      normalizeRecords(section, [selected]);
+      await m.query(
+        'UPDATE student_profile_' +
+          section.key +
+          ' SET "' +
+          target +
+          '"=$3 WHERE id=$1 AND "userId"=$2',
+        [record.id, actor.id, selected[target]],
+      );
+      await m.query(
+        'UPDATE student_profiles SET "portfolioRevision"="portfolioRevision"+1,"updatedAt"=now() WHERE "userId"=$1',
+        [actor.id],
+      );
+      await m.query(
+        'INSERT INTO document_profile_reconciliations(id,owner_id,result_id,section,record_id,field_key,profile_revision)VALUES($1,$2,$3,$4,$5,$6,$7)',
+        [
+          randomUUID(),
+          actor.id,
+          resultId,
+          section.key,
+          record.id,
+          target,
+          body.profileRevision + 1,
+        ],
+      );
+      await this.vault.event(m, actor.id, id, 'ocr.profile.reconciled', {
+        resultId,
+        section: section.key,
+        recordId: record.id,
+        fieldKey: target,
+      });
+      return { profileRevision: body.profileRevision + 1 };
+    });
+  }
+}
