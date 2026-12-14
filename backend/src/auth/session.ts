@@ -17,6 +17,8 @@ export function sessionCredential(sessionId: string, refreshToken: string): stri
 export function publicUser(user: User) {
   return {
     id: user.id,
+    requiresAccountCompletion: user.provider==='google' && (!user.phone || !user.firstName?.trim()),
+    requiresLegalAcceptance: (user as User & {requiresLegalAcceptance?:boolean}).requiresLegalAcceptance ?? false,
     firstName: user.firstName,
     lastName: user.lastName,
     email: user.email,

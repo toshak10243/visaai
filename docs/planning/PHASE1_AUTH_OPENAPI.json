@@ -1,0 +1,1339 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AbroadOS Phase 1 Authentication",
+    "version": "2026-12-14",
+    "description": "Implementation contract reference. SMS and authenticator MFA excluded. Draft legal policies block public production signup. UI/Google live verification remains pending; do not interpret this file as deployment acceptance."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000/api/v1"
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "summary": "Register",
+        "security": [],
+        "responses": {
+          "201": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Register"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Login",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/send-otp": {
+      "post": {
+        "summary": "Send Otp",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Email"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/verify-otp": {
+      "post": {
+        "summary": "Verify Otp",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyEmail"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/forgot-password": {
+      "post": {
+        "summary": "Forgot Password",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Email"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/forgot-username": {
+      "post": {
+        "summary": "Forgot Username",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Email"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/reset-password": {
+      "post": {
+        "summary": "Reset Password",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPassword"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "Refresh",
+        "security": [
+          {
+            "refreshCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          },
+          "409": {
+            "description": "Concurrent refresh lost; preserve the winning cookie and retry. Absolute lifetime is unchanged."
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Logout",
+        "security": [
+          {
+            "refreshCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        }
+      }
+    },
+    "/auth/google": {
+      "get": {
+        "summary": "Google",
+        "security": [],
+        "responses": {
+          "302": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "description": "Configured Google server flow with cookie state and S256 PKCE. No access/refresh credentials in redirect URLs."
+      }
+    },
+    "/auth/google/callback": {
+      "get": {
+        "summary": "Google Callback",
+        "security": [],
+        "responses": {
+          "302": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "description": "Configured Google server flow with cookie state and S256 PKCE. No access/refresh credentials in redirect URLs."
+      }
+    },
+    "/auth/google/link": {
+      "post": {
+        "summary": "Google Link",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reauthentication"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "summary": "Me",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        }
+      }
+    },
+    "/auth/settings": {
+      "get": {
+        "summary": "Settings",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Settings",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Settings"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/change-password": {
+      "post": {
+        "summary": "Change Password",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePassword"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/policies": {
+      "get": {
+        "summary": "Policies",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        }
+      }
+    },
+    "/auth/sessions": {
+      "get": {
+        "summary": "Sessions",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        }
+      }
+    },
+    "/auth/sessions/{id}": {
+      "delete": {
+        "summary": "Sessions {Id}",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/auth/logout-all": {
+      "post": {
+        "summary": "Logout All",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        }
+      }
+    },
+    "/auth/history": {
+      "get": {
+        "summary": "History",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        }
+      }
+    },
+    "/auth/account-controls": {
+      "get": {
+        "summary": "Account Controls",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        }
+      }
+    },
+    "/auth/consent": {
+      "post": {
+        "summary": "Consent",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Consent"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/deletion-request": {
+      "post": {
+        "summary": "Deletion Request",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reauthentication"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/email-change/request": {
+      "post": {
+        "summary": "Email Change Request",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailChangeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/email-change/verify": {
+      "post": {
+        "summary": "Email Change Verify",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyEmail"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/admin/users": {
+      "get": {
+        "summary": "Admin Users",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "description": "Administrator-only; backend RBAC enforced. Mutation requires a reason where specified."
+      }
+    },
+    "/auth/admin/users/{id}": {
+      "post": {
+        "summary": "Admin Users {Id}",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminAction"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Administrator-only; backend RBAC enforced. Mutation requires a reason where specified."
+      }
+    },
+    "/auth/admin/events": {
+      "get": {
+        "summary": "Admin Events",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "description": "Administrator-only; backend RBAC enforced. Mutation requires a reason where specified."
+      }
+    },
+    "/auth/admin/invitations": {
+      "post": {
+        "summary": "Admin Invitations",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Email"
+              }
+            }
+          }
+        },
+        "description": "Administrator-only; backend RBAC enforced. Mutation requires a reason where specified."
+      }
+    },
+    "/auth/invitations/accept": {
+      "post": {
+        "summary": "Invitations Accept",
+        "security": [],
+        "responses": {
+          "201": {
+            "description": "Successful operation; consult implementation notes for safe response fields."
+          },
+          "400": {
+            "description": "Invalid request/challenge or changed policy version"
+          },
+          "401": {
+            "description": "Invalid credentials or inactive/expired session"
+          },
+          "403": {
+            "description": "Ownership/role/consent/origin/rate or production-policy restriction"
+          },
+          "429": {
+            "description": "IP throttling"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitationAcceptance"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "RS256 JWT"
+      },
+      "refreshCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "refresh_token",
+        "description": "HttpOnly; restricted /api/v1/auth scope. Exact frontend Origin required for browser mutations."
+      }
+    },
+    "schemas": {
+      "Register": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "firstName",
+          "email",
+          "phone",
+          "password",
+          "termsAccepted",
+          "privacyAccepted",
+          "termsVersion",
+          "privacyVersion"
+        ],
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "lastName": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Validated international number, normalized to E.164; not phone ownership verification"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 15,
+            "maxLength": 128
+          },
+          "targetCountry": {
+            "type": "string",
+            "enum": [
+              "CA",
+              "IE",
+              "AE",
+              "AU",
+              "GB"
+            ]
+          },
+          "termsAccepted": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "privacyAccepted": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "termsVersion": {
+            "type": "string"
+          },
+          "privacyVersion": {
+            "type": "string"
+          },
+          "marketingConsent": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "Login": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          },
+          "rememberMe": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "Email": {
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          }
+        }
+      },
+      "VerifyEmail": {
+        "type": "object",
+        "required": [
+          "email",
+          "otp"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "otp": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$"
+          }
+        }
+      },
+      "Consent": {
+        "type": "object",
+        "required": [
+          "termsAccepted",
+          "privacyAccepted",
+          "marketingConsent",
+          "termsVersion",
+          "privacyVersion"
+        ],
+        "properties": {
+          "termsAccepted": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "privacyAccepted": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "marketingConsent": {
+            "type": "boolean"
+          },
+          "termsVersion": {
+            "type": "string"
+          },
+          "privacyVersion": {
+            "type": "string"
+          }
+        }
+      },
+      "ResetPassword": {
+        "type": "object",
+        "required": [
+          "token",
+          "newPassword"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "newPassword": {
+            "type": "string",
+            "format": "password",
+            "minLength": 15,
+            "maxLength": 128
+          }
+        }
+      },
+      "AdminAction": {
+        "type": "object",
+        "required": [
+          "action",
+          "reason"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "suspend",
+              "activate",
+              "role",
+              "revoke_sessions"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 500
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "student",
+              "consultant",
+              "admin"
+            ]
+          }
+        }
+      },
+      "Reauthentication": {
+        "type": "object",
+        "properties": {
+          "currentPassword": {
+            "type": "string",
+            "format": "password",
+            "description": "Required for local accounts; Google-only accounts require a fresh verified session within five minutes."
+          }
+        }
+      },
+      "InvitationAcceptance": {
+        "type": "object",
+        "required": [
+          "token",
+          "firstName",
+          "password"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 15
+          }
+        }
+      },
+      "Settings": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "lastName": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "description": "International E.164; current password or fresh Google-only session required to change"
+          },
+          "currentPassword": {
+            "type": "string",
+            "format": "password"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "notificationPreferences": {
+            "type": "object",
+            "required": [
+              "email",
+              "whatsapp",
+              "inApp"
+            ],
+            "properties": {
+              "email": {
+                "type": "boolean"
+              },
+              "whatsapp": {
+                "type": "boolean"
+              },
+              "inApp": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "ChangePassword": {
+        "type": "object",
+        "required": [
+          "currentPassword",
+          "newPassword"
+        ],
+        "properties": {
+          "currentPassword": {
+            "type": "string",
+            "format": "password"
+          },
+          "newPassword": {
+            "type": "string",
+            "format": "password",
+            "minLength": 15,
+            "maxLength": 128
+          }
+        }
+      },
+      "EmailChangeRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Email"
+          },
+          {
+            "$ref": "#/components/schemas/Reauthentication"
+          }
+        ]
+      }
+    }
+  }
+}

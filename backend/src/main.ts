@@ -39,10 +39,7 @@ async function bootstrap() {
   app.enableCors({
     origin: [
       frontendUrl,
-      'http://localhost:3000',
-      'http://localhost:3001',
-      'http://127.0.0.1:3000',
-      'http://127.0.0.1:3001',
+      ...(config.get('NODE_ENV') === 'production' ? [] : ['http://localhost:3000','http://localhost:3001','http://127.0.0.1:3000','http://127.0.0.1:3001']),
     ],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],

@@ -1,15 +1,16 @@
 'use client'
 
 import { useEffect } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import { useAuthStore } from '@/store/auth.store'
 
 export function RequireAuth({ children }: { children: React.ReactNode }) {
   const { user, isInitialized, initializationError, fetchMe } = useAuthStore()
-  const router = useRouter()
+  const router = useRouter(),pathname=usePathname()
   useEffect(() => {
     if (isInitialized && !user && !initializationError) router.replace('/login')
-  }, [isInitialized, user, initializationError, router])
+    if((user?.requiresLegalAcceptance || user?.requiresAccountCompletion) && pathname!=='/settings/security')router.replace('/settings/security')
+  }, [isInitialized, user, initializationError, router, pathname])
 
   if (initializationError) return (
     <main className="p-6 text-center" role="alert">
@@ -18,5 +19,6 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
     </main>
   )
   if (!isInitialized || !user) return <main className="p-6" role="status">Loading your account...</main>
+  if((user.requiresLegalAcceptance || user.requiresAccountCompletion) && pathname!=='/settings/security')return <p role="status">Opening policy review?</p>
   return <>{children}</>
 }

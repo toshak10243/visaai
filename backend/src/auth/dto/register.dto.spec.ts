@@ -5,10 +5,11 @@ const input = {
   firstName: 'Demo',
   lastName: 'Student',
   email: 'demo@example.test',
-  password: 'Strong123!',
+  password: 'A sufficiently long passphrase',
+  termsVersion:'2026-12-14-draft1',privacyVersion:'2026-12-14-draft1',termsAccepted:true,privacyAccepted:true,phone:'+919876543210',
 };
 describe('registration country scope', () => {
-  it.each(['CA', 'AU', 'DE'])(
+  it.each(['CA', 'AU', 'IE', 'AE', 'GB'])(
     'accepts supported destination %s',
     async (targetCountry) => {
       expect(
@@ -18,7 +19,7 @@ describe('registration country scope', () => {
       ).toHaveLength(0);
     },
   );
-  it.each(['IE', 'UK', 'USA', 'NZ', 'XX'])(
+  it.each(['DE', 'UK', 'UAE', 'USA', 'NZ', 'XX'])(
     'rejects unsupported destination %s',
     async (targetCountry) => {
       const errors = await validate(
@@ -30,4 +31,8 @@ describe('registration country scope', () => {
   it('preserves optional destination for existing API clients', async () => {
     expect(await validate(plainToInstance(RegisterDto, input))).toHaveLength(0);
   });
+  it.each(['+353871234567','+971501234567','+447911123456','+61412345678','+14165551234'])('accepts international phone %s',async phone=>{expect(await validate(plainToInstance(RegisterDto,{...input,phone}))).toHaveLength(0)});
+  it('rejects registration without explicit policy acceptance',async()=>{const errors=await validate(plainToInstance(RegisterDto,{...input,termsAccepted:false,privacyAccepted:false}));expect(errors.some(e=>e.property==='termsAccepted')).toBe(true);expect(errors.some(e=>e.property==='privacyAccepted')).toBe(true)});
+  it('supports a single name with no surname',async()=>{expect(await validate(plainToInstance(RegisterDto,{...input,firstName:'A',lastName:undefined}))).toHaveLength(0)});
+
 });

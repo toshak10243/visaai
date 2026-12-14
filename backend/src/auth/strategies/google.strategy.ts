@@ -1,6 +1,7 @@
+import {GoogleCookieStateStore} from './google-cookie-state'
 import { Injectable, UnauthorizedException } from '@nestjs/common'
 import { PassportStrategy } from '@nestjs/passport'
-import { Strategy, VerifyCallback, Profile } from 'passport-google-oauth20'
+import { Strategy, VerifyCallback, Profile, StrategyOptions } from 'passport-google-oauth20'
 import { ConfigService } from '@nestjs/config'
 
 export interface GoogleProfile {
@@ -19,7 +20,8 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
       clientSecret: config.get<string>('GOOGLE_CLIENT_SECRET')!,
       callbackURL: config.get<string>('GOOGLE_CALLBACK_URL'),
       scope: ['email', 'profile'],
-    })
+      state:true,pkce:'S256',store:new GoogleCookieStateStore(config),
+    } as unknown as StrategyOptions)
   }
 
   async validate(

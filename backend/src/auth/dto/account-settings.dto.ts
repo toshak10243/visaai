@@ -1,5 +1,6 @@
+import {parsePhoneNumberFromString} from 'libphonenumber-js'
 import { Type, Transform } from 'class-transformer'
-import { IsBoolean, IsByteLength, IsOptional, IsString, IsTimeZone, Matches, MaxLength, MinLength, ValidateNested, ValidateIf } from 'class-validator'
+import { IsBoolean, IsByteLength, IsOptional, IsString, IsTimeZone, MaxLength, MinLength, ValidateNested, ValidateIf, IsPhoneNumber } from 'class-validator'
 
 class NotificationPreferencesDto {
   @IsBoolean() email: boolean
@@ -7,16 +8,16 @@ class NotificationPreferencesDto {
   @IsBoolean() inApp: boolean
 }
 export class AccountSettingsDto {
-  @ValidateIf((_o, v) => v !== undefined) @IsString() @MinLength(2) @MaxLength(50)
+  @IsOptional() @IsString() @MaxLength(512) currentPassword?:string
+  @ValidateIf((_o, v) => v !== undefined) @IsString() @MinLength(1) @MaxLength(50)
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : value) firstName?: string
-  @ValidateIf((_o, v) => v !== undefined) @IsString() @MinLength(2) @MaxLength(50)
+  @ValidateIf((_o, v) => v !== undefined) @IsString() @MaxLength(50)
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : value) lastName?: string
-  @IsOptional() @IsString() @Matches(/^(?:\+91)?[6-9]\d{9}$|^$/, { message: 'Enter a valid Indian mobile number' }) phone?: string | null
+  @IsOptional() @IsString() @Transform(({value})=>typeof value==='string' ? parsePhoneNumberFromString(value)?.number || value : value) @IsPhoneNumber() phone?: string | null
   @ValidateIf((_o, v) => v !== undefined) @IsTimeZone() timezone?: string
   @ValidateIf((_o, v) => v !== undefined) @ValidateNested() @Type(() => NotificationPreferencesDto) notificationPreferences?: NotificationPreferencesDto
 }
 export class ChangePasswordDto {
-  @IsString() @MinLength(1) @MaxLength(100) currentPassword: string
-  @IsString() @MinLength(8) @IsByteLength(0, 72)
-  @Matches(/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/, { message: 'Include an uppercase letter, number and special character' }) newPassword: string
+  @IsString() @MinLength(1) @MaxLength(512) currentPassword: string
+  @IsString() @MinLength(15) @IsByteLength(0, 512) newPassword: string
 }

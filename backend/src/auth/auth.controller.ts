@@ -5,7 +5,7 @@ import {
   Body,
   Req,
   Res,
-  UseGuards,
+  UseGuards, UseFilters,
   HttpCode,
   HttpStatus,
   Header,
@@ -23,7 +23,8 @@ import { LoginDto } from './dto/login.dto'
 import { Public } from '../common/decorators/public.decorator'
 import { CurrentUser } from '../common/decorators/current-user.decorator'
 import { User } from '../modules/users/entities/user.entity'
-import { AUTH_COOKIE_PATH, REFRESH_COOKIE, REFRESH_TTL_SECONDS, publicUser } from './session'
+import { AUTH_COOKIE_PATH, REFRESH_COOKIE, publicUser } from './session'
+import {GoogleFailureFilter} from './guards/google-failure.filter'
 import { GoogleOAuthGuard } from './guards/google-oauth.guard'
 import { AuthOriginGuard } from './guards/auth-origin.guard'
 import { AccountSettingsDto, ChangePasswordDto } from './dto/account-settings.dto'
@@ -43,7 +44,7 @@ class VerifyOtpDto {
 
   @IsString({ message: 'OTP is required' })
   @IsNotEmpty({ message: 'OTP cannot be empty' })
-  @Matches(/^\d{4}$/, { message: 'Enter the 4-digit verification code' })
+  @Matches(/^\d{6}$/, { message: 'Enter the 6-digit verification code' })
   otp!: string
 }
 
@@ -52,6 +53,8 @@ class ForgotPasswordDto {
   @Transform(({ value }) => value?.toLowerCase().trim())
   email!: string
 }
+
+class GoogleLinkDto { @IsString() @MinLength(1) @IsByteLength(0,512) currentPassword!:string }
 
 class ForgotUsernameDto {
   @IsEmail({}, { message: 'Please enter a valid email address' })
@@ -66,9 +69,8 @@ class ResetPasswordDto {
   token!: string
 
   @IsString({ message: 'New password is required' })
-  @MinLength(8, { message: 'Password must be at least 8 characters' })
-  @IsByteLength(0, 72, { message: 'Password must fit within 72 UTF-8 bytes' })
-  @Matches(/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/, { message: 'Include an uppercase letter, number and special character' })
+  @MinLength(15)
+  @IsByteLength(0, 512)
   newPassword!: string
 }
 
@@ -92,7 +94,7 @@ export class AuthController {
   private sessionResponse(tokens: AuthTokens, res: Response) {
     res.setHeader('Cache-Control', 'no-store')
     res.cookie(REFRESH_COOKIE, tokens.refreshToken, {
-      ...this.cookieOptions(), maxAge: REFRESH_TTL_SECONDS * 1000,
+      ...this.cookieOptions(), ...(tokens.rememberMe ? { expires: new Date(tokens.expiresAt) } : {}),
     })
     return { accessToken: tokens.accessToken, user: tokens.user }
   }
@@ -101,16 +103,16 @@ export class AuthController {
 
   @Public()
   @Post('register')
-  register(@Body() dto: RegisterDto) {
-    return this.authService.register(dto)
+  register(@Body() dto: RegisterDto, @Req() req:Request) {
+    return this.authService.register(dto,req.ip)
   }
 
   @Public()
   @Post('login')
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   @HttpCode(HttpStatus.OK)
-  async login(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response) {
-    return this.sessionResponse(await this.authService.login(dto), res)
+  async login(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response, @Req() req: Request) {
+    return this.sessionResponse(await this.authService.login(dto, req.get('user-agent') || 'Unknown browser', req.ip), res)
   }
 
   // ── OTP ─────────────────────────────────────────────────────────────────────
@@ -119,16 +121,16 @@ export class AuthController {
   @Post('send-otp')
   @Throttle({ default: { limit: 3, ttl: 60000 } })
   @HttpCode(HttpStatus.OK)
-  sendOtp(@Body() dto: SendOtpDto) {
-    return this.authService.sendOtp(dto.email)
+  sendOtp(@Body() dto: SendOtpDto, @Req() req: Request) {
+    return this.authService.sendOtp(dto.email, req.ip)
   }
 
   @Public()
   @Post('verify-otp')
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   @HttpCode(HttpStatus.OK)
-  async verifyOtp(@Body() dto: VerifyOtpDto, @Res({ passthrough: true }) res: Response) {
-    const tokens = await this.authService.verifyOtp(dto.email, dto.otp)
+  async verifyOtp(@Body() dto: VerifyOtpDto, @Res({ passthrough: true }) res: Response, @Req() req: Request) {
+    const tokens = await this.authService.verifyOtp(dto.email, dto.otp, req.ip)
     return { ...this.sessionResponse(tokens, res), message: tokens.message }
   }
 
@@ -137,8 +139,8 @@ export class AuthController {
   @Public()
   @Post('forgot-password')
   @HttpCode(HttpStatus.OK)
-  forgotPassword(@Body() dto: ForgotPasswordDto) {
-    return this.authService.forgotPassword(dto.email)
+  forgotPassword(@Body() dto: ForgotPasswordDto,@Req() req:Request) {
+    return this.authService.forgotPassword(dto.email,req.ip)
   }
 
   @Public()
@@ -183,9 +185,17 @@ export class AuthController {
 
   // ── Google OAuth ─────────────────────────────────────────────────────────────
 
+  @Post('google/link')
+  async linkGoogle(@CurrentUser() user:User & {authSessionId:string},@Body() dto:GoogleLinkDto,@Res({passthrough:true}) res:Response){
+    const token=await this.authService.beginGoogleLink(user,dto.currentPassword,user.authSessionId)
+    res.cookie('oauth_link',token,{...this.cookieOptions(),path:AUTH_COOKIE_PATH+'/google',maxAge:300000})
+    return {message:'Google linking authorized. Continue with Google within five minutes.'}
+  }
+
   @Public()
   @Get('google')
   @UseGuards(GoogleOAuthGuard)
+  @UseFilters(GoogleFailureFilter)
   googleLogin() {
     // Passport redirects to Google
   }
@@ -193,11 +203,14 @@ export class AuthController {
   @Public()
   @Get('google/callback')
   @UseGuards(GoogleOAuthGuard)
+  @UseFilters(GoogleFailureFilter)
   async googleCallback(
     @Req() req: Request & { user: any },
     @Res() res: Response,
   ) {
-    const tokens      = await this.authService.googleAuth(req.user)
+    const linkToken=req.cookies?.oauth_link
+    res.clearCookie('oauth_link',{...this.cookieOptions(),path:AUTH_COOKIE_PATH+'/google'})
+    const tokens      = await this.authService.googleAuth(req.user,linkToken)
     const frontendUrl = this.config.get<string>('FRONTEND_URL') ?? 'http://localhost:3000'
 
     const url = new URL('/auth/callback', frontendUrl)

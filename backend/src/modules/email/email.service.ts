@@ -16,12 +16,18 @@ export class EmailService {
     this.transporter = nodemailer.createTransport({
       host:   this.config.get<string>('MAIL_HOST', 'smtp.gmail.com'),
       port:   rawPort,
+      requireTLS: !isSecure, connectionTimeout:10000,greetingTimeout:10000,socketTimeout:20000,
       secure: isSecure, // false for port 587 (STARTTLS), true only for port 465
       auth: {
         user: this.config.get<string>('MAIL_USER'),
         pass: this.config.get<string>('MAIL_PASS'), // Gmail App Password
       },
     })
+  }
+
+  async sendSecurityMessage(mail: { to: string; subject: string; text: string }) {
+    const escape = (value: string) => value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]!));
+    await this.transporter.sendMail({ from: { name: this.config.get('MAIL_FROM_NAME') || 'AbroadOS', address: this.config.get('MAIL_FROM_EMAIL') || this.config.getOrThrow('MAIL_USER') }, to: mail.to, subject: mail.subject, text: mail.text, html: this.baseTemplate('<h1>AbroadOS account security</h1><p>'+escape(mail.text).replace(/\n/g,'<br>')+'</p>') });
   }
 
   // ─── OTP Verification ──────────────────────────────────────────────────────

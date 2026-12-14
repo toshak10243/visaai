@@ -12,7 +12,7 @@ interface AuthState {
   isLoading: boolean
   isInitialized: boolean
   initializationError: string | null
-  login: (email: string, password: string) => Promise<void>
+  login: (email: string, password: string, rememberMe?: boolean) => Promise<void>
   register: (data: RegisterData) => Promise<void>
   logout: () => Promise<void>
   fetchMe: () => Promise<void>
@@ -34,11 +34,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ user: session.user, isInitialized: true, initializationError: null })
   },
 
-  login: async (email, password) => {
+  login: async (email, password, rememberMe = false) => {
     set({ isLoading: true })
     try {
       if (initialization) await initialization
-      const { data } = await api.post<AuthSession>('/auth/login', { email, password })
+      const { data } = await api.post<AuthSession>('/auth/login', { email, password, rememberMe })
       get().acceptSession(data)
     } finally { set({ isLoading: false }) }
   },

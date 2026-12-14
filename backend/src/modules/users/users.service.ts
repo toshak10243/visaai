@@ -48,10 +48,11 @@ export class UsersService {
   }
 
   async changePassword(userId: string, previousHash: string, nextHash: string): Promise<boolean> {
-    const result = await this.usersRepo.update({ id: userId, passwordHash: previousHash, isActive: true }, {
-      passwordHash: nextHash, refreshTokenHash: null, passwordResetToken: null, passwordResetExpiry: null,
-    })
-    return result.affected === 1
+    return this.usersRepo.manager.transaction(async manager=>{
+      const result=await manager.getRepository(User).update({id:userId,passwordHash:previousHash,isActive:true},{passwordHash:nextHash,refreshTokenHash:null,passwordResetToken:null,passwordResetExpiry:null});
+      if(result.affected===1)await manager.query("UPDATE auth_sessions SET revoked_at=now(),revoke_reason='password_changed' WHERE user_id=$1 AND revoked_at IS NULL",[userId]);
+      return result.affected===1;
+    });
   }
 
 async createLocal(data: {
@@ -70,7 +71,7 @@ async createLocal(data: {
     email: data.email.toLowerCase(),
     provider: AuthProvider.LOCAL,
   })
-  return this.usersRepo.save(user)
+  try { return await this.usersRepo.save(user) } catch (error) { if ((error as {code?:string}).code === '23505') throw new ConflictException('Account already exists. Sign in or recover your account.'); throw error }
 }
 
   async createFromGoogle(data: {
@@ -108,31 +109,13 @@ async createLocal(data: {
   async markEmailVerified(userId: string): Promise<void> {
     await this.usersRepo.update(userId, { isEmailVerified: true })
   }
+  async upgradePasswordHash(userId:string,previousHash:string,nextHash:string) {
+    const result=await this.usersRepo.update({id:userId,passwordHash:previousHash,isActive:true},{passwordHash:nextHash});return result.affected===1;
+  }
 
   async markPhoneVerified(userId: string): Promise<void> {
     await this.usersRepo.update(userId, { isPhoneVerified: true })
   }
-
-async saveOtp(id: string, otp: string | null, expiry: Date | null) {
-  await this.usersRepo.update(id, { emailOtp: otp, emailOtpExpiry: expiry })
-}
-
-async findByEmailWithOtp(email: string) {
-  return this.usersRepo
-    .createQueryBuilder('user')
-    .addSelect(['user.emailOtp', 'user.emailOtpExpiry'])
-    .where('user.email = :email', { email: email.trim().toLowerCase() })
-    .getOne()
-}
-
-async consumeEmailOtp(id: string, otp: string): Promise<boolean> {
-  const result = await this.usersRepo.update({ id, emailOtp: otp, emailOtpExpiry: MoreThan(new Date()), isActive: true }, {
-    isEmailVerified: true,
-    emailOtp: null,
-    emailOtpExpiry: null,
-  })
-  return result.affected === 1
-}
 
   async savePasswordResetToken(
     userId: string,
@@ -156,12 +139,10 @@ async consumeEmailOtp(id: string, otp: string): Promise<boolean> {
   }
 
   async resetPassword(userId: string, tokenHash: string, passwordHash: string): Promise<boolean> {
-    const result = await this.usersRepo.update({ id: userId, passwordResetToken: tokenHash, passwordResetExpiry: MoreThan(new Date()), isActive: true }, {
-      passwordHash,
-      passwordResetToken: null,
-      passwordResetExpiry: null,
-      refreshTokenHash: null,
-    })
-    return result.affected === 1
+    return this.usersRepo.manager.transaction(async manager=>{
+      const result=await manager.getRepository(User).update({id:userId,passwordResetToken:tokenHash,passwordResetExpiry:MoreThan(new Date()),isActive:true},{passwordHash,passwordResetToken:null,passwordResetExpiry:null,refreshTokenHash:null});
+      if(result.affected===1)await manager.query("UPDATE auth_sessions SET revoked_at=now(),revoke_reason='password_reset' WHERE user_id=$1 AND revoked_at IS NULL",[userId]);
+      return result.affected===1;
+    });
   }
 }

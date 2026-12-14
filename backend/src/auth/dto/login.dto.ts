@@ -1,4 +1,4 @@
-import { IsEmail, IsString, MinLength, MaxLength } from 'class-validator'
+import { IsEmail, IsString, MinLength, MaxLength, IsOptional, IsBoolean } from 'class-validator'
 import { Transform } from 'class-transformer'
 
 export class LoginDto {
@@ -8,8 +8,10 @@ export class LoginDto {
 
   @IsString({ message: 'Password is required' })
   @MinLength(1, { message: 'Password cannot be empty' })
-  @MaxLength(100)
+  @MaxLength(512)
   password: string
+
+  @IsOptional() @IsBoolean() rememberMe?: boolean
 }
 
 export class RefreshTokenDto {

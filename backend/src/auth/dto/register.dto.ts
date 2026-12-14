@@ -1,30 +1,32 @@
+import {parsePhoneNumberFromString} from 'libphonenumber-js'
 import {
   IsEmail,
   IsString,
   IsOptional,
   MinLength,
   MaxLength,
-  Matches,
   IsEnum,
-  IsByteLength,
+  IsByteLength, IsPhoneNumber, Equals, IsBoolean,
 } from 'class-validator'
 import { Transform } from 'class-transformer'
 
 export enum TargetCountry {
   CA  = 'CA',
   AU  = 'AU',
-  DE  = 'DE',
+  IE = 'IE',
+  AE = 'AE',
+  GB = 'GB',
 }
 
 export class RegisterDto {
   @IsString()
-  @MinLength(2, { message: 'First name min 2 chars' })
+  @MinLength(1)
   @MaxLength(50)
   @Transform(({ value }) => value?.trim())
   firstName: string
 
   @IsString()
-  @MinLength(2, { message: 'Last name min 2 chars' })
+  @IsOptional()
   @MaxLength(50)
   @Transform(({ value }) => value?.trim())
   lastName: string
@@ -33,20 +35,21 @@ export class RegisterDto {
   @Transform(({ value }) => value?.toLowerCase().trim())
   email: string
 
-  @IsOptional()
   @IsString()
-  @Matches(/^(\+91)?[6-9]\d{9}$/, { message: 'Invalid Indian phone number' })
-  phone?: string
+  @Transform(({value})=>typeof value==='string' ? parsePhoneNumberFromString(value)?.number || value : value)
+  @IsPhoneNumber(undefined, {message:'Enter an international phone number with country code'})
+  phone: string
 
   @IsOptional()
   @IsEnum(TargetCountry, { message: 'Invalid country' })
   targetCountry?: TargetCountry
 
-  @IsString()
-  @MinLength(8, { message: 'Password min 8 characters' })
-  @IsByteLength(0, 72, { message: 'Password must fit within 72 UTF-8 bytes' })
-  @Matches(/[A-Z]/, { message: 'Password must have an uppercase letter' })
-  @Matches(/[0-9]/, { message: 'Password must have a number' })
-  @Matches(/[^A-Za-z0-9]/, { message: 'Password must have a special character' })
+  @IsString() @MinLength(15) @IsByteLength(0,512)
   password: string
+
+  @IsString() @MaxLength(100) termsVersion:string
+  @IsString() @MaxLength(100) privacyVersion:string
+  @Equals(true) termsAccepted: boolean
+  @Equals(true) privacyAccepted: boolean
+  @IsOptional() @IsBoolean() marketingConsent?: boolean
 }

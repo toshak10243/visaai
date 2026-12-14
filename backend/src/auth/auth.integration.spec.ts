@@ -11,6 +11,8 @@ import cookieParser from 'cookie-parser'
 import { jest } from '@jest/globals'
 import request from 'supertest'
 import { AuthController } from './auth.controller'
+import {AuthAdministrationController} from './auth-administration.controller'
+import { AuthSecurityService } from './auth-security.service'
 import { AuthService } from './auth.service'
 import { JwtStrategy } from './strategies/jwt.strategy'
 import { GoogleStrategy } from './strategies/google.strategy'
@@ -33,6 +35,8 @@ describe('Authentication HTTP contract', () => {
   let users: Record<string, jest.Mock>
   let email: { sendOtp: jest.Mock; sendPasswordResetLink: jest.Mock }
   let jwt: JwtService
+  let security: Record<string, jest.Mock>
+  let sessions: Map<string, any>
 
   beforeEach(async () => {
     user = Object.assign(new User(), {
@@ -43,6 +47,7 @@ describe('Authentication HTTP contract', () => {
       passwordResetToken: 'private-reset-data', emailOtp: '4321',
     })
     users = {
+      upgradePasswordHash:jest.fn(async(_id,previous,next)=>{if(user.passwordHash!==previous)return false;user.passwordHash=next;return true}),
       findByEmailWithSecrets: jest.fn(async () => ({ ...user })),
       findByIdWithSecrets: jest.fn(async () => ({ ...user })),
       findById: jest.fn(async () => ({ ...user })),
@@ -76,10 +81,27 @@ describe('Authentication HTTP contract', () => {
       }),
     }
     email = { sendOtp: jest.fn(), sendPasswordResetLink: jest.fn() }
+    sessions = new Map()
+    security = {
+      needsConsent:jest.fn(async()=>false),assertPolicies:jest.fn(),policies:jest.fn(()=>({termsVersion:'2026-12-14-draft1',privacyVersion:'2026-12-14-draft1',registrationAllowed:true})),
+      sessions:jest.fn(async(uid:string,current:string)=>[...sessions.values()].filter(row=>row.user_id===uid).map(row=>({id:row.id,current:row.id===current}))),
+      history:jest.fn(async()=>[]),accountControls:jest.fn(async()=>({consents:null,marketing_consent:false})),adminUsers:jest.fn(async()=>[]),adminEvents:jest.fn(async()=>[]),
+      rate: jest.fn(async()=>{}), event: jest.fn(async()=>{}), recordConsent:jest.fn(async()=>{}),
+      setting:jest.fn((_key:string,fallback:number)=>fallback),
+      createSession:jest.fn(async(userId:string,id:string,hash:string,remember:boolean)=>{const row={id,user_id:userId,token_hash:hash,remember_me:remember,expires_at:new Date(Date.now()+(remember?2592000:86400)*1000),idle_expires_at:new Date(Date.now()+86400000)};sessions.set(id,row);return row}),
+      activeSession:jest.fn(async(_uid:string,id:string)=>sessions.get(id)),
+      rotate:jest.fn(async(_uid:string,id:string,incoming:string,next:string)=>{const row=sessions.get(id);if(!row)return{state:'invalid'};if(row.token_hash!==incoming)return {state:'concurrent'};row.previous_hash=row.token_hash;row.token_hash=next;return{state:'ok',session:row}}),
+      revoke:jest.fn(async(uid:string,id:string)=>{if(sessions.get(id)?.user_id===uid)sessions.delete(id)}),
+      revokeAll:jest.fn(async()=>{sessions.clear()}),
+      requestCode:jest.fn(async()=>({message:'If verification is needed, a code will be emailed.',cooldownSeconds:60})),
+      verifyCode:jest.fn(async(_email:string,otp:string)=>{if(user.emailOtp!=='4321' || otp!=='654321')throw new (require('@nestjs/common').BadRequestException)('Invalid code');user.isEmailVerified=true;user.emailOtp=null;return user.id}),
+      enqueue:jest.fn(async(_uid:string,mail:{subject:string;text:string})=>{if(mail.subject==='Reset your AbroadOS password'){const raw=mail.text.match(/token=([a-f0-9]{64})/)?.[1];try{await email.sendPasswordResetLink(user.email,user.firstName,raw)}catch{/* Queueing is independent of transport */}}}),
+    }
     const fixture = await Test.createTestingModule({
       imports: [PassportModule.register({ session: false }), JwtModule.register({}), ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }])],
-      controllers: [AuthController],
+      controllers: [AuthController,AuthAdministrationController],
       providers: [
+        {provide:AuthSecurityService,useValue:security},
         AuthService, JwtStrategy, GoogleStrategy, GoogleOAuthGuard, AuthOriginGuard,
         { provide: ConfigService, useValue: new ConfigService({ JWT_PRIVATE_KEY: privateKey, JWT_PUBLIC_KEY: publicKey, FRONTEND_URL: 'https://app.example.test', NODE_ENV: 'production', GOOGLE_CLIENT_ID: 'test-client', GOOGLE_CLIENT_SECRET: 'test-secret', GOOGLE_CALLBACK_URL: 'https://api.example.test/api/v1/auth/google/callback' }) },
         { provide: UsersService, useValue: users },
@@ -102,7 +124,7 @@ describe('Authentication HTTP contract', () => {
     return header[0].split(';')[0]
   }
   const tokenFrom = (cookie: string) => cookie.slice(cookie.indexOf('=') + 1)
-  const login = () => request(app.getHttpServer()).post('/api/v1/auth/login').send({ email: user.email, password })
+  const login = () => request(app.getHttpServer()).post('/api/v1/auth/login').send({ email: user.email, password, rememberMe:true })
 
   it('issues a secure cookie, separate token purposes and an allowlisted public user', async () => {
     const result = await login().expect(200)
@@ -117,8 +139,8 @@ describe('Authentication HTTP contract', () => {
     expect(access.tokenUse).toBe('access')
     expect(access.exp - access.iat).toBe(900)
     expect(refresh.tokenUse).toBe('refresh')
-    expect(refresh.exp - refresh.iat).toBe(604800)
-    expect(user.refreshTokenHash).toBe(sessionCredential(access.sid, tokenFrom(cookies(result))))
+    expect(refresh.exp - refresh.iat).toBe(2592000)
+    expect(sessions.get(access.sid).token_hash).toBe(tokenDigest(tokenFrom(cookies(result))))
     expect(result.body.user).not.toHaveProperty('passwordHash')
     expect(result.body.user).not.toHaveProperty('passwordResetToken')
     expect(result.body.user).not.toHaveProperty('emailOtp')
@@ -131,14 +153,14 @@ describe('Authentication HTTP contract', () => {
     const next = await request(app.getHttpServer()).post('/api/v1/auth/refresh').set('Cookie', cookies(first)).expect(200)
     expect(cookies(next)).not.toBe(cookies(first))
     await request(app.getHttpServer()).get('/api/v1/auth/me').auth(first.body.accessToken, { type: 'bearer' }).expect(200)
-    await request(app.getHttpServer()).post('/api/v1/auth/refresh').set('Cookie', cookies(first)).expect(401)
+    await request(app.getHttpServer()).post('/api/v1/auth/refresh').set('Cookie', cookies(first)).expect(409)
     await request(app.getHttpServer()).get('/api/v1/auth/me').auth(next.body.accessToken, { type: 'bearer' }).expect(200)
   })
 
   it('allows only one simultaneous rotation of the same refresh credential', async () => {
     const first = await login()
     const results = await Promise.all([0, 1].map(() => request(app.getHttpServer()).post('/api/v1/auth/refresh').set('Cookie', cookies(first))))
-    expect(results.map(r => r.status).sort()).toEqual([200, 401])
+    expect(results.map(r => r.status).sort()).toEqual([200, 409])
   })
 
   it('rejects an access token as refresh and a refresh token as bearer access', async () => {
@@ -190,8 +212,8 @@ describe('Authentication HTTP contract', () => {
     const rawToken = email.sendPasswordResetLink.mock.calls[0][2]
     expect(user.passwordResetToken).toBe(tokenDigest(rawToken))
     expect(user.passwordResetExpiry!.getTime() - Date.now()).toBeLessThanOrEqual(15 * 60 * 1000)
-    await request(app.getHttpServer()).post('/api/v1/auth/reset-password').send({ token: rawToken, newPassword: 'ChangedPassword123!' }).expect(200)
-    await request(app.getHttpServer()).post('/api/v1/auth/reset-password').send({ token: rawToken, newPassword: 'ChangedPassword123!' }).expect(400)
+    await request(app.getHttpServer()).post('/api/v1/auth/reset-password').send({ token: rawToken, newPassword: 'Changed passphrase for AbroadOS 123!' }).expect(200)
+    await request(app.getHttpServer()).post('/api/v1/auth/reset-password').send({ token: rawToken, newPassword: 'Changed passphrase for AbroadOS 123!' }).expect(400)
     await request(app.getHttpServer()).get('/api/v1/auth/me').auth(first.body.accessToken, { type: 'bearer' }).expect(401)
   })
 
@@ -203,14 +225,16 @@ describe('Authentication HTTP contract', () => {
   it('sets OAuth state and rejects callbacks without matching state before contacting Google', async () => {
     const start = await request(app.getHttpServer()).get('/api/v1/auth/google').expect(302)
     const location = new URL(start.headers.location)
+    expect(location.searchParams.get('code_challenge_method')).toBe('S256')
+    expect(location.searchParams.get('code_challenge')).toBeTruthy()
     expect(location.searchParams.get('state')).toMatch(/^[a-f0-9]{64}$/)
     expect(start.headers['set-cookie'][0]).toContain('oauth_state=')
-    await request(app.getHttpServer()).get('/api/v1/auth/google/callback?code=unused&state=wrong').expect(401)
+    await request(app.getHttpServer()).get('/api/v1/auth/google/callback?code=unused&state=wrong').expect(302).expect('Location','https://app.example.test/login?oauth=failed')
   })
 
   it('redirects a successful Google callback without tokens in its URL or body', async () => {
     users.findByGoogleId.mockImplementation(async () => ({ ...user, googleId: 'google-test' }))
-    const response = { cookie: jest.fn(), setHeader: jest.fn(), redirect: jest.fn() }
+    const response = { cookie: jest.fn(), clearCookie:jest.fn(), setHeader: jest.fn(), redirect: jest.fn() }
     await app.get(AuthController).googleCallback({ user: { googleId: 'google-test', email: user.email, firstName: 'Test', lastName: 'Student' } } as any, response as any)
     expect(response.redirect).toHaveBeenCalledWith('https://app.example.test/auth/callback')
     expect(response.cookie.mock.calls[0][0]).toBe('refresh_token')
@@ -264,7 +288,7 @@ describe('Authentication HTTP contract', () => {
     user.passwordResetToken = tokenDigest(token)
     user.passwordResetExpiry = new Date(Date.now() + 600000)
     user.isActive = false
-    const reset = () => request(app.getHttpServer()).post('/api/v1/auth/reset-password').send({ token, newPassword: 'ChangedPassword123!' })
+    const reset = () => request(app.getHttpServer()).post('/api/v1/auth/reset-password').send({ token, newPassword: 'Changed passphrase for AbroadOS 123!' })
     await reset().expect(400)
     user.isActive = true
     user.passwordHash = null
@@ -272,16 +296,50 @@ describe('Authentication HTTP contract', () => {
     expect(users.resetPassword).not.toHaveBeenCalled()
   })
 
-  it('does not claim an OTP was delivered if email failed', async () => {
-    email.sendOtp.mockRejectedValue(new Error('SMTP unavailable'))
-    await request(app.getHttpServer()).post('/api/v1/auth/send-otp').send({ email: user.email }).expect(503)
+  it('describes OTP queueing without claiming inbox delivery', async () => {
+    const r=await request(app.getHttpServer()).post('/api/v1/auth/send-otp').send({email:user.email}).expect(200)
+    expect(r.body.cooldownSeconds).toBe(60)
+    expect(security.requestCode).toHaveBeenCalled()
   })
 
   it('verifies email without marking the phone verified and rejects consumed OTPs', async () => {
     user.isEmailVerified = false
     user.emailOtpExpiry = new Date(Date.now() + 600000)
-    await request(app.getHttpServer()).post('/api/v1/auth/verify-otp').send({ email: user.email, otp: '4321' }).expect(200)
+    await request(app.getHttpServer()).post('/api/v1/auth/verify-otp').send({ email: user.email, otp: '654321' }).expect(200)
     expect(user.isPhoneVerified).toBe(false)
-    await request(app.getHttpServer()).post('/api/v1/auth/verify-otp').send({ email: user.email, otp: '4321' }).expect(400)
+    await request(app.getHttpServer()).post('/api/v1/auth/verify-otp').send({ email: user.email, otp: '654321' }).expect(400)
   })
+  it('keeps simultaneous device logins independent',async()=>{
+    const first=await login(),second=await login();
+    await request(app.getHttpServer()).get('/api/v1/auth/me').auth(first.body.accessToken,{type:'bearer'}).expect(200)
+    await request(app.getHttpServer()).post('/api/v1/auth/logout').set('Cookie',cookies(second)).expect(200)
+    await request(app.getHttpServer()).get('/api/v1/auth/me').auth(first.body.accessToken,{type:'bearer'}).expect(200)
+  })
+  it('supports nonpersistent standard cookies and persistent remember-me cookies',async()=>{
+    const normal=await request(app.getHttpServer()).post('/api/v1/auth/login').send({email:user.email,password,rememberMe:false}).expect(200)
+    expect(normal.headers['set-cookie'][0]).not.toContain('Expires=')
+    const remembered=await login();expect(remembered.headers['set-cookie'][0]).toContain('Expires=')
+  })
+  it('lists sessions without token hashes and revokes only owned sessions',async()=>{
+    const current=await login(),foreign=randomUUID();sessions.set(foreign,{id:foreign,user_id:randomUUID()});
+    const list=await request(app.getHttpServer()).get('/api/v1/auth/sessions').auth(current.body.accessToken,{type:'bearer'}).expect(200)
+    expect(list.body).toHaveLength(1);expect(list.body[0].current).toBe(true);expect(list.body[0]).not.toHaveProperty('token_hash')
+    await request(app.getHttpServer()).delete('/api/v1/auth/sessions/'+foreign).auth(current.body.accessToken,{type:'bearer'}).expect(200);expect(sessions.has(foreign)).toBe(true)
+  })
+  it('revokes all active device sessions',async()=>{
+    const first=await login(),second=await login();
+    await request(app.getHttpServer()).post('/api/v1/auth/logout-all').auth(first.body.accessToken,{type:'bearer'}).expect(200)
+    await request(app.getHttpServer()).get('/api/v1/auth/me').auth(second.body.accessToken,{type:'bearer'}).expect(401)
+  })
+  it('denies students administrative account and audit access',async()=>{
+    const current=await login();for(const endpoint of ['users','events'])await request(app.getHttpServer()).get('/api/v1/auth/admin/'+endpoint).auth(current.body.accessToken,{type:'bearer'}).expect(403)
+    expect(security.adminUsers).not.toHaveBeenCalled()
+  })
+  it('requires current legal consent before other protected services',async()=>{
+    user.role=UserRole.ADMIN;security.needsConsent.mockImplementation(async()=>true);const current=await login();expect(current.body.user.requiresLegalAcceptance).toBe(true)
+    const denied=await request(app.getHttpServer()).get('/api/v1/auth/admin/users').auth(current.body.accessToken,{type:'bearer'}).expect(403);expect(denied.body.message).toContain('legal policies')
+    await request(app.getHttpServer()).post('/api/v1/auth/consent').auth(current.body.accessToken,{type:'bearer'}).send({termsAccepted:true,privacyAccepted:true,marketingConsent:false,termsVersion:'2026-12-14-draft1',privacyVersion:'2026-12-14-draft1'}).expect(201)
+    expect(security.recordConsent).toHaveBeenCalledWith(user.id,false)
+  })
+
 })

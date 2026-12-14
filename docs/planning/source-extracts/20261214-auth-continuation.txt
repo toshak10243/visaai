@@ -1,0 +1,330 @@
+# AbroadOS — Continue and Complete Phase 1 Authentication
+
+Continue the existing AbroadOS authentication implementation from the current repository state.
+
+The initial audit and security-hardening batch has been completed.
+
+Reported latest commit: `7891792`.
+
+Existing audit document: `docs/planning/PHASE1_AUTH_AUDIT.md`.
+
+Reported baseline: 18 backend test suites and 169 tests passing.
+
+Do not restart the project or rewrite correctly implemented functionality.
+
+## 1. Final Scope Decisions
+
+- Email OTP verification is mandatory.
+- SMS/mobile OTP is strictly OUT OF SCOPE.
+- Do not integrate Twilio, MSG91, or any SMS provider.
+- Mobile number validation and international formatting remain required.
+- Never mark a phone number as verified through email verification.
+- Authenticator-app MFA is excluded.
+- AI, OCR, voice and interview APIs are excluded from authentication.
+- Continue using the existing Next.js, NestJS, PostgreSQL, TypeORM, Passport, JWT RS256 and Nodemailer architecture.
+
+Final target markets:
+
+- Canada
+- Ireland
+- Dubai (UAE)
+- Australia
+- United Kingdom
+
+Also allow "Not decided yet" for optional student destination preferences.
+
+Do not advertise Germany as a target market. Preserve historical records.
+
+## 2. Resume From the Current Audit
+
+Read the existing audit report, inspect the current Git status and verify the latest implementation.
+
+Preserve the completed security fixes:
+
+- Generic invalid-login responses.
+- Account-enumeration-resistant password recovery.
+- Blocked unsafe Google email-only account linking.
+- Suspended account reset restrictions.
+- Existing password hashes.
+- Existing API contracts.
+- Existing user data and roles.
+
+Skip functionality that is already correctly implemented and verified.
+
+Do not reset the database or overwrite unrelated changes.
+
+## 3. Complete Secure Email OTP
+
+This is the immediate priority.
+
+Replace plaintext OTP storage with a secure challenge implementation.
+
+Requirements:
+
+- Cryptographically secure six-digit email OTP.
+- Keyed HMAC or another reviewed secure approach for storing low-entropy OTP challenges.
+- Never store or log plaintext OTP values in challenge records.
+- Configurable expiration, proposed default 10 minutes.
+- Configurable resend cooldown, proposed default 60 seconds.
+- Maximum five verification attempts per challenge.
+- Durable per-account and per-IP abuse controls.
+- Resend limits that cannot be bypassed by repeatedly requesting new challenges.
+- Invalidate previous challenges when a replacement is issued.
+- Atomic single-use consumption.
+- Concurrent verification protection.
+- Generic resend responses where necessary to prevent account enumeration.
+- Real email delivery through the existing SMTP infrastructure.
+- Reliable email queue, retry and delivery failure handling.
+- Protect any queued OTP payload using encryption and short retention.
+- Branded HTML and plain-text email templates.
+- Secure frontend OTP entry, paste support, resend countdown and error handling.
+
+Preserve existing send-otp and verify-otp endpoint compatibility where possible.
+
+Use additive, version-controlled database migrations.
+
+Handle outstanding legacy OTP challenges safely without affecting verified users.
+
+## 4. Complete Registration and Password Security
+
+Audit and finish:
+
+- First name.
+- Optional last name.
+- Email address.
+- International mobile number.
+- Password and confirmation.
+- Optional preferred destination.
+- Mandatory Terms of Service acceptance.
+- Privacy Policy acknowledgement.
+- Separate optional marketing consent.
+- Legal document version and acceptance timestamps.
+
+Use consistent frontend and backend validation.
+
+Public registration must always create a STUDENT account.
+
+Prevent duplicate accounts, concurrent duplicate registration and privilege escalation.
+
+Implement the previously requested secure passphrase policy, compromised/common password protection and backward-compatible password hashing.
+
+Audit bcrypt's 72-byte limitation.
+
+Do not silently truncate passwords or invalidate existing credentials.
+
+If migrating to Argon2id, preserve existing bcrypt login compatibility and upgrade hashes safely after successful authentication.
+
+## 5. Complete Google OAuth and Password Recovery
+
+Preserve the existing Google OAuth implementation and security fixes.
+
+Complete:
+
+- Secure OAuth state validation.
+- PKCE where supported.
+- Provider subject-based account identification.
+- Authenticated account linking.
+- Google signup completion for missing required details.
+- Legal consent completion.
+- OAuth cancellation and error handling.
+- Correct role-based redirects.
+- Secure session creation.
+
+Never automatically link accounts solely because email addresses match.
+
+Complete password recovery:
+
+- Hashed, expiring, single-use reset tokens.
+- Generic recovery responses.
+- Reliable email delivery.
+- Atomic reset-token consumption.
+- Session revocation after password reset.
+- Account-owner notification.
+- Protection against token replay.
+- Safe OAuth-only account handling.
+
+Do not claim actual Google or SMTP verification unless a real authorized test succeeds.
+
+## 6. Implement Multi-Device Session Management
+
+Replace the existing single-user refresh credential limitation with proper session records.
+
+Preserve existing working authentication contracts where practical.
+
+Implement:
+
+- Independent sessions per device.
+- RS256 access-token verification.
+- Explicit issuer and audience validation.
+- Minimal JWT claims.
+- Refresh-token rotation.
+- Hashed refresh-token storage.
+- Token-family reuse detection.
+- Absolute and idle session expiration.
+- Concurrent refresh handling.
+- Current-session logout.
+- Logout all devices.
+- Active-session listing.
+- Individual session revocation.
+- Device/browser information.
+- Last activity timestamp.
+- Session revocation on password reset, suspension or other sensitive changes.
+
+Proposed configurable defaults:
+
+- Access token: 15 minutes.
+- Standard session: up to 24 hours.
+- Remember-me session: up to 30 days.
+
+Do not allow refresh rotation to extend absolute session lifetime indefinitely.
+
+Use secure HttpOnly cookies and appropriate CSRF protections.
+
+Maintain frontend single-flight refresh handling and avoid infinite refresh loops.
+
+Add a functional Remember Me option to the login page.
+
+## 7. Complete Account and Administrative Controls
+
+Implement or finish:
+
+- Account security settings.
+- Change password.
+- Secure email change with verification of the new email.
+- Mobile number update without SMS verification.
+- Reauthentication for sensitive operations.
+- Marketing preferences.
+- Active sessions.
+- Login history.
+- Account deletion request workflow.
+- Admin-only consultant invitations.
+- Account search and filtering.
+- Account suspension and activation.
+- Restricted role management.
+- Administrative session revocation.
+- Authentication audit logs.
+
+Prevent public consultant and admin registration.
+
+Enforce backend RBAC and ownership checks.
+
+Prevent unauthorized privilege escalation and removal of the last authorized administrator.
+
+Do not permanently delete dependent application or payment records without an approved retention policy.
+
+## 8. Security Hardening
+
+Complete remaining security requirements:
+
+- Durable authentication rate limits.
+- Brute-force protection.
+- Credential-stuffing mitigation.
+- Secure production CORS allowlist.
+- Cookie and origin validation.
+- CSRF protection where applicable.
+- Secure JWT configuration.
+- Environment validation.
+- Sensitive log redaction.
+- Audit event protection.
+- Safe database migrations.
+- Production HTTPS configuration.
+
+CAPTCHA remains optional and risk-based.
+
+Do not introduce a fake CAPTCHA implementation.
+
+Never expose secrets, passwords, OTPs, reset tokens or refresh tokens.
+
+## 9. Frontend Quality
+
+Preserve the existing AbroadOS design system.
+
+Complete all required authentication screens:
+
+- Login.
+- Registration.
+- Email OTP verification.
+- Forgot password.
+- Reset password.
+- Google signup completion.
+- Account security.
+- Active sessions.
+- Login history.
+- Relevant admin account-management screens.
+
+Ensure responsive desktop, tablet and mobile layouts.
+
+Verify keyboard navigation, accessibility, loading states, validation, session restoration and protected routes.
+
+Do not create a mobile OTP verification screen.
+
+## 10. Mandatory Testing
+
+Run the existing full regression suite and add tests for newly implemented features.
+
+Include:
+
+- Secure OTP generation and storage.
+- OTP expiry, attempts, cooldown and replay.
+- Concurrent OTP consumption.
+- Concurrent duplicate registration.
+- Real PostgreSQL constraints and transactions.
+- Refresh rotation and concurrent refresh.
+- Multi-device sessions.
+- Remember-me behavior.
+- Logout and session revocation.
+- Suspended-account access.
+- Role and ownership restrictions.
+- Password reset and replay protection.
+- Consultant invitation security.
+- Administrative access controls.
+- Frontend authentication flows.
+- Responsive browser testing.
+
+Run backend and frontend builds, lint, type checking and relevant browser tests.
+
+Perform actual SMTP inbox and Google OAuth testing when authorized credentials and test accounts are available.
+
+If credentials are missing, identify the exact blocker and continue all other safe implementation work.
+
+Do not use mock tests as proof of live provider integration.
+
+## 11. Final Reporting
+
+Update `docs/planning/PHASE1_AUTH_AUDIT.md`.
+
+Create a final Phase 1 acceptance report containing:
+
+- Existing functionality preserved.
+- Newly implemented functionality.
+- Security defects fixed.
+- Changed files.
+- Database migrations.
+- API endpoints.
+- Environment configuration.
+- Actual test commands and results.
+- Browser verification results.
+- Actual email and Google integration status.
+- Remaining blockers and security risks.
+- Git commit information.
+
+Classify every requirement as:
+
+- EXISTING — VERIFIED
+- IMPLEMENTED — VERIFIED
+- IMPLEMENTED — LIVE VERIFICATION PENDING
+- BLOCKED
+- FAILED
+- OUT OF SCOPE
+
+SMS/mobile OTP and authenticator MFA must be marked OUT OF SCOPE, not pending.
+
+Do not claim Phase 1 is production-ready while mandatory acceptance criteria remain unresolved.
+
+Proceed sequentially through all remaining Phase 1 implementation batches.
+
+Do not stop after another audit or planning response.
+
+Implement, test, fix and document the actual functionality.
+
+Do not start Phase 2 until Phase 1 is reviewed and explicitly approved.

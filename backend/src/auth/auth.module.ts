@@ -2,6 +2,9 @@ import { Module } from '@nestjs/common'
 import { JwtModule } from '@nestjs/jwt'
 import { PassportModule } from '@nestjs/passport'
 import { APP_GUARD } from '@nestjs/core'
+import { AuthSecurityService } from './auth-security.service'
+import { AuthAdministrationController } from './auth-administration.controller'
+import {GoogleFailureFilter} from './guards/google-failure.filter'
 import { AuthService } from './auth.service'
 import { AuthController } from './auth.controller'
 import { JwtStrategy } from './strategies/jwt.strategy'
@@ -20,7 +23,8 @@ import { EmailModule } from '../modules/email/email.module'
     EmailModule,
   ],
   providers: [
-    AuthService,
+    AuthService, GoogleFailureFilter,
+    AuthSecurityService,
     JwtStrategy,
     GoogleOAuthGuard,
     AuthOriginGuard,
@@ -30,7 +34,7 @@ import { EmailModule } from '../modules/email/email.module'
       useClass: JwtAuthGuard,
     },
   ],
-  controllers: [AuthController],
+  controllers: [AuthController, AuthAdministrationController],
   exports: [AuthService],
 })
 export class AuthModule {}

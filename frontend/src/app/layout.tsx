@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: '%s | AbroadOS',
   },
   description:
-    'Prepare for studying in Canada, Australia and Germany with document review, financial planning, programme shortlisting and mock interview practice.',
+    'Plan your study-abroad journey across Canada, Ireland, UAE, Australia and the UK with document review, financial planning, programme shortlisting and mock interview practice.',
   keywords: [
     'study abroad',
     'student visa',
@@ -17,7 +17,9 @@ export const metadata: Metadata = {
     'visa checklist',
     'interview preparation',
     'Canada study permit',
-    'Germany blocked account',
+    'Ireland study abroad',
+    'UAE study abroad',
+    'UK study abroad',
     'Australia student visa',
   ],
   authors: [{ name: 'AbroadOS' }],

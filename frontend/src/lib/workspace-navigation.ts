@@ -39,6 +39,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
               label: 'Administration',
               items: [
                 link('/documents/policies', 'Usage policies', 'document'),
+                link('/admin/accounts', 'Accounts & access', 'profile'),
               ],
             },
           ]
@@ -48,6 +49,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
         items: [
           link('/notifications', 'Notifications', 'bell'),
           link('/settings', 'Settings', 'settings'),
+          link('/settings/security', 'Account security', 'settings'),
         ],
       },
     ];
@@ -78,6 +80,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
         link('/notifications', 'Notifications', 'bell'),
         link('/plans', 'Plans & billing', 'money'),
         link('/settings', 'Settings', 'settings'),
+          link('/settings/security', 'Account security', 'settings'),
       ],
     },
   ];
@@ -93,7 +96,7 @@ export function currentWorkspaceLink(pathname: string, role?: string) {
 export function destinationLabel(value?: string | null) {
   return (
     (
-      { CA: 'Canada', AU: 'Australia', DE: 'Germany', IE: 'Ireland' } as Record<string, string>
+      { CA: 'Canada', AU: 'Australia', DE: 'Germany', IE: 'Ireland', AE: 'Dubai, UAE', GB: 'United Kingdom' } as Record<string, string>
     )[value || ''] ||
     value ||
     'Not selected'

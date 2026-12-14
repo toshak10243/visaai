@@ -13,11 +13,8 @@ import { apiErrorMessage } from '@/lib/api-error'
 const schema = z.object({
   password: z
     .string()
-    .min(8, 'At least 8 characters')
-    .refine((value) => new TextEncoder().encode(value).length <= 72, 'Password is too long (maximum 72 UTF-8 bytes)')
-    .regex(/[A-Z]/, 'Include at least one uppercase letter')
-    .regex(/[0-9]/, 'Include at least one number')
-    .regex(/[^A-Za-z0-9]/, 'Include at least one special character'),
+    .refine(value=>[...value].length>=15 && [...value].length<=128,'Use 15?128 characters')
+    .refine(value => new TextEncoder().encode(value).length <= 512, 'Maximum 512 UTF-8 bytes'),
   confirm: z.string(),
 }).refine(d => d.password === d.confirm, {
   message: 'Passwords do not match',

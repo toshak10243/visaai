@@ -2,6 +2,10 @@
 
 Audit date: 14 December 2026. Scope source: user's authentication table and [attached detailed reference](source-extracts/20261214-phase1-auth-reference.txt). The attachment supplies requirements and proposals, not evidence that integrations already work. This is the initial repository audit and first hardening batch, not final Phase 1 acceptance.
 
+## Latest continuation: implementation delivered
+
+Read [PHASE1_AUTH_ACCEPTANCE.md](PHASE1_AUTH_ACCEPTANCE.md) for the new OTP/session/admin/legal implementation and current acceptance boundaries. The matrix below is the **initial historical audit**, not the current missing-feature list. New local configuration is documented in [AUTH_ENVIRONMENT.md](AUTH_ENVIRONMENT.md); real Google setup is [GOOGLE_OAUTH_SETUP.md](GOOGLE_OAUTH_SETUP.md). The user confirmed actual test-email receipt, selected the existing configured Toshak student for demonstrations, and authorized comprehensive draft policies while blocking public production registration pending approval. The old demo login is retired without deleting dependent records.
+
 ## Latest explicit scope decision
 
 **SMS/mobile OTP is OUT OF SCOPE.** The user explicitly said to skip it and use email OTP verification instead on 14 December 2026. This supersedes the attachment's required SMS provider integration, phone-verification screen and live SMS tests. Do not select MSG91/Twilio, request SMS credentials, incur SMS charges or add phone passwordless login. International phone validation remains required. Email ownership verification must never set `isPhoneVerified`.
@@ -79,3 +83,5 @@ Local commands remain `npm run start:dev` in backend, `npm run dev` in frontend,
 Full backend regression run: `npm run test -- --runInBand` ? **18 suites / 169 tests passed**. Backend production build and lint passed before the final redacted-log/copy-only cleanup; final checks are recorded in the completion message. Frontend production build and TypeScript passed for the recovery/settings copy changes. No live provider tests or database migration were performed.
 
 Final backend build/lint passed; the auth HTTP suite re-run after the final backend cleanup passed **20 tests**. Frontend full lint had zero errors and one unused import warning; the import was removed and the changed pages are checked separately. Real email receipt, Google login and responsive/authenticated browser verification remain pending. The audit report deliberately records the rest of Phase 1 as incomplete.
+
+Continuation validation: backend build/lint and **19 suites / 193 tests** passed; frontend build/TypeScript/lint passed; **51** workspace checks and **55** isolated real PostgreSQL security checks passed. User-confirmed real SMTP email receipt; Google live login and full browser/mobile verification remain pending. `npm audit --omit=dev --audit-level=high`: zero vulnerabilities after compatible patches. SMS and authenticator MFA remain out of scope.

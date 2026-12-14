@@ -1,11 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@/lib/zod-resolver';
 import { z } from 'zod';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
 import { useAuthStore } from '@/store/auth.store';
 import { apiErrorMessage } from '@/lib/api-error';
@@ -13,8 +13,11 @@ import { apiErrorMessage } from '@/lib/api-error';
 const schema = z.object({
   email: z.string().trim().email('Please enter a valid email address'),
   password: z.string().min(1, 'Password is required'),
+  rememberMe: z.boolean(),
 });
 type FormData = z.infer<typeof schema>;
+
+function OAuthNotice(){const query=useSearchParams();return query.get('oauth')==='failed'?<p role="alert" className="rounded border border-error-border bg-error-bg p-3 text-sm text-error">Google sign-in was cancelled, expired or could not complete. Sign in with your existing method or retry after Google setup is configured.</p>:null}
 
 export default function LoginPage() {
   const router = useRouter();
@@ -31,6 +34,7 @@ export default function LoginPage() {
     defaultValues: {
       email: '',
       password: '',
+      rememberMe: false,
     },
   });
 
@@ -38,7 +42,7 @@ export default function LoginPage() {
     setLoginError('');
     try {
       const cleanEmail = data.email.trim().toLowerCase();
-      await login(cleanEmail, data.password);
+      await login(cleanEmail, data.password, data.rememberMe);
       toast.success('Welcome back!');
       router.push('/dashboard');
     } catch (err: unknown) {
@@ -77,6 +81,7 @@ export default function LoginPage() {
         </p>
       </div>
 
+      <Suspense fallback={null}><OAuthNotice/></Suspense>
       {loginError && (
         <p
           role="alert"
@@ -243,6 +248,7 @@ export default function LoginPage() {
           )}
         </button>
 
+        <label className="flex items-center gap-2 text-xs text-text-secondary"><input type="checkbox" {...register('rememberMe')} />Remember me for up to 30 days on this device</label>
         {/* New Account Link */}
         <p className="text-center text-xs text-[#6B7280] mt-1">
           Don&apos;t have an account yet?{' '}

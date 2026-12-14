@@ -1,4 +1,6 @@
 export interface AuthUser {
+  requiresAccountCompletion?:boolean
+  requiresLegalAcceptance?: boolean
   id: string
   firstName: string
   lastName: string

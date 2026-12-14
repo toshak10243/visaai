@@ -1,4 +1,4 @@
-import { ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common'
+import { ExecutionContext, Injectable, UnauthorizedException, ServiceUnavailableException } from '@nestjs/common'
 import { AuthGuard } from '@nestjs/passport'
 import { ConfigService } from '@nestjs/config'
 import { randomBytes, timingSafeEqual } from 'crypto'
@@ -12,6 +12,8 @@ export class GoogleOAuthGuard extends AuthGuard('google') {
   constructor(private readonly config: ConfigService) { super() }
 
   getAuthenticateOptions(context: ExecutionContext) {
+    const clientId=this.config.get<string>('GOOGLE_CLIENT_ID')
+    if(!clientId || /your_|placeholder|not-configured/.test(clientId))throw new ServiceUnavailableException('Google login is not configured yet')
     const http = context.switchToHttp()
     const req = http.getRequest<Request>()
     const res = http.getResponse<Response>()
@@ -35,6 +37,6 @@ export class GoogleOAuthGuard extends AuthGuard('google') {
     }
     const state = randomBytes(32).toString('hex')
     res.cookie(STATE_COOKIE, state, { ...cookieOptions, maxAge: 10 * 60 * 1000 })
-    return { session: false, state }
+    return { session: false, state: {nonce:state} as unknown as string }
   }
 }
