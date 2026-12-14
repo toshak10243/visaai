@@ -79,7 +79,7 @@ export class EmailService {
       })
       this.logger.log(`Email sent → ${opts.to} [${info.messageId}]`)
     } catch (err) {
-      this.logger.error(`Failed to send email to ${opts.to}`, err)
+      this.logger.error('Email delivery failed; provider details redacted')
       throw err
     }
   }

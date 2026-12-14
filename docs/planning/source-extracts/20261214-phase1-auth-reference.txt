@@ -1,0 +1,1227 @@
+# AbroadOS — Phase 1: Production-Grade Authentication and User Management
+
+## 1. Your Role
+
+Act as a Senior Full Stack Software Engineer, Software Architect, Application Security Engineer, Database Engineer, UI/UX Engineer, and QA Engineer.
+
+You are working on an existing application called AbroadOS.
+
+AbroadOS is a production-oriented AI-powered study abroad and student lifecycle management SaaS platform.
+
+This is not a prototype, college project, demonstration website, or mock application. Every implemented feature must be designed for actual production usage.
+
+Your current assignment is strictly limited to:
+
+**Phase 1 — Authentication, Authorization, Account Management, Session Management, and Authentication Security.**
+
+Do not start Phase 2 or implement unrelated business modules.
+
+---
+
+## 2. Business Context
+
+Product name: AbroadOS
+
+Product tagline: From Application to Graduation and Beyond.
+
+Final target markets:
+
+- Canada
+- Ireland
+- Dubai, United Arab Emirates
+- Australia
+- United Kingdom
+
+Germany is no longer a target market.
+
+Use UAE as the country code and Dubai as the destination where appropriate.
+
+Business plans:
+
+- ₹999 — Document Verification
+- ₹1,999 — Visa and University Assistance
+
+Student lifecycle:
+
+- First 6 months: Admission and visa assistance.
+- Next 24 months: Academic, settlement, and career assistance.
+
+Authentication must support the future expansion of the platform without prematurely implementing other modules.
+
+---
+
+## 3. Existing Technology Stack
+
+The project already contains an existing authentication implementation.
+
+Reported technology stack:
+
+### Frontend
+
+- Next.js 16.4.6, App Router
+- React 19.3
+- TypeScript
+- Tailwind CSS 4
+- Zustand
+- React Hook Form
+- Zod
+- Axios
+- Sonner
+- Instrument Sans
+
+### Backend
+
+- Node.js
+- NestJS
+- TypeScript
+- Express adapter
+- TypeORM
+- PostgreSQL
+- Passport
+- JWT with RS256
+- bcrypt
+- class-validator
+- class-transformer
+- NestJS Config
+- NestJS Throttler
+
+### Existing integrations
+
+- Google OAuth strategy
+- Nodemailer and SMTP
+- PostgreSQL-backed notification outbox
+- HttpOnly refresh-token cookies
+- Role-based and ownership-based authorization
+- Jest and Supertest
+
+### Other existing services
+
+- Python FastAPI AI service
+- Private document storage
+- Docker and Nginx configuration
+
+Inspect the actual package manifests, lockfiles, source code, migrations, and environment configuration to confirm these details.
+
+Do not assume that the reported package versions or functionality are correct without verification.
+
+Do not replace the technology stack unnecessarily.
+
+---
+
+## 4. Mandatory First Step: Audit the Existing Repository
+
+Before making any changes, inspect the complete authentication-related implementation.
+
+Review:
+
+- Repository structure.
+- Git status and existing uncommitted changes.
+- Frontend authentication pages.
+- Backend authentication modules.
+- User entities.
+- Role and permission implementation.
+- Database migrations.
+- Login and registration endpoints.
+- Password hashing.
+- JWT generation and verification.
+- Refresh-token lifecycle.
+- Cookie configuration.
+- Google OAuth implementation.
+- Email verification.
+- Password recovery.
+- Session management.
+- Existing notification infrastructure.
+- Environment variables.
+- Route protection.
+- API guards.
+- Error handling.
+- Validation.
+- Rate limiting.
+- Existing test suites.
+- Existing design system.
+- Existing integrations with other modules.
+
+Classify each feature as:
+
+1. Implemented and verified working.
+2. Implemented but incomplete.
+3. Implemented but insecure or defective.
+4. Missing.
+5. Blocked by external credentials or infrastructure.
+
+Produce an initial audit matrix containing:
+
+- Feature name.
+- Current implementation.
+- Relevant file paths.
+- Identified issues.
+- Required changes.
+- Verification method.
+
+Preserve all correctly implemented and tested functionality.
+
+Do not rewrite working code simply to match a preferred architecture.
+
+Do not delete existing data, reset databases, overwrite unrelated work, or remove working modules.
+
+After completing the audit, proceed with all safe, non-destructive implementation work without waiting for unnecessary approval.
+
+Request clarification only when a material business decision, destructive operation, or unavailable external credential prevents safe progress.
+
+---
+
+## 5. User Roles and Account Provisioning
+
+Implement or verify the following roles:
+
+- STUDENT
+- CONSULTANT
+- ADMIN
+
+If the existing project already has equivalent roles, preserve their established identifiers and migrate only when necessary.
+
+### Student
+
+Students can register publicly.
+
+Students must only access their own account, sessions, and authorized resources.
+
+### Consultant
+
+Consultants must not be able to self-register through public registration.
+
+Consultant accounts must be provisioned or invited by an authorized administrator.
+
+Consultants must only access students and cases assigned to them.
+
+### Admin
+
+Admin accounts must be provisioned through a secure administrative process.
+
+Never expose public admin registration.
+
+Never allow a public registration request to assign an elevated role.
+
+Never trust role values submitted by the frontend.
+
+Enforce permissions on the backend.
+
+Frontend role-based navigation is a usability feature, not an authorization boundary.
+
+Design the authorization system so additional specialist and partner roles can be introduced later without implementing their business modules now.
+
+---
+
+## 6. Student Registration
+
+Create or improve the public student registration page.
+
+Required registration fields:
+
+- First name.
+- Last name, optional to accommodate single-name users.
+- Email address.
+- Mobile number with international country code.
+- Password.
+- Confirm password.
+- Terms of Service acceptance.
+- Privacy Policy acknowledgement.
+
+Optional fields:
+
+- Preferred study destination.
+- Marketing communication consent, unchecked by default.
+
+Study destination options:
+
+- Canada.
+- Ireland.
+- Dubai, UAE.
+- Australia.
+- United Kingdom.
+- Not decided yet.
+
+Do not collect passport details, financial documents, academic marks, or other unnecessary sensitive information during registration.
+
+These belong to the student onboarding phase.
+
+### Registration validation
+
+- Validate fields on both frontend and backend.
+- Normalize email addresses consistently.
+- Validate international phone numbers using a reliable phone-number library.
+- Support international names and legitimate punctuation.
+- Reject malformed or excessively long inputs.
+- Require matching password confirmation on the frontend.
+- Never store confirm-password values.
+- Prevent duplicate accounts through database constraints.
+- Handle concurrent duplicate registration safely.
+- Prevent mass assignment and privilege escalation.
+- Record the accepted terms and privacy policy versions and timestamps.
+- Keep marketing consent separate from mandatory terms acceptance.
+
+Public registration must always create a STUDENT account.
+
+### Registration flow
+
+1. Student submits registration details.
+2. Backend validates and normalizes the request.
+3. Backend securely hashes the password.
+4. Backend creates an unverified account.
+5. Backend creates a secure email verification challenge.
+6. Verification email is queued through the existing notification infrastructure.
+7. Student is redirected to the verification page.
+8. Student verifies the email address.
+9. Student can sign in and proceed to the appropriate dashboard or onboarding entry point.
+
+Do not automatically grant full access to an unverified account.
+
+Handle abandoned registrations and verification resends safely.
+
+---
+
+## 7. Password Security
+
+Use the existing bcrypt implementation if it is securely configured and tested.
+
+Requirements:
+
+- Use a minimum password length of 15 characters for password-only authentication.
+- Support long passphrases and Unicode where supported.
+- Permit password-manager autofill and pasting.
+- Avoid unnecessary mandatory uppercase, lowercase, number, and special-character composition rules.
+- Provide a useful password-strength indicator.
+- Reject common and compromised passwords through a suitable privacy-preserving check or maintained blocklist.
+- Benchmark the bcrypt work factor against the deployment environment.
+- Never store plaintext passwords.
+- Never log passwords.
+- Never expose password hashes through API responses.
+- Never silently truncate passwords.
+
+Specifically audit bcrypt's 72-byte input limitation.
+
+If the existing implementation cannot safely support the required password policy, implement a reviewed, backward-compatible hashing migration, preferably to Argon2id.
+
+Preserve existing users' ability to authenticate during any migration.
+
+Do not silently invalidate existing passwords.
+
+---
+
+## 8. Login
+
+Create or improve the login page.
+
+Required features:
+
+- Email address.
+- Password.
+- Show/hide password.
+- Remember me.
+- Forgot password.
+- Continue with Google.
+- Link to registration.
+- Appropriate loading, success, and error states.
+
+Backend requirements:
+
+- Normalize the submitted email.
+- Verify the password securely.
+- Reject disabled or suspended accounts.
+- Enforce email-verification requirements.
+- Apply rate limiting.
+- Record relevant authentication events.
+- Create a secure session.
+- Issue appropriate access and refresh tokens.
+- Redirect the user according to their authorized role.
+
+Use generic authentication failure messages to reduce account enumeration.
+
+Example:
+
+"Invalid email or password."
+
+Do not reveal whether an email address exists through public login or password-recovery responses.
+
+Do not expose sensitive internal errors to the frontend.
+
+Prevent open redirects.
+
+Remember me must change the allowed session persistence according to a documented security policy, not bypass token expiration.
+
+---
+
+## 9. Email Verification
+
+Implement or verify actual email verification.
+
+Use the existing Nodemailer, SMTP, and PostgreSQL notification-outbox infrastructure where appropriate.
+
+Requirements:
+
+- Secure cryptographically generated verification tokens or codes.
+- Short, configurable expiration.
+- Single-use verification challenges.
+- Secure hashed storage of verification secrets.
+- Attempt limits for short verification codes.
+- Resend cooldown.
+- Per-account and per-IP rate limiting.
+- Invalidation of superseded challenges.
+- Protection against replay and concurrent verification attempts.
+- Safe handling of expired or invalid challenges.
+- Branded HTML and plain-text email templates.
+- Delivery retry and failure handling.
+
+Create a proper verification screen containing:
+
+- Masked email address.
+- Verification input or link status.
+- Resend action.
+- Countdown or cooldown state.
+- Clear success and failure messages.
+- Safe recovery options.
+
+Do not mark an email as verified simply because the email was queued.
+
+Verification must occur only after successful validation of the actual challenge.
+
+Ensure email links are safe against automated email security scanners accidentally consuming single-use verification actions.
+
+Actual SMTP delivery must be tested using a configured provider and an authorized test inbox.
+
+If SMTP credentials are unavailable, report the integration as blocked rather than pretending email delivery succeeded.
+
+---
+
+## 10. Google OAuth
+
+Audit the existing Passport Google OAuth strategy.
+
+Implement or verify a real Google OAuth authentication flow.
+
+Requirements:
+
+- Secure OAuth state validation.
+- PKCE where supported by the chosen flow.
+- Exact authorized redirect URI configuration.
+- Secure callback processing.
+- Verified provider identity.
+- Verified email handling.
+- Provider subject identifier storage.
+- Duplicate-account prevention.
+- Secure account-linking behavior.
+- Session creation after successful authentication.
+- Correct role-based redirection.
+- Graceful cancellation and provider-error handling.
+
+Google signup must create a STUDENT account unless an existing authorized account or invitation establishes another role.
+
+Never automatically grant consultant or admin access based solely on an email domain.
+
+Do not automatically link an existing local account solely because the email addresses match without an appropriate secure account-linking policy.
+
+For Google-created accounts, collect missing required profile information and legal consent before enabling full application access.
+
+Keep provider secrets exclusively on the backend.
+
+Do not expose access tokens or refresh tokens through URL query parameters.
+
+If Google OAuth credentials are missing, finish the implementation and document the exact configuration steps.
+
+Do not claim a live Google login test passed unless it was actually performed.
+
+---
+
+## 11. Mobile Number Verification
+
+Implement or audit phone-number verification.
+
+Use an adapter-based architecture for an actual SMS OTP provider.
+
+Potential providers include Twilio Verify, MSG91, or another approved provider.
+
+Do not choose a paid provider or incur charges without authorization.
+
+Requirements:
+
+- International phone-number formatting.
+- Real provider-based OTP delivery.
+- Configurable OTP expiration.
+- Resend cooldown.
+- Maximum verification attempts.
+- Rate limiting by account, phone number, and IP.
+- Protection against SMS pumping and abuse.
+- Secure OTP handling.
+- Phone-number ownership verification.
+- Verified timestamp.
+- Safe phone-number change workflow.
+
+Email/password and Google OAuth remain the primary login methods.
+
+Phone OTP is for phone ownership verification unless passwordless phone login is explicitly approved.
+
+Allow users to complete phone verification through a dedicated onboarding or account-verification step.
+
+Do not mark a phone number as verified without successful verification.
+
+Do not use a hardcoded production OTP.
+
+If SMS credentials are unavailable, keep the provider integration explicitly disabled and document the blocker.
+
+Test-only fake providers must never be enabled in production.
+
+---
+
+## 12. Forgot Password and Reset Password
+
+Implement a complete password recovery flow.
+
+### Forgot password
+
+- Accept the user's email.
+- Return a generic response regardless of account existence.
+- Generate a cryptographically secure reset token for eligible accounts.
+- Store only the token hash.
+- Apply a configurable expiration.
+- Send a branded reset email.
+- Apply rate limiting.
+
+Example response:
+
+"If an account exists for this email address, you will receive password reset instructions."
+
+### Reset password
+
+- Validate the reset token.
+- Verify expiration and usage state.
+- Validate the new password.
+- Securely hash the new password.
+- Consume the reset token atomically.
+- Invalidate other outstanding reset tokens.
+- Revoke existing sessions.
+- Notify the account owner.
+- Redirect the user to login.
+
+Do not expose reset tokens in logs, analytics, or error messages.
+
+Prevent token replay.
+
+Handle concurrent reset requests safely.
+
+For OAuth-only accounts, implement an explicit and secure password-creation or account-recovery policy.
+
+---
+
+## 13. JWT and Session Management
+
+Audit the existing JWT implementation before making changes.
+
+Preserve RS256 if it is already implemented correctly.
+
+### Access tokens
+
+- Short expiration, proposed default 15 minutes.
+- Explicit issuer and audience validation.
+- Explicit algorithm allowlist.
+- Valid signature verification.
+- Appropriate subject and session identifiers.
+- No sensitive personal information in token payloads.
+
+### Refresh tokens
+
+- Secure HttpOnly cookies.
+- Secure flag in production.
+- Appropriate SameSite configuration.
+- Explicit cookie scope.
+- Configurable session expiration.
+- Refresh-token rotation.
+- Hashed token storage.
+- Token-family tracking.
+- Reuse detection.
+- Revocation on logout.
+- Revocation on password reset or account suspension.
+- Safe handling of concurrent refresh requests.
+
+Implement a documented refresh concurrency strategy that avoids incorrectly revoking legitimate sessions when multiple frontend requests refresh simultaneously.
+
+Never store long-lived refresh tokens in localStorage or sessionStorage.
+
+Prefer in-memory access-token handling or an appropriately designed secure cookie-based architecture.
+
+If the existing architecture uses cookies for authenticated state-changing requests, implement appropriate CSRF protections.
+
+### Proposed session policy
+
+- Access token: 15 minutes.
+- Standard session: up to 24 hours.
+- Remember-me session: up to 30 days.
+
+Treat these as configurable proposed defaults.
+
+Verify both idle and absolute expiration policies.
+
+Do not allow refresh rotation to extend a session indefinitely.
+
+### Session management
+
+Implement:
+
+- Current-session logout.
+- Logout from all devices.
+- Active-session listing.
+- Individual session revocation.
+- Session creation timestamp.
+- Last activity timestamp.
+- Basic device/browser information.
+- Current-session identification.
+
+Do not expose refresh-token values or unnecessary sensitive device data.
+
+Ensure disabled accounts cannot continue using active sessions.
+
+---
+
+## 14. Frontend Authentication Architecture
+
+Preserve the existing Next.js App Router architecture.
+
+Implement or improve:
+
+- Authentication layouts.
+- Login page.
+- Registration page.
+- Email verification page.
+- Forgot password page.
+- Reset password page.
+- Phone verification page.
+- Google OAuth completion flow.
+- Account security page.
+- Active sessions page.
+- Change password page.
+- Account status and suspension states.
+- Unauthorized and forbidden pages.
+
+Use existing route conventions where possible.
+
+Suggested routes:
+
+- /login
+- /register
+- /verify-email
+- /verify-phone
+- /forgot-password
+- /reset-password
+- /account/security
+- /account/sessions
+- /unauthorized
+
+Use:
+
+- React Hook Form.
+- Zod validation.
+- Zustand for appropriate client state.
+- Axios for API communication.
+- Existing notification components.
+- Existing reusable UI components.
+
+Implement a reliable session bootstrap mechanism.
+
+Avoid login-page flashing, hydration mismatches, and unauthorized dashboard rendering.
+
+Handle expired sessions gracefully.
+
+Prevent infinite refresh loops.
+
+Implement single-flight refresh behavior for concurrent requests.
+
+Use frontend route protection for user experience and backend authorization for actual security.
+
+Never rely on hidden navigation links as the only security control.
+
+---
+
+## 15. UI/UX and Branding
+
+Maintain AbroadOS's established design system.
+
+Preferred visual direction:
+
+- Premium SaaS appearance.
+- Navy primary color.
+- Restrained gold accents.
+- White or off-white backgrounds.
+- Instrument Sans typography.
+- Clean spacing.
+- Professional typography.
+- Consistent buttons and form components.
+
+Preserve existing brand assets and design conventions where they are already established.
+
+Do not introduce unnecessary gradients, excessive animations, or unrelated design libraries.
+
+Authentication screens must include:
+
+- Responsive layouts.
+- Proper form labels.
+- Accessible keyboard navigation.
+- Visible focus indicators.
+- Password visibility toggle.
+- Inline validation.
+- Loading indicators.
+- Disabled submission during active requests.
+- Accessible error messages.
+- Appropriate autocomplete attributes.
+- Clear success states.
+- Mobile-friendly controls.
+
+Support WCAG 2.2 AA principles.
+
+Use English for the default application interface.
+
+Do not create fake testimonials, fake user statistics, or misleading trust claims.
+
+---
+
+## 16. Backend API Requirements
+
+Preserve the existing /api/v1 prefix.
+
+Audit existing endpoints before introducing new ones.
+
+Suggested authentication API contracts:
+
+- POST /api/v1/auth/register
+- POST /api/v1/auth/login
+- POST /api/v1/auth/refresh
+- POST /api/v1/auth/logout
+- POST /api/v1/auth/logout-all
+- GET /api/v1/auth/me
+- POST /api/v1/auth/verify-email
+- POST /api/v1/auth/resend-verification
+- POST /api/v1/auth/forgot-password
+- POST /api/v1/auth/reset-password
+- POST /api/v1/auth/change-password
+- GET /api/v1/auth/google
+- GET /api/v1/auth/google/callback
+- POST /api/v1/auth/phone/send-otp
+- POST /api/v1/auth/phone/verify-otp
+- GET /api/v1/auth/sessions
+- DELETE /api/v1/auth/sessions/:id
+
+These are proposed endpoint names.
+
+Do not break existing API consumers unnecessarily.
+
+Use DTOs, request validation, consistent response contracts, appropriate HTTP status codes, and centralized exception handling.
+
+Document endpoints using Swagger/OpenAPI.
+
+Never return sensitive database entities directly.
+
+---
+
+## 17. PostgreSQL Database Design
+
+Inspect existing database entities and migrations.
+
+Reuse existing tables where their design is sufficient.
+
+Suggested logical entities:
+
+- users
+- user_profiles
+- roles
+- permissions
+- user_roles
+- role_permissions
+- oauth_accounts
+- auth_sessions
+- email_verification_challenges
+- phone_verification_challenges
+- password_reset_tokens
+- account_invitations
+- user_consents
+- auth_audit_logs
+- notification_outbox
+
+These are logical requirements, not a mandate to create duplicate tables.
+
+Use the existing role model if it adequately satisfies authorization requirements.
+
+Database requirements:
+
+- UUID identifiers where consistent with the existing schema.
+- Foreign keys.
+- Unique constraints.
+- Appropriate indexes.
+- Secure token-hash storage.
+- Created and updated timestamps.
+- Expiration timestamps.
+- Revocation timestamps.
+- Transactional updates.
+- Concurrency-safe challenge consumption.
+- Safe session rotation.
+- Appropriate data retention.
+
+Never enable automatic destructive schema synchronization in production.
+
+Use version-controlled TypeORM migrations.
+
+Do not drop existing tables or delete user records.
+
+Do not run destructive migrations against production.
+
+---
+
+## 18. Account Status and Management
+
+Support appropriate account lifecycle states.
+
+Suggested states:
+
+- PENDING_VERIFICATION
+- ACTIVE
+- SUSPENDED
+- DISABLED
+- DELETION_PENDING
+
+Adapt these to the existing model.
+
+Account-management features:
+
+- View account details.
+- Update permitted account information.
+- Change password.
+- Secure email change.
+- Secure phone-number change.
+- Manage active sessions.
+- Review relevant login history.
+- Manage marketing preferences.
+- Request account deletion.
+
+Require appropriate reauthentication for sensitive account changes.
+
+Verify a new email address before replacing the existing verified address.
+
+Notify the previous verified address when sensitive changes occur.
+
+Revoke relevant sessions when necessary.
+
+Account deletion must respect legitimate retention requirements and existing application dependencies.
+
+Do not immediately cascade-delete visa, payment, or application records without an approved retention policy.
+
+---
+
+## 19. Administrative Authentication Controls
+
+Implement or verify restricted admin capabilities for:
+
+- Viewing user accounts.
+- Searching and filtering accounts.
+- Inviting consultants.
+- Activating eligible accounts.
+- Suspending accounts.
+- Disabling accounts.
+- Revoking sessions.
+- Reviewing authentication audit events.
+- Managing permitted roles.
+
+Every sensitive administrative operation must:
+
+- Require backend authorization.
+- Validate the target account.
+- Prevent unauthorized privilege escalation.
+- Record the acting administrator.
+- Record the target account.
+- Record the action and timestamp.
+- Record an appropriate reason where necessary.
+
+Prevent accidental removal or suspension of the last authorized administrator.
+
+Do not allow administrators to view passwords, password hashes, verification secrets, or refresh tokens.
+
+Do not implement user impersonation in this phase.
+
+---
+
+## 20. Application Security
+
+Audit the implementation against relevant OWASP authentication, session-management, and API-security guidance.
+
+Implement or verify:
+
+- Helmet security headers.
+- Explicit CORS allowlists.
+- Secure cookie configuration.
+- CSRF protection where applicable.
+- Rate limiting.
+- Brute-force protection.
+- Credential-stuffing mitigation.
+- Account-enumeration resistance.
+- SQL injection protection.
+- XSS prevention.
+- Input validation.
+- Open-redirect prevention.
+- JWT algorithm validation.
+- Session-fixation prevention.
+- Secure OAuth callbacks.
+- Replay protection.
+- Privilege-escalation prevention.
+- Broken object-level authorization prevention.
+- Safe request-size limits.
+- Secure proxy configuration.
+- HTTPS enforcement in production.
+- Secret redaction in logs.
+
+Implement progressive throttling or temporary restrictions rather than permanent account lockouts that attackers could abuse.
+
+Use a CAPTCHA adapter or risk-based challenge for suspicious activity if required.
+
+Do not introduce mandatory CAPTCHA on every login unless justified.
+
+Authenticator-app MFA is currently out of scope.
+
+Do not add it without approval.
+
+Document the residual security risk for privileged accounts and provide a future extension path.
+
+---
+
+## 21. Audit Logging and Privacy
+
+Record relevant events:
+
+- Account registration.
+- Email verification.
+- Phone verification.
+- Successful login.
+- Failed login.
+- Google OAuth login.
+- Password reset request.
+- Password reset completion.
+- Password change.
+- Email change.
+- Phone change.
+- Session creation.
+- Session revocation.
+- Refresh-token reuse detection.
+- Account suspension.
+- Role changes.
+- Consultant invitations.
+- Account deletion requests.
+
+Record only necessary metadata.
+
+Never log:
+
+- Plaintext passwords.
+- Password hashes.
+- OTP values.
+- Raw verification tokens.
+- Raw reset tokens.
+- Access tokens.
+- Refresh tokens.
+- OAuth client secrets.
+- SMTP credentials.
+
+Protect audit-log access.
+
+Document retention and cleanup policies.
+
+Do not collect unnecessary fingerprinting or biometric data during authentication.
+
+---
+
+## 22. Environment Configuration
+
+Audit existing environment variables.
+
+Update .env.example without exposing actual secrets.
+
+Document the configuration required for:
+
+- Frontend URL.
+- Backend URL.
+- PostgreSQL connection.
+- JWT private and public keys.
+- JWT issuer and audience.
+- Access-token expiration.
+- Refresh-session expiration.
+- Cookie security configuration.
+- CORS origins.
+- Google OAuth client ID.
+- Google OAuth client secret.
+- Google OAuth callback URL.
+- SMTP host.
+- SMTP port.
+- SMTP username.
+- SMTP password.
+- Email sender.
+- Email verification expiration.
+- Password reset expiration.
+- SMS provider configuration.
+- OTP rate limits.
+- CAPTCHA configuration, if used.
+
+Validate required environment variables at startup.
+
+Use separate development, testing, and production configuration.
+
+Never commit actual credentials.
+
+Do not print secret values in terminal output.
+
+Do not generate fake production credentials.
+
+If existing credentials are present, use them only for their authorized purpose and do not expose them.
+
+---
+
+## 23. Testing Requirements
+
+Do not mark Phase 1 complete based only on successful builds.
+
+Implement or extend actual automated tests.
+
+### Backend unit tests
+
+Cover:
+
+- Registration validation.
+- Password hashing.
+- Login.
+- Duplicate accounts.
+- Email verification.
+- Phone verification.
+- Password recovery.
+- Token generation.
+- Token rotation.
+- Session revocation.
+- Account status restrictions.
+- Role and permission checks.
+
+### Database integration tests
+
+Cover:
+
+- Unique constraints.
+- Concurrent registrations.
+- Concurrent token refresh.
+- Atomic verification-token consumption.
+- Password-reset token replay.
+- Session revocation.
+- Account suspension.
+- Migration compatibility.
+
+### API integration tests
+
+Cover:
+
+- Successful registration.
+- Invalid registration.
+- Login with correct credentials.
+- Login with incorrect credentials.
+- Unverified account restrictions.
+- Expired access token.
+- Refresh-token rotation.
+- Reused refresh token.
+- Logout.
+- Logout all devices.
+- Unauthorized access.
+- Forbidden role access.
+- Access to another user's sessions.
+- Rate limiting.
+- CSRF and CORS behavior.
+- Password recovery.
+- Account changes.
+
+### Frontend and browser tests
+
+Use the existing testing framework or Playwright where appropriate.
+
+Cover:
+
+- Registration form.
+- Login form.
+- Email verification flow.
+- Password recovery flow.
+- Validation messages.
+- Loading states.
+- Responsive behavior.
+- Protected routes.
+- Role-based navigation.
+- Session restoration.
+- Expired-session handling.
+- Logout.
+- Keyboard accessibility.
+
+### Live integration verification
+
+Where authorized credentials and test accounts are available, verify:
+
+- Actual SMTP email receipt.
+- Actual email verification.
+- Actual password-reset email receipt.
+- Actual Google OAuth authentication.
+- Actual SMS OTP receipt and verification.
+
+Use mocks only for isolated automated tests.
+
+Do not describe mocked integration tests as successful live provider tests.
+
+Do not send messages to arbitrary real users.
+
+Do not incur external service charges without authorization.
+
+---
+
+## 24. Implementation Subphases
+
+Execute Phase 1 in the following order.
+
+### Phase 1A — Repository Audit
+
+Inspect the current implementation and produce the feature audit matrix.
+
+### Phase 1B — Database and Authentication Foundation
+
+Fix schema issues, migrations, validation, password handling, and core authentication services.
+
+### Phase 1C — Registration and Login
+
+Complete student registration, email/password login, and responsive authentication pages.
+
+### Phase 1D — Verification and Recovery
+
+Complete email verification, phone-verification integration, forgot password, and reset password.
+
+### Phase 1E — Google OAuth
+
+Complete secure Google authentication and account-linking behavior.
+
+### Phase 1F — Session Management
+
+Complete access tokens, refresh rotation, revocation, remember me, logout, and device sessions.
+
+### Phase 1G — Authorization and Administration
+
+Complete role enforcement, consultant invitations, administrative restrictions, and account-status controls.
+
+### Phase 1H — Account Security
+
+Complete account-security settings, password changes, verified contact changes, consent management, and deletion requests.
+
+### Phase 1I — Security Hardening
+
+Address security vulnerabilities, rate limiting, audit logging, privacy, and deployment configuration.
+
+### Phase 1J — Testing and Documentation
+
+Run automated tests, verify available live integrations, document blockers, and produce the final acceptance report.
+
+Do not move to another product phase.
+
+---
+
+## 25. Production Acceptance Criteria
+
+Phase 1 is ready for acceptance only when:
+
+- Existing working features are preserved.
+- Registration and login work with PostgreSQL persistence.
+- Passwords are securely handled.
+- Public registration cannot create privileged accounts.
+- Email verification works with real configured delivery.
+- Google OAuth works with actual configured credentials.
+- Phone verification works with an approved configured provider, or is explicitly identified as blocked and disabled.
+- Password recovery works securely.
+- Session rotation and revocation work.
+- Logout and logout-all work.
+- Role-based authorization is enforced by the backend.
+- Suspended accounts cannot retain access.
+- Sensitive endpoints are protected.
+- Rate limiting is verified.
+- Authentication pages are responsive and accessible.
+- Database migrations are safe.
+- Relevant tests pass.
+- Production builds pass.
+- Secrets are not committed or exposed.
+- No dummy production authentication behavior exists.
+- Remaining deployment or provider dependencies are documented.
+
+If an external integration cannot be tested, classify it as IMPLEMENTED — LIVE VERIFICATION PENDING or BLOCKED.
+
+Do not classify the entire module as production-ready while mandatory acceptance criteria remain unresolved.
+
+---
+
+## 26. Final Deliverables
+
+Create or update documentation using the repository's existing conventions.
+
+Include:
+
+1. Authentication audit report.
+2. List of preserved functionality.
+3. List of newly implemented functionality.
+4. List of corrected defects.
+5. Database migration summary.
+6. API documentation.
+7. Environment configuration guide.
+8. Authentication architecture and session lifecycle documentation.
+9. Automated test report.
+10. Live integration verification report.
+11. Security findings and remediation report.
+12. Remaining blockers and risks.
+13. Exact local startup commands.
+14. Manual verification instructions.
+15. Final Phase 1 acceptance checklist.
+
+For each feature, report one of:
+
+- EXISTING — VERIFIED
+- IMPLEMENTED — VERIFIED
+- IMPLEMENTED — LIVE VERIFICATION PENDING
+- BLOCKED
+- FAILED
+- OUT OF SCOPE
+
+Include actual file paths, test commands, test counts, and observed results.
+
+Do not invent test results.
+
+Do not claim production deployment or production readiness without evidence.
+
+---
+
+## 27. Strict Development Rules
+
+- No dummy production responses.
+- No hardcoded production OTPs.
+- No fake Google authentication.
+- No fake email delivery.
+- No fake database persistence.
+- No plaintext password storage.
+- No insecure token storage.
+- No public administrator registration.
+- No unauthorized role assignment.
+- No unnecessary stack replacement.
+- No destructive database reset.
+- No deletion of unrelated existing functionality.
+- No secret exposure.
+- No unnecessary paid API calls.
+- No unrelated Phase 2 development.
+- No unsupported claims of completion.
+
+Preserve the existing Git working tree and unrelated user changes.
+
+Keep implementation maintainable, modular, strongly typed, and consistent with the existing architecture.
+
+Start by auditing the existing repository now.
+
+Then implement all missing, incomplete, or insecure Phase 1 functionality.
+
+Continue through testing and documentation.
+
+At the end, provide the complete Phase 1 status report and wait for approval before starting Phase 2.

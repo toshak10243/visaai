@@ -27,7 +27,7 @@ AI assists with analysis and practice. Qualified humans review cases and final a
 
 ## End-to-end functional requirements
 
-1. **Account and profile:** email/password, verified email and Google authentication; personal information, academics, qualifications, work experience, English tests, budget, country/course/intake preferences and resume. Mobile OTP is a proposed additional sign-in method, not an existing capability claim.
+1. **Account and profile:** email/password, verified email and Google authentication; personal information, academics, qualifications, work experience, English tests, budget, country/course/intake preferences and resume. Mobile/SMS OTP was explicitly excluded by the user on 14 December 2026; use email OTP verification. Retain international phone validation without claiming phone ownership is verified.
 2. **Private document lifecycle:** authorized uploads, signature/type/size inspection, scanning, encryption, ownership checks, controlled previews/downloads, versions, consent and retention controls. Never display successful extraction merely because upload succeeded.
 3. **Real OCR and analysis:** extract passport name/DOB/number/expiry; academic subjects/marks/qualification/issuer/year; English test scores/dates; financial values and relevant transaction details; resume education/experience/skills; offer course/intake/fees. SOP/LOR analysis checks completeness, language and consistency. Report missing fields, unreadable pages and mismatches with evidence and uncertainty. OCR extraction is not authenticity verification.
 4. **Human document review:** student confirms/corrects extracted details; assigned consultant sees original, OCR, corrections and findings; accepts, requests corrections or marks unreadable with reasons. Student sees status/next steps. Every decision has reviewer/time/history.
@@ -82,6 +82,10 @@ As of the latest documented refinement (commit `92ad45a`):
 | Specialists/after-arrival | Partial underlying structures/prototypes | Complete SOP/LOR specialist workflow and partner/academic/career modules |
 
 Consult [development history](DEVELOPMENT_STATUS.md), [demo refinement](DEMO_REFINEMENT_20261214.md), [interview implementation](AI_MOCK_INTERVIEW.md), [P0–P2 tracker](P0_P2_COMPLETION_TRACKER.md), [country research](COUNTRY_RULES_RESEARCH.md), [OCR benchmark](OCR_BENCHMARK_AND_DEMO.md), [eligibility](Preliminary_Eligibility_Engine.md), [shortlisting](University_Shortlisting.md), [applications](Applications_Offer_Tracking.md) and [email/payments](Email_Razorpay_Initial_Integration.md). Historical claims have dates/scopes; inspect current code before repeating them.
+
+## Active workstream: Phase 1 authentication
+
+The latest user scope prioritizes complete authentication/account/session management before further AI/business-module work. See [Phase 1 audit and acceptance backlog](PHASE1_AUTH_AUDIT.md). SMS/mobile OTP is explicitly skipped in favour of email OTP; authenticator MFA stays excluded. No AI APIs are required for this phase. This newer sequencing supersedes the immediate-interview priority below until Phase 1 is accepted.
 
 ## Delivery sequencing
 

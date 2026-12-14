@@ -209,10 +209,67 @@ describe('Authentication HTTP contract', () => {
   })
 
   it('redirects a successful Google callback without tokens in its URL or body', async () => {
+    users.findByGoogleId.mockImplementation(async () => ({ ...user, googleId: 'google-test' }))
     const response = { cookie: jest.fn(), setHeader: jest.fn(), redirect: jest.fn() }
     await app.get(AuthController).googleCallback({ user: { googleId: 'google-test', email: user.email, firstName: 'Test', lastName: 'Student' } } as any, response as any)
     expect(response.redirect).toHaveBeenCalledWith('https://app.example.test/auth/callback')
     expect(response.cookie.mock.calls[0][0]).toBe('refresh_token')
+  })
+
+  it('uses one response for unknown, wrong-password, OAuth-only and disabled logins', async () => {
+    const endpoint = () => request(app.getHttpServer()).post('/api/v1/auth/login').send({ email: user.email, password: 'Wrong password' })
+    const wrong = await endpoint().expect(401)
+    users.findByEmailWithSecrets.mockImplementationOnce(async () => null)
+    const missing = await endpoint().expect(401)
+    const hash = user.passwordHash
+    user.passwordHash = null
+    const oauth = await endpoint().expect(401)
+    user.passwordHash = hash
+    user.isActive = false
+    const disabled = await endpoint().expect(401)
+    for (const result of [missing, oauth, disabled]) expect(result.body).toEqual(wrong.body)
+    expect(wrong.body.message).toBe('Invalid email or password.')
+  })
+
+  it('does not automatically link a matching email to Google', async () => {
+    await expect(app.get(AuthService).googleAuth({ googleId: 'unlinked-google-subject', email: user.email, firstName: 'Test', lastName: 'Student', avatarUrl: null })).rejects.toThrow('not linked')
+    expect(users.updateRefreshToken).not.toHaveBeenCalled()
+    expect(users.markEmailVerified).not.toHaveBeenCalled()
+  })
+
+  it('returns the same recovery response for eligible, missing, disabled and OAuth-only accounts', async () => {
+    const recover = () => request(app.getHttpServer()).post('/api/v1/auth/forgot-password').send({ email: user.email })
+    const known = await recover().expect(200)
+    expect(email.sendPasswordResetLink).toHaveBeenCalledTimes(1)
+    users.findByEmailWithSecrets.mockImplementationOnce(async () => null)
+    const missing = await recover().expect(200)
+    user.isActive = false
+    const disabled = await recover().expect(200)
+    user.isActive = true
+    user.passwordHash = null
+    const oauth = await recover().expect(200)
+    for (const result of [missing, disabled, oauth]) expect(result.body).toEqual(known.body)
+    expect(email.sendPasswordResetLink).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not expose SMTP failures through recovery responses', async () => {
+    email.sendPasswordResetLink.mockRejectedValue(new Error('provider failure'))
+    const response = await request(app.getHttpServer()).post('/api/v1/auth/forgot-password').send({ email: user.email }).expect(200)
+    expect(response.body.message).toMatch(/^If an account exists/)
+    expect(response.body).not.toHaveProperty('token')
+  })
+
+  it('rejects reset links after suspension and for OAuth-only accounts', async () => {
+    const token = 'a'.repeat(64)
+    user.passwordResetToken = tokenDigest(token)
+    user.passwordResetExpiry = new Date(Date.now() + 600000)
+    user.isActive = false
+    const reset = () => request(app.getHttpServer()).post('/api/v1/auth/reset-password').send({ token, newPassword: 'ChangedPassword123!' })
+    await reset().expect(400)
+    user.isActive = true
+    user.passwordHash = null
+    await reset().expect(400)
+    expect(users.resetPassword).not.toHaveBeenCalled()
   })
 
   it('does not claim an OTP was delivered if email failed', async () => {

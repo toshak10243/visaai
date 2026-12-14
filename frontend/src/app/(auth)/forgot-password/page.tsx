@@ -71,8 +71,8 @@ export default function ForgotPage() {
           </h2>
           <p className="text-sm text-[var(--color-text-secondary)] max-w-xs">
             {type === 'password'
-              ? 'We sent a password reset link to your email address.'
-              : 'We sent your username to your email address.'}
+              ? 'If an eligible account exists for this email address, you will receive password reset instructions.'
+              : 'If an account exists for this email address, you will receive your username.'}
           </p>
         </div>
         <Link

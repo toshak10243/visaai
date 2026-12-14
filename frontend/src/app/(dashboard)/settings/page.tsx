@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import Link from 'next/link'
 import { api, setAccessToken } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
 import type { AuthUser } from '@/lib/auth.types'
@@ -97,7 +96,7 @@ function SettingsForm({initial,onSave}: {initial: AuthUser; onSave: (user: AuthU
       {saveError && <div role="alert" className="workspace-alert">{saveError} Your edits are still here.</div>}
       <div className="profile-actions"><span className="ws-muted">Changes are applied when you save.</span><button className="ws-button" type="submit">{saving ? 'Saving...' : 'Save account settings'}</button></div>
     </fieldset></form>
-    <section className="workspace-panel"><h2>Security</h2>{initial.provider === 'google' ? <p className="section-description">You signed up with Google. <Link className="ws-text-button" href="/forgot-password">Set a password using email verification</Link></p> : null}
+    <section className="workspace-panel"><h2>Security</h2>{initial.provider === 'google' ? <p className="section-description">You signed up with Google. Continue signing in with Google; password setup is not available for Google-only accounts.</p> : null}
       <form onSubmit={changePassword} className="security-form"><fieldset disabled={changing} className="ws-fieldset"><div className="ws-form-grid">
         <div className="ws-field"><label htmlFor="current-password">Current password</label><input id="current-password" type="password" autoComplete="current-password" required value={currentPassword} onChange={e => setCurrentPassword(e.target.value)}/></div>
         <div className="ws-field"><label htmlFor="new-password">New password</label><input id="new-password" type="password" autoComplete="new-password" required value={newPassword} onChange={e => setNewPassword(e.target.value)}/><p className="field-hint">8+ characters, uppercase, number and special character.</p></div>

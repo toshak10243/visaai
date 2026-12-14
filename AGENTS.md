@@ -9,3 +9,5 @@ Launch target: Canada, Ireland, UAE (Dubai), Australia and United Kingdom (lates
 Local development must work without Docker. Authenticator-app MFA is excluded by user decision. Do not invent university data, eligibility percentages, visa probabilities, payment success or AI/OCR results. Keep camera monitoring separate from answer scoring.
 
 Follow nested AGENTS.md instructions when editing their directories. Never commit credentials, student documents or recordings. The user has authorized committing and pushing tested project changes to the existing GitHub remote without repeated permission requests.
+
+Current workstream: Phase 1 authentication/account/session management; consult `docs/planning/PHASE1_AUTH_AUDIT.md` before auth changes. User explicitly excluded mobile/SMS OTP on 14 December 2026; verification uses email OTP. Keep international phone validation, do not mark phone verified through email, and do not add paid SMS providers or authenticator MFA. AI APIs are unnecessary for this workstream.

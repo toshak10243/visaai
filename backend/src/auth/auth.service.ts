@@ -23,6 +23,9 @@ import { publicUser, tokenDigest, sessionCredential, REFRESH_TTL_SECONDS } from 
 import { AccountSettingsDto, ChangePasswordDto } from './dto/account-settings.dto'
 
 const BCRYPT_ROUNDS = 12
+// Non-account hash keeps missing/OAuth-only login attempts on a bcrypt path too.
+const DUMMY_PASSWORD_HASH = '$2b$12$sJWvUw/w54i5g79qQ4BQyeN9cEfQACF1NphMBUkm1n7sV7ra9o3t2'
+const RECOVERY_MESSAGE = 'If an account exists for this email address, you will receive password reset instructions.'
 
 export interface AuthTokens {
   accessToken: string
@@ -69,21 +72,9 @@ export class AuthService {
   async login(dto: LoginDto): Promise<AuthTokens> {
     const user = await this.usersService.findByEmailWithSecrets(dto.email)
 
-    if (!user) {
-      throw new NotFoundException('Account not found with this email. Please register first.')
-    }
-
-    if (!user.passwordHash) {
-      throw new BadRequestException('This account was registered using Google. Please sign in with Google.')
-    }
-
-    const passwordMatch = await bcrypt.compare(dto.password, user.passwordHash)
-    if (!passwordMatch) {
-      throw new UnauthorizedException('Incorrect password. Please check your password and try again.')
-    }
-
-    if (!user.isActive) {
-      throw new UnauthorizedException('Account has been deactivated. Please contact support.')
+    const passwordMatch = await bcrypt.compare(dto.password, user?.passwordHash || DUMMY_PASSWORD_HASH)
+    if (!user || !user.passwordHash || !passwordMatch || !user.isActive) {
+      throw new UnauthorizedException('Invalid email or password.')
     }
 
     if (!user.isEmailVerified) {
@@ -95,11 +86,16 @@ export class AuthService {
   }
 
   async googleAuth(profile: GoogleProfile): Promise<AuthTokens> {
-    if (!profile.email) throw new BadRequestException('Google account has no email')
+    if (!profile.email || !profile.googleId) throw new BadRequestException('Google identity is incomplete')
 
     let user = await this.usersService.findByGoogleId(profile.googleId)
-    if (!user) user = await this.usersService.findByEmail(profile.email)
-    if (!user) user = await this.usersService.createFromGoogle(profile)
+    if (!user) {
+      const existing = await this.usersService.findByEmail(profile.email)
+      if (existing) {
+        throw new UnauthorizedException('Google sign-in is not linked to this account. Sign in with your existing method.')
+      }
+      user = await this.usersService.createFromGoogle(profile)
+    }
 
     if (!user.isActive) throw new UnauthorizedException('Account has been deactivated')
     if (!user.isEmailVerified) {
@@ -161,7 +157,7 @@ export class AuthService {
 
   async changePassword(user: User, dto: ChangePasswordDto) {
     const credentials = await this.usersService.findByEmailWithSecrets(user.email)
-    if (!credentials?.passwordHash) throw new BadRequestException('Use password reset to set a password for this Google account')
+    if (!credentials?.passwordHash) throw new BadRequestException('Password setup is not available for this Google account. Continue signing in with Google.')
     if (!await bcrypt.compare(dto.currentPassword, credentials.passwordHash)) throw new BadRequestException('Current password is incorrect')
     if (await bcrypt.compare(dto.newPassword, credentials.passwordHash)) throw new BadRequestException('Choose a different new password')
     const hash = await bcrypt.hash(dto.newPassword, BCRYPT_ROUNDS)
@@ -238,23 +234,27 @@ export class AuthService {
   // ── Forgot Password ────────────────────────────────────────────────────────
 
   async forgotPassword(email: string): Promise<{ message: string }> {
-    const user = await this.usersService.findByEmail(email)
-    if (!user) {
-      throw new NotFoundException('Account not found with this email. Please check your email or register.')
+    const user = await this.usersService.findByEmailWithSecrets(email)
+    // Recovery cannot activate suspended accounts or silently create a password
+    // for an OAuth-only identity. That needs a separately authenticated workflow.
+    if (user?.isActive && user.passwordHash) {
+      const token = randomBytes(32).toString('hex')
+      const expiry = new Date(Date.now() + 15 * 60 * 1000)
+      await this.usersService.savePasswordResetToken(user.id, tokenDigest(token), expiry)
+      try {
+        await this.emailService.sendPasswordResetLink(user.email, user.firstName, token)
+      } catch {
+        // Same public response regardless of account existence or SMTP failure.
+        // No provider exception/token/address is written to the application log.
+        this.logger.warn('Password recovery email delivery failed')
+      }
     }
-
-    const token  = randomBytes(32).toString('hex')
-    const expiry = new Date(Date.now() + 15 * 60 * 1000)
-
-    await this.usersService.savePasswordResetToken(user.id, tokenDigest(token), expiry)
-    await this.emailService.sendPasswordResetLink(user.email, user.firstName, token)
-
-    return { message: 'Password reset link sent to your email.' }
+    return { message: RECOVERY_MESSAGE }
   }
 
   async resetPassword(token: string, newPassword: string): Promise<{ message: string }> {
     const user = await this.usersService.findByPasswordResetToken(tokenDigest(token))
-    if (!user) throw new BadRequestException('Invalid or expired reset token')
+    if (!user || !user.isActive || !user.passwordHash) throw new BadRequestException('Invalid or expired reset token')
     if (!user.passwordResetExpiry || new Date() >= user.passwordResetExpiry) throw new BadRequestException('Reset link has expired')
 
     const passwordHash = await bcrypt.hash(newPassword, BCRYPT_ROUNDS)

@@ -148,6 +148,7 @@ async consumeEmailOtp(id: string, otp: string): Promise<boolean> {
   async findByPasswordResetToken(token: string): Promise<User | null> {
     return this.usersRepo
       .createQueryBuilder('u')
+      .addSelect('u.passwordHash')
       .addSelect('u.passwordResetToken')
       .addSelect('u.passwordResetExpiry')
       .where('u.passwordResetToken = :token', { token })
@@ -155,7 +156,7 @@ async consumeEmailOtp(id: string, otp: string): Promise<boolean> {
   }
 
   async resetPassword(userId: string, tokenHash: string, passwordHash: string): Promise<boolean> {
-    const result = await this.usersRepo.update({ id: userId, passwordResetToken: tokenHash, passwordResetExpiry: MoreThan(new Date()) }, {
+    const result = await this.usersRepo.update({ id: userId, passwordResetToken: tokenHash, passwordResetExpiry: MoreThan(new Date()), isActive: true }, {
       passwordHash,
       passwordResetToken: null,
       passwordResetExpiry: null,
