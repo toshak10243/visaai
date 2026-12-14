@@ -76,7 +76,8 @@ def test_missing_fields_and_invalid_values():
         and "date.parse" in codes
         and "field.missing" in codes
     )
-    assert decimal_value("1.234,50") is None
+    assert str(decimal_value("1.234,50")) == "1234.50"
+    assert decimal_value("1,23") is None
     assert mrz_check("L898902C3") == "6"
 
 

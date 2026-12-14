@@ -23,3 +23,6 @@ Phase 3 core conditionally accepted; live local ClamAV follow-up authorized and 
 Phase 4 detailed requirements now authorized by owner. Read PHASE4_AUDIT.md / PHASE4_ACCEPTANCE.md. Preserve existing security-approved version gate and encrypted outputs. Local-only default, external AI fallback disabled, no historical bulk processing, no Phase 5 without owner review. All previous acceptance/production gates remain open.
 
 Phase 4.1 OCR completion/hardening authorized from ff2c175 on 15 December 2026. See docs/planning/PHASE41_ACCEPTANCE.md for current evidence and remaining gates. Preserve native Python/RapidOCR; isolated Paddle is optional and measured. No paid calls or automatic legacy data migration. Browser remains owner-deferred, all earlier gates open, Phase 5 on hold.
+
+
+Phase 4.2 authorized on 15 December 2026 from 1854dcc. See docs/planning/PHASE42_ACCEPTANCE.md (initial batch, incomplete). User will supply Gemini values later; external fallback remains disabled. Former five first-use fixtures are now development cases, historical failures preserved. No Phase 5, browser checks remain deferred, all prior gates stay open.

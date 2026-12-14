@@ -1,0 +1,100 @@
+{
+  "dataset": "Five promoted Phase 4.1 development layouts; tuned regressions, not held-out or independent real documents",
+  "engine": "rapidocr",
+  "results": [
+    {
+      "fixture": "transcript_unseen",
+      "fixtureSha256": "b3f724491c65053a9305c173e415cc05f7ee2755d751414c4d549b3a3d947564",
+      "fieldCount": 2,
+      "status": "COMPLETED",
+      "detectedType": "academic",
+      "fieldMatches": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "cgpa": true
+      },
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "durationMs": 630.81,
+      "cpuSeconds": 0.422,
+      "peakSampledRssBytes": 76259328
+    },
+    {
+      "fixture": "marksheet_stacked",
+      "fixtureSha256": "7a6e3c04ca1155ccba541450bbf5d77307592fb2c1bcff1f4f34c78b2c31ae47",
+      "fieldCount": 3,
+      "status": "COMPLETED",
+      "detectedType": "academic",
+      "fieldMatches": 3,
+      "fieldOutcomes": {
+        "fullName": true,
+        "rollNumber": true,
+        "obtainedMarks": true
+      },
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "durationMs": 25.48,
+      "cpuSeconds": 0.016,
+      "peakSampledRssBytes": 74203136
+    },
+    {
+      "fixture": "bank_decimal_comma",
+      "fixtureSha256": "b555541a597f11260a52d67668b29f7852d23cab20e1d4d0d09e70f8de71638b",
+      "fieldCount": 2,
+      "status": "COMPLETED",
+      "detectedType": "financial",
+      "fieldMatches": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "closingBalance": true
+      },
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "durationMs": 52.17,
+      "cpuSeconds": 0.062,
+      "peakSampledRssBytes": 77131776
+    },
+    {
+      "fixture": "resume_unseen",
+      "fixtureSha256": "9738a1b32a1b35ff8489d6c5adb1826480c84d41a871f1639b643484438d528f",
+      "fieldCount": 2,
+      "status": "COMPLETED",
+      "detectedType": "resume",
+      "fieldMatches": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "email": true
+      },
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "employmentRelationshipMatches": 2,
+      "employmentRelationshipCount": 2,
+      "durationMs": 6450.83,
+      "cpuSeconds": 10.531,
+      "peakSampledRssBytes": 622891008
+    },
+    {
+      "fixture": "offer_unseen",
+      "fixtureSha256": "a3c56de1135984c8f16fcf29db0415271ea9c92a316cb1cf72beb6087c5c1869",
+      "fieldCount": 3,
+      "status": "COMPLETED",
+      "detectedType": "university",
+      "fieldMatches": 3,
+      "fieldOutcomes": {
+        "course": true,
+        "tuitionFee": true,
+        "acceptanceDeadline": true
+      },
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "durationMs": 27.37,
+      "cpuSeconds": 0.047,
+      "peakSampledRssBytes": 182509568
+    }
+  ],
+  "limitations": [
+    "Generated specimens only; failures retained.",
+    "Phase 4.1 first-use artifacts are immutable historical evidence; this is a development rerun.",
+    "Separate engine/model/runtime configurations; no universal accuracy or capacity claim."
+  ]
+}

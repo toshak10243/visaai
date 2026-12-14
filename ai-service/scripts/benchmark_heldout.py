@@ -1,4 +1,4 @@
-"""First-use evaluation; records every error without retraining/tuning on failures."""
+"""Development rerun of promoted Phase 4.1 cases; never overwrite frozen evidence."""
 
 import os, sys, json, time, hashlib, threading
 from pathlib import Path
@@ -90,21 +90,21 @@ def main():
             flush=True,
         )
     report = {
-        "dataset": "Five first-use synthetic evaluation layouts; parser not tuned after inspecting these results; not independent real documents",
+        "dataset": "Five promoted Phase 4.1 development layouts; tuned regressions, not held-out or independent real documents",
         "engine": os.environ.get("OCR_DEFAULT_ENGINE", "rapidocr"),
         "results": records,
         "limitations": [
             "Generated specimens only; failures retained.",
-            "Only this first use is treated as held-out. Subsequent tuning must relabel these as development.",
+            "Phase 4.1 first-use artifacts are immutable historical evidence; this is a development rerun.",
             "Separate engine/model/runtime configurations; no universal accuracy or capacity claim.",
         ],
     }
     (
         Path(__file__).resolve().parents[2]
         / (
-            "docs/testing/results/phase41-"
+            "docs/testing/results/phase42-"
             + os.environ.get("OCR_DEFAULT_ENGINE", "rapidocr")
-            + "-heldout.json"
+            + "-promoted-development.json"
         )
     ).write_text(json.dumps(report, indent=2), encoding="utf-8")
 

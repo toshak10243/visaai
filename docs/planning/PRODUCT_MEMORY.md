@@ -126,3 +126,6 @@ Owner accepted Phase 3 core/live scanner at 16d5a73 and supplied the detailed Ph
 ## Phase 4.1 authorization — 15 December 2026
 
 Owner conditionally accepted Phase 4 core at ff2c175 and authorized OCR hardening before Phase 5. Isolated project-local Python 3.13/Paddle inference and comparison, nested resumes, additional templates/MRZ, geometry/evidence, tables, closed provider adapters/budgets, safe legacy migration preparation and usage settlement are in scope. Paid calls remain prohibited without authorization; real documents require authorized protected samples. Do not migrate existing reports automatically or rotate keys. Keep all eight prior/Phase 3 operational gates open, browser deferred and Phase 5 on hold. Current evidence/classifications: [Phase 4.1 acceptance](PHASE41_ACCEPTANCE.md).
+
+
+Phase 4.2 authorized on 15 December 2026 from 1854dcc. See docs/planning/PHASE42_ACCEPTANCE.md (initial batch, incomplete). User will supply Gemini values later; external fallback remains disabled. Former five first-use fixtures are now development cases, historical failures preserved. No Phase 5, browser checks remain deferred, all prior gates stay open.

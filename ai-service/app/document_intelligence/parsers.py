@@ -248,7 +248,7 @@ PATTERNS = {
 def decimal_value(value):
     if value is None:
         return None
-    # Thousands separators supported only unambiguous English grouping; do not guess decimal-comma formats.
+    # Accept explicit two-separator European grouping, but abstain on ambiguous 1,250 / 1.250 locales.
     text = (
         re.sub(
             r"^(?:INR|USD|CAD|AUD|GBP|EUR|AED)\s*", "", str(value).strip(), flags=re.I
@@ -257,6 +257,8 @@ def decimal_value(value):
         .strip()
     )
     if "," in text:
+        if re.fullmatch(r"-?\d{1,3}(?:\.\d{3})+,\d{2}", text):
+            return Decimal(text.replace(".", "").replace(",", "."))
         if not (
             re.fullmatch(r"-?\d{1,3}(?:,\d{3})+(?:\.\d+)?", text)
             or re.fullmatch(r"-?\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?", text)
@@ -271,6 +273,10 @@ def decimal_value(value):
 
 def classify(text, selected):
     matches = {k: re.findall(v, text, re.I) for k, v in PATTERNS.items()}
+    if re.search(r"\bacademic\s+record\b", text, re.I) and re.search(
+        r"\b(?:cgpa|semester|qualification|credits)\b", text, re.I
+    ):
+        matches.setdefault("academic", []).append("academic record with academic context")
     hindi_marks_labels = re.findall(r"(?:कुल अंक|प्राप्तांक|पूर्णांक)", text)
     if len(set(hindi_marks_labels)) >= 2:
         matches.setdefault("academic", []).extend(hindi_marks_labels)
@@ -389,10 +395,28 @@ def structured(pages, selected, extra_tables=None):
         candidates = []
         pattern = re.compile(r"^\s*" + LABELS[key] + r"\s*[:：]\s*(.+?)\s*$", re.I)
         for page in pages:
-            for line in page.lines:
+            for index, line in enumerate(page.lines):
                 match = pattern.match(line.text)
                 if match:
                     candidates.append((match.group(1), line))
+                elif re.fullmatch(r"\s*" + LABELS[key] + r"\s*[:：]?\s*", line.text, re.I):
+                    # Only an adjacent value on the same page is eligible. Never consume
+                    # another label/table row or cross a page boundary as a value.
+                    if index + 1 >= len(page.lines):
+                        continue
+                    following = page.lines[index + 1]
+                    value = following.text.strip()
+                    if not value or len(value) > 250 or re.search(r"[:：|\t]", value):
+                        continue
+                    if any(re.fullmatch(r"\s*" + label + r"\s*[:：]?\s*", value, re.I) for label in LABELS.values()):
+                        continue
+                    if line.bbox and following.bbox:
+                        left = min(point[0] for point in line.bbox)
+                        next_left = min(point[0] for point in following.bbox)
+                        width = max(point[0] for point in line.bbox) - left
+                        if abs(left - next_left) > max(30, width * 0.5):
+                            continue
+                    candidates.append((value, following))
         if candidates:
             value, source = candidates[0]
             add(key, value, source)

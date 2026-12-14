@@ -1,7 +1,7 @@
-"""First-use synthetic evaluation layouts, added after parser development.
+"""Former first-use layouts; promoted to development regressions in Phase 4.2.
 
-These are not independent real-world samples. Do not tune the parser to this file
-and continue to call it held-out. Retain failures and promote to development on reuse.
+The Phase 4.1 frozen artifacts retain the original failures. Subsequent runs are
+development measurements, never independent held-out or real-world evidence.
 """
 
 EVALUATION = {
