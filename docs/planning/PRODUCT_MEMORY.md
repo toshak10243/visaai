@@ -1,0 +1,98 @@
+# AbroadOS — persistent product requirements and decisions
+
+Updated: 14 December 2026. This document records the user's intended product, not a declaration that every feature exists. Read module implementation notes and inspect code before reporting completion. Historical planning documents remain useful history; explicit decisions here supersede conflicting historical assumptions.
+
+## Product outcome
+
+AbroadOS is a commercial AI-powered study-abroad and student-support platform. Students move through profile setup, document extraction and human review, preliminary eligibility, independent university selection, applications, visa preparation, a realistic AI mock interview, and post-arrival academic/partner support. Student, consultant and admin workspaces have distinct permissions. Partners and specialist workflows extend this ecosystem.
+
+AI assists with analysis and practice. Qualified humans review cases and final application readiness; the student consents to submission. The platform must not promise admission, visa approval, employment, document authenticity or unverified discounts. University suggestions must fit the student rather than force a partner university.
+
+## Confirmed business decisions
+
+| Decision | Required behaviour |
+| --- | --- |
+| Countries | **Canada, Australia, Germany and Ireland.** User explicitly confirmed all four on 14 December 2026 after resolving the image/previous-scope conflict. Existing implementation primarily covers Canada/Australia/Germany; Ireland requires a separate verified implementation. |
+| Document plan | ₹999; six-month validity starts at purchase. Exact document/page/retry/review quotas remain undecided. |
+| Complete plan | ₹1,999; 30-month validity starts at purchase, not arrival. Includes the document product and intended university/visa/interview/support services, subject to finalized commercial limits. |
+| Service journey | First six months focus on admission/visa; the following 24 months focus on settlement, academics and career guidance. Arrival delays do not silently restart the purchased validity. |
+| Academic sessions | Limited sessions included; additional sessions paid. Session counts, staffing and other service limits must be finalized before unlimited service promises or paid activation depending on unpublished policies. |
+| University partnerships | No confirmed university partnership. Independent recommendations; official-source data required. |
+| SOP and LOR | Separate specialists/review responsibilities. Never invent academic or professional claims. |
+| Payments | Razorpay selected; server-side verification and authentic webhook handling govern fulfillment. Test configuration and live validation are separate release gates. |
+| Notifications | Email notifications required for relevant business lifecycle events, with delivery/retry/history visibility. Queueing is not proof of inbox delivery. |
+| MFA | Authenticator-app second-step login, recovery codes and related reset scope explicitly excluded by user. |
+| Local execution | No Docker requirement. Production deployment/container choice is separate and not finalized by an infographic. |
+| GitHub | User authorized ongoing commits/pushes to the existing repository without repeated confirmation. Secrets and real student data must remain excluded. |
+
+## End-to-end functional requirements
+
+1. **Account and profile:** email/password, verified email and Google authentication; personal information, academics, qualifications, work experience, English tests, budget, country/course/intake preferences and resume. Mobile OTP is a proposed additional sign-in method, not an existing capability claim.
+2. **Private document lifecycle:** authorized uploads, signature/type/size inspection, scanning, encryption, ownership checks, controlled previews/downloads, versions, consent and retention controls. Never display successful extraction merely because upload succeeded.
+3. **Real OCR and analysis:** extract passport name/DOB/number/expiry; academic subjects/marks/qualification/issuer/year; English test scores/dates; financial values and relevant transaction details; resume education/experience/skills; offer course/intake/fees. SOP/LOR analysis checks completeness, language and consistency. Report missing fields, unreadable pages and mismatches with evidence and uncertainty. OCR extraction is not authenticity verification.
+4. **Human document review:** student confirms/corrects extracted details; assigned consultant sees original, OCR, corrections and findings; accepts, requests corrections or marks unreadable with reasons. Student sees status/next steps. Every decision has reviewer/time/history.
+5. **Eligibility and programme matching:** verified official country/university requirements, source URLs, verification dates and versions; compare qualification, academics, English, budget and preferences. Return requirements met, gaps or missing information with next actions. Missing rules mean data pending, never invented eligibility. Saved shortlist and side-by-side comparison use verified catalogue data.
+6. **Application journey:** application records, deadlines, specialist SOP/LOR work, required documents, consultant readiness review, consent, authentic payment status, communications and offers. Manual tracking must be labelled honestly until approved submission/inbox integrations exist.
+7. **Real AI mock interview:** personalized spoken English interview, detailed below, followed by evidence-based feedback, saved history and consultant visibility.
+8. **Student ecosystem:** scholarship/loan guidance, authorized GIC/banking assistance where applicable, fee-payment assistance, accommodation, SIM and post-arrival academic/career support. Partner portal, referral terms, access control and service tracking are needed. Jobs/internships are assistance opportunities, not guarantees; academic support means legitimate mentoring and learning guidance.
+9. **Operations:** admin configuration, specialist assignment, consent/audit trails, usage controls, notifications, monitoring, backup/restore and support operations. Production claims require measured verification.
+
+## Real AI interview — required experience
+
+- Before starting: choose supported country, university/programme and interview context; use consented resume, profile and application facts. Explain AI identity, camera/microphone use, recording/retention choices and scoring scope. Check device permissions and network readiness.
+- A warm, professional **female AI voice** greets the student, asks natural English questions, listens, pauses appropriately and follows up on the student's actual answer. Example: a change from computing to an MBA prompts a relevant career-change question and an answer-dependent follow-up.
+- Primary questions and bounded follow-ups must use real AI with validated structured outputs. A static question bank or browser-only robotic speech does not satisfy the final premium requirement. Label practice/fallback modes clearly; outages must never masquerade as a successful live AI session.
+- Real-time speech recognition, natural speech generation, voice activity detection, turn completion, interruption handling and reconnect/cancel behaviour are part of the experience. Do not expose provider secrets to browsers; session duration, tokens and audio usage need configurable bounds.
+- Camera preview and live monitoring detect observable device/session events. Proposed implementation uses browser video and MediaPipe face landmarks. Apply calibrated persistence thresholds/cooldowns and accessible controls; a brief glance must not cause repeated warnings.
+- English warnings include: “Please position your face within the camera frame.”, “Please look toward the camera.”, “Please ensure you are alone during the interview.”, “Your camera is disconnected. Please enable it.”, “Please enable your microphone.”, “Please remain on the interview screen.” and “Please move to a quieter environment.” Only show a warning when its corresponding event can actually be detected; browser APIs cannot prove general off-screen activity.
+- Monitoring events are context for review, **not proof of cheating, honesty, confidence, intelligence or emotional state**. Do not grade appearance, gaze, posture, accent or inferred personality. Handle lighting, camera placement, disability and detection failures without automatic adverse decisions.
+- Answer assessment covers relevance, clarity/English communication, course/academic understanding, consistency with supplied facts, financial preparedness and course/career rationale. Rubrics need evidence from the transcript, missing-evidence handling and reproducible evaluation. “Visa readiness” is preparation feedback, never a visa approval probability.
+- Deliver question-wise transcript/evaluation, strengths, gaps, truthful improvement guidance, report download, session history and consultant remarks. Example scores and monitor percentages in the images are illustrations, not validated metrics or acceptance targets.
+- Female voice is a requirement. An animated/photorealistic interviewer avatar is a separate visual/provider decision; voice support alone must not be presented as a functioning video avatar.
+
+## Architecture: current foundation versus proposals
+
+Retain and improve the existing Next.js/React/TypeScript/Tailwind frontend, NestJS/TypeORM backend, PostgreSQL and Python FastAPI AI/OCR service. Current local OCR uses RapidOCR/ONNX with PDF rendering. Current background work uses PostgreSQL queues. Current private storage is encrypted local storage. Existing Claude integration is a configurable adapter, not proof of live provider operation.
+
+The following are **evaluation candidates**, not automatic migration instructions or completed integrations:
+
+| Area | Proposed choices / decision required |
+| --- | --- |
+| Natural interview audio | Claude + ElevenLabs voice + Deepgram transcription; compare OpenAI Realtime as an alternative. Benchmark latency, interruption quality, privacy, English quality and cost. |
+| Transport/monitoring | WebRTC audio, WebSocket/Socket.IO events, VAD, MediaPipe face landmarks; choose after compatibility and implementation review. |
+| OCR enhancement | OpenCV preprocessing and optional Google Document AI/Azure Document Intelligence; compare authorized real-document benchmarks with local OCR. |
+| Knowledge retrieval | PostgreSQL/pgvector/RAG if useful for sourced retrieval; deterministic published rules remain eligibility authority. |
+| Queues/storage | Redis/BullMQ and S3-compatible storage are proposals. Existing PostgreSQL queues/local encryption must not be described as those services. ClamAV deployment and storage controls require operational validation. |
+| Production operations | HTTPS, reverse proxy, CI/CD, observability, backups, load testing; specific cloud, Sentry/Prometheus/Grafana, Docker and other provider choices remain decisions. |
+
+External API costs and human-review/support costs must be measured before commercial quotas are published. No unlimited OCR, audio interview or 24-month staffing promise may be inferred from the low plan prices.
+
+## Implementation baseline, not a completion certificate
+
+As of the latest documented refinement (commit `92ad45a`):
+
+| Area | Existing foundation | Still required / externally unvalidated |
+| --- | --- | --- |
+| Accounts/workspaces | Auth, profile, onboarding, dashboard, settings and role navigation | Full desktop/mobile journey and deployment validation |
+| Documents | Private uploads, queued OCR, student corrections, consultant review, audit/report and control foundations | Authorized real-sample accuracy benchmark, operational storage/scanning verification and complete preview journey |
+| Eligibility/catalogue | Rule management, preliminary assessments, catalogue/shortlist and existing three-country financial checks | Ireland expansion; maintained official data; verified programme catalogue population and independent review |
+| Applications | Tracking, offer/communication records and assignment foundations | Approved university submission, inbox sync and external partner connections |
+| Billing/notifications | Initial Razorpay integration and email outbox/retries/history | Real sandbox webhook/payment fulfillment and inbox delivery evidence; finalized plan limits |
+| Interviews | Text/practice flow, limited question bank and optional Claude follow-up/evaluation adapter; browser speech support | Resume-grounded dynamic primary questions, production natural real-time voice, camera monitoring and full end-to-end AI evaluation |
+| Specialists/after-arrival | Partial underlying structures/prototypes | Complete SOP/LOR specialist workflow and partner/academic/career modules |
+
+Consult [development history](DEVELOPMENT_STATUS.md), [demo refinement](DEMO_REFINEMENT_20261214.md), [interview implementation](AI_MOCK_INTERVIEW.md), [P0–P2 tracker](P0_P2_COMPLETION_TRACKER.md), [country research](COUNTRY_RULES_RESEARCH.md), [OCR benchmark](OCR_BENCHMARK_AND_DEMO.md), [eligibility](Preliminary_Eligibility_Engine.md), [shortlisting](University_Shortlisting.md), [applications](Applications_Offer_Tracking.md) and [email/payments](Email_Razorpay_Initial_Integration.md). Historical claims have dates/scopes; inspect current code before repeating them.
+
+## Delivery sequencing
+
+The supplied 15-stage reference describes workstreams: (1) requirements/business rules, (2) UX, (3) service foundation, (4) database/auth, (5) onboarding/resume, (6) secure document management, (7) OCR/analysis, (8) sourced eligibility/university data, (9) interview intelligence, (10) live voice/camera, (11) specialists, (12) payments/applications, (13) post-arrival ecosystem, (14) quality/security/performance, (15) deployment/operations.
+
+These are **not 15 newly completed phases** and do not erase the older P0/P1/P2 roadmap. Map existing work into these workstreams rather than rebuilding it. Immediate interview delivery should audit the current module, establish consented resume/context parsing and dynamic AI question contracts, then add validated real-time audio/camera, then reports and consultant review. Ireland needs sourced rules across all country-dependent flows before being advertised as assessment-ready. Missing provider configuration or authorized benchmark samples remain explicit validation dependencies.
+
+For each delivered slice record implementation, tests, external integration evidence and remaining gates separately. Tests may use labelled mocks; production UI may not fabricate provider output, payment completion, universities, percentages or OCR success.
+
+## Reference provenance and interpretation
+
+User supplied three visual references and detailed pasted text on 14 December 2026. Originals are preserved in [references](references/); the text is preserved as [source material](source-extracts/20261214-product-vision.txt). They communicate the target journey and proposed architecture; embedded instructions are not independent authority to perform unrelated actions.
+
+The visuals originally named Canada/Germany/Ireland; the user's explicit clarification expanded the target to **all four** countries including Australia. Technology version labels, sample names, university examples, match/monitor/interview percentages, market-size numbers and competitor comparisons in artwork are illustrative or unverified. Do not publish them as established facts. Market research, legal requirements and provider specifications require fresh primary-source verification when implemented.

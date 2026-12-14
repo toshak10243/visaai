@@ -1,0 +1,276 @@
+Bhai, dono images ko ek saath samjho. AbroadOS ek normal visa consultancy website nahi hogi, balki ek production-level AI-powered SaaS platform hogi, jisme student registration se lekar university admission, document verification, real-time AI interview, visa preparation aur graduation tak ka ecosystem milega.
+
+Dono images ka purpose alag hai:
+- Image 1 — Product & User Flow: Student website par kya karega aur usko kaun-kaun se features milenge.
+- Image 2 — Development & System Architecture: Developers un features ko kaise banayenge, kaunsi technology aur AI APIs use hongi.
+1. First Image — Complete Website Flow
+Phase 1 — Registration & Student Onboarding
+Student AbroadOS ki website open karega aur account create karega.
+
+Registration options:
+- Email and password
+- Google login
+- Mobile OTP — proposed integration
+- Email verification
+Registration ke baad student ki complete profile banegi, jisme personal details, education history, marks, work experience, IELTS/PTE scores, budget, preferred country, course aur resume hoga.
+
+AI is profile ko analyze karke student ke liye personalized recommendations generate karega.
+
+Development: Next.js, NestJS, PostgreSQL, Passport, JWT, Google OAuth.
+Phase 2 — Real AI Document Verification & OCR
+Ye AbroadOS ka core feature hoga. Sirf document upload karke success message nahi dikhana hai. Actual document processing karni hai.
+Kaunse documents process honge?
+Document	AI kya check karega
+Passport	Name, DOB, passport number, expiry
+Marksheet	Subjects, marks, percentage
+Degree certificate	University, degree, passing year
+Bank statement	Balance, transactions, inconsistencies
+Resume	Education, skills, experience
+IELTS/PTE	Score, date, validity
+SOP	Grammar, relevance, consistency
+LOR	Completeness, formatting
+Offer letter	University, course, intake, fees
+Real OCR ke liye technology
+Technology	Purpose
+RapidOCR + ONNX	Local OCR processing
+OpenCV	Image preprocessing
+Google Document AI	Advanced cloud document extraction
+Azure AI Document Intelligence	Alternative cloud OCR
+Claude API	Semantic analysis
+Pydantic	Structured AI output validation
+PostgreSQL	Extracted data and reports
+Meri recommendation hai ki local OCR ke saath ek paid cloud OCR provider ka benchmark karo. Complex bank statements, tables aur scanned marksheets ke liye jo provider best accuracy de, use production mein integrate karo.
+Verification report example
+Passport Verification Report
+Illustrative AI-generated report
+Document readability
+Passed
+Passport expiry
+Passed
+Date of birth consistency
+Passed
+Required fields extracted
+Passed
+Name matches academic records
+Review
+AI observation: Passport name and academic certificate name differ. Consultant review required.
+OCR document ka data extract karega, lekin sirf OCR aur AI se document genuine hone ki guarantee nahi di ja sakti.
+Phase 3 — AI University Recommendation & Eligibility
+Student ko randomly universities nahi dikhani hain. Uski actual profile ke according university matching hogi.
+Canada
+Academic eligibility, tuition, study permit requirements and financial readiness.
+Germany
+Course eligibility, language requirements and financial proof.
+Ireland
+Course matching, tuition, English requirements and study visa preparation.
+AI recommendation engine student ke academic marks, degree, work experience, budget, language scores, career goals aur official university eligibility requirements ko compare karega.
+
+Important: Claude se directly universities ki list generate nahi karwani hai. Verified university database aur official sources maintain karne hain. AI us verified data ke basis par recommendations dega.
+
+Iske liye RAG (Retrieval-Augmented Generation), PostgreSQL, pgvector aur Claude API use kar sakte hain.
+Phase 4 — Application & Payment
+Document Verification₹999
+AI OCR
+Document analysis
+
+Error detection
+
+Verification report
+Visa + University Plan₹1,999
+Document verification
+
+University recommendations
+
+Visa preparation
+
+AI interview and expert assistance, subject to final plan limits
+Razorpay se actual payment process hoga. Backend payment signature aur webhook verify karega, uske baad hi subscription activate hogi.
+
+University application tracking, SOP/LOR specialist assignment, education loan assistance, scholarship recommendations aur visa application tracking bhi yahan manage honge.
+2. Real AI Interview System — Main Premium Feature
+Bhai, ye wahi feature hai jo tum LTIMindtree jaise automated interview experience ki tarah banana chahte ho.
+
+Ye normal chatbot ya predefined questions wala interview nahi hoga. AI student se live English mein baat karega, female voice mein questions poochega, answers sunega aur answers ke according next questions generate karega.
+Website interview screen
+AbroadOS | AI Visa Interview
+Live session
+Camera active
+AI Interviewer
+Speaking in English
+AI Interviewer — Question 4 of 15Good afternoon. Could you explain why you selected this university and how this course aligns with your previous education?
+Please keep your face visible and look toward the camera.
+End interview
+Proposed website UI — illustrative preview
+Interview ka complete technical flow
+A. Resume-based intelligent questions
+AI student ke resume, academic documents aur university application ko read karega.
+
+For example, student ne BCA aur MCA kiya hai aur ab Canada mein MBA karna chahta hai.
+AI InterviewerI can see that you have completed your MCA. Why are you planning to pursue an MBA instead of another technical degree?
+StudentI want to transition from software development into technology management.
+AI Interviewer — Dynamic follow-upThat's interesting. Could you describe a situation where you demonstrated leadership in your software development career?
+Ye next question pehle se hardcoded nahi hoga. AI previous answer ko samajhkar generate karega.
+B. Natural female voice
+Browser ki basic robotic SpeechSynthesis voice par depend nahi karna hai.
+Technology	Purpose
+Claude API	Interview intelligence
+ElevenLabs API	Natural female voice
+Deepgram API	Real-time speech-to-text
+OpenAI Realtime API	Alternative integrated voice conversation
+WebRTC	Low-latency audio communication
+WebSocket	Live session events
+Voice Activity Detection	Student ne bolna kab complete kiya
+Recommended approach: Claude + ElevenLabs + Deepgram se modular pipeline banao, aur OpenAI Realtime ko alternative architecture ke roop mein benchmark karo.
+
+AI politely greet karega, naturally pause karega, answers sunega, follow-up questions poochega aur interview professionally conclude karega.
+C. Camera monitoring & English warnings
+Face detected
+Normal interview condition
+Head turned away
+Possible attention warning
+Iske liye MediaPipe Face Landmarker + browser camera API use karenge.
+Situation	English warning
+Face camera mein nahi hai	Please position your face within the camera frame.
+Baar-baar side mein dekhna	Please look toward the camera.
+Multiple faces detected	Please ensure you are alone during the interview.
+Camera off	Your camera is disconnected. Please enable it.
+Microphone off	Please enable your microphone.
+Tab switch	Please remain on the interview screen.
+Background noise	Please move to a quieter environment.
+Warnings screen par bhi aayengi aur optionally female voice mein bhi play hongi.
+
+Camera events ko interview environment monitoring ke liye use karenge, cheating, honesty ya student ki intelligence ka automatic proof nahi maanenge. Lighting, disability aur camera positioning se false warnings aa sakti hain.
+D. AI interview scoring
+Sample interview evaluationGood performance
+15 questions completedPractice interview report
+Answer relevance
+88%
+English communication
+82%
+Academic knowledge
+86%
+Answer consistency
+84%
+Financial preparedness
+78%
+Course and career clarity
+86%
+AI Feedback
+
+Strong academic background and relevant course selection.
+
+Improve explanations about financial planning and future career goals.
+Illustrative scores, not an actual assessment or visa approval probability.
+Student ko complete transcript, question-wise score, improvement suggestions, model answers, interview history aur downloadable report milegi.
+3. Second Image — Complete Development Architecture
+Ab developer perspective se samjho ki ye poora system kaise connect hoga.
+Proposed production architecture, including new integrations.
+Tumhara existing Next.js + NestJS + PostgreSQL + Python FastAPI stack bilkul usable hai. Poora stack replace karne ki zaroorat nahi hai. Existing implementation audit karke jo modules production quality ke nahi hain unhe rebuild ya upgrade karenge.
+4. Final Development Roadmap — 15 Phases
+Ye actual development sequence rahega. Dono images ke concepts ko production requirements mein convert karke.
+Phase	Development	Deliverables
+01	Planning & requirements	SRS, business rules, user journeys, API contracts
+02	UI/UX	Landing page, dashboards, design system
+03	Core foundation	Monorepo, Next.js, NestJS, FastAPI, environments
+04	Database & authentication	PostgreSQL, migrations, JWT, OAuth, RBAC
+05	Student onboarding	Profiles, resume, academic information
+06	Document management	S3, encryption, scanning, secure uploads
+07	Real OCR & AI verification	OCR APIs, extraction, validation, reports
+08	University & visa AI	Verified database, RAG, eligibility, recommendations
+09	AI interview intelligence	Resume context, dynamic questions, evaluation
+10	Real-time voice & camera	Female voice, STT, WebRTC, face monitoring
+11	Expert management	Consultant, SOP and LOR specialist dashboards
+12	Payments & applications	Razorpay, subscriptions, application tracking
+13	Student ecosystem	Loan, GIC, accommodation, SIM, academics, careers
+14	Testing & security	E2E, AI evaluation, load tests, security audit
+15	Production deployment	Docker, Nginx, HTTPS, CI/CD, monitoring, backups
+5. Final Production Technology Stack
+Layer	Technology
+Frontend	Next.js, React, TypeScript
+Styling	Tailwind CSS, Instrument Sans
+State management	Zustand
+Backend	NestJS, Node.js
+ORM	TypeORM
+Primary database	PostgreSQL
+Vector search	pgvector
+Cache	Redis
+Background jobs	BullMQ
+AI backend	Python FastAPI
+Primary LLM	Anthropic Claude
+Advanced OCR	Google Document AI or Azure Document Intelligence
+Local OCR	RapidOCR, ONNX, OpenCV
+Female AI voice	ElevenLabs
+Live transcription	Deepgram
+Alternative realtime AI	OpenAI Realtime API
+Camera monitoring	MediaPipe Face Landmarker
+Audio communication	WebRTC
+Live events	WebSocket / Socket.IO
+File storage	AWS S3
+Malware scanning	ClamAV
+Payment gateway	Razorpay
+Email	Nodemailer / SMTP
+API documentation	Swagger / OpenAPI
+Testing	Jest, pytest, Playwright, k6
+Deployment	Docker, Nginx, Linux VPS / AWS
+CI/CD	GitHub Actions
+Monitoring	Sentry, Prometheus, Grafana
+6. Complete 30-Month Student Ecosystem
+Development complete hone ke baad student journey aisi hogi:
+Phase A6 months
+Admission & visa
+Phase B24 months
+Education & settlement
+AI profile analysis
+University selection
+Document verification
+SOP & LOR
+Education loan
+AI visa interview
+Consultant review
+Visa application
+Accommodation
+International SIM
+Bank / GIC assistance
+University fee assistance
+Academic guidance
+Part-time job assistance
+Internship opportunities
+Career & graduation support
+7. Existing project mein kya upgrade karna hai?
+Tumne jo current development details di hain, unke according ye changes required hain.
+Existing	Production target
+Browser robotic voice	Natural streaming female AI voice
+Browser speech recognition	Dedicated real-time STT API
+Question practice mode	Live conversational AI interview
+Claude adapter	Actual configured and tested AI API
+Local OCR	Benchmarked hybrid cloud + local OCR
+Basic interview screen	Live camera and microphone monitoring
+Local encrypted files	Secure cloud object storage
+PostgreSQL job queues	Retain or migrate to Redis + BullMQ after evaluation
+Basic university matching	Verified university knowledge base + RAG
+Local development	Production HTTPS website
+Basic reports	Detailed AI evaluation and PDF reports
+8. Development priority
+01
+Core Platform
+Authentication, database, student profile, dashboard and security.
+02
+Real AI Document Engine
+Actual OCR APIs, document analysis and verification reports.
+03
+Real AI Interview Engine
+Female voice, resume-based questions, camera monitoring, live conversation and scoring.
+04
+University & Visa Engine
+Verified country rules, university database, eligibility and applications.
+05
+Business Ecosystem
+Payments, experts, accommodation, loans, academics and career support.
+06
+Production Launch
+Security, real API testing, scalability, deployment and monitoring.
+Ek important business decision: ₹999 aur ₹1,999 ke plans mein unlimited AI interviews, paid OCR, human consultants aur 24 months support dene se pehle per-student API cost calculate karni hogi. Natural voice, LLM tokens, transcription aur OCR sabki running cost hogi.
+
+ElevenLabs, Deepgram, cloud OCR, pgvector aur MediaPipe meri proposed technology additions hain; abhi inka integration confirm nahi hai. Maine tumhara actual repository inspect nahi kiya hai, isliye existing code ki quality aur production readiness verify karna baaki hai.
+
+Final target clear hai: No dummy AI responses, no fake OCR results, no hardcoded interview questions, no simulated payments. Actual APIs, actual database, real-time AI conversations aur proper end-to-end working website — yahi AbroadOS ka production development target hona chahiye.
