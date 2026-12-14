@@ -2,6 +2,10 @@
 import io
 import secrets
 import threading
+import zipfile
+import re
+from pathlib import PurePosixPath
+from xml.etree import ElementTree
 from fastapi import APIRouter, UploadFile, File, Header, HTTPException
 from PIL import Image
 from app.core.config import settings
@@ -13,21 +17,59 @@ _inspect_lock = threading.BoundedSemaphore(2)
 MAX_BYTES = 10 * 1024 * 1024
 
 
-def inspect_document_bytes(data: bytes):
+def inspect_docx(data: bytes):
+    max_expanded = 50 * 1024 * 1024
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        entries = archive.infolist()
+        if not 1 <= len(entries) <= 1000 or len({e.filename for e in entries}) != len(entries):
+            raise ValueError("Archive entry limit or duplicate")
+        total = 0
+        required = {"[Content_Types].xml", "_rels/.rels", "word/document.xml"}
+        if not required.issubset({e.filename for e in entries}):
+            raise ValueError("Not a DOCX package")
+        for entry in entries:
+            name = entry.filename
+            parts = PurePosixPath(name).parts
+            if "\\" in name or name.startswith("/") or ":" in name or ".." in parts or entry.flag_bits & 1 or ((entry.external_attr >> 16) & 0o170000) == 0o120000:
+                raise ValueError("Unsafe archive entry")
+            if any(token in name.lower() for token in ("vbaproject", "activex", "embeddings/", ".exe", ".js", ".html")):
+                raise ValueError("Active Office content")
+            total += entry.file_size
+            if total > max_expanded or entry.file_size > 10 * 1024 * 1024 or entry.file_size > max(1, entry.compress_size) * 1000:
+                raise ValueError("Archive expansion limit")
+            body = archive.read(entry)
+            if name.endswith((".xml", ".rels")):
+                if b"<!DOCTYPE" in body.upper() or b"<!ENTITY" in body.upper() or re.search(rb'TargetMode\s*=\s*[\'"]External', body, re.I):
+                    raise ValueError("External or unsafe XML content")
+                ElementTree.fromstring(body)
+            if name == "[Content_Types].xml" and b"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml" not in body:
+                raise ValueError("Unsupported Office document")
+            if name == "word/document.xml":
+                root = ElementTree.fromstring(body)
+                if root.tag != "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}document":
+                    raise ValueError("Invalid Word document root")
+    return {"mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "pageCount": 1, "pageCountKind": "package-not-pagination"}
+
+
+def inspect_document_bytes(data: bytes, vault: bool = False):
     """Bounded structural parsing only; not malware detection or authenticity."""
-    if not data or len(data) > MAX_BYTES:
+    if not data or len(data) > (25 * 1024 * 1024 if vault else MAX_BYTES):
         raise ValueError("File size limit")
+    if vault and data.startswith(b"PK\x03\x04"):
+        return inspect_docx(data)
     if data.startswith(b"%PDF-"):
+        if vault and (not data.rstrip(b"\r\n \t").endswith(b"%%EOF") or re.search(rb"/(JavaScript|JS|Launch|EmbeddedFile|OpenAction|AA)\b", data)):
+            raise ValueError("Invalid PDF or unsupported active content")
         import pypdfium2 as pdfium
         pdf = pdfium.PdfDocument(data)
         try:
             count = len(pdf)
-            if not 1 <= count <= 5:
+            if not 1 <= count <= (50 if vault else 5):
                 raise ValueError("PDF page limit")
             for page in pdf:
                 try:
                     width, height = page.get_size()
-                    if width <= 0 or height <= 0:
+                    if width <= 0 or height <= 0 or (vault and (width > 20000 or height > 20000)):
                         raise ValueError("Invalid PDF page")
                 finally:
                     page.close()
@@ -37,20 +79,29 @@ def inspect_document_bytes(data: bytes):
     with Image.open(io.BytesIO(data)) as image:
         if image.format not in ("PNG", "JPEG") or image.width * image.height > 20_000_000:
             raise ValueError("Unsupported image")
+        if vault:
+            if getattr(image, "n_frames", 1) != 1:
+                raise ValueError("Animated image")
+            if image.format == "JPEG" and not data.endswith(b"\xff\xd9"):
+                raise ValueError("Trailing or incomplete JPEG content")
+            if image.format == "PNG" and data[-12:] != b"\x00\x00\x00\x00IEND\xaeB`\x82":
+                raise ValueError("Trailing or incomplete PNG content")
         image.load()
         return {"mime": "image/png" if image.format == "PNG" else "image/jpeg", "pageCount": 1}
 
 
 @router.post("/inspect")
-def inspect_document(file: UploadFile = File(...), x_service_key: str = Header(default="")):
+def inspect_document(file: UploadFile = File(...), x_service_key: str = Header(default=""), mode: str = "legacy"):
     expected = settings.OCR_SERVICE_KEY or ""
     if not expected or not secrets.compare_digest(expected, x_service_key):
         raise HTTPException(403, "Internal OCR authentication required")
-    data = file.file.read(MAX_BYTES + 1)
+    if mode not in ("legacy", "vault"):
+        raise HTTPException(422, "Invalid inspection mode")
+    data = file.file.read((25 * 1024 * 1024 if mode == "vault" else MAX_BYTES) + 1)
     if not _inspect_lock.acquire(blocking=False):
         raise HTTPException(429, "File inspection busy; retry shortly")
     try:
-        return inspect_document_bytes(data)
+        return inspect_document_bytes(data, vault=mode == "vault")
     except ImportError:
         raise HTTPException(503, "File inspection dependencies unavailable")
     except Exception:

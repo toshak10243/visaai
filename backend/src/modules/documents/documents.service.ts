@@ -1,3 +1,4 @@
+import { DocumentVaultService } from './document-vault.service';
 import { notifyAssignedConsultant } from '../notifications/notification-events';
 import {
   Injectable,
@@ -10,22 +11,17 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Not, IsNull } from 'typeorm';
-import { createHash, randomUUID } from 'crypto';
-import { mkdir, readFile, writeFile, unlink } from 'fs/promises';
+import { randomUUID } from 'crypto';
+import { unlink } from 'fs/promises';
 import { resolve } from 'path';
 import { VisaDocument, DocumentStatus } from './entities/document.entity';
 import { DocumentReviewEvent } from './entities/document-review-event.entity';
 import { recordDocumentEvent } from './document-review-event';
 import { PrivateFileSecurity } from './private-file-security';
-import { inspectFile } from './file-inspection';
 import { PrivateFileAccessEvent } from './file-access.entity';
 import { evidenceChecks, CHECK_VERSION, MRZ_SOURCE } from './evidence-checks';
 import { reserveUsage, releaseUsage, UsageReservation } from './usage-policy';
-import {
-  DOCUMENT_TYPES,
-  documentMime,
-  extractionReport,
-} from './document-rules';
+import { extractionReport } from './document-rules';
 
 @Injectable()
 export class DocumentsService implements OnModuleInit, OnModuleDestroy {
@@ -50,6 +46,7 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
       order: { deletedAt: 'ASC' },
     });
     for (const doc of deleted) {
+      if (doc.currentVersionId || doc.pendingVersionId) continue;
       if (!doc.s3Key || !/^[a-f0-9-]{36}\.(pdf|png|jpg)$/.test(doc.s3Key))
         continue;
       try {
@@ -118,6 +115,7 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
     @InjectRepository(VisaDocument)
     private readonly docRepo: Repository<VisaDocument>,
     private readonly security: PrivateFileSecurity,
+    private readonly vault: DocumentVaultService,
   ) {}
 
   async getMyDocuments(userId: string) {
@@ -219,10 +217,12 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
     action = 'download',
   ) {
     const doc = await this.owned(userId, id);
-    const path = this.storagePath(doc.s3Key);
+    if (doc.currentVersionId || doc.pendingVersionId)
+      return this.vault.download(userId, id, undefined, actorId, action);
+    this.storagePath(doc.s3Key);
     try {
       const buffer = this.security.decrypt(
-        await readFile(path),
+        await this.vault.storage.get(doc.s3Key!, 'local'),
         doc.s3Key!,
         userId,
       );
@@ -250,84 +250,15 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
     documentType: string,
     title?: string,
   ) {
-    if (!file?.buffer || !file.size || file.size > 10 * 1024 * 1024)
-      throw new BadRequestException('Upload a file up to 10 MB');
-    if (
-      !DOCUMENT_TYPES.includes(documentType as (typeof DOCUMENT_TYPES)[number])
-    )
-      throw new BadRequestException('Unsupported document category');
-    if (
-      title !== undefined &&
-      (typeof title !== 'string' || title.length > 150)
-    )
-      throw new BadRequestException(
-        'Title must be a string under 150 characters',
-      );
-    const mime = documentMime(file.buffer);
-    if (!mime)
-      throw new BadRequestException(
-        'Only genuine PDF, JPG and PNG file formats are supported',
-      );
-    const hash = createHash('sha256').update(file.buffer).digest('hex');
-    const scanStatus = await this.security.scan(file.buffer);
-    const inspectedPageCount = await inspectFile(file.buffer, mime);
-    const existing = await this.docRepo.find({ where: { userId } });
-    if (
-      existing.some(
-        (d) =>
-          d.verificationReport?.fileHash === hash &&
-          d.documentType === documentType,
-      )
-    )
-      throw new ConflictException(
-        'This document is already uploaded. Use its Extract / retry action.',
-      );
-    const key = `${randomUUID()}.${mime === 'application/pdf' ? 'pdf' : mime === 'image/png' ? 'png' : 'jpg'}`;
-    await mkdir(this.root, { recursive: true, mode: 0o700 });
-    const path = this.storagePath(key);
-    await writeFile(path, this.security.encrypt(file.buffer, key, userId), {
-      flag: 'wx',
-      mode: 0o600,
-    });
-    try {
-      const doc = await this.docRepo.manager.transaction(async (manager) => {
-        await reserveUsage(manager, userId, 'documents', 1, 'upload:' + key);
-        const duplicates = await manager
-          .getRepository(VisaDocument)
-          .find({ where: { userId, documentType } });
-        if (duplicates.some((d) => d.verificationReport?.fileHash === hash))
-          throw new ConflictException('This document is already uploaded.');
-        return manager.getRepository(VisaDocument).save({
-          userId,
-          documentType,
-          title: title?.trim() || documentType.replace(/_/g, ' '),
-          originalFileName: Array.from(file.originalname)
-            .filter((char) => char.charCodeAt(0) >= 32)
-            .join('')
-            .slice(0, 255),
-          s3Key: key,
-          fileSize: file.size,
-          mimeType: mime,
-          status: DocumentStatus.UPLOADED,
-          verificationReport: {
-            inspectedPageCount,
-            storageProtection: 'aes-256-gcm-v1',
-            scanStatus,
-            scannedAt: new Date().toISOString(),
-            fileHash: hash,
-            stage: 'uploaded',
-            authenticityVerified: false,
-          },
-        });
-      });
-      return this.publicDocument(doc);
-    } catch (error) {
-      await unlink(path).catch(() => undefined);
-      throw error;
-    }
+    return this.vault.upload(userId, file, { documentType, title });
   }
 
-  async verifyDocument(userId: string, id: string, applicant = '') {
+  async verifyDocument(
+    userId: string,
+    id: string,
+    applicant = '',
+    expectedVersionId?: string,
+  ) {
     const key = process.env.OCR_SERVICE_KEY;
     if (!key)
       throw new ServiceUnavailableException(
@@ -347,6 +278,26 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
         lock: { mode: 'pessimistic_write' },
       });
       if (!doc) throw new NotFoundException('Document not found');
+      if (expectedVersionId && doc.currentVersionId !== expectedVersionId)
+        throw new ConflictException('Queued document version changed');
+      if (doc.currentVersionId || doc.pendingVersionId) {
+        const [version] = await manager.query(
+          'SELECT state,mime,page_count FROM document_file_versions WHERE id=$1 AND document_id=$2',
+          [doc.currentVersionId, id],
+        );
+        if (!version || version.state !== 'READY')
+          throw new ConflictException(
+            'Security checks must release this document before processing',
+          );
+        if (
+          version.mime ===
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+          version.page_count > 5
+        )
+          throw new BadRequestException(
+            'This file is saved securely; its OCR processing is deferred to the next phase',
+          );
+      }
       const previous = doc.verificationReport || {};
       if (['review_requested', 'accepted'].includes(previous.stage))
         throw new ConflictException(
@@ -577,7 +528,22 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
       };
       current.status = DocumentStatus.WARNING;
       current.verifiedAt = null;
+      if (current.pendingVersionId) {
+        const [pending] = await manager.query(
+          'SELECT state FROM document_file_versions WHERE id=$1',
+          [current.pendingVersionId],
+        );
+        if (pending && ['QUARANTINED', 'SCANNING'].includes(pending.state))
+          throw new ConflictException(
+            'Wait for replacement security checks before submitting a review',
+          );
+      }
       await repo.save(current);
+      if (current.currentVersionId)
+        await manager.query(
+          "UPDATE document_file_versions SET review_status='NEEDS_REVIEW' WHERE id=$1",
+          [current.currentVersionId],
+        );
       await recordDocumentEvent(
         manager,
         current,
@@ -628,44 +594,7 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
   }
 
   async deleteDocument(userId: string, id: string) {
-    let storageKey: string | null = null;
-    await this.docRepo.manager.transaction(async (manager) => {
-      const repo = manager.getRepository(VisaDocument);
-      const doc = await repo.findOne({
-        where: { id, userId },
-        lock: { mode: 'pessimistic_write' },
-      });
-      if (!doc) throw new NotFoundException('Document not found');
-      if (
-        doc.verificationReport?.stage === 'processing' &&
-        Date.now() -
-          Date.parse(
-            doc.verificationReport.startedAt || new Date().toISOString(),
-          ) <
-          180000
-      )
-        throw new ConflictException('Wait for processing to finish');
-      doc.reviewRevision++;
-      await recordDocumentEvent(
-        manager,
-        doc,
-        { id: userId, name: 'Document owner', role: 'owner' },
-        'document_deleted',
-      );
-      storageKey = doc.s3Key;
-      await repo.save(doc);
-      await repo.softRemove(doc);
-    });
-    if (storageKey && /^[a-f0-9-]{36}\.(pdf|png|jpg)$/.test(storageKey))
-      await unlink(this.storagePath(storageKey)).catch(
-        (error: NodeJS.ErrnoException) => {
-          // File cleanup failure must not expose a deleted document again. Operators can reconcile orphan files.
-          if (error.code !== 'ENOENT')
-            console.error(
-              'Private document file cleanup failed; reconciliation required',
-            );
-        },
-      );
-    return { success: true };
+    const doc = await this.owned(userId, id);
+    return this.vault.remove(userId, id, doc.fileRevision);
   }
 }

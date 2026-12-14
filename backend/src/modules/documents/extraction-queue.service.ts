@@ -44,13 +44,30 @@ export class ExtractionQueueService implements OnModuleInit, OnModuleDestroy {
         'OCR service configuration is pending. Your file remains saved.',
       );
     return this.jobs.manager.transaction(async (m) => {
-      const doc = await m
-        .getRepository(VisaDocument)
-        .findOne({
-          where: { id, userId },
-          lock: { mode: 'pessimistic_write' },
-        });
+      const doc = await m.getRepository(VisaDocument).findOne({
+        where: { id, userId },
+        lock: { mode: 'pessimistic_write' },
+      });
       if (!doc) throw new NotFoundException('Document not found');
+      if (doc.currentVersionId || doc.pendingVersionId) {
+        const [version] = await m.query(
+          'SELECT state,mime,page_count FROM document_file_versions WHERE id=$1 AND document_id=$2',
+          [doc.currentVersionId, id],
+        );
+        if (!version || version.state !== 'READY')
+          throw new ConflictException(
+            'Security release is required before extraction',
+          );
+        if (
+          version.mime ===
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+          version.page_count > 5
+        )
+          throw new ConflictException(
+            'Saved file is waiting for the next-phase processing pipeline',
+          );
+      }
+
       if (
         ['accepted', 'review_requested'].includes(doc.verificationReport?.stage)
       )
@@ -64,24 +81,28 @@ export class ExtractionQueueService implements OnModuleInit, OnModuleDestroy {
         ],
       });
       if (active) return { id: active.id, status: active.status };
-      await usageContext(m,userId);
+      await usageContext(m, userId);
       if (
         doc.verificationReport?.stage === 'processing' &&
         Date.now() - Date.parse(doc.verificationReport.startedAt || '') < 180000
       )
         throw new ConflictException('Document is already processing');
-      const job = await m
-        .getRepository(DocumentExtractionJob)
-        .save({
-          documentId: id,
-          userId,
-          status: 'pending',
-          attempts: 0,
-          nextAttemptAt: new Date(),
-          lockedAt: null,
-          claimToken: null,
-          errorCode: null,
-        });
+      const job = await m.getRepository(DocumentExtractionJob).save({
+        documentId: id,
+        versionId: doc.currentVersionId || null,
+        userId,
+        status: 'pending',
+        attempts: 0,
+        nextAttemptAt: new Date(),
+        lockedAt: null,
+        claimToken: null,
+        errorCode: null,
+      });
+      if (doc.currentVersionId)
+        await m.query(
+          "UPDATE document_file_versions SET processing_status='QUEUED' WHERE id=$1",
+          [doc.currentVersionId],
+        );
       // Keep the previous extraction intact until the worker starts. The durable job is the queue state.
       return { id: job.id, status: job.status };
     });
@@ -94,6 +115,7 @@ export class ExtractionQueueService implements OnModuleInit, OnModuleDestroy {
       select: {
         id: true,
         documentId: true,
+        versionId: true,
         status: true,
         attempts: true,
         nextAttemptAt: true,
@@ -121,12 +143,24 @@ export class ExtractionQueueService implements OnModuleInit, OnModuleDestroy {
         return rows[0] as DocumentExtractionJob | undefined;
       });
       if (!job) return;
+      if (job.versionId)
+        await this.jobs.manager.query(
+          "UPDATE document_file_versions SET processing_status='PROCESSING',processing_attempts=$2 WHERE id=$1 AND deleted_at IS NULL",
+          [job.versionId, job.attempts],
+        );
       let status = 'succeeded',
         errorCode: string | null = null;
       try {
         const user = await this.jobs.manager
           .getRepository(User)
           .findOne({ where: { id: job.userId, isActive: true } });
+        if (job.versionId) {
+          const doc = await this.jobs.manager
+            .getRepository(VisaDocument)
+            .findOne({ where: { id: job.documentId, userId: job.userId } });
+          if (!doc || doc.currentVersionId !== job.versionId)
+            throw new ConflictException('Queued document version changed');
+        }
         if (!user) {
           status = 'cancelled';
           errorCode = 'ACCOUNT_UNAVAILABLE';
@@ -135,19 +169,24 @@ export class ExtractionQueueService implements OnModuleInit, OnModuleDestroy {
             job.userId,
             job.documentId,
             `${user.firstName} ${user.lastName}`,
+            job.versionId || undefined,
           );
       } catch (e) {
         const code = (e as { getStatus?: () => number }).getStatus?.();
         if (code === 404 || code === 409 || code === 403) {
           status = 'cancelled';
           errorCode =
-            code === 403 ? 'USAGE_ACCESS_BLOCKED' : code === 404 ? 'DOCUMENT_UNAVAILABLE' : 'DOCUMENT_STATE_CHANGED';
+            code === 403
+              ? 'USAGE_ACCESS_BLOCKED'
+              : code === 404
+                ? 'DOCUMENT_UNAVAILABLE'
+                : 'DOCUMENT_STATE_CHANGED';
         } else {
           status = job.attempts >= 3 ? 'failed' : 'pending';
           errorCode = 'EXTRACTION_FAILED';
         }
       }
-      await this.jobs
+      const acknowledged = await this.jobs
         .createQueryBuilder()
         .update()
         .set({
@@ -161,6 +200,19 @@ export class ExtractionQueueService implements OnModuleInit, OnModuleDestroy {
         })
         .where('id=:id AND "claimToken"=:token', { id: job.id, token })
         .execute();
+      if (acknowledged.affected && job.versionId)
+        await this.jobs.manager.query(
+          'UPDATE document_file_versions SET processing_status=$2,processing_error_code=$3 WHERE id=$1 AND deleted_at IS NULL',
+          [
+            job.versionId,
+            status === 'succeeded'
+              ? 'COMPLETED'
+              : status === 'pending'
+                ? 'QUEUED'
+                : 'FAILED',
+            errorCode,
+          ],
+        );
     } finally {
       this.running = false;
     }

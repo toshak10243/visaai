@@ -81,10 +81,10 @@ describe('private file encryption', () => {
       ).scan(Buffer.from('x')),
     ).rejects.toThrow('not configured');
   });
-  it('labels development uploads as unscanned', async () => {
+  it('requires explicit opt-in and labels development uploads as unscanned', async () => {
     await expect(
       new PrivateFileSecurity(
-        new ConfigService({ NODE_ENV: 'development' }),
+        new ConfigService({ NODE_ENV: 'development', DOCUMENT_ALLOW_UNSCANNED_DEVELOPMENT: 'true' }),
       ).scan(Buffer.from('x')),
     ).resolves.toBe('development_unscanned');
   });

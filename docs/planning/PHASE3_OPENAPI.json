@@ -1,0 +1,521 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AbroadOS private document vault",
+    "version": "2026-12-14"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/documents/library": {
+      "get": {
+        "summary": "Paginated owned vault, page/limit/search/type/state/sort",
+        "responses": {
+          "200": {
+            "description": "Owned document response"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Owned object not found"
+          }
+        }
+      }
+    },
+    "/documents/vault-summary": {
+      "get": {
+        "summary": "Real active/security/retained-payload counts",
+        "responses": {
+          "200": {
+            "description": "Owned document response"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Owned object not found"
+          }
+        }
+      }
+    },
+    "/documents/types": {
+      "get": {
+        "summary": "Central document-type registry",
+        "responses": {
+          "200": {
+            "description": "Owned document response"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Owned object not found"
+          }
+        }
+      }
+    },
+    "/documents/planning-checklist": {
+      "get": {
+        "summary": "Preliminary/contextual configured checklist",
+        "responses": {
+          "200": {
+            "description": "Owned document response"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Owned object not found"
+          }
+        }
+      }
+    },
+    "/documents/profile-associations": {
+      "get": {
+        "summary": "Owned bounded education/language/experience references",
+        "responses": {
+          "200": {
+            "description": "Owned document response"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Owned object not found"
+          }
+        }
+      }
+    },
+    "/documents/{id}/details": {
+      "get": {
+        "summary": "Owned metadata and first version page",
+        "responses": {
+          "200": {
+            "description": "Owned document response"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Owned object not found"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/documents/{id}/versions": {
+      "get": {
+        "summary": "Owned version history, optional before cursor",
+        "responses": {
+          "200": {
+            "description": "Owned document response"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Owned object not found"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/documents/{id}/file": {
+      "get": {
+        "summary": "Current security-released file",
+        "responses": {
+          "200": {
+            "description": "Owned document response"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Owned object not found"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/documents/{id}/versions/{version}/file": {
+      "get": {
+        "summary": "Owned released version download",
+        "responses": {
+          "200": {
+            "description": "Owned document response"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Owned object not found"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/documents/{id}/versions/{version}/preview": {
+      "get": {
+        "summary": "Owned released PDF/JPEG/PNG preview",
+        "responses": {
+          "200": {
+            "description": "Owned document response"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Owned object not found"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/documents/upload": {
+      "post": {
+        "summary": "Authenticated single-file upload; sequential UI batch maximum ten",
+        "responses": {
+          "201": {
+            "description": "Saved/quarantined or retry/preference response"
+          },
+          "400": {
+            "description": "Input or format rejected"
+          },
+          "409": {
+            "description": "Conflict or security state"
+          },
+          "429": {
+            "description": "Upload backpressure/account budget"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file",
+                  "documentType"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "documentType": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 150
+                  },
+                  "uploadId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "associationKind": {
+                    "type": "string",
+                    "enum": [
+                      "education",
+                      "language",
+                      "experience"
+                    ]
+                  },
+                  "associationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/{id}/replace": {
+      "post": {
+        "summary": "Replacement requires expectedRevision and retains released version",
+        "responses": {
+          "201": {
+            "description": "Saved/quarantined or retry/preference response"
+          },
+          "400": {
+            "description": "Input or format rejected"
+          },
+          "409": {
+            "description": "Conflict or security state"
+          },
+          "429": {
+            "description": "Upload backpressure/account budget"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file",
+                  "documentType",
+                  "expectedRevision"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "documentType": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 150
+                  },
+                  "uploadId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "associationKind": {
+                    "type": "string",
+                    "enum": [
+                      "education",
+                      "language",
+                      "experience"
+                    ]
+                  },
+                  "associationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/{id}/versions/{version}/retry": {
+      "post": {
+        "summary": "Retry terminal failed security scan",
+        "responses": {
+          "201": {
+            "description": "Saved/quarantined or retry/preference response"
+          },
+          "400": {
+            "description": "Input or format rejected"
+          },
+          "409": {
+            "description": "Conflict or security state"
+          },
+          "429": {
+            "description": "Upload backpressure/account budget"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/documents/planning-checklist/{type}": {
+      "post": {
+        "summary": "Save unavailable/not_applicable/applicable choice",
+        "responses": {
+          "201": {
+            "description": "Saved/quarantined or retry/preference response"
+          },
+          "400": {
+            "description": "Input or format rejected"
+          },
+          "409": {
+            "description": "Conflict or security state"
+          },
+          "429": {
+            "description": "Upload backpressure/account budget"
+          }
+        },
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/documents/{id}/vault": {
+      "delete": {
+        "summary": "Logical delete requires revision; returns physicalCleanupAfter",
+        "responses": {
+          "200": {
+            "description": "Owned document response"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Owned object not found"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "revision"
+                ],
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

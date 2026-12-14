@@ -164,6 +164,11 @@ export class DocumentReviewService {
         },
       };
       await manager.getRepository(VisaDocument).save(doc);
+      if (doc.currentVersionId)
+        await manager.query(
+          "UPDATE document_file_versions SET review_status='HUMAN_REVIEWED' WHERE id=$1",
+          [doc.currentVersionId],
+        );
       await recordDocumentEvent(
         manager,
         doc,

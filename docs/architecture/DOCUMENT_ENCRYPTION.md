@@ -1,0 +1,7 @@
+# Document encryption and controlled key rotation
+
+Preserved ABRDOC01 envelope: AES-256-GCM with random 96-bit nonce, 128-bit authentication tag, key identifier and ownerId:storageKey authenticated context. Keys come from DOCUMENT_ENCRYPTION_KEYS (JSON map of independent 32-byte base64 values); active write identifier is DOCUMENT_ENCRYPTION_KEY_ID. Key IDs and storage references never become public file URLs. Complete authentication occurs before response plaintext is returned; ciphertext/content hash changes fail closed. No new custom cryptographic scheme.
+
+Rotation procedure: back up ciphertext, metadata and existing key ring with restricted access. Add a separately generated key under a new ID while retaining prior IDs. Change the active write ID and restart controlled writers; verify an old and a new synthetic document decrypt. Re-encryption must use a new server storage key and nonce, with a staged verified copy and transactional metadata switch; retain rollback references until verification/retention approval. Do not overwrite old ciphertext in place or remove a key still referenced by active/retained versions, backups or restoration tests. Retire an old key only after approved migration and recovery evidence. No actual user encryption key was rotated by this batch.
+
+Existing key-version, nonce, owner/key AAD, tag-tamper and content-hash checks are tested using synthetic data. Exposed credentials/keys still require owner-controlled rotation; tests are not proof that operational key custody, backups or production retention are approved.

@@ -1,534 +1,826 @@
-﻿'use client';
-import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
-import { api } from '@/lib/axios';
-import { useAuthStore } from '@/store/auth.store';
-import { DocumentOriginal } from '@/components/documents/DocumentOriginal';
-import { ReviewHistory } from '@/components/documents/ReviewHistory';
-import { EvidenceChecks } from '@/components/documents/EvidenceChecks';
-import { DocumentUsage } from '@/components/documents/DocumentUsage';
-import { reviewLabels, documentNextAction } from '@/lib/document-review';
-import type { ReviewEvent, ReviewReport } from '@/lib/document-review';
-import { apiErrorMessage } from '@/lib/api-error';
-import { ConfirmDialog } from '@/components/layout/ConfirmDialog';
-
-type Report = ReviewReport & {
-  stage?: string;
-  rawText?: string;
-  fields?: Record<string, string>;
-  confirmedFields?: Record<string, string>;
-  findings?: string[];
-  error?: string;
-  pageCount?: number;
-  provider?: string;
-};
-type Document = {
-  id: string;
-  title: string;
-  documentType: string;
-  status: string;
-  originalFileName: string;
-  reviewRevision: number;
-  verificationReport: Report | null;
-};
-const categories = [
-  'passport',
-  'marksheet_10',
-  'marksheet_12',
-  'transcript',
-  'degree',
-  'ielts_trf',
-  'bank_statement',
-  'loan_letter',
-  'resume',
-  'gap_letter',
-  'pcc',
-];
-const categoryLabels: Record<string, string> = {
-  passport: 'Passport',
-  marksheet_10: 'Class 10 marksheet',
-  marksheet_12: 'Class 12 marksheet',
-  transcript: 'Academic transcript',
-  degree: 'Degree certificate',
-  ielts_trf: 'English test result',
-  bank_statement: 'Bank statement',
-  loan_letter: 'Education loan letter',
-  resume: 'Resume / CV',
-  gap_letter: 'Study gap explanation',
-  pcc: 'Police clearance certificate',
-};
-const message = (error: unknown) =>
-  apiErrorMessage(error, 'Request failed. Please retry.');
+'use client'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { api } from '@/lib/axios'
+import { apiErrorMessage } from '@/lib/api-error'
+import { useAuthStore } from '@/store/auth.store'
+import { PlanningChecklist } from '@/components/documents/PlanningChecklist'
+import { DocumentOriginal } from '@/components/documents/DocumentOriginal'
+type TypeInfo = { id: string; label: string; category: string }
+type Version = {
+  id: string
+  version_number: number
+  original_name: string
+  mime: string
+  bytes: number
+  state: string
+  scan_result: string | null
+  error_code: string | null
+  created_at: string
+  page_count: number | null
+  processing_status: string
+  review_status: string
+  purged_at: string | null
+}
+type Doc = {
+  id: string
+  title: string
+  documentType: string
+  category: string
+  fileRevision: number
+  currentVersionId: string | null
+  pendingVersionId: string | null
+  storageState: string
+  scanResult: string | null
+  originalFileName: string | null
+  bytes: number
+  updatedAt: string
+  versions?: Version[]
+  versionNextCursor?: number | null
+}
+type Summary = {
+  total: number
+  ready: number
+  checking: number
+  attention: number
+  storedBytes: number
+  quotaBytes: number
+  maxFileBytes: number
+  maxBatchFiles: number
+  scannerBypass: boolean
+}
+type Checklist = {
+  label: string
+  country: string
+  items: { type: string; label: string; requirement: string; status: string; disposition: string }[]
+}
+type UploadItem = {
+  id: string
+  file: File
+  type: string
+  status: string
+  progress: number
+  error: string
+  replaceId?: string
+  revision?: number
+}
+const size = (n: number) =>
+  n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1) + ' MB' : Math.ceil(n / 1024) + ' KB'
+const stateLabel = (s: string) =>
+  (
+    ({
+      QUARANTINED: 'Awaiting security checks',
+      SCANNING: 'Security checks running',
+      READY: 'Ready for use',
+      REJECTED: 'File rejected',
+      SCAN_FAILED: 'Security checks unavailable',
+      LEGACY: 'Earlier upload - review security status',
+    }) as Record<string, string>
+  )[s] || s
 export default function DocumentsPage() {
-  const user = useAuthStore((s) => s.user);
-  const [docs, setDocs] = useState<Document[]>([]);
-  const [jobs, setJobs] = useState<
-    {
-      id: string;
-      documentId: string;
-      status: string;
-      attempts: number;
-      errorCode: string | null;
-    }[]
-  >([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState('');
-  const [type, setType] = useState('passport');
-  const [file, setFile] = useState<File | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<Document | null>(null);
-  const [selected, setSelected] = useState<Document | null>(null);
-  const [fields, setFields] = useState<Record<string, string>>({});
-  const [history, setHistory] = useState<ReviewEvent[]>([]);
-  const [historyError, setHistoryError] = useState('');
+  const user = useAuthStore((s) => s.user)
+  const [types, setTypes] = useState<TypeInfo[]>([]),
+    [items, setItems] = useState<Doc[]>([]),
+    [summary, setSummary] = useState<Summary | null>(null),
+    [checklist, setChecklist] = useState<Checklist | null>(null)
+  const [search, setSearch] = useState(''),
+    [query, setQuery] = useState(''),
+    [filter, setFilter] = useState(''),
+    [state, setState] = useState(''),
+    [sort, setSort] = useState('newest'),
+    [page, setPage] = useState(1),
+    [total, setTotal] = useState(0)
+  const [loading, setLoading] = useState(true),
+    [error, setError] = useState(''),
+    [chosenType, setChosenType] = useState('passport'),
+    [uploads, setUploads] = useState<UploadItem[]>([]),
+    [uploading, setUploading] = useState(false)
+  const [selected, setSelected] = useState<Doc | null>(null),
+    [detailError, setDetailError] = useState(''),
+    [detailLoading, setDetailLoading] = useState(false),
+    [preview, setPreview] = useState<Version | null>(null)
+  const dialog = useRef<HTMLDialogElement>(null),
+    input = useRef<HTMLInputElement>(null),
+    replacementInput = useRef<HTMLInputElement>(null),
+    controllers = useRef(new Map<string, AbortController>())
+  const requestNumber = useRef(0)
+  const [associations, setAssociations] = useState<{ kind: string; id: string; label: string }[]>(
+      []
+    ),
+    [association, setAssociation] = useState('')
+  const mounted = useRef(true)
   useEffect(() => {
-    if (!selected) return;
-    let active = true;
-    api
-      .get<ReviewEvent[]>(`/documents/${selected.id}/history`)
-      .then((r) => {
-        if (active) setHistory(r.data);
-      })
-      .catch(() => {
-        if (active)
-          setHistoryError(
-            'Could not load review history. Close and reopen this document to retry.',
-          );
-      });
+    mounted.current = true
+    const active = controllers.current
     return () => {
-      active = false;
-    };
-  }, [selected]);
+      mounted.current = false
+      for (const c of active.values()) c.abort()
+    }
+  }, [])
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setQuery(search)
+      setPage(1)
+    }, 350)
+    return () => clearTimeout(timer)
+  }, [search])
   const load = useCallback(() => {
+    const request = ++requestNumber.current
     return Promise.all([
-      api.get<Document[]>('/documents/my-docs'),
-      api.get<typeof jobs>('/documents/extraction-jobs'),
+      api.get<{ items: Doc[]; total: number }>('/documents/library', {
+        params: {
+          page,
+          limit: 20,
+          search: query || undefined,
+          type: filter || undefined,
+          state: state || undefined,
+          sort,
+        },
+      }),
+      api.get<Summary>('/documents/vault-summary'),
+      api.get<Checklist>('/documents/planning-checklist'),
     ])
-      .then(([r, j]) => {
-        setDocs(r.data);
-        setJobs(j.data);
+      .then(([library, stats, planning]) => {
+        if (!mounted.current || request !== requestNumber.current) return
+        setItems(library.data.items)
+        setTotal(library.data.total)
+        setSummary(stats.data)
+        setChecklist(planning.data)
+        setError('')
       })
-      .catch((e) => setError(message(e)))
-      .finally(() => setLoading(false));
-  }, []);
+      .catch((e) => {
+        if (mounted.current)
+          setError(apiErrorMessage(e, 'Could not load your vault. Retry when connected.'))
+      })
+      .finally(() => {
+        if (mounted.current) setLoading(false)
+      })
+  }, [page, query, filter, state, sort])
   useEffect(() => {
-    void load();
-  }, [load]);
-  const hasActiveJobs = jobs.some((j) =>
-    ['pending', 'processing'].includes(j.status),
-  );
+    void load()
+  }, [load])
   useEffect(() => {
-    if (!hasActiveJobs) return;
-    const timer = setInterval(() => {
-      void Promise.all([
-        api.get<Document[]>('/documents/my-docs'),
-        api.get<typeof jobs>('/documents/extraction-jobs'),
-      ])
-        .then(([d, j]) => {
-          setDocs(d.data);
-          setJobs(j.data);
-        })
-        .catch((e) => setError(message(e)));
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [hasActiveJobs]);
-  async function action(key: string, run: () => Promise<unknown>) {
-    setBusy(key);
-    setError('');
+    void api
+      .get<TypeInfo[]>('/documents/types')
+      .then((r) => setTypes(r.data))
+      .catch(() => setError('Could not load document types. Refresh to retry.'))
+  }, [])
+  const pending = items.some((d) => ['QUARANTINED', 'SCANNING'].includes(d.storageState))
+  useEffect(() => {
+    if (!pending) return
+    const timer = setInterval(() => void load(), 5000)
+    return () => clearInterval(timer)
+  }, [pending, load])
+  const update = (id: string, patch: Partial<UploadItem>) => {
+    if (mounted.current)
+      setUploads((previous) =>
+        previous.map((item) => (item.id === id ? { ...item, ...patch } : item))
+      )
+  }
+  function addFiles(files: File[], replace?: Doc) {
+    if(uploading){setError('Wait for the current upload batch to finish or cancel it before adding files.');return;}
+    if (files.length + (replace ? 0 : uploads.length) > 10) {
+      setError(
+        'Choose up to 10 files per upload batch. Clear completed files before starting another batch.'
+      )
+      return
+    }
+    const limit = summary?.maxFileBytes || 25 * 1024 * 1024
+    const next = files.map((file) => ({
+      id: crypto.randomUUID(),
+      file,
+      type: replace?.documentType || chosenType,
+      status: file.size > limit ? 'failed' : 'queued',
+      progress: 0,
+      error: file.size > limit ? 'File exceeds ' + size(limit) : '',
+      ...(replace ? { replaceId: replace.id, revision: replace.fileRevision } : {}),
+    }))
+    setUploads((previous) =>
+      replace
+        ? [...previous.filter((u) => u.status === 'uploading'), ...next]
+        : [...previous, ...next]
+    )
+    input.current?.focus()
+  }
+  async function upload() {
+    if (uploading) return
+    setUploading(true)
     try {
-      await run();
-      await load();
-    } catch (e) {
-      setError(message(e));
-      await load();
+      for (const item of uploads.filter((u) =>
+        ['queued', 'failed', 'cancelled'].includes(u.status)
+      )) {
+        const controller = new AbortController()
+        controllers.current.set(item.id, controller)
+        update(item.id, { status: 'uploading', error: '', progress: 0 })
+        try {
+          const body = new FormData()
+          body.append('file', item.file)
+          body.append('documentType', item.type)
+          body.append('uploadId', item.id)
+          if (association) {
+            const [kind, id] = association.split(':')
+            body.append('associationKind', kind)
+            body.append('associationId', id)
+          }
+          if (item.replaceId) body.append('expectedRevision', String(item.revision))
+          const response = await api.post<Doc & { duplicate?: boolean }>(
+            item.replaceId ? '/documents/' + item.replaceId + '/replace' : '/documents/upload',
+            body,
+            {
+              signal: controller.signal,
+              timeout: 90000,
+              onUploadProgress: (e) =>
+                update(item.id, { progress: e.total ? Math.round((e.loaded / e.total) * 100) : 0 }),
+            }
+          )
+          update(item.id, {
+            status: response.data.duplicate ? 'already saved' : 'saved - security checks pending',
+            progress: 100,
+          })
+          await load()
+        } catch (cause) {
+          update(item.id, {
+            status: controller.signal.aborted ? 'cancelled' : 'failed',
+            error: controller.signal.aborted
+              ? 'Upload cancelled. If the server already saved it, retry will reuse that upload.'
+              : apiErrorMessage(cause, 'Upload failed. Retry this file when connected.'),
+          })
+        } finally {
+          controllers.current.delete(item.id)
+        }
+      }
     } finally {
-      setBusy('');
+      if (mounted.current) setUploading(false)
     }
   }
-  function review(doc: Document) {
-    setHistory([]);
-    setHistoryError('');
-    setSelected(doc);
-    setFields(
-      doc.verificationReport?.confirmedFields ||
-        doc.verificationReport?.fields ||
-        {},
-    );
+  async function open(doc: Doc) {
+    setSelected(doc)
+    setPreview(null)
+    setDetailError('')
+    setDetailLoading(true)
+    dialog.current?.showModal()
+    try {
+      const r = await api.get<Doc>('/documents/' + doc.id + '/details')
+      setSelected(r.data)
+    } catch (e) {
+      setDetailError(apiErrorMessage(e, 'Could not load document details.'))
+    } finally {
+      setDetailLoading(false)
+    }
   }
+  async function download(doc: Doc, v: Version) {
+    try {
+      const r = await api.get<Blob>('/documents/' + doc.id + '/versions/' + v.id + '/file', {
+        responseType: 'blob',
+      })
+      const url = URL.createObjectURL(r.data)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = v.original_name
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    } catch (e) {
+      setDetailError(
+        apiErrorMessage(e, 'Download unavailable. Security checks must release the file first.')
+      )
+    }
+  }
+  async function remove(doc: Doc) {
+    if (
+      !window.confirm(
+        'Delete this document and all its versions? Access will stop immediately; physical cleanup follows the configured retention period.'
+      )
+    )
+      return
+    try {
+      await api.delete('/documents/' + doc.id + '/vault', { data: { revision: doc.fileRevision } })
+      dialog.current?.close()
+      setSelected(null)
+      await load()
+    } catch (e) {
+      setDetailError(apiErrorMessage(e, 'Could not delete. Reload the document and retry.'))
+    }
+  }
+  async function retry(doc: Doc, v: Version) {
+    try {
+      await api.post('/documents/' + doc.id + '/versions/' + v.id + '/retry')
+      await open(doc)
+      await load()
+    } catch (e) {
+      setDetailError(apiErrorMessage(e, 'Could not retry security checks.'))
+    }
+  }
+  async function disposition(type: string, value: string) {
+    try {
+      const r = await api.post<Checklist>('/documents/planning-checklist/' + type, {
+        disposition: value,
+      })
+      setChecklist(r.data)
+    } catch (e) {
+      setError(apiErrorMessage(e, 'Could not save checklist preference.'))
+    }
+  }
+  async function older(doc: Doc) {
+    try {
+      const r = await api.get<{ items: Version[]; nextCursor: number | null }>(
+        '/documents/' + doc.id + '/versions',
+        { params: { before: doc.versionNextCursor } }
+      )
+      setSelected((previous) =>
+        previous?.id === doc.id && previous.versionNextCursor===doc.versionNextCursor
+          ? {
+              ...previous,
+              versions: [...(previous.versions || []), ...r.data.items],
+              versionNextCursor: r.data.nextCursor,
+            }
+          : previous
+      )
+    } catch (e) {
+      setDetailError(apiErrorMessage(e, 'Could not load earlier versions.'))
+    }
+  }
+  const categories = [...new Set(types.map((t) => t.category))]
+  const options = categories.map((c) => (
+    <optgroup key={c} label={c}>
+      {types
+        .filter((t) => t.category === c)
+        .map((t) => (
+          <option key={t.id} value={t.id}>
+            {t.label}
+          </option>
+        ))}
+    </optgroup>
+  ))
   return (
     <div className="workspace-page">
       <header className="workspace-title">
         <div>
-          <p className="ws-eyebrow">DOCUMENT PREPARATION</p>
-          <h1>Your document workspace</h1>
+          <p className="ws-eyebrow">PRIVATE DOCUMENT VAULT</p>
+          <h1>Your documents</h1>
           <p>
-            Upload a clear scan, extract its text, then check the details. Every
-            document requires consultant review. Extraction and preparation
-            checks do not certify authenticity or visa eligibility.
+            Keep your study documents organized, versioned and protected. Security release does not
+            prove authenticity or eligibility.
           </p>
         </div>
-        <Link className="ws-button secondary" href="/checklist">
-          View checklist
-        </Link>
-        {['admin', 'consultant'].includes(user?.role || '') && (
-          <Link className="ws-button secondary" href="/reviews">
-            Open consultant review queue
+        <div className="button-row">
+          <Link href="/documents/preparation" className="ws-button secondary">
+            OCR & review workspace
           </Link>
-        )}
-      </header>
-      <ol className="document-steps" aria-label="Document preparation steps">
-        <li>
-          <span>1</span>Upload privately
-        </li>
-        <li>
-          <span>2</span>Extract details
-        </li>
-        <li>
-          <span>3</span>Check & confirm
-        </li>
-        <li>
-          <span>4</span>Consultant review
-        </li>
-      </ol>
-      <DocumentUsage />
-      {error && (
-        <div role="alert" className="p-4 border border-red-300 text-red-800">
-          {error}
-        </div>
-      )}
-      <form
-        className="workspace-panel space-y-4"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!file) return;
-          const uploadForm = e.currentTarget;
-          void action('upload', async () => {
-            const body = new FormData();
-            body.append('documentType', type);
-            body.append('file', file);
-            await api.post('/documents/upload', body, {
-              headers: { 'Content-Type': 'multipart/form-data' },
-            });
-            setFile(null);
-            uploadForm.reset();
-          });
-        }}
-      >
-        <h2>Upload a document</h2>
-        <p>
-          PDF, JPG or PNG. Maximum 10 MB; PDF maximum 5 pages. Use separate
-          uploads for separate documents. Current OCR scope is printed English
-          text; check every extracted field before submitting.
-        </p>
-        <label className="block">
-          Document category
-          <select
-            className="block border p-3 w-full"
-            value={type}
-            onChange={(e) => setType(e.target.value)}
+          <button
+            className="ws-button"
+            onClick={() => input.current?.click()}
+            disabled={user?.role !== 'student'}
           >
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {categoryLabels[c]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="block">
-          Scanned file
-          <input
-            className="block border p-3 w-full"
-            type="file"
-            accept="application/pdf,image/jpeg,image/png"
-            required
-            onChange={(e) => setFile(e.target.files?.[0] || null)}
-          />
-        </label>
-        <button
-          className="ws-button"
-          disabled={!!busy || !file || file.size > 10 * 1024 * 1024}
-        >
-          {busy === 'upload' ? 'Uploading…' : 'Upload privately'}
-        </button>
-        {file && file.size > 10 * 1024 * 1024 && (
-          <p role="alert">Choose a file smaller than 10 MB.</p>
-        )}
-      </form>
-      <ConfirmDialog
-        open={!!deleteTarget}
-        title="Remove this document?"
-        description={`The stored file for “${deleteTarget?.title || 'this document'}” will be deleted. Review history is retained for audit.`}
-        confirmLabel="Remove document"
-        busy={!!busy}
-        onCancel={() => setDeleteTarget(null)}
-        onConfirm={() => {
-          if (!deleteTarget) return;
-          const id = deleteTarget.id;
-          void action('delete', async () => {
-            await api.delete(`/documents/${id}`);
-            if (selected?.id === id) setSelected(null);
-          }).finally(() => setDeleteTarget(null));
-        }}
-      />
-      <section className="space-y-3" aria-busy={loading || !!busy}>
-        <h2>Your documents</h2>
-        {loading ? (
-          <p role="status">Loading documents…</p>
-        ) : docs.length === 0 && error ? (
-          <div className="workspace-panel ws-empty">
-            <h3>Document list unavailable</h3>
-            <p>
-              Your files may still be saved. Reload the list before uploading
-              again.
-            </p>
-            <button
-              type="button"
-              className="ws-button secondary"
-              disabled={!!busy}
-              onClick={() => {
-                setError('');
-                setLoading(true);
-                void load();
-              }}
-            >
-              Reload documents
-            </button>
-          </div>
-        ) : docs.length === 0 ? (
-          <div className="workspace-panel ws-empty">
-            <h3>Your documents will appear here</h3>
-            <p>
-              Choose a category and upload your first scan using the form above.
-            </p>
-            <Link className="ws-text-button" href="/checklist">
-              Review what to prepare
-            </Link>
-          </div>
-        ) : (
-          docs.map((doc) => (
-            <article key={doc.id} className="workspace-panel space-y-3">
-              <h3>{doc.title}</h3>
-              <p>
-                {doc.originalFileName ||
-                  'Checklist item — upload a file to begin'}
-              </p>
-              <p>
-                Status:{' '}
-                {reviewLabels[doc.verificationReport?.stage || ''] ||
-                  doc.verificationReport?.stage?.replaceAll('_', ' ') ||
-                  doc.status.replaceAll('_', ' ')}
-              </p>
-              <p>{documentNextAction(doc.verificationReport?.stage)}</p>
-              {jobs
-                .filter((j) => j.documentId === doc.id)
-                .slice(0, 1)
-                .map((j) => (
-                  <p key={j.id} role="status">
-                    Extraction job: {j.status} · attempts {j.attempts}
-                    {j.errorCode ? ` · ${j.errorCode}` : ''}.{' '}
-                    {j.status === 'pending'
-                      ? 'Your file is saved. Processing will continue in the background.'
-                      : ''}
-                  </p>
-                ))}
-              {doc.verificationReport?.latestDecision && (
-                <div className="review-reason">
-                  <strong>Consultant feedback</strong>
-                  <p>{doc.verificationReport.latestDecision.reason}</p>
-                  <small>
-                    {doc.verificationReport.latestDecision.reviewerName} ·{' '}
-                    {new Date(
-                      doc.verificationReport.latestDecision.reviewedAt,
-                    ).toLocaleString()}
-                  </small>
-                </div>
-              )}
-              {doc.verificationReport?.error && (
-                <p role="alert">{doc.verificationReport.error}</p>
-              )}
-              <div className="flex flex-wrap gap-3">
-                {doc.originalFileName && (
-                  <>
-                    <button
-                      disabled={
-                        !!busy ||
-                        jobs.some(
-                          (j) =>
-                            j.documentId === doc.id &&
-                            ['pending', 'processing'].includes(j.status),
-                        ) ||
-                        ['review_requested', 'accepted', 'processing'].includes(
-                          doc.verificationReport?.stage || '',
-                        )
-                      }
-                      className="ws-button secondary"
-                      onClick={() =>
-                        void action(doc.id, async () => {
-                          await api.post(
-                            `/documents/${doc.id}/extract`,
-                            {},
-                            { timeout: 140000 },
-                          );
-                          setSelected(null);
-                        })
-                      }
-                    >
-                      {busy === doc.id ? 'Processing…' : 'Extract / retry'}
-                    </button>
-                    <button
-                      disabled={!!busy}
-                      className="ws-button secondary"
-                      onClick={() =>
-                        void action('download', async () => {
-                          const response = await api.get(
-                            `/documents/${doc.id}/file`,
-                            { responseType: 'blob' },
-                          );
-                          const url = URL.createObjectURL(response.data);
-                          const a = document.createElement('a');
-                          a.href = url;
-                          a.download = doc.originalFileName;
-                          a.click();
-                          setTimeout(() => URL.revokeObjectURL(url), 1000);
-                        })
-                      }
-                    >
-                      Download original
-                    </button>
-                    <button
-                      className="ws-button secondary"
-                      disabled={!!busy}
-                      onClick={() =>
-                        void action('report', async () => {
-                          const response = await api.get(
-                            `/documents/${doc.id}/report`,
-                            { responseType: 'blob' },
-                          );
-                          const url = URL.createObjectURL(response.data);
-                          const anchor = document.createElement('a');
-                          anchor.href = url;
-                          anchor.download = `AbroadOS-report-${doc.id}.html`;
-                          anchor.click();
-                          setTimeout(() => URL.revokeObjectURL(url), 1000);
-                        })
-                      }
-                    >
-                      Download preparation report
-                    </button>
-                  </>
-                )}
-                {doc.verificationReport?.rawText !== undefined && (
-                  <button
-                    className="ws-button secondary"
-                    onClick={() => review(doc)}
-                  >
-                    Review extraction
-                  </button>
-                )}
-                <button
-                  disabled={!!busy}
-                  className="ws-button secondary"
-                  onClick={() => setDeleteTarget(doc)}
-                >
-                  Delete
-                </button>
+            Upload documents
+          </button>
+        </div>
+      </header>
+      {summary && (
+        <>
+          <section className="workspace-panel overview-strip" aria-label="Vault summary">
+            {[
+              ['Active documents', summary.total],
+              ['Ready for use', summary.ready],
+              ['Security checks', summary.checking],
+              ['Need attention', summary.attention],
+            ].map(([label, value]) => (
+              <div key={String(label)}>
+                <span>{label}</span>
+                <strong>{value}</strong>
               </div>
-            </article>
-          ))
+            ))}
+          </section>
+          <p className="ws-muted">
+            Stored versions: {size(summary.storedBytes)} of {size(summary.quotaBytes)}. Engineering
+            limits are separate from commercial plan allowances.
+          </p>
+          {summary.scannerBypass && (
+            <div className="workspace-alert" role="alert">
+              Development-only unscanned mode is explicitly enabled. Files released in this mode
+              have not passed a live antivirus scan.
+            </div>
+          )}
+        </>
+      )}
+      <section className="workspace-panel">
+        <h2>Upload documents</h2>
+        <p className="ws-muted">
+          PDF, JPG/JPEG, PNG or DOCX. Up to {size(summary?.maxFileBytes || 25 * 1024 * 1024)} per
+          file, 10 files per batch. Uploads are private and remain quarantined until configured
+          security checks pass.
+        </p>
+        <div className="ws-field">
+          <label htmlFor="vault-upload-type">Default document type</label>
+          <select
+            id="vault-upload-type"
+            value={chosenType}
+            onChange={(e) => setChosenType(e.target.value)}
+          >
+            {options}
+          </select>
+        </div>
+        <div
+          className="vault-drop"
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault()
+            if (user?.role === 'student') addFiles(Array.from(e.dataTransfer.files))
+          }}
+        >
+          <label htmlFor="vault-file-input">Drop files here or choose documents</label>
+          <input
+            ref={input}
+            id="vault-file-input"
+            type="file"
+            multiple
+            accept=".pdf,.jpg,.jpeg,.png,.docx"
+            disabled={uploading || user?.role !== 'student'}
+            onChange={(e) => {
+              addFiles(Array.from(e.target.files || []))
+              e.target.value = ''
+            }}
+          />
+        </div>
+        {uploads.length > 0 && (
+          <div className="ws-field">
+            <label htmlFor="vault-association">Optional profile association for queued files</label>
+            <button
+              className="ws-text-button"
+              onClick={() =>
+                void api
+                  .get<typeof associations>('/documents/profile-associations')
+                  .then((r) => setAssociations(r.data))
+                  .catch((e) =>
+                    setError(apiErrorMessage(e, 'Could not load profile associations.'))
+                  )
+              }
+            >
+              Load my education, language and experience records
+            </button>
+            <select
+              id="vault-association"
+              value={association}
+              disabled={uploading}
+              onChange={(e) => setAssociation(e.target.value)}
+            >
+              <option value="">No association</option>
+              {associations.map((a) => (
+                <option key={a.kind + ':' + a.id} value={a.kind + ':' + a.id}>
+                  {a.kind} - {a.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+        {uploads.length > 0 && (
+          <div className="vault-upload-list">
+            {uploads.map((item) => (
+              <div className="vault-upload-row" key={item.id}>
+                <div>
+                  <strong>{item.file.name}</strong>
+                  <p>
+                    {size(item.file.size)} - {item.status}
+                    {item.replaceId ? ' - replacement' : ''}
+                  </p>
+                  <label className="sr-only" htmlFor={'type-' + item.id}>
+                    Type for {item.file.name}
+                  </label>
+                  <select
+                    id={'type-' + item.id}
+                    value={item.type}
+                    disabled={uploading || Boolean(item.replaceId)}
+                    onChange={(e) => update(item.id, { type: e.target.value })}
+                  >
+                    {options}
+                  </select>
+                  {item.error && (
+                    <p className="field-error" role="alert">
+                      {item.error}
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <progress
+                    value={item.progress}
+                    max={100}
+                    aria-label={'Upload progress for ' + item.file.name}
+                  />
+                  {item.status === 'uploading' && (
+                    <button
+                      className="ws-text-button"
+                      onClick={() => controllers.current.get(item.id)?.abort()}
+                    >
+                      Cancel upload
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+            <div className="button-row">
+              <button
+                className="ws-button"
+                disabled={
+                  uploading ||
+                  !uploads.some((u) => ['queued', 'failed', 'cancelled'].includes(u.status))
+                }
+                onClick={() => void upload()}
+              >
+                {uploading ? 'Uploading...' : 'Upload / retry queued files'}
+              </button>
+              <button
+                className="ws-button secondary"
+                disabled={uploading}
+                onClick={() => setUploads([])}
+              >
+                Clear batch
+              </button>
+            </div>
+          </div>
         )}
       </section>
-      {selected && (
-        <section className="bg-white border rounded-md p-5 space-y-4">
-          <h2>Review: {selected.title}</h2>
-          <p>{documentNextAction(selected.verificationReport?.stage)}</p>
-          <EvidenceChecks checks={selected.verificationReport?.checks} />
-          {selected.originalFileName && (
-            <DocumentOriginal
-              key={selected.id}
-              endpoint={`/documents/${selected.id}/file`}
-              filename={selected.originalFileName}
-            />
-          )}
-          <p>
-            Provider: {selected.verificationReport?.provider}; pages:{' '}
-            {selected.verificationReport?.pageCount}. OCR confidence is
-            text-recognition confidence, not authenticity.
-          </p>
-          <ul>
-            {selected.verificationReport?.findings?.map((f, i) => (
-              <li key={i}>{f}</li>
-            ))}
-          </ul>
-          <details>
-            <summary>Read extracted text</summary>
-            <pre className="whitespace-pre-wrap max-h-96 overflow-auto p-3">
-              {selected.verificationReport?.rawText || 'No readable text'}
-            </pre>
-          </details>
-          <form
-            className="space-y-3"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void action('confirm', async () => {
-                const response = await api.post(
-                  `/documents/${selected.id}/confirm`,
-                  { fields },
-                );
-                review(response.data);
-              });
-            }}
-          >
-            {['name', 'dateOfBirth', 'passportNumber', 'marks'].map((key) => (
-              <label key={key} className="block">
-                {key.replace(/([A-Z])/g, ' $1')}
-                <input
-                  className="block border p-3 w-full"
-                  value={fields[key] || ''}
-                  maxLength={150}
-                  readOnly={
-                    !['awaiting_confirmation', 'correction_required'].includes(
-                      selected.verificationReport?.stage || '',
-                    )
-                  }
-                  required={key === 'name'}
-                  onChange={(e) =>
-                    setFields({ ...fields, [key]: e.target.value })
-                  }
-                />
-              </label>
-            ))}
-            <p>
-              Confirm only information visible on the document. Corrections are
-              stored separately from OCR output. Once submitted, these details
-              are locked until a consultant requests corrections. Review
-              outcomes appear here; email notifications are not yet enabled.
-            </p>
-            <button
-              disabled={
-                !!busy ||
-                !['awaiting_confirmation', 'correction_required'].includes(
-                  selected.verificationReport?.stage || '',
-                )
-              }
-              className="ws-button secondary"
-            >
-              Confirm details & request review
-            </button>
-            <button
-              type="button"
-              className="border p-3 ml-3 rounded"
-              onClick={() => setSelected(null)}
-            >
-              Close
-            </button>
-          </form>
-          {historyError ? (
-            <p role="alert">{historyError}</p>
-          ) : (
-            <ReviewHistory events={history} />
-          )}
-        </section>
+      {error && (
+        <div className="workspace-alert" role="alert">
+          <p>{error}</p>
+          <button className="ws-button secondary" onClick={() => void load()}>
+            Retry library
+          </button>
+        </div>
       )}
+      <section className="workspace-panel">
+        <div className="section-row">
+          <h2>Document library</h2>
+          <span className="ws-muted">{total} active documents</span>
+        </div>
+        <div className="ws-form-grid vault-filters">
+          <div className="ws-field">
+            <label htmlFor="vault-search">Search titles</label>
+            <input
+              id="vault-search"
+              type="search"
+              value={search}
+              maxLength={100}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <div className="ws-field">
+            <label htmlFor="vault-type">Document type</label>
+            <select
+              id="vault-type"
+              value={filter}
+              onChange={(e) => {
+                setFilter(e.target.value)
+                setPage(1)
+              }}
+            >
+              <option value="">All types</option>
+              {options}
+            </select>
+          </div>
+          <div className="ws-field">
+            <label htmlFor="vault-state">Security status</label>
+            <select
+              id="vault-state"
+              value={state}
+              onChange={(e) => {
+                setState(e.target.value)
+                setPage(1)
+              }}
+            >
+              <option value="">All statuses</option>
+              {['QUARANTINED', 'SCANNING', 'READY', 'REJECTED', 'SCAN_FAILED', 'LEGACY'].map(
+                (s) => (
+                  <option key={s} value={s}>
+                    {stateLabel(s)}
+                  </option>
+                )
+              )}
+            </select>
+          </div>
+          <div className="ws-field">
+            <label htmlFor="vault-sort">Sort by</label>
+            <select
+              id="vault-sort"
+              value={sort}
+              onChange={(e) => {
+                setSort(e.target.value)
+                setPage(1)
+              }}
+            >
+              <option value="newest">Recently updated</option>
+              <option value="oldest">Oldest update first</option>
+            </select>
+          </div>
+        </div>
+        {loading ? (
+          <p role="status">Loading your private library...</p>
+        ) : items.length === 0 ? (
+          <div className="workspace-empty">
+            <h3>{query || filter || state ? 'No matching documents' : 'Your vault is ready'}</h3>
+            <p>
+              Upload only the documents relevant to your plans. You do not need every document type.
+            </p>
+          </div>
+        ) : (
+          <div className="vault-table-wrap">
+            <table className="vault-table">
+              <caption className="sr-only">Your private document library</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Document</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Security status</th>
+                  <th scope="col">Updated</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((doc) => (
+                  <tr key={doc.id}>
+                    <td>
+                      <strong>{doc.title}</strong>
+                      <small>
+                        {doc.originalFileName || 'Earlier document'}{' '}
+                        {doc.bytes ? ' - ' + size(Number(doc.bytes)) : ''}
+                      </small>
+                    </td>
+                    <td>{doc.category}</td>
+                    <td>
+                      {stateLabel(doc.storageState)}
+                      {doc.scanResult === 'development_unscanned' && (
+                        <small>Not antivirus scanned</small>
+                      )}
+                      {doc.currentVersionId && doc.pendingVersionId && (
+                        <small>Previous released version retained</small>
+                      )}
+                    </td>
+                    <td>{new Date(doc.updatedAt).toLocaleDateString()}</td>
+                    <td>
+                      <button
+                        className="ws-text-button"
+                        onClick={() => void open(doc)}
+                        aria-label={'Open details for ' + doc.title}
+                      >
+                        Details & versions
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <nav className="button-row vault-pagination" aria-label="Document pages">
+          <button
+            className="ws-button secondary"
+            disabled={page <= 1}
+            onClick={() => setPage((p) => p - 1)}
+          >
+            Previous
+          </button>
+          <span>
+            Page {page} of {Math.max(1, Math.ceil(total / 20))}
+          </span>
+          <button
+            className="ws-button secondary"
+            disabled={page * 20 >= total}
+            onClick={() => setPage((p) => p + 1)}
+          >
+            Next
+          </button>
+        </nav>
+      </section>
+      {checklist && <PlanningChecklist data={checklist} onChange={(type,value)=>void disposition(type,value)}/>}
+      <dialog
+        ref={dialog}
+        className="vault-dialog"
+        aria-labelledby="vault-details-title"
+        onClose={() => {
+          setPreview(null)
+          setDetailError('')
+        }}
+      >
+        <div className="section-row">
+          <h2 id="vault-details-title">{selected?.title || 'Document details'}</h2>
+          <button className="ws-button secondary" onClick={() => dialog.current?.close()}>
+            Close
+          </button>
+        </div>
+        {detailLoading ? (
+          <p role="status">Loading document details...</p>
+        ) : (
+          selected && (
+            <>
+              <p className="ws-muted">
+                {selected.category} - File revision {selected.fileRevision}. Readiness describes
+                storage security only.
+              </p>
+              <div className="button-row">
+                <button
+                  className="ws-button secondary"
+                  disabled={uploading}
+              onClick={() => replacementInput.current?.click()}
+                >
+                  Replace document
+                </button>
+                <button className="ws-text-button" onClick={() => void open(selected)}>
+                  Refresh status
+                </button>
+                <button className="ws-text-button" onClick={() => void remove(selected)}>
+                  Delete document
+                </button>
+              </div>
+              <input
+                ref={replacementInput}
+                type="file"
+                className="sr-only"
+                accept=".pdf,.jpg,.jpeg,.png,.docx"
+                aria-label="Choose replacement document"
+                onChange={(e) => {
+                  if (e.target.files?.[0]) {
+                    addFiles([e.target.files[0]], selected)
+                    dialog.current?.close()
+                  }
+                  e.target.value = ''
+                }}
+              />
+              {detailError && (
+                <p className="field-error" role="alert">
+                  {detailError}
+                </p>
+              )}
+              <h3>Version history</h3>
+              {(selected.versions || []).length === 0 && (
+                <p>
+                  Earlier upload. Existing preparation and review tools are preserved in the OCR &
+                  review workspace; security release may require a rescan.
+                </p>
+              )}
+              {selected.versions?.map((v) => (
+                <section className="vault-version" key={v.id}>
+                  <h4>
+                    Version {v.version_number}
+                    {selected.currentVersionId === v.id ? ' - current' : ''}
+                  </h4>
+                  <p>
+                    {v.original_name} - {size(Number(v.bytes))} - {stateLabel(v.state)}
+                  </p>
+                  <p className="ws-muted">
+                    {new Date(v.created_at).toLocaleString()}
+                    {v.scan_result === 'development_unscanned'
+                      ? ' - Development only: not antivirus scanned'
+                      : ''}
+                  </p>
+                  {v.error_code && (
+                    <p className="field-error">
+                      {v.state === 'REJECTED'
+                        ? 'This file did not satisfy configured security checks. Upload a supported, readable original.'
+                        : 'Security checks could not complete. The file remains inaccessible; retry when the service is available.'}
+                    </p>
+                  )}
+                  <div className="button-row">
+                    {v.state === 'READY' && !v.purged_at && (
+                      <>
+                        <button
+                          className="ws-button secondary"
+                          onClick={() => void download(selected, v)}
+                        >
+                          Download version {v.version_number}
+                        </button>
+                        {v.mime !==
+                          'application/vnd.openxmlformats-officedocument.wordprocessingml.document' && (
+                          <button className="ws-text-button" onClick={() => setPreview(v)}>
+                            Preview
+                          </button>
+                        )}
+                      </>
+                    )}
+                    {v.state === 'SCAN_FAILED' && !v.purged_at && (
+                      <button
+                        className="ws-button secondary"
+                        onClick={() => void retry(selected, v)}
+                      >
+                        Retry security checks
+                      </button>
+                    )}
+                  </div>
+                </section>
+              ))}
+              {selected.versionNextCursor && (
+                <button className="ws-button secondary" onClick={() => void older(selected)}>
+                  Load earlier versions
+                </button>
+              )}
+              {preview && (
+                <DocumentOriginal
+                  key={preview.id}
+                  endpoint={'/documents/' + selected.id + '/versions/' + preview.id + '/preview'}
+                  filename={preview.original_name}
+                />
+              )}
+            </>
+          )
+        )}
+      </dialog>
     </div>
-  );
+  )
 }

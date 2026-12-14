@@ -110,3 +110,7 @@ Client-approved legal documents are not available. The user explicitly authorize
 ## Phase 2 authorization ? 14 December 2026
 
 Owner explicitly authorized Student Onboarding & Profile, shared shell and scalability foundation. Preserve existing fonts and colours. See [Phase 2 audit](PHASE2_AUDIT.md). This supersedes the earlier hold on starting Phase 2; it does not imply Phase 1 external verification or production approval. The owner supplied a new 15-phase feature roadmap; Phase 3 requires review of Phase 2 acceptance.
+
+## Phase 3 authorization - 14 December 2026
+
+Phase 2 core conditionally accepted for continued development; Phase 3 document vault, secure storage and OCR-ready infrastructure authorized. Preserve current UI/font/colours and bounded profile architecture. All eight acceptance gates in the Phase 2 conditional acceptance remain open. Browser checks remain deferred. See PHASE3_AUDIT.md. No automatic Phase 4 start, new paid AI, country/pricing change or production-readiness claim.

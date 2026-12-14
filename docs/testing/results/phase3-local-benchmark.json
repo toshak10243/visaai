@@ -1,0 +1,16 @@
+{
+  "scope": "Local bounded metadata smoke only; not representative upload/scanner/capacity evidence",
+  "concurrentSyntheticUsers": 2,
+  "requests": 12,
+  "durationSeconds": 1.04,
+  "requestsPerSecond": 11.56,
+  "thinkTimeMs": 150,
+  "p50Ms": 16.28,
+  "p95Ms": 20.39,
+  "p99Ms": 20.39,
+  "unexpectedErrors": 0,
+  "antivirus": "Unavailable; quarantined access denial verified",
+  "downloadThroughput": "Not measured: no live security-released files",
+  "serverResourceMonitoring": "Not collected; staging gate open",
+  "timestamp": "2026-12-14T16:57:11.554Z"
+}

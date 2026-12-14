@@ -1,0 +1,2 @@
+import LegacyChecklist from '@/components/documents/LegacyChecklist'
+export default function Page(){return <><div className="workspace-alert">Earlier manual preparation checklist. Collection status does not establish security release, official requirements, authenticity or eligibility. Use the current document vault for private uploads and the current planning checklist.</div><LegacyChecklist/></>}

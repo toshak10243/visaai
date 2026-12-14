@@ -97,7 +97,10 @@ export class PrivateFileSecurity {
   async scan(data: Buffer): Promise<'clean' | 'development_unscanned'> {
     const host = this.config.get<string>('CLAMAV_HOST');
     if (!host) {
-      if (this.config.get('NODE_ENV') === 'development')
+      if (
+        this.config.get('NODE_ENV') === 'development' &&
+        this.config.get('DOCUMENT_ALLOW_UNSCANNED_DEVELOPMENT') === 'true'
+      )
         return 'development_unscanned';
       throw new ServiceUnavailableException(
         'Document malware scanner is not configured.',
@@ -119,7 +122,14 @@ export class PrivateFileSecurity {
         if (error) reject(error);
         else resolve(result.replace(/\0.*$/s, ''));
       };
-      socket.setTimeout(15000, () => finish(new Error('timeout')));
+      const timeout = Number(
+        this.config.get('DOCUMENT_SCAN_TIMEOUT_MS') || 15000,
+      );
+      if (!Number.isInteger(timeout) || timeout < 1000 || timeout > 30000) {
+        finish(new Error('invalid timeout'));
+        return;
+      }
+      socket.setTimeout(timeout, () => finish(new Error('timeout')));
       socket.on('error', () => finish(new Error('unavailable')));
       socket.on('end', () => finish(new Error('incomplete response')));
       socket.on('data', (chunk) => {
@@ -129,14 +139,23 @@ export class PrivateFileSecurity {
       });
       socket.on('connect', () => {
         socket.write('zINSTREAM\0');
-        for (let offset = 0; offset < data.length; offset += 65536) {
-          const part = data.subarray(offset, offset + 65536),
-            length = Buffer.alloc(4);
-          length.writeUInt32BE(part.length);
-          socket.write(length);
-          socket.write(part);
-        }
-        socket.write(Buffer.alloc(4));
+        let offset = 0;
+        const pump = () => {
+          if (settled) return;
+          while (offset < data.length) {
+            const part = data.subarray(offset, offset + 65536),
+              length = Buffer.alloc(4);
+            offset += part.length;
+            length.writeUInt32BE(part.length);
+            socket.write(length);
+            if (!socket.write(part)) {
+              socket.once('drain', pump);
+              return;
+            }
+          }
+          socket.write(Buffer.alloc(4));
+        };
+        pump();
       });
     }).catch(() => {
       throw new ServiceUnavailableException(

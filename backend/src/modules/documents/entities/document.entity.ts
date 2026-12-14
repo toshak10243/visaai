@@ -24,6 +24,8 @@ export enum DocumentStatus {
 }
 
 @Entity('documents')
+@Index('vault_documents_owner_updated', { synchronize: false })
+@Index('vault_documents_owner_type', { synchronize: false })
 @Index('document_review_queue_stage_updated', { synchronize: false })
 export class VisaDocument {
   @PrimaryGeneratedColumn('uuid')
@@ -84,6 +86,15 @@ export class VisaDocument {
 
   @Column({ type: 'timestamptz', nullable: true })
   verifiedAt: Date | null
+
+  @Column({ type: 'uuid', nullable: true })
+  currentVersionId: string | null
+
+  @Column({ type: 'uuid', nullable: true })
+  pendingVersionId: string | null
+
+  @Column({ type: 'int', default: 0 })
+  fileRevision: number
 
   @CreateDateColumn()
   createdAt: Date
