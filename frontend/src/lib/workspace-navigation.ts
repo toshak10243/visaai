@@ -93,7 +93,7 @@ export function currentWorkspaceLink(pathname: string, role?: string) {
 export function destinationLabel(value?: string | null) {
   return (
     (
-      { CA: 'Canada', AU: 'Australia', DE: 'Germany' } as Record<string, string>
+      { CA: 'Canada', AU: 'Australia', DE: 'Germany', IE: 'Ireland' } as Record<string, string>
     )[value || ''] ||
     value ||
     'Not selected'
