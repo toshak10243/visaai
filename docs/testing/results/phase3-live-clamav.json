@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-14T17:11:44.019Z",
+  "timestamp": "2026-12-14T18:51:47.605Z",
   "checks": 34,
   "scope": "Isolated PostgreSQL/encrypted storage, actual loopback ClamD and private Python parser; no mocks or bypass",
   "cleanPdf": "QUARANTINED -> SCANNING -> READY",

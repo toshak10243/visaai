@@ -1,0 +1,693 @@
+{
+  "timestamp": "2026-12-14T18:46:48.852731+00:00",
+  "dataset": "Generated SPECIMEN documents; no representative real student or mobile-camera dataset",
+  "sampleCount": 23,
+  "hardware": {
+    "platform": "Windows",
+    "python": "3.14.2",
+    "logicalCpuCount": 8,
+    "totalRamBytes": 16889188352
+  },
+  "engine": {
+    "engine": "rapidocr",
+    "packageVersion": "3.10.1",
+    "available": true,
+    "initialized": true,
+    "device": "CPU",
+    "models": [
+      {
+        "name": "PP-OCRv6_det_small.onnx",
+        "available": true
+      },
+      {
+        "name": "ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+        "available": true
+      },
+      {
+        "name": "PP-OCRv6_rec_small.onnx",
+        "available": true
+      }
+    ],
+    "paddle": {
+      "available": false,
+      "routingEnabled": false
+    },
+    "aiFallback": {
+      "enabled": false,
+      "status": "DISABLED"
+    }
+  },
+  "paddleStatus": "NOT_BENCHMARKED: Python 3.14 has no compatible official Windows wheel; isolated cp313 wheel availability checked",
+  "limitations": [
+    "Variants share development templates; no independent real-world accuracy claim.",
+    "RSS sampled every 10 ms; not an OS-enforced memory limit.",
+    "No 10,000-user capacity evidence.",
+    "Mixed Hindi/mobile photos/multi-column table cell calibration pending."
+  ],
+  "results": [
+    {
+      "type": "marksheet_12",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 4,
+      "fieldCount": 4,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true,
+        "percentage": true
+      },
+      "annotatedTableCells": 6,
+      "matchingTableCells": 6,
+      "annotatedNumericFields": 3,
+      "matchingNumericFields": 3,
+      "tables": 1,
+      "findings": 12,
+      "engineInitializationMs": null,
+      "durationMs": 1838.3,
+      "cpuSeconds": 1.359,
+      "peakSampledRssBytes": 78467072
+    },
+    {
+      "type": "degree",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "qualification": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "tables": 0,
+      "findings": 14,
+      "engineInitializationMs": null,
+      "durationMs": 76.03,
+      "cpuSeconds": 0.078,
+      "peakSampledRssBytes": 78753792
+    },
+    {
+      "type": "ielts_trf",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "overall": true,
+        "writing": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 2,
+      "matchingNumericFields": 2,
+      "tables": 0,
+      "findings": 3,
+      "engineInitializationMs": null,
+      "durationMs": 113.55,
+      "cpuSeconds": 0.062,
+      "peakSampledRssBytes": 78778368
+    },
+    {
+      "type": "pte_score",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "overall": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "tables": 0,
+      "findings": 4,
+      "engineInitializationMs": null,
+      "durationMs": 51.06,
+      "cpuSeconds": 0.016,
+      "peakSampledRssBytes": 79142912
+    },
+    {
+      "type": "toefl_score",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "overall": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "tables": 0,
+      "findings": 4,
+      "engineInitializationMs": null,
+      "durationMs": 46.25,
+      "cpuSeconds": 0.047,
+      "peakSampledRssBytes": 78921728
+    },
+    {
+      "type": "duolingo",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "overall": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "tables": 0,
+      "findings": 8,
+      "engineInitializationMs": null,
+      "durationMs": 35.95,
+      "cpuSeconds": 0.047,
+      "peakSampledRssBytes": 79233024
+    },
+    {
+      "type": "resume",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "email": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "tables": 0,
+      "findings": 2,
+      "engineInitializationMs": null,
+      "durationMs": 71.02,
+      "cpuSeconds": 0.078,
+      "peakSampledRssBytes": 80060416
+    },
+    {
+      "type": "experience_letter",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "organization": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "tables": 0,
+      "findings": 2,
+      "engineInitializationMs": null,
+      "durationMs": 61.58,
+      "cpuSeconds": 0.031,
+      "peakSampledRssBytes": 78966784
+    },
+    {
+      "type": "bank_statement",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.026755852842809364,
+      "wordErrorRate": 0.02127659574468085,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "closingBalance": true,
+        "accountNumber": true
+      },
+      "annotatedTableCells": 5,
+      "matchingTableCells": 5,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "tables": 1,
+      "findings": 2,
+      "engineInitializationMs": null,
+      "durationMs": 125.27,
+      "cpuSeconds": 0.109,
+      "peakSampledRssBytes": 79007744
+    },
+    {
+      "type": "loan_letter",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "loanAmount": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "tables": 0,
+      "findings": 5,
+      "engineInitializationMs": null,
+      "durationMs": 42.49,
+      "cpuSeconds": 0.047,
+      "peakSampledRssBytes": 79003648
+    },
+    {
+      "type": "offer_letter",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "course": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "tables": 0,
+      "findings": 9,
+      "engineInitializationMs": null,
+      "durationMs": 58.78,
+      "cpuSeconds": 0.047,
+      "peakSampledRssBytes": 79048704
+    },
+    {
+      "type": "visa_refusal",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "refusalReasons": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "tables": 0,
+      "findings": 5,
+      "engineInitializationMs": null,
+      "durationMs": 49.65,
+      "cpuSeconds": 0.031,
+      "peakSampledRssBytes": 79110144
+    },
+    {
+      "type": "passport",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "COMPLETED",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "passportNumber": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "tables": 0,
+      "findings": 13,
+      "engineInitializationMs": null,
+      "durationMs": 96.82,
+      "cpuSeconds": 0.062,
+      "peakSampledRssBytes": 80273408
+    },
+    {
+      "type": "unknown",
+      "modelColdStartIncluded": false,
+      "quality": "digital",
+      "split": "development",
+      "status": "PARTIAL",
+      "methods": [
+        "pdf-text"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 0,
+      "fieldCount": 0,
+      "fieldOutcomes": {},
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "tables": 0,
+      "findings": 0,
+      "engineInitializationMs": null,
+      "durationMs": 44.45,
+      "cpuSeconds": 0.047,
+      "peakSampledRssBytes": 79138816
+    },
+    {
+      "type": "marksheet_12",
+      "modelColdStartIncluded": true,
+      "quality": "clear_scan",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "rapidocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 4,
+      "fieldCount": 4,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true,
+        "percentage": true
+      },
+      "annotatedTableCells": 6,
+      "matchingTableCells": 6,
+      "annotatedNumericFields": 3,
+      "matchingNumericFields": 3,
+      "tables": 1,
+      "findings": 12,
+      "engineInitializationMs": 79.49,
+      "durationMs": 14072.79,
+      "cpuSeconds": 22.016,
+      "peakSampledRssBytes": 647962624
+    },
+    {
+      "type": "passport",
+      "modelColdStartIncluded": false,
+      "quality": "clear_scan",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "rapidocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 1,
+      "fieldCount": 1,
+      "fieldOutcomes": {
+        "passportNumber": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "tables": 0,
+      "findings": 13,
+      "engineInitializationMs": 79.49,
+      "durationMs": 9904.94,
+      "cpuSeconds": 17.375,
+      "peakSampledRssBytes": 832782336
+    },
+    {
+      "type": "bank_statement",
+      "modelColdStartIncluded": false,
+      "quality": "clear_scan",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "rapidocr"
+      ],
+      "characterErrorRate": 0.026936026936026935,
+      "wordErrorRate": 0.02127659574468085,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "closingBalance": true,
+        "accountNumber": true
+      },
+      "annotatedTableCells": 5,
+      "matchingTableCells": 5,
+      "annotatedNumericFields": 1,
+      "matchingNumericFields": 1,
+      "tables": 1,
+      "findings": 2,
+      "engineInitializationMs": 79.49,
+      "durationMs": 8645.36,
+      "cpuSeconds": 16.719,
+      "peakSampledRssBytes": 833171456
+    },
+    {
+      "type": "resume",
+      "modelColdStartIncluded": false,
+      "quality": "clear_scan",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "rapidocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "fullName": true,
+        "email": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 0,
+      "matchingNumericFields": 0,
+      "tables": 0,
+      "findings": 2,
+      "engineInitializationMs": 79.49,
+      "durationMs": 8191.74,
+      "cpuSeconds": 15.062,
+      "peakSampledRssBytes": 833540096
+    },
+    {
+      "type": "ielts_trf",
+      "modelColdStartIncluded": false,
+      "quality": "clear_scan",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "rapidocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 2,
+      "fieldCount": 2,
+      "fieldOutcomes": {
+        "overall": true,
+        "writing": true
+      },
+      "annotatedTableCells": 0,
+      "matchingTableCells": 0,
+      "annotatedNumericFields": 2,
+      "matchingNumericFields": 2,
+      "tables": 0,
+      "findings": 3,
+      "engineInitializationMs": 79.49,
+      "durationMs": 7934.85,
+      "cpuSeconds": 15.188,
+      "peakSampledRssBytes": 833634304
+    },
+    {
+      "type": "marksheet_12",
+      "modelColdStartIncluded": false,
+      "quality": "blurred",
+      "split": "heldout-synthetic-variant",
+      "status": "PARTIAL",
+      "methods": [
+        "rapidocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 4,
+      "fieldCount": 4,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true,
+        "percentage": true
+      },
+      "annotatedTableCells": 6,
+      "matchingTableCells": 6,
+      "annotatedNumericFields": 3,
+      "matchingNumericFields": 3,
+      "tables": 1,
+      "findings": 12,
+      "engineInitializationMs": 79.49,
+      "durationMs": 8105.3,
+      "cpuSeconds": 15.375,
+      "peakSampledRssBytes": 833294336
+    },
+    {
+      "type": "marksheet_12",
+      "modelColdStartIncluded": false,
+      "quality": "rotated",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "rapidocr"
+      ],
+      "characterErrorRate": 0.4084507042253521,
+      "wordErrorRate": 0.4857142857142857,
+      "fieldMatches": 4,
+      "fieldCount": 4,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true,
+        "percentage": true
+      },
+      "annotatedTableCells": 6,
+      "matchingTableCells": 6,
+      "annotatedNumericFields": 3,
+      "matchingNumericFields": 3,
+      "tables": 1,
+      "findings": 12,
+      "engineInitializationMs": 79.49,
+      "durationMs": 8151.23,
+      "cpuSeconds": 15.812,
+      "peakSampledRssBytes": 833802240
+    },
+    {
+      "type": "marksheet_12",
+      "modelColdStartIncluded": false,
+      "quality": "skewed",
+      "split": "heldout-synthetic-variant",
+      "status": "COMPLETED",
+      "methods": [
+        "rapidocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 4,
+      "fieldCount": 4,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true,
+        "percentage": true
+      },
+      "annotatedTableCells": 6,
+      "matchingTableCells": 6,
+      "annotatedNumericFields": 3,
+      "matchingNumericFields": 3,
+      "tables": 1,
+      "findings": 12,
+      "engineInitializationMs": 79.49,
+      "durationMs": 9592.25,
+      "cpuSeconds": 18.547,
+      "peakSampledRssBytes": 679063552
+    },
+    {
+      "type": "marksheet_12",
+      "modelColdStartIncluded": false,
+      "quality": "low_resolution",
+      "split": "heldout-synthetic-variant",
+      "status": "PARTIAL",
+      "methods": [
+        "rapidocr"
+      ],
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "fieldMatches": 4,
+      "fieldCount": 4,
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true,
+        "percentage": true
+      },
+      "annotatedTableCells": 6,
+      "matchingTableCells": 6,
+      "annotatedNumericFields": 3,
+      "matchingNumericFields": 3,
+      "tables": 1,
+      "findings": 12,
+      "engineInitializationMs": 79.49,
+      "durationMs": 2984.78,
+      "cpuSeconds": 6.391,
+      "peakSampledRssBytes": 272396288
+    }
+  ]
+}

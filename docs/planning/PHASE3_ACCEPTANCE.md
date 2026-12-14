@@ -1,6 +1,6 @@
 # Phase 3 acceptance report - review pending
 
-Phase 3 core conditionally accepted by owner for continued development. Local functional implementation and live local ClamAV verification delivered; not production-ready. Phase 4 has not started. Phase 2 core remains conditionally accepted, with its eight open gates unchanged.
+Phase 3 core conditionally accepted by owner for continued development. Local functional implementation and live local ClamAV verification delivered; not production-ready. Phase 4 had not started at this Phase 3 delivery checkpoint; the owner subsequently accepted this report and authorized Phase 4. See PHASE4_ACCEPTANCE.md for the later workstream. Phase 2 core remains conditionally accepted, with its eight open gates unchanged.
 
 | Area | Classification | Evidence / limitation |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Evidence: [live isolated checks](../testing/results/phase3-live-clamav.json), [l
 
 Scanner currently runs as a managed local process. One-shot FreshClam update is configured and tested, **automatic scheduling/autostart is not installed**. Run updates at least daily and start the scanner after reboot; production supervision/freshness monitoring remain open. The startup configuration refuses daily definitions older than seven days; this does not replace regular updates.
 
-Phase 4 has not started. Owner approval of this evidence and detailed Phase 4 requirements are still required.
+Phase 4 had not started at this Phase 3 delivery checkpoint; the owner subsequently accepted this report and authorized Phase 4. See PHASE4_ACCEPTANCE.md for the later workstream. Owner approval and detailed requirements were subsequently provided; no Phase 5 authorization is implied.
 
 ## Open acceptance gates (explicitly preserved)
 

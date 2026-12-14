@@ -1,0 +1,5 @@
+# Bounded OCR performance measurement
+
+The synthetic benchmark records per-document wall time, process CPU seconds and RSS sampled every 10 ms, plus host logical CPU/RAM metadata. First-use model initialization is separate engine metadata. RSS is sampled process memory, not a guaranteed OS peak or per-job enforcement. It excludes other app processes and production infrastructure. No uncontrolled stress run or 10,000 simultaneous OCR run was performed.
+
+The production target is 10,000 active website users, not 10,000 concurrent OCR jobs. Current development queue and isolated CPU worker intentionally execute one OCR job at a time. Existing k6 document harness remains; staging requires a mixed searchable/scanned/hybrid/DOCX workload, realistic think time, approved synthetic accounts, staged 1/2/N workers only after memory/CPU evidence, API p50/p95/p99, queue waiting/backlog, retries/cancellations, DB connections and shared storage instrumentation. Complete representative query plans/load and 10,000-user gate stay open.

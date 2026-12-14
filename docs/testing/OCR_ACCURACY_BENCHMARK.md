@@ -1,0 +1,7 @@
+# OCR accuracy evidence
+
+Run scripts/benchmark_hybrid.py with project packages and test fixture path configured. Source fixtures are reproducibly generated SPECIMEN data; no student documents or generated binaries are committed. Report: results/phase4-synthetic-benchmark.json. All 14 digital type fixtures, five clear scans and four degraded/oriented variants are included; UNKNOWN has no invented fields. Development and synthetic held-out variants are labelled separately, but templates are shared and not an independent real-world held-out dataset.
+
+Measured actual local engine output: CER/WER against annotated strings, critical annotated field exact match, numeric-field exact match and supported annotated table-cell match, actual methods/latency/CPU and sampled RSS. No invented confidence calibration or universal accuracy percentage. Some difficult table reading-order cases and quality heuristics remain limited; inspect every per-case result. Later fixes must rerun the same cases rather than drop failures. A failed first rotated case exposed an incorrect vertical-row merge; this was corrected and the full dataset rerun.
+
+Paddle comparison is blocked on current Python 3.14 Windows wheels. Official cp313 wheel availability was verified; no native runtime downgrade/global install or fabricated Paddle metrics. Hindi, real camera photographs, diverse institutions/templates, merged cells and representative consented documents remain evaluation dependencies. Targets in the master prompt are targets, not certified achieved accuracy.

@@ -1,0 +1,9 @@
+# Explicit profile reconciliation
+
+Machine extraction is never an automatic profile or account update. Comparison snapshots show exact/normalized match, mismatch and missing values. Linked education/language/experience records are looked up under the same owner again; grading systems are not equated. Cross-document identity comparisons use current clean source versions/current selected extraction runs for the same student, bounded to 20 other results. These are consistency indicators, not identity verification.
+
+Students save encrypted correction drafts, confirm or request human review with optimistic review revisions. Original machine fields are preserved. Source table-cell corrections are separate encrypted review entries. Review status is independent of security and processing state. Assigned consultant/admin access uses existing authorization and only submitted review states; admin access is audited, not public access.
+
+Reconciliation requires an existing owned education/language/experience record, an explicitly chosen supported field, confirmed current result/review revision and expected portfolio revision. Existing Phase 2 normalizeRecords validation is reused transactionally; only the selected existing column changes, portfolio revision increments and a source-reference event is retained. No duplicate record is created and no unrelated record is silently merged. Percentage/CGPA updates require matching existing grading system.
+
+Account name, verified email, phone and protected identity settings cannot be changed. Personal/DOB updates are intentionally excluded from this endpoint. Student can keep an existing value by making no reconciliation request; use a draft correction for a different value, leave unavailable or request expert review. Advanced fuzzy matching, automatic record selection, arbitrary new record creation and free-form resume entity resolution remain unavailable.

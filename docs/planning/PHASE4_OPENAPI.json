@@ -1,0 +1,593 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AbroadOS Phase 4 document intelligence",
+    "version": "ocr-v2",
+    "description": "Static reviewed API contract; not generated runtime Swagger certification. Ownership from JWT, clean current versions required, external AI disabled."
+  },
+  "paths": {
+    "/api/v1/documents/processing-capabilities": {
+      "get": {
+        "summary": "Local processing capabilities",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authorized bounded response; Cache-Control no-store"
+          },
+          "400": {
+            "description": "Unsupported input or action"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Object not available to actor"
+          },
+          "409": {
+            "description": "Security, state or revision conflict"
+          },
+          "503": {
+            "description": "Worker/configuration unavailable; no fabricated success"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{id}/extract": {
+      "post": {
+        "summary": "Request idempotent local extraction",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Authorized bounded response; Cache-Control no-store"
+          },
+          "400": {
+            "description": "Unsupported input or action"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Object not available to actor"
+          },
+          "409": {
+            "description": "Security, state or revision conflict"
+          },
+          "503": {
+            "description": "Worker/configuration unavailable; no fabricated success"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{id}/reprocess": {
+      "post": {
+        "summary": "Explicit new extraction run",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Authorized bounded response; Cache-Control no-store"
+          },
+          "400": {
+            "description": "Unsupported input or action"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Object not available to actor"
+          },
+          "409": {
+            "description": "Security, state or revision conflict"
+          },
+          "503": {
+            "description": "Worker/configuration unavailable; no fabricated success"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{id}/processing": {
+      "get": {
+        "summary": "Owned processing jobs",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized bounded response; Cache-Control no-store"
+          },
+          "400": {
+            "description": "Unsupported input or action"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Object not available to actor"
+          },
+          "409": {
+            "description": "Security, state or revision conflict"
+          },
+          "503": {
+            "description": "Worker/configuration unavailable; no fabricated success"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{id}/processing/{job}/cancel": {
+      "post": {
+        "summary": "Cancel an eligible owned job",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Authorized bounded response; Cache-Control no-store"
+          },
+          "400": {
+            "description": "Unsupported input or action"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Object not available to actor"
+          },
+          "409": {
+            "description": "Security, state or revision conflict"
+          },
+          "503": {
+            "description": "Worker/configuration unavailable; no fabricated success"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{id}/extractions": {
+      "get": {
+        "summary": "Owned extraction history",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized bounded response; Cache-Control no-store"
+          },
+          "400": {
+            "description": "Unsupported input or action"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Object not available to actor"
+          },
+          "409": {
+            "description": "Security, state or revision conflict"
+          },
+          "503": {
+            "description": "Worker/configuration unavailable; no fabricated success"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{id}/extractions/{result}": {
+      "get": {
+        "summary": "Authorized encrypted result read",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "result",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized bounded response; Cache-Control no-store"
+          },
+          "400": {
+            "description": "Unsupported input or action"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Object not available to actor"
+          },
+          "409": {
+            "description": "Security, state or revision conflict"
+          },
+          "503": {
+            "description": "Worker/configuration unavailable; no fabricated success"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{id}/extractions/{result}/reviews": {
+      "get": {
+        "summary": "Authorized review revision history",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "result",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized bounded response; Cache-Control no-store"
+          },
+          "400": {
+            "description": "Unsupported input or action"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Object not available to actor"
+          },
+          "409": {
+            "description": "Security, state or revision conflict"
+          },
+          "503": {
+            "description": "Worker/configuration unavailable; no fabricated success"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{id}/extractions/{result}/review": {
+      "post": {
+        "summary": "Revision-protected student or assigned expert review",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "result",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Authorized bounded response; Cache-Control no-store"
+          },
+          "400": {
+            "description": "Unsupported input or action"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Object not available to actor"
+          },
+          "409": {
+            "description": "Security, state or revision conflict"
+          },
+          "503": {
+            "description": "Worker/configuration unavailable; no fabricated success"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{id}/extractions/{result}/reconcile": {
+      "post": {
+        "summary": "Explicit validated update to an existing profile record",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "result",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Authorized bounded response; Cache-Control no-store"
+          },
+          "400": {
+            "description": "Unsupported input or action"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Object not available to actor"
+          },
+          "409": {
+            "description": "Security, state or revision conflict"
+          },
+          "503": {
+            "description": "Worker/configuration unavailable; no fabricated success"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reconciliation"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Review": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revision",
+          "action",
+          "corrections"
+        ],
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "STUDENT_CONFIRMED",
+              "REQUESTED",
+              "HUMAN_REVIEWED",
+              "CORRECTION_REQUIRED"
+            ]
+          },
+          "corrections": {
+            "type": "object",
+            "maxProperties": 160,
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 2000
+            }
+          },
+          "tableCorrections": {
+            "type": "object",
+            "maxProperties": 500,
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 2000
+            }
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 3000
+          }
+        }
+      },
+      "Reconciliation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profileRevision",
+          "reviewRevision",
+          "section",
+          "recordId",
+          "fieldKey"
+        ],
+        "properties": {
+          "profileRevision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reviewRevision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "section": {
+            "enum": [
+              "education",
+              "language",
+              "experience"
+            ]
+          },
+          "recordId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fieldKey": {
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      }
+    }
+  }
+}

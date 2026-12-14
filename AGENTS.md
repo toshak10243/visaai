@@ -19,3 +19,5 @@ Phase 2 is explicitly authorized by the owner (14 December 2026). Preserve exist
 Phase 3 is explicitly authorized after conditional acceptance of Phase 2. Read PHASE3_AUDIT.md and its implementation/acceptance reports. All eight Phase 2 verification/production gates stay open. Preserve bounded profile records and UI. Do not start Phase 4 without owner review.
 
 Phase 3 core conditionally accepted; live local ClamAV follow-up authorized and verified with synthetic fixtures. Consult PHASE3_ACCEPTANCE.md and docs/security/CLAMAV_LOCAL_SETUP.md. Keep scanner bypass disabled, all eight earlier gates open and Phase 4 on hold until owner approval plus detailed requirements. Native local scanner needs manual update/start after reboot; no production readiness.
+
+Phase 4 detailed requirements now authorized by owner. Read PHASE4_AUDIT.md / PHASE4_ACCEPTANCE.md. Preserve existing security-approved version gate and encrypted outputs. Local-only default, external AI fallback disabled, no historical bulk processing, no Phase 5 without owner review. All previous acceptance/production gates remain open.
