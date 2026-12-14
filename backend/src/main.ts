@@ -1,8 +1,6 @@
 import { NestFactory } from '@nestjs/core'
 import { ValidationPipe } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
-import * as express from 'express'
-import { join } from 'path'
 import cookieParser = require('cookie-parser')
 import helmet from 'helmet'
 import { AppModule } from './app.module'
@@ -10,11 +8,9 @@ import { AppModule } from './app.module'
 async function bootstrap() {
   const app = await NestFactory.create(AppModule,{rawBody:true})
   const config = app.get(ConfigService)
+  app.enableShutdownHooks()
 
-  // Profile images only. Student documents must never use a public static mount.
-  app.use('/uploads/avatars', express.static(join(process.cwd(), 'uploads', 'avatars'), {
-    setHeaders: (res) => res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin'),
-  }))
+  // Profile photos are served through the authenticated owner-only profiles/avatar route.
 
   // Security headers
   app.use(

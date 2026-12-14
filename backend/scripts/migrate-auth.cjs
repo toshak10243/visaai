@@ -21,7 +21,12 @@ const path = require('path');
     await c.query(
       'CREATE TABLE IF NOT EXISTS auth_schema_migrations(name text PRIMARY KEY, applied_at timestamptz DEFAULT now())',
     );
-    for (const name of ['20261214-auth-security', '20261214-auth-followup']) {
+    for (const name of [
+      '20261214-auth-security',
+      '20261214-auth-followup',
+      '20261214-student-portfolio',
+      '20261214-profile-precision',
+    ]) {
       const exists = await c.query(
         'SELECT 1 FROM auth_schema_migrations WHERE name=$1',
         [name],
@@ -39,7 +44,9 @@ const path = require('path');
       }
     }
     await c.query('COMMIT');
-    console.log('Authentication schema is ready (no user records deleted).');
+    console.log(
+      'Authentication and profile schema are ready (no user records deleted).',
+    );
   } catch (e) {
     await c.query('ROLLBACK');
     throw e;

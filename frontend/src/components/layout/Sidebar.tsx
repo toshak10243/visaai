@@ -1,31 +1,26 @@
-'use client';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useAuthStore } from '@/store/auth.store';
-import { PLAN_NAMES } from '@/lib/student-profile';
+'use client'
+import Link from 'next/link'
+import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
+import { useAuthStore } from '@/store/auth.store'
+import { PLAN_NAMES } from '@/lib/student-profile'
 import {
   currentWorkspaceLink,
   workspaceGroups,
   type WorkspaceLink,
-} from '@/lib/workspace-navigation';
-import { cn } from '@/lib/utils';
+} from '@/lib/workspace-navigation'
+import { cn } from '@/lib/utils'
 export function NavigationIcon({ item }: { item: WorkspaceLink }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
       <path d={item.path} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
-  );
+  )
 }
 export function WorkspaceMenu() {
   const role = useAuthStore((s) => s.user?.role),
     pathname = usePathname(),
-    current = currentWorkspaceLink(pathname, role);
+    current = currentWorkspaceLink(pathname, role)
   return (
     <details className="mobile-workspace-menu">
       <summary>
@@ -40,9 +35,7 @@ export function WorkspaceMenu() {
                 key={item.href}
                 href={item.href}
                 aria-current={current?.href === item.href ? 'page' : undefined}
-                onClick={(e) =>
-                  e.currentTarget.closest('details')?.removeAttribute('open')
-                }
+                onClick={(e) => e.currentTarget.closest('details')?.removeAttribute('open')}
               >
                 {item.label}
               </Link>
@@ -51,48 +44,47 @@ export function WorkspaceMenu() {
         ))}
       </nav>
     </details>
-  );
+  )
 }
 export function Sidebar() {
+  useEffect(() => {
+    try {
+      document.documentElement.dataset.sidebar =
+        localStorage.getItem('abroados-sidebar') || 'expanded'
+    } catch {}
+  }, [])
+  const toggleSidebar = () => {
+    const next = document.documentElement.dataset.sidebar === 'compact' ? 'expanded' : 'compact'
+    document.documentElement.dataset.sidebar = next
+    try {
+      localStorage.setItem('abroados-sidebar', next)
+    } catch {}
+  }
   const pathname = usePathname(),
     user = useAuthStore((s) => s.user),
     groups = workspaceGroups(user?.role),
     current = currentWorkspaceLink(pathname, user?.role),
-    staff = ['admin', 'consultant'].includes(user?.role || '');
+    staff = ['admin', 'consultant'].includes(user?.role || '')
   const shortcuts = groups
     .flatMap((g) => g.items)
     .filter((item) =>
       (staff
-        ? [
-            '/dashboard',
-            '/reviews',
-            '/consultants',
-            '/notifications',
-            '/settings',
-          ]
-        : [
-            '/dashboard',
-            '/documents',
-            '/universities',
-            '/interviews',
-            '/settings',
-          ]
-      ).includes(item.href),
-    );
+        ? ['/dashboard', '/reviews', '/consultants', '/notifications', '/settings']
+        : ['/dashboard', '/documents', '/universities', '/interviews', '/settings']
+      ).includes(item.href)
+    )
   const navLink = (item: WorkspaceLink) => (
     <Link
       key={item.href}
       href={item.href}
-      className={cn(
-        'workspace-nav-link',
-        current?.href === item.href && 'is-current',
-      )}
+      title={item.label}
+      className={cn('workspace-nav-link', current?.href === item.href && 'is-current')}
       aria-current={current?.href === item.href ? 'page' : undefined}
     >
       <NavigationIcon item={item} />
       <span>{item.label}</span>
     </Link>
-  );
+  )
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -108,6 +100,14 @@ export function Sidebar() {
             <small>{staff ? 'REVIEW WORKSPACE' : 'STUDENT WORKSPACE'}</small>
           </div>
         </Link>
+        <button
+          className="sidebar-toggle"
+          type="button"
+          onClick={toggleSidebar}
+          aria-label="Toggle compact sidebar"
+        >
+          Toggle sidebar
+        </button>
         <div className="sidebar-navigation">
           {groups.map((group) => (
             <section key={group.label}>
@@ -134,5 +134,5 @@ export function Sidebar() {
         {shortcuts.map(navLink)}
       </nav>
     </>
-  );
+  )
 }

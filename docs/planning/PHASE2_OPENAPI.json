@@ -1,0 +1,202 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AbroadOS structured profile API",
+    "version": "2026-12-14"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/profiles/portfolio": {
+      "get": {
+        "summary": "Own student snapshot and safe field metadata",
+        "responses": {
+          "200": {
+            "description": "Account summary, schema, records, revision, step and completion"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Student/consent required"
+          }
+        }
+      }
+    },
+    "/profiles/portfolio/{section}": {
+      "put": {
+        "summary": "Atomically save an owned section draft",
+        "parameters": [
+          {
+            "name": "section",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "destinations",
+                "personal",
+                "education",
+                "language",
+                "experience",
+                "preferences",
+                "finances",
+                "immigration"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "revision",
+                  "step",
+                  "records"
+                ],
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  },
+                  "records": {
+                    "type": "array",
+                    "maxItems": 50,
+                    "items": {
+                      "type": "object",
+                      "description": "UUID v4 id and fields permitted by this section metadata only; singleton maxItems 1"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New snapshot"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Stale revision or record identifier collision; transaction unchanged"
+          }
+        }
+      }
+    },
+    "/profiles/portfolio/complete": {
+      "post": {
+        "summary": "Mark a fully supplied profile complete",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "revision"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed snapshot"
+          },
+          "400": {
+            "description": "Missing sections"
+          },
+          "409": {
+            "description": "Stale revision"
+          }
+        }
+      }
+    },
+    "/profiles/avatar": {
+      "get": {
+        "summary": "Own private profile photo",
+        "responses": {
+          "200": {
+            "description": "No-store image bytes"
+          },
+          "404": {
+            "description": "No photo"
+          }
+        }
+      },
+      "post": {
+        "summary": "Decode and replace own photo",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Avatar reference"
+          },
+          "400": {
+            "description": "Invalid image"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove own photo",
+        "responses": {
+          "200": {
+            "description": "Null avatar reference"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

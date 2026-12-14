@@ -33,7 +33,7 @@ export class UpdateProfileDto {
   @IsOptional() @IsInt() @Min(0) @Max(500) travelHistoryCount?: number
   @IsOptional() @IsBoolean() hasAcademicGap?: boolean
   @IsOptional() @IsInt() @Min(0) @Max(600) academicGapMonths?: number
-  @IsOptional() @IsIn(['', 'CA', 'DE', 'IE', 'Canada', 'Germany', 'Ireland', 'UK', 'USA', 'AU', 'Australia', 'NZ', 'New Zealand']) targetCountry?: string
+  @IsOptional() @IsIn(['', 'CA', 'IE', 'Canada', 'Ireland', 'UK', 'GB', 'United Kingdom', 'AE', 'UAE', 'AU', 'Australia']) targetCountry?: string
   @IsOptional() @IsString() @MaxLength(255) targetUniversity?: string | null
   @IsOptional() @IsString() @MaxLength(255) targetCourse?: string | null
   @IsOptional() @IsDateString({ strict: true }) courseStartDate?: string | null

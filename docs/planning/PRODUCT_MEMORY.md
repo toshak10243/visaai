@@ -83,7 +83,7 @@ As of the latest documented refinement (commit `92ad45a`):
 
 Consult [development history](DEVELOPMENT_STATUS.md), [demo refinement](DEMO_REFINEMENT_20261214.md), [interview implementation](AI_MOCK_INTERVIEW.md), [P0–P2 tracker](P0_P2_COMPLETION_TRACKER.md), [country research](COUNTRY_RULES_RESEARCH.md), [OCR benchmark](OCR_BENCHMARK_AND_DEMO.md), [eligibility](Preliminary_Eligibility_Engine.md), [shortlisting](University_Shortlisting.md), [applications](Applications_Offer_Tracking.md) and [email/payments](Email_Razorpay_Initial_Integration.md). Historical claims have dates/scopes; inspect current code before repeating them.
 
-## Active workstream: Phase 1 authentication
+## Earlier Phase 1 workstream (Phase 2 now authorized)
 
 The latest user scope prioritizes complete authentication/account/session management before further AI/business-module work. See [Phase 1 audit and acceptance backlog](PHASE1_AUTH_AUDIT.md). SMS/mobile OTP is explicitly skipped in favour of email OTP; authenticator MFA stays excluded. No AI APIs are required for this phase. This newer sequencing supersedes the immediate-interview priority below until Phase 1 is accepted.
 
@@ -106,3 +106,7 @@ The visuals originally named Canada/Germany/Ireland. An initial clarification ex
 Secure email challenges, encrypted auth-mail queue, independent device sessions, remembered sessions, legal-consent/version gates, account-security/history/contact/deletion-request flows and restricted admin/invitation workflows are implemented; see [acceptance report](PHASE1_AUTH_ACCEPTANCE.md) for evidence and remaining gates. Actual SMTP test receipt was confirmed by the user. The existing configured Toshak student is now the local demonstration account; the previous demo login is disabled, its records preserved, and the selected user's password must not be reset by seed helpers.
 
 Client-approved legal documents are not available. The user explicitly authorized comprehensive **draft** `/terms` and `/privacy` pages, versioned mandatory acceptance for email/Google signup, separate optional marketing consent, policy renewal and a hard backend block on public production signup until approved policy content/versions are configured. Do not invent operator identity, address, jurisdiction or contact details, or mark drafts approved. Real Google credentials and interactive testing are deferred to user setup. No Phase 2 work before explicit Phase 1 review/approval.
+
+## Phase 2 authorization ? 14 December 2026
+
+Owner explicitly authorized Student Onboarding & Profile, shared shell and scalability foundation. Preserve existing fonts and colours. See [Phase 2 audit](PHASE2_AUDIT.md). This supersedes the earlier hold on starting Phase 2; it does not imply Phase 1 external verification or production approval. The owner supplied a new 15-phase feature roadmap; Phase 3 requires review of Phase 2 acceptance.

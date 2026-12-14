@@ -2,7 +2,7 @@ import { StudentProfile } from './entities/profile.entity'
 
 export const COUNTRY_NAMES: Record<string, string> = {
   CA: 'Canada', Canada: 'Canada', DE: 'Germany', Germany: 'Germany', IE: 'Ireland', Ireland: 'Ireland',
-  UK: 'UK', USA: 'USA', AU: 'Australia', Australia: 'Australia', NZ: 'New Zealand', 'New Zealand': 'New Zealand',
+  AE: 'UAE', UAE: 'UAE', GB: 'United Kingdom', 'United Kingdom': 'United Kingdom', UK: 'United Kingdom', USA: 'USA', AU: 'Australia', Australia: 'Australia', NZ: 'New Zealand', 'New Zealand': 'New Zealand',
 }
 
 const hasText = (value: unknown) => typeof value === 'string' && value.trim().length > 0

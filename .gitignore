@@ -46,3 +46,6 @@ Thumbs.db
 
 ai-service/.packages/
 ai-service/.ocr-models/
+
+# Private performance-test credentials
+*.tokens.local.json

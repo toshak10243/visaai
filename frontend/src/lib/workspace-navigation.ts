@@ -1,5 +1,5 @@
-export type WorkspaceLink = { href: string; label: string; path: string };
-export type WorkspaceGroup = { label: string; items: WorkspaceLink[] };
+export type WorkspaceLink = { href: string; label: string; path: string }
+export type WorkspaceGroup = { label: string; items: WorkspaceLink[] }
 const icons = {
   home: 'M3 10l9-7 9 7v10H3z M9 20v-7h6v7',
   profile: 'M16 7a4 4 0 11-8 0 4 4 0 018 0z M4 21v-2a8 8 0 0116 0v2',
@@ -10,14 +10,14 @@ const icons = {
   school: 'M2 9l10-6 10 6-10 6z M6 12v6c4 3 8 3 12 0v-6',
   mic: 'M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3 M5 10v2a7 7 0 0014 0v-2 M12 19v3 M8 22h8',
   bell: 'M5 17h14l-2-3V9a5 5 0 00-10 0v5z M10 21h4',
-};
-const link = (
-  href: string,
-  label: string,
-  path: keyof typeof icons,
-): WorkspaceLink => ({ href, label, path: icons[path] });
+}
+const link = (href: string, label: string, path: keyof typeof icons): WorkspaceLink => ({
+  href,
+  label,
+  path: icons[path],
+})
 export function workspaceGroups(role?: string): WorkspaceGroup[] {
-  const staff = role === 'admin' || role === 'consultant';
+  const staff = role === 'admin' || role === 'consultant'
   if (staff)
     return [
       {
@@ -28,7 +28,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
           link(
             '/consultants',
             role === 'admin' ? 'Students & assignments' : 'Assigned students',
-            'profile',
+            'profile'
           ),
           link('/eligibility/rules', 'Programme management', 'school'),
         ],
@@ -52,7 +52,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
           link('/settings/security', 'Account security', 'settings'),
         ],
       },
-    ];
+    ]
   return [
     {
       label: 'Your preparation',
@@ -72,6 +72,25 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
         link('/universities', 'University shortlist', 'school'),
         link('/applications', 'Applications & offers', 'document'),
         link('/interviews', 'Mock interview', 'mic'),
+        link('/sop-lor', 'SOP & LOR', 'document'),
+        link('/experts', 'Consultants & experts', 'profile'),
+      ],
+    },
+    {
+      label: 'Finance',
+      items: [
+        link('/education-loan', 'Education loan', 'money'),
+        link('/gic', 'GIC assistance', 'money'),
+        link('/university-fees', 'University fee payments', 'money'),
+      ],
+    },
+    {
+      label: 'Student services',
+      items: [
+        link('/accommodation', 'Accommodation', 'home'),
+        link('/international-sim', 'International SIM', 'settings'),
+        link('/academic-support', 'Academic support', 'school'),
+        link('/career-support', 'Career support', 'profile'),
       ],
     },
     {
@@ -79,26 +98,32 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
       items: [
         link('/notifications', 'Notifications', 'bell'),
         link('/plans', 'Plans & billing', 'money'),
+        link('/support', 'Help & support', 'bell'),
         link('/settings', 'Settings', 'settings'),
-          link('/settings/security', 'Account security', 'settings'),
+        link('/settings/security', 'Account security', 'settings'),
       ],
     },
-  ];
+  ]
 }
 export function currentWorkspaceLink(pathname: string, role?: string) {
   return workspaceGroups(role)
     .flatMap((g) => g.items)
-    .filter(
-      (item) => pathname === item.href || pathname.startsWith(item.href + '/'),
-    )
-    .sort((a, b) => b.href.length - a.href.length)[0];
+    .filter((item) => pathname === item.href || pathname.startsWith(item.href + '/'))
+    .sort((a, b) => b.href.length - a.href.length)[0]
 }
 export function destinationLabel(value?: string | null) {
   return (
     (
-      { CA: 'Canada', AU: 'Australia', DE: 'Germany', IE: 'Ireland', AE: 'Dubai, UAE', GB: 'United Kingdom' } as Record<string, string>
+      {
+        CA: 'Canada',
+        AU: 'Australia',
+        DE: 'Germany',
+        IE: 'Ireland',
+        AE: 'Dubai, UAE',
+        GB: 'United Kingdom',
+      } as Record<string, string>
     )[value || ''] ||
     value ||
     'Not selected'
-  );
+  )
 }

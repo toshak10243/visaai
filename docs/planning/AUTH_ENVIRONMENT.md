@@ -66,3 +66,7 @@ npm run test:workspace
 ```
 
 The PostgreSQL script creates and removes only a uniquely named temporary test schema. Unit/API tests use controlled providers; they never prove real inbox delivery. Real SMTP tests were sent only to authorized supplied mailboxes. SMTP acceptance, actual receipt, OTP consumption and live Google login are separate observations.
+
+## Credential rotation after previously shared configuration
+
+The owner should revoke the previously shared Gmail app password, issue a new app password and replace MAIL_PASS in both ignored local env copies; restart the mail worker and confirm one authorized inbox delivery. Rotate the shared PostgreSQL password in the database and local environment together during a controlled maintenance window. For the OAuth client, rotate its secret in Google Cloud, update both local env copies and verify login before retiring the old secret. Never commit the downloaded client JSON. Do not silently rotate JWT or document encryption keys: those require an explicit migration and backup plan. No external credential was rotated by this batch.
