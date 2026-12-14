@@ -11,13 +11,9 @@ import {
 import { Transform } from 'class-transformer'
 
 export enum TargetCountry {
-  UK  = 'UK',
-  USA = 'USA',
   CA  = 'CA',
   AU  = 'AU',
-  NZ  = 'NZ',
   DE  = 'DE',
-  IE  = 'IE',
 }
 
 export class RegisterDto {

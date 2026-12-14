@@ -1,75 +1,86 @@
-'use client'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
-import { api } from '@/lib/axios'
-import { apiErrorMessage } from '@/lib/api-error'
-import { useAuthStore } from '@/store/auth.store'
-import { RuleEvidence } from '@/components/eligibility/RuleEvidence'
-import { eligibilityCountries, outcomeLabels } from '@/lib/eligibility'
-import type { EligibilityCountry, RulePage, Assessment } from '@/lib/eligibility'
+'use client';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { api } from '@/lib/axios';
+import { apiErrorMessage } from '@/lib/api-error';
+import { useAuthStore } from '@/store/auth.store';
+import { RuleEvidence } from '@/components/eligibility/RuleEvidence';
+import { eligibilityCountries, outcomeLabels } from '@/lib/eligibility';
+import type {
+  EligibilityCountry,
+  RulePage,
+  Assessment,
+} from '@/lib/eligibility';
 
 export default function EligibilityPage() {
-  const user = useAuthStore((s) => s.user)
+  const user = useAuthStore((s) => s.user);
   const [country, setCountry] = useState<EligibilityCountry>('CA'),
     [page, setPage] = useState(1),
     [catalog, setCatalog] = useState<RulePage | null>(null),
-    [ruleId, setRuleId] = useState('')
+    [ruleId, setRuleId] = useState('');
   const [result, setResult] = useState<Assessment | null>(null),
     [history, setHistory] = useState<Assessment[]>([]),
     [error, setError] = useState(''),
     [loading, setLoading] = useState(true),
-    [busy, setBusy] = useState(false)
-  const requestSequence = useRef(0)
+    [busy, setBusy] = useState(false);
+  const requestSequence = useRef(0);
   const load = useCallback(async () => {
-    const sequence = ++requestSequence.current
+    const sequence = ++requestSequence.current;
     try {
-      const r = await api.get<RulePage>('/eligibility/rules', { params: { country, page } })
+      const r = await api.get<RulePage>('/eligibility/rules', {
+        params: { country, page },
+      });
       if (sequence === requestSequence.current) {
-        setCatalog(r.data)
-        setError('')
+        setCatalog(r.data);
+        setError('');
       }
     } catch (e) {
       if (sequence === requestSequence.current)
-        setError(apiErrorMessage(e, 'Could not load rules.'))
+        setError(apiErrorMessage(e, 'Could not load rules.'));
     } finally {
-      if (sequence === requestSequence.current) setLoading(false)
+      if (sequence === requestSequence.current) setLoading(false);
     }
-  }, [country, page])
+  }, [country, page]);
   const loadHistory = useCallback(
     () =>
       api
         .get<Assessment[]>('/eligibility/assessments')
         .then((r) => setHistory(r.data))
-        .catch((e) => setError(apiErrorMessage(e, 'Could not load assessment history.'))),
-    []
-  )
+        .catch((e) =>
+          setError(apiErrorMessage(e, 'Could not load assessment history.')),
+        ),
+    [],
+  );
   useEffect(() => {
-    const sequence = requestSequence
-    void Promise.resolve().then(load)
+    const sequence = requestSequence;
+    void Promise.resolve().then(load);
     return () => {
-      sequence.current++
-    }
-  }, [load])
+      sequence.current++;
+    };
+  }, [load]);
   useEffect(() => {
-    void loadHistory()
-  }, [loadHistory])
-  const selected = catalog?.items.find((rule) => rule.id === ruleId)
+    void loadHistory();
+  }, [loadHistory]);
+  const selected = catalog?.items.find((rule) => rule.id === ruleId);
   async function assess() {
-    setBusy(true)
-    setError('')
+    setBusy(true);
+    setError('');
     try {
       const response = await api.post<Assessment>('/eligibility/assessments', {
         country,
         ...(ruleId ? { ruleSetId: ruleId } : {}),
-      })
-      setResult(response.data)
-      await loadHistory()
+      });
+      setResult(response.data);
+      await loadHistory();
     } catch (e) {
       setError(
-        apiErrorMessage(e, 'Assessment could not be completed. Refresh the rules and retry.')
-      )
+        apiErrorMessage(
+          e,
+          'Assessment could not be completed. Refresh the rules and retry.',
+        ),
+      );
     } finally {
-      setBusy(false)
+      setBusy(false);
     }
   }
   return (
@@ -77,10 +88,10 @@ export default function EligibilityPage() {
       <header className="workspace-title">
         <div>
           <p className="ws-eyebrow">PRELIMINARY ASSESSMENT</p>
-          <h1>Programme requirements check</h1><Link className="ws-button secondary" href="/universities">Explore university programmes</Link>
+          <h1>Programme requirements check</h1>
           <p>
-            Compare your saved profile with a specific verified programme rule. This is not a visa
-            prediction or an admission decision.
+            Compare your saved profile with a specific verified programme rule.
+            This is not a visa prediction or an admission decision.
           </p>
         </div>
         <Link className="ws-button secondary" href="/profile">
@@ -99,8 +110,8 @@ export default function EligibilityPage() {
             disabled={busy}
             className="ws-button secondary"
             onClick={() => {
-              void load()
-              void loadHistory()
+              void load();
+              void loadHistory();
             }}
           >
             Retry
@@ -110,8 +121,8 @@ export default function EligibilityPage() {
       <form
         className="workspace-panel eligibility-form"
         onSubmit={(e) => {
-          e.preventDefault()
-          void assess()
+          e.preventDefault();
+          void assess();
         }}
       >
         <h2>Select your assessment scope</h2>
@@ -121,12 +132,12 @@ export default function EligibilityPage() {
             disabled={busy}
             value={country}
             onChange={(e) => {
-              setCountry(e.target.value as EligibilityCountry)
-              setPage(1)
-              setCatalog(null)
-              setRuleId('')
-              setResult(null)
-              setLoading(true)
+              setCountry(e.target.value as EligibilityCountry);
+              setPage(1);
+              setCatalog(null);
+              setRuleId('');
+              setResult(null);
+              setLoading(true);
             }}
           >
             {Object.entries(eligibilityCountries).map(([code, name]) => (
@@ -147,31 +158,46 @@ export default function EligibilityPage() {
                 required
                 value={ruleId}
                 onChange={(e) => {
-                  setRuleId(e.target.value)
-                  setResult(null)
+                  setRuleId(e.target.value);
+                  setResult(null);
                 }}
               >
                 <option value="">Choose a verified programme</option>
                 {catalog.items.map((rule) => (
                   <option key={rule.id} value={rule.id}>
-                    {rule.institution} / {rule.programme} / {rule.intakeDate} / v{rule.version}
+                    {rule.institution} / {rule.programme} / {rule.intakeDate} /
+                    v{rule.version}
                   </option>
                 ))}
               </select>
             </label>
             <p>
-              This explicit programme selection is the scope of the check. It can differ from the
-              study preferences saved in your profile.
+              This explicit programme selection is the scope of the check. It
+              can differ from the study preferences saved in your profile.
             </p>
           </>
         ) : catalog ? (
           <div className="ws-empty">
-            <h3>Verified rules/data pending for {eligibilityCountries[country]}</h3>
+            <h3>
+              Verified rules/data pending for {eligibilityCountries[country]}
+            </h3>
             <p>
-              No current published programme rules are available on this page. This does not mean
-              you are ineligible. A consultant must enter sourced requirements and an administrator
-              must approve them.
+              No current published programme rules are available on this page.
+              This does not mean you are ineligible. A consultant must enter
+              sourced requirements and an administrator must approve them.
             </p>
+            <Link
+              className="ws-button secondary"
+              href={
+                ['admin', 'consultant'].includes(user?.role || '')
+                  ? '/eligibility/rules'
+                  : '/financial'
+              }
+            >
+              {['admin', 'consultant'].includes(user?.role || '')
+                ? 'Manage verified requirements'
+                : 'Review country funding requirements'}
+            </Link>
           </div>
         ) : (
           <p>Rules unavailable. Retry before assessing.</p>
@@ -183,10 +209,10 @@ export default function EligibilityPage() {
               className="ws-button secondary"
               disabled={busy || loading || page === 1}
               onClick={() => {
-                setPage((p) => p - 1)
-                setRuleId('')
-                setResult(null)
-                setLoading(true)
+                setPage((p) => p - 1);
+                setRuleId('');
+                setResult(null);
+                setLoading(true);
               }}
             >
               Previous programmes
@@ -197,12 +223,14 @@ export default function EligibilityPage() {
             <button
               type="button"
               className="ws-button secondary"
-              disabled={busy || loading || page * catalog.pageSize >= catalog.total}
+              disabled={
+                busy || loading || page * catalog.pageSize >= catalog.total
+              }
               onClick={() => {
-                setPage((p) => p + 1)
-                setRuleId('')
-                setResult(null)
-                setLoading(true)
+                setPage((p) => p + 1);
+                setRuleId('');
+                setResult(null);
+                setLoading(true);
               }}
             >
               Next programmes
@@ -214,9 +242,10 @@ export default function EligibilityPage() {
           {busy ? 'Assessing…' : 'Run preliminary check'}
         </button>
         <p>
-          Academic scores are compared on the same grading scale. The budget check is an annual INR
-          planning estimate, not verified available funds. Language validity is measured at
-          assessment time; intake-specific conditions may need manual confirmation.
+          Academic scores are compared on the same grading scale. The budget
+          check is an annual INR planning estimate, not verified available
+          funds. Language validity is measured at assessment time;
+          intake-specific conditions may need manual confirmation.
         </p>
       </form>
       {result && (
@@ -224,13 +253,14 @@ export default function EligibilityPage() {
           <p className="ws-eyebrow">SAVED ASSESSMENT SNAPSHOT</p>
           <h2>{outcomeLabels[result.result.outcome]}</h2>
           <p>
-            {eligibilityCountries[result.country]} · {new Date(result.createdAt).toLocaleString()}
+            {eligibilityCountries[result.country]} ·{' '}
+            {new Date(result.createdAt).toLocaleString()}
           </p>
           {result.result.reason && <p>{result.result.reason}</p>}
           <p>{result.result.disclaimer}</p>
           <p>
-            Changes to your profile or published rules do not alter this saved result. Run a new
-            check after making changes.
+            Changes to your profile or published rules do not alter this saved
+            result. Run a new check after making changes.
           </p>
           {result.ruleSnapshot && <RuleEvidence rule={result.ruleSnapshot} />}
           <ul className="eligibility-checks">
@@ -254,7 +284,10 @@ export default function EligibilityPage() {
       )}
       <section className="workspace-panel">
         <h2>Recent assessment history</h2>
-        <p>Latest 20 saved checks. Each is a historical snapshot, not a live eligibility status.</p>
+        <p>
+          Latest 20 saved checks. Each is a historical snapshot, not a live
+          eligibility status.
+        </p>
         {history.length ? (
           <ul className="record-list">
             {history.map((item) => (
@@ -269,7 +302,10 @@ export default function EligibilityPage() {
                       : ''}
                   </p>
                 </div>
-                <button className="ws-button secondary" onClick={() => setResult(item)}>
+                <button
+                  className="ws-button secondary"
+                  onClick={() => setResult(item)}
+                >
                   View snapshot
                 </button>
               </li>
@@ -280,5 +316,5 @@ export default function EligibilityPage() {
         )}
       </section>
     </div>
-  )
+  );
 }

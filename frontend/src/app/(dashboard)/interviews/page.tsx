@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { api } from '@/lib/axios';
 import { apiErrorMessage } from '@/lib/api-error';
+import { ConfirmDialog } from '@/components/layout/ConfirmDialog';
 type Dimension = { score: number; reason: string; quote: string };
 type Feedback = {
   relevance: Dimension;
@@ -122,7 +123,7 @@ export default function InterviewPage() {
     [history, setHistory] = useState<Listed[]>([]),
     [session, setSession] = useState<Session | null>(null);
   const [country, setCountry] = useState('CA'),
-    [mode, setMode] = useState('ai'),
+    [mode, setMode] = useState('practice'),
     [consent, setConsent] = useState(false),
     [voiceConsent, setVoiceConsent] = useState(false);
   const [answer, setAnswer] = useState(''),
@@ -137,6 +138,7 @@ export default function InterviewPage() {
       answer: string;
       id: string;
     } | null>(null);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
   const refresh = useCallback(async () => {
     const [c, h] = await Promise.all([
       api.get<Capabilities>('/interviews/capabilities'),
@@ -344,7 +346,7 @@ export default function InterviewPage() {
                   >
                     <option value="ai" disabled={!cap?.aiAvailable}>
                       AI interview and feedback
-                      {!cap?.aiAvailable ? ' — configuration pending' : ''}
+                      {!cap?.aiAvailable ? ' — not enabled' : ''}
                     </option>
                     <option value="practice">
                       Question practice — no AI evaluation
@@ -354,9 +356,8 @@ export default function InterviewPage() {
               </div>
               {!cap?.aiAvailable && (
                 <p>
-                  AI provider is not connected yet. Select question practice to
-                  rehearse the flow; it produces no AI score or personalised
-                  feedback.
+                  AI coaching is not available yet. Question practice lets you
+                  rehearse and save your answers without an AI score.
                 </p>
               )}
               {mode === 'ai' && (
@@ -682,18 +683,7 @@ export default function InterviewPage() {
                 {s.status !== 'active' && (
                   <button
                     disabled={busy || recording}
-                    onClick={() => {
-                      if (
-                        window.confirm(
-                          'Delete this saved transcript and feedback?',
-                        )
-                      )
-                        void perform(async () => {
-                          await api.delete(`/interviews/${s.id}`);
-                          if (session?.id === s.id) setSession(null);
-                          await refresh();
-                        });
-                    }}
+                    onClick={() => setDeleteId(s.id)}
                   >
                     Delete transcript
                   </button>
@@ -703,6 +693,23 @@ export default function InterviewPage() {
           ))}
         </div>
       </section>
+      <ConfirmDialog
+        open={!!deleteId}
+        title="Delete this transcript?"
+        description="Your saved answers and feedback will be removed. This action cannot be undone."
+        confirmLabel="Delete transcript"
+        busy={busy}
+        onCancel={() => setDeleteId(null)}
+        onConfirm={() => {
+          if (!deleteId) return;
+          const id = deleteId;
+          void perform(async () => {
+            await api.delete(`/interviews/${id}`);
+            if (session?.id === id) setSession(null);
+            await refresh();
+          }).finally(() => setDeleteId(null));
+        }}
+      />
     </div>
   );
 }

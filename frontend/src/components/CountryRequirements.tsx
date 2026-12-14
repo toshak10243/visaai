@@ -140,7 +140,7 @@ export default function CountryRequirements() {
     }
   }
   return (
-    <section className="workspace-panel">
+    <section className="workspace-panel" id="country-funding">
       <h2>Official country financial requirements</h2>
       <p>
         Check the supported visa funding route separately from your personal

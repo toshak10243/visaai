@@ -2,6 +2,10 @@
 
 Checkpoint: 10 December 2026. This is an implementation and acceptance tracker, not a claim that the commercial launch gates have passed. Countries: Canada, Australia, Germany. The user deferred final commercial quotas on this date; no quota values have been invented. Authenticator MFA remains excluded at the user's request.
 
+## Demo refinement: 14 December 2026
+
+See [DEMO_REFINEMENT_20261214.md](DEMO_REFINEMENT_20261214.md): complete role-aware navigation, separate student/staff dashboard, mobile full menu, shared visual treatment, document steps, clear empty/error states, confirmation dialogs and corrected signup country scope. Backend: 164 unit tests; frontend: full lint/types/build and 47 form/navigation checks pass. Existing interview/financial HTTP checks pass. Dedicated browser preview failed at tool initialization, so visual and keyboard/device acceptance is explicitly still open.
+
 ## AI interview follow-up: 11 December 2026
 
 Initial interview studio implemented at `/interviews`; see [AI_MOCK_INTERVIEW.md](AI_MOCK_INTERVIEW.md). Persistent practice/AI session flow, consent-gated provider adapter, evidence-linked rubric feedback, bounded follow-ups, private transcript/history, browser voice controls and generic completion notifications are implemented. Live AI remains configuration/quality-validation pending. This does not complete SOP/LOR or post-arrival support, and does not close the earlier P0–P2 operational gates.

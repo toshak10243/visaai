@@ -106,13 +106,27 @@ export default function FinancialPage() {
           <p className="ws-eyebrow">FUNDING PREPARATION</p>
           <h1>Financial readiness</h1>
           <p>
-            Compare your planned costs with confirmed funding. This is a budget
-            calculation; official country rules and funding evidence still
-            require verification.
+            Understand your costs and funding gap. Use the country comparison
+            for a supported funding route, and the personal budget for your own
+            planning. Funding evidence still needs consultant review.
           </p>
         </div>
         <Link href="/dashboard">Back to dashboard</Link>
       </header>
+      <nav className="journey-tools funding-tools" aria-label="Financial planning tools">
+        <a className="journey-tool" href="#country-funding">
+          <strong>Country funding comparison</strong>
+          <span>
+            Use sourced living-cost benchmarks and your application context.
+          </span>
+          <small>Open country comparison →</small>
+        </a>
+        <a className="journey-tool" href="#personal-budget">
+          <strong>Personal study budget</strong>
+          <span>Add your own costs and funding sources in one currency.</span>
+          <small>Open budget planner →</small>
+        </a>
+      </nav>
       <CountryRequirements />
       {error && (
         <p role="alert" className="workspace-panel">
@@ -121,6 +135,7 @@ export default function FinancialPage() {
       )}
       <form
         className="workspace-panel"
+        id="personal-budget"
         onSubmit={(e) => {
           e.preventDefault();
           void save();
@@ -418,7 +433,10 @@ export default function FinancialPage() {
                     </div>
                   ))}
                 </dl>
-                <p>Personal budget snapshot only. Use the separate official country comparison above to assess a supported funding route.</p>
+                <p>
+                  Personal budget snapshot only. Use the separate official
+                  country comparison above to assess a supported funding route.
+                </p>
                 <ul>
                   {s.result.reasons.map((r) => (
                     <li key={r}>{r}</li>
