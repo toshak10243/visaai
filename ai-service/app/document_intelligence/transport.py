@@ -44,8 +44,16 @@ def register(router):
         raise RuntimeError(
             "External OCR AI providers are not authorized/configured; keep fallback disabled"
         )
-    if settings.OCR_DEFAULT_ENGINE != "rapidocr":
-        raise RuntimeError("Only verified RapidOCR routing is currently available")
+    if settings.OCR_DEFAULT_ENGINE not in ("rapidocr", "paddleocr"):
+        raise RuntimeError("Only locally verified OCR engines may be selected")
+    if settings.OCR_DEFAULT_ENGINE == "paddleocr":
+        from .paddle_engine import available
+        from importlib.util import find_spec
+
+        if not available() or find_spec("paddleocr") is None:
+            raise RuntimeError(
+                "Paddle requires the isolated compatible runtime and explicit model setup"
+            )
     limits = {
         "OCR_MAX_PAGES": (50, 1, 50),
         "OCR_MAX_RENDER_PIXELS": (12000000, 100000, 20000000),

@@ -5,6 +5,7 @@ import {
   ConflictException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -13,6 +14,8 @@ import { DocumentReviewEvent } from './entities/document-review-event.entity';
 import { ReviewDecisionDto, ReviewQueueDto } from './document-review.dto';
 import { recordDocumentEvent } from './document-review-event';
 import { User, UserRole } from '../users/entities/user.entity';
+import { PrivateFileSecurity } from './private-file-security';
+import { LegacyOcrMigration } from './legacy-ocr-migration';
 
 const REVIEW_STAGES = [
   'review_requested',
@@ -28,6 +31,7 @@ export class DocumentReviewService {
     private readonly documents: Repository<VisaDocument>,
     @InjectRepository(DocumentReviewEvent)
     private readonly events: Repository<DocumentReviewEvent>,
+    @Optional() private readonly security?: PrivateFileSecurity,
   ) {}
 
   async queue(reviewer: User, query: ReviewQueueDto) {
@@ -105,6 +109,14 @@ export class DocumentReviewService {
 
   async detail(id: string, reviewer: User) {
     const doc = await this.reviewable(id, reviewer);
+    if (doc.verificationReport?.legacyEncrypted) {
+      if (!this.security)
+        throw new NotFoundException('Encrypted history unavailable');
+      doc.verificationReport = await new LegacyOcrMigration(
+        this.documents.manager.connection,
+        this.security,
+      ).read(doc.userId, id, doc.verificationReport);
+    }
     const { s3Key: _storageKey, user, ...safe } = doc;
     return {
       ...safe,
@@ -130,7 +142,10 @@ export class DocumentReviewService {
       if (!doc || doc.userId === reviewer.id)
         throw new NotFoundException('Submitted document not found');
       await assertConsultantAccess(manager, reviewer, doc.userId, true);
-      if (doc?.verificationReport?.intelligenceSchema === 'ocr-v2')
+      if (
+        doc?.verificationReport?.intelligenceSchema === 'ocr-v2' ||
+        doc?.verificationReport?.legacyEncrypted
+      )
         throw new ConflictException(
           'Use the encrypted structured review endpoint for this extraction',
         );

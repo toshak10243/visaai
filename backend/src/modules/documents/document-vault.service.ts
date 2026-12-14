@@ -652,7 +652,7 @@ export class DocumentVaultService {
         [id],
       );
       await m.query(
-        `UPDATE document_extraction_jobs SET status='cancelled',"claimToken"=NULL,"lockedAt"=NULL,"errorCode"='DOCUMENT_DELETED' WHERE "documentId"=$1 AND status IN('pending','processing')`,
+        `UPDATE document_extraction_jobs SET status='cancelled',stage='CANCELLED',cancel_requested=true,completed_at=now(),"claimToken"=NULL,"lockedAt"=NULL,"errorCode"='DOCUMENT_DELETED' WHERE "documentId"=$1 AND status IN('pending','processing')`,
         [id],
       );
       const versions = await m.query(

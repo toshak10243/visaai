@@ -41,6 +41,17 @@ const {
 const {
   ExtractionQueueService,
 } = require('../dist/modules/documents/extraction-queue.service');
+const {
+  LegacyOcrMigration,
+} = require('../dist/modules/documents/legacy-ocr-migration');
+const { OcrAiBudget } = require('../dist/modules/documents/ocr-ai-budget');
+const { settleOcrUsage } = require('../dist/modules/documents/ocr-accounting');
+const {
+  DocumentsService,
+} = require('../dist/modules/documents/documents.service');
+const {
+  OcrAiCoordinator,
+} = require('../dist/modules/documents/ocr-ai-coordinator');
 let checks = 0;
 const ok = (v) => {
   assert.ok(v, 'isolated OCR check ' + (checks + 1));
@@ -129,6 +140,12 @@ const rejects = async (fn) => {
         'utf8',
       ),
     );
+    await db.query(
+      await fs.readFile(
+        path.join(__dirname, 'migrations/20261215-ocr-hardening.sql'),
+        'utf8',
+      ),
+    );
     const config = new ConfigService({
       ...process.env,
       PRIVATE_DOCUMENT_ROOT: directory,
@@ -180,6 +197,211 @@ const rejects = async (fn) => {
       (await vault.detail(owner, doc.id)).currentVersionId ===
         doc.versions[0].id,
     );
+    const legacy = new LegacyOcrMigration(db, security);
+    const oldReport = {
+      stage: 'extracted',
+      rawText: 'SPECIMEN PRIVATE LEGACY CONTENT',
+      confirmedFields: { name: 'Synthetic Only' },
+    };
+    await db.query(
+      'UPDATE documents SET "verificationReport"=$2::jsonb WHERE id=$1',
+      [doc.id, JSON.stringify(oldReport)],
+    );
+    ok((await legacy.audit()).candidates === 1);
+    ok((await legacy.encryptBatch()).encrypted === 1);
+    const [archivedDoc] = await db.query(
+      'SELECT "verificationReport" FROM documents WHERE id=$1',
+      [doc.id],
+    );
+    ok(
+      !JSON.stringify(archivedDoc.verificationReport).includes(
+        'SPECIMEN PRIVATE',
+      ),
+    );
+    ok(
+      JSON.stringify(
+        await legacy.read(owner, doc.id, archivedDoc.verificationReport),
+      ) === JSON.stringify(oldReport),
+    );
+    ok((await legacy.encryptBatch()).encrypted === 0);
+    const historicalDocuments = new DocumentsService(
+      db.getRepository(VisaDocument),
+      security,
+      vault,
+    );
+    ok(
+      (await historicalDocuments.getMyDocuments(owner))[0].verificationReport
+        .rawText === oldReport.rawText,
+    );
+    ok((await historicalDocuments.getMyDocuments(randomUUID())).length === 0);
+    await rejects(() =>
+      legacy.read(randomUUID(), doc.id, archivedDoc.verificationReport),
+    );
+    const [archive] = await db.query(
+      'SELECT payload FROM document_legacy_ocr_archives WHERE document_id=$1',
+      [doc.id],
+    );
+    const tampered = Buffer.from(archive.payload);
+    tampered[tampered.length - 1] ^= 1;
+    await db.query(
+      'UPDATE document_legacy_ocr_archives SET payload=$2 WHERE document_id=$1',
+      [doc.id, tampered],
+    );
+    await rejects(() =>
+      legacy.read(owner, doc.id, archivedDoc.verificationReport),
+    );
+    await rejects(() => legacy.restoreBatch());
+    await db.query(
+      'UPDATE document_legacy_ocr_archives SET payload=$2 WHERE document_id=$1',
+      [doc.id, archive.payload],
+    );
+    ok((await legacy.restoreBatch()).restored === 1);
+    const [restoredDoc] = await db.query(
+      'SELECT "verificationReport" FROM documents WHERE id=$1',
+      [doc.id],
+    );
+    ok(restoredDoc.verificationReport.rawText === oldReport.rawText);
+    ok((await legacy.encryptBatch()).encrypted === 1);
+    const ai = new OcrAiBudget(db),
+      consent = 'fixture-consent-' + randomUUID();
+    await db.query(
+      `INSERT INTO ocr_ai_consents(reference,owner_id,document_id,version_id,provider,policy_version,expires_at)VALUES($1,$2,$3,$4,'openai','fixture-policy',now()+interval '1 day')`,
+      [consent, owner, doc.id, doc.versions[0].id],
+    );
+    const budget = {
+      dailyUsd: '0.01000000',
+      monthlyUsd: '0.01000000',
+      userDailyUsd: '0.01000000',
+      userMonthlyUsd: '0.01000000',
+      dailyRequests: 10,
+      userDailyRequests: 10,
+      documentRequests: 3,
+    };
+    const request = {
+      owner,
+      documentId: doc.id,
+      requestKey: 'ocr-ai:' + doc.id + ':fixture-a',
+      provider: 'openai',
+      model: 'controlled-fixture',
+      maximumUsd: '0.00600000',
+      consentReference: consent,
+      pricingVersion: 'fixture-no-live-price',
+    };
+    const raced = await Promise.allSettled([
+      ai.reserve(request, budget),
+      ai.reserve(
+        { ...request, requestKey: 'ocr-ai:' + doc.id + ':fixture-b' },
+        budget,
+      ),
+    ]);
+    ok(
+      raced.filter((x) => x.status === 'fulfilled').length === 1 &&
+        raced.filter((x) => x.status === 'rejected').length === 1,
+    );
+    const reserved = raced.find((x) => x.status === 'fulfilled').value;
+    await ai.finish(reserved.id, 'UNCERTAIN');
+    await rejects(() =>
+      ai.reserve(
+        { ...request, requestKey: 'ocr-ai:' + doc.id + ':fixture-c' },
+        budget,
+      ),
+    );
+    const [reservation] = await db.query(
+      'SELECT request_key FROM ocr_ai_usage WHERE id=$1',
+      [reserved.id],
+    );
+    ok(
+      (
+        await ai.reserve(
+          { ...request, requestKey: reservation.request_key },
+          budget,
+        )
+      ).reused === true,
+    );
+    await rejects(() =>
+      ai.reserve({ ...request, consentReference: 'absent' }, budget),
+    );
+    const pricing = {
+      version: 'fixture-prices-not-live',
+      model: 'controlled-fixture',
+      inputUsdPerMillion: '0.1',
+      outputUsdPerMillion: '0.2',
+      maximumInputTokens: 1000,
+      maximumOutputTokens: 1000,
+    };
+    const coordinatorInput = {
+      owner,
+      documentId: doc.id,
+      requestKey: 'ocr-ai:' + doc.id + ':coordinator',
+      provider: 'openai',
+      consentReference: consent,
+      necessaryText: 'Name: Synthetic Worker',
+      allowedFields: ['fullName'],
+    };
+    const coordinatorPolicy = {
+      ...budget,
+      dailyUsd: '1',
+      monthlyUsd: '1',
+      userDailyUsd: '1',
+      userMonthlyUsd: '1',
+      documentRequests: 6,
+    };
+    let controlledCalls = 0;
+    const controlledTransport = async () => {
+      controlledCalls++;
+      return {
+        fields: [
+          {
+            key: 'fullName',
+            original: 'Synthetic Worker',
+            quote: 'Name: Synthetic Worker',
+          },
+        ],
+        inputTokens: 100,
+        outputTokens: 100,
+      };
+    };
+    await rejects(() =>
+      new OcrAiCoordinator(ai).execute(
+        coordinatorInput,
+        coordinatorPolicy,
+        pricing,
+        controlledTransport,
+      ),
+    );
+    ok(controlledCalls === 0);
+    const coordinator = new OcrAiCoordinator(ai, true);
+    const settledAi = await coordinator.execute(
+      coordinatorInput,
+      coordinatorPolicy,
+      pricing,
+      controlledTransport,
+    );
+    ok(
+      settledAi.status === 'SUCCEEDED' && settledAi.actualUsd === '0.00003000',
+    );
+    const reusedAi = await coordinator.execute(
+      coordinatorInput,
+      coordinatorPolicy,
+      pricing,
+      controlledTransport,
+    );
+    ok(reusedAi.reused === true && controlledCalls === 1);
+    await rejects(() =>
+      coordinator.execute(
+        { ...coordinatorInput, requestKey: 'ocr-ai:' + doc.id + ':uncertain' },
+        coordinatorPolicy,
+        pricing,
+        async () => {
+          throw Error('controlled timeout');
+        },
+      ),
+    );
+    const [uncertain] = await db.query(
+      'SELECT status,actual_amount FROM ocr_ai_usage WHERE request_key=$1',
+      ['ocr-ai:' + doc.id + ':uncertain'],
+    );
+    ok(uncertain.status === 'UNCERTAIN' && uncertain.actual_amount === null);
     const first = await intelligence.enqueue(owner, doc.id),
       duplicate = await intelligence.enqueue(owner, doc.id);
     ok(first.id === duplicate.id);
@@ -307,6 +529,42 @@ const rejects = async (fn) => {
       [cancelled.id],
     );
     ok(cancelledRow.status === 'cancelled' && !cancelledRow.claimToken);
+    const netUsage = async (jobId, metric) =>
+      Number(
+        (
+          await db.query(
+            'SELECT COALESCE(sum(delta),0)::int AS total FROM document_usage_events WHERE "userId"=$1 AND metric=$2 AND reference LIKE $3',
+            [
+              owner,
+              metric,
+              'ocr-v2-' +
+                (metric === 'ocrPages' ? 'pages:' : 'attempt:') +
+                jobId +
+                '%',
+            ],
+          )
+        )[0].total,
+      );
+    ok((await netUsage(cancelled.id, 'ocrPages')) === 0);
+    ok((await netUsage(cancelled.id, 'ocrAttempts')) === 0);
+    ok((await netUsage(first.id, 'ocrPages')) === 1);
+    ok((await netUsage(first.id, 'ocrAttempts')) === 1);
+    await settleOcrUsage(db, owner);
+    ok((await netUsage(first.id, 'ocrPages')) === 1);
+    const exhausted = await intelligence.enqueue(owner, doc.id, true);
+    await db.query(
+      `UPDATE document_extraction_jobs SET status='processing',attempts=3,"lockedAt"=now()-interval '5 minutes',"claimToken"=$2 WHERE id=$1`,
+      [exhausted.id, randomUUID()],
+    );
+    await queue.process();
+    await settleOcrUsage(db, owner);
+    const [expired] = await db.query(
+      'SELECT status,usage_settled FROM document_extraction_jobs WHERE id=$1',
+      [exhausted.id],
+    );
+    ok(expired.status === 'failed' && expired.usage_settled === true);
+    ok((await netUsage(exhausted.id, 'ocrPages')) === 0);
+    ok((await netUsage(exhausted.id, 'ocrAttempts')) === 1);
     const pending = await intelligence.enqueue(owner, doc.id, true),
       claim = randomUUID();
     await db.query(
@@ -337,6 +595,9 @@ const rejects = async (fn) => {
       [doc.id],
     );
     ok(count === 3);
+    await settleOcrUsage(db, owner);
+    ok((await netUsage(pending.id, 'ocrPages')) === 0);
+    ok((await netUsage(pending.id, 'ocrAttempts')) === 1);
     console.log(
       checks +
         ' isolated real PostgreSQL/ClamAV/OCR lease, cancellation, deletion and history checks passed.',

@@ -49,12 +49,48 @@ export type OcrResult = {
       quality: { messages?: string[] }
     }[]
     tables: {
+      semester?: string | null
+      continuationOf?: string
+      mergedCells?: {
+        row: number
+        column: number
+        columnSpan: number | null
+        verticalMerge: boolean
+      }[]
       page: number | null
       headers: string[]
-      rows: { cells: string[] }[]
+      rows: { cells: string[]; uncertainColumns?: number[] }[]
       method: string
       reviewRequired: boolean
     }[]
+    resume?: {
+      schemaVersion: string
+      education: {
+        organization: string | null
+        qualification: string | null
+        startMonth: string | null
+        endMonth: string | null
+        source: OcrSource
+      }[]
+      employment: {
+        organization: string | null
+        title: string | null
+        startMonth: string | null
+        endMonth: string | null
+        current: boolean
+        responsibilities: string[]
+        source: OcrSource
+      }[]
+      skills: string[]
+      projects: string[]
+      certifications: string[]
+      awards: string[]
+      languages: string[]
+      experienceMonths: number | null
+      experienceAsOf: string
+      experienceMethod: string
+      limitations: string[]
+    } | null
     findings: OcrFinding[]
     limitations: string[]
     profileComparisons: {

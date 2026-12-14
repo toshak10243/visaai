@@ -1,9 +1,8 @@
 """Bounded hybrid pipeline, one page at a time; no external AI or document-driven actions."""
 
 import io
-import re
 import time
-from PIL import Image, ImageOps
+from PIL import Image
 from app.core.config import settings
 from .contracts import Page, Result, Source
 from .engines import recognize
@@ -11,45 +10,9 @@ from .parsers import structured
 
 
 def quality_and_prepare(image):
-    import cv2
-    import numpy as np
+    from .preprocessing import prepare
 
-    rgb = ImageOps.exif_transpose(image).convert("RGB")
-    gray = cv2.cvtColor(np.asarray(rgb), cv2.COLOR_RGB2GRAY)
-    blur = float(cv2.Laplacian(gray, cv2.CV_64F).var())
-    contrast = float(gray.std())
-    brightness = float(gray.mean())
-    contrast_range = float(np.percentile(gray, 95) - np.percentile(gray, 0.2))
-    ink_fraction = float((gray < 220).mean())
-    messages = []
-    if min(rgb.size) < 500:
-        messages.append("A higher-resolution complete page may improve extraction.")
-    if blur < 40:
-        messages.append("Image may be blurry; upload a sharper photograph.")
-    if contrast_range < 40:
-        messages.append("Low contrast may hide characters.")
-    if brightness < 55:
-        messages.append("Image is dark; use even lighting.")
-    if ink_fraction < 0.0002:
-        messages.append("Very little visible content was found.")
-    # No geometric transformation: real boxes stay in original upright rendered-page coordinates.
-    prepared = rgb
-    if contrast_range < 40:
-        improved = cv2.createCLAHE(clipLimit=1.5, tileGridSize=(8, 8)).apply(gray)
-        prepared = Image.fromarray(improved).convert("RGB")
-        rgb.close()
-    return prepared, {
-        "blurLaplacian": round(blur, 2),
-        "contrastStd": round(contrast, 2),
-        "contrastRange": round(contrast_range, 2),
-        "inkFraction": round(ink_fraction, 6),
-        "brightnessMean": round(brightness, 2),
-        "status": "LIMITED" if messages else "READABLE",
-        "messages": messages,
-        "coordinateTransform": "identity-after-EXIF-orientation",
-        "rotationAssessment": "not-calibrated",
-        "cropAssessment": "not-calibrated",
-    }
+    return prepare(image)
 
 
 def group_ocr_rows(lines):
@@ -113,7 +76,7 @@ def group_ocr_rows(lines):
                 )
                 if any(x["confidence"] is not None for x in items)
                 else None,
-                "method": "rapidocr-row-grouping",
+                "method": items[0]["method"] + "-row-grouping",
             }
         )
     return output
@@ -161,6 +124,12 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
         if total_pixels > max_total:
             raise ValueError("Total rendering limit")
         prepared, quality = quality_and_prepare(image)
+        total_pixels += max(
+            0, prepared.width * prepared.height - image.width * image.height
+        )
+        if prepared.width * prepared.height > max_pixels or total_pixels > max_total:
+            prepared.close()
+            raise ValueError("Preprocessing pixel limit")
         try:
             progress("EXTRACTING", number, total)
             t = time.perf_counter()
@@ -193,7 +162,8 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
                         lines = candidates
                         best = score
                         rotation = angle
-            lines = group_ocr_rows(lines)
+            if not any(token in selected.lower() for token in ("resume", "cv")):
+                lines = group_ocr_rows(lines)
             if rotation:
                 w, h = prepared.size
 
@@ -208,12 +178,15 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
                 for line in lines:
                     if line["bbox"]:
                         line["bbox"] = [original(p) for p in line["bbox"]]
+            from .preprocessing import map_point
+
+            for line in lines:
+                if line.get("bbox"):
+                    line["bbox"] = [
+                        map_point(point, quality["preparedToOriginal"])
+                        for point in line["bbox"]
+                    ]
             quality["orientationRecoveryDegrees"] = rotation
-            quality["coordinateTransform"] = (
-                "inverse-rotation-to-upright-original"
-                if rotation
-                else "identity-after-EXIF-orientation"
-            )
             sources = []
             offset = 0
             for item in lines:
@@ -231,9 +204,9 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
                 raise ValueError("Page text limit")
             return Page(
                 number=number,
-                method="rapidocr",
-                width=prepared.width,
-                height=prepared.height,
+                method=metadata["name"],
+                width=quality["originalWidth"],
+                height=quality["originalHeight"],
                 text=text,
                 lines=sources,
                 quality=quality,
@@ -371,6 +344,39 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
                     chunks.append(block.text)
                 elif isinstance(block, Table):
                     rows = [[c.text for c in row.cells] for row in block.rows]
+                    merged = []
+                    from docx.oxml.ns import qn
+
+                    for ri, row in enumerate(block.rows):
+                        seen_cells = set()
+                        for ci, cell in enumerate(row.cells):
+                            identity = id(cell._tc)
+                            span = (
+                                cell._tc.tcPr.find(qn("w:gridSpan"))
+                                if cell._tc.tcPr is not None
+                                else None
+                            )
+                            vertical = (
+                                cell._tc.tcPr.find(qn("w:vMerge"))
+                                if cell._tc.tcPr is not None
+                                else None
+                            )
+                            if (
+                                identity in seen_cells
+                                or span is not None
+                                or vertical is not None
+                            ):
+                                merged.append(
+                                    {
+                                        "row": ri,
+                                        "column": ci,
+                                        "columnSpan": int(span.get(qn("w:val")))
+                                        if span is not None
+                                        else None,
+                                        "verticalMerge": vertical is not None,
+                                    }
+                                )
+                            seen_cells.add(identity)
                     if rows:
                         tables.append(
                             {
@@ -381,6 +387,7 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
                                     for r in rows[1:]
                                 ],
                                 "method": "docx-table",
+                                "mergedCells": merged,
                                 "reviewRequired": True,
                             }
                         )
@@ -420,6 +427,9 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
                 pages.append(page_from_image(image, 1, 1))
         progress("VALIDATING", len(pages), len(pages))
         kind, evidence, fields, tables, findings = structured(pages, selected, tables)
+        from .tables import enrich_tables
+
+        tables = enrich_tables(tables, pages)
         text = "\n".join(p.text for p in pages)
         if len(text) > 250000:
             raise ValueError(
@@ -427,12 +437,9 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
             )
         if kind == "financial":
             # Minimize account identifiers in ordinary text/line responses; originals remain only in encrypted source file.
-            pattern = re.compile(
-                r"(?im)(account\s*(?:number|no\.?)\s*[:：]\s*)([\d -]{5,})"
-            )
-            redact = lambda t: pattern.sub(
-                lambda m: m[1] + "****" + re.sub(r"\D", "", m[2])[-4:], t
-            )
+            from .privacy import mask_identifiers, redact_tree
+
+            redact = mask_identifiers
             text = redact(text)
             for page in pages:
                 page.text = redact(page.text)
@@ -442,6 +449,10 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
             for field in fields:
                 if field.source:
                     field.source.span = None
+                    field.source.text = redact(field.source.text)
+                if field.original:
+                    field.original = redact(field.original)
+            tables = redact_tree(tables)
         partial = (
             not text.strip()
             or kind == "UNKNOWN"
@@ -460,6 +471,11 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
             rawText=text,
             fields=fields,
             tables=tables,
+            resume=__import__(
+                "app.document_intelligence.resume", fromlist=["parse_resume"]
+            ).parse_resume(pages)
+            if kind == "resume"
+            else None,
             findings=findings,
             engines=list(engines.values()),
             durationMs=round((time.perf_counter() - started) * 1000, 2),

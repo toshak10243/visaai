@@ -51,6 +51,26 @@ add(
     pdf_fixture(CASES["bank_statement"][0]),
     {"field": "accountNumber", "value": "****9012", "method": "pdf-text"},
 )
+from hardening_fixtures import RESUME
+from docx import Document
+
+resume_doc = Document()
+for line in RESUME.splitlines():
+    resume_doc.add_paragraph(line)
+resume_bytes = io.BytesIO()
+resume_doc.save(resume_bytes)
+add(
+    "resume-nested.docx",
+    "resume",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    resume_bytes.getvalue(),
+    {
+        "field": "email",
+        "value": "mira@example.test",
+        "method": "docx-text",
+        "nested": True,
+    },
+)
 add(
     "ielts.pdf",
     "ielts_trf",

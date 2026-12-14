@@ -69,7 +69,7 @@ CASES = {
 
 
 def image_fixture(text, variation="clear"):
-    image = Image.new("RGB", (1800, 2200), "white")
+    image = Image.new("RGB", (1800, max(2200,len(text.splitlines())*66+200)), "white")
     draw = ImageDraw.Draw(image)
     try:
         font = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 38)

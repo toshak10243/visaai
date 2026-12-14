@@ -32,6 +32,24 @@ def model_paths():
 
 
 def readiness():
+    from app.core.config import settings
+
+    if settings.OCR_DEFAULT_ENGINE == "paddleocr":
+        from . import paddle_engine
+
+        return {
+            "engine": "paddleocr",
+            "packageVersion": package_version("paddleocr"),
+            "available": paddle_engine.available()
+            and package_version("paddlepaddle") != "not-installed",
+            "initialized": paddle_engine._engine is not None,
+            "device": "CPU",
+            "models": [
+                {"name": p.name, "available": p.is_dir()} for p in paddle_engine.paths()
+            ],
+            "paddle": {"available": paddle_engine.available(), "routingEnabled": True},
+            "aiFallback": {"enabled": False, "status": "DISABLED"},
+        }
     try:
         paths = model_paths()
         return {
@@ -104,6 +122,13 @@ def initialize():
 
 
 def recognize(image):
+    from app.core.config import settings
+
+    if settings.OCR_DEFAULT_ENGINE == "paddleocr":
+        from .paddle_engine import recognize as paddle_recognize
+
+        with _lock:
+            return paddle_recognize(image)
     engine, metadata = initialize()
     with _lock:
         result = engine(np.asarray(image.convert("RGB")))

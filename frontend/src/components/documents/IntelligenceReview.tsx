@@ -469,9 +469,89 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
               </p>
             ))}
           </section>
+          {result.data.resume && (
+            <section className="workspace-panel">
+              <h2>Structured resume — review required</h2>
+              <p>
+                Records are extracted candidates. Confirm relationships against the original before
+                using them in your profile or a future interview.
+              </p>
+              <h3>Education</h3>
+              {result.data.resume.education.map((record, index) => (
+                <div className="ocr-field" key={index}>
+                  <strong>{record.qualification || 'Qualification not detected'}</strong>
+                  <p>
+                    {record.organization || 'Institution not detected'} ·{' '}
+                    {record.startMonth || 'Start not detected'} —{' '}
+                    {record.endMonth || 'End not detected'}
+                  </p>
+                  <details>
+                    <summary>Source evidence</summary>
+                    <pre className="ocr-source-text">{record.source.text}</pre>
+                  </details>
+                </div>
+              ))}
+              <h3>Employment</h3>
+              {result.data.resume.employment.map((record, index) => (
+                <div className="ocr-field" key={index}>
+                  <strong>{record.title || 'Role not detected'}</strong>
+                  <p>
+                    {record.organization || 'Company not detected'} ·{' '}
+                    {record.startMonth || 'Start not detected'} —{' '}
+                    {record.current ? 'Present' : record.endMonth || 'End not detected'}
+                  </p>
+                  <ul>
+                    {record.responsibilities.map((text, i) => (
+                      <li key={i}>{text}</li>
+                    ))}
+                  </ul>
+                  <details>
+                    <summary>Source evidence</summary>
+                    <pre className="ocr-source-text">{record.source.text}</pre>
+                  </details>
+                </div>
+              ))}
+              <p>
+                Estimated non-overlapping month coverage:{' '}
+                {result.data.resume.experienceMonths == null
+                  ? 'Not established'
+                  : `${result.data.resume.experienceMonths} months`}{' '}
+                · as of {result.data.resume.experienceAsOf}
+              </p>
+              <small>{result.data.resume.experienceMethod}</small>
+              {(['skills', 'projects', 'certifications', 'awards', 'languages'] as const).map(
+                (section) => (
+                  <div key={section}>
+                    <h3>{section.charAt(0).toUpperCase() + section.slice(1)}</h3>
+                    <ul>
+                      {result.data.resume![section].map((text, i) => (
+                        <li key={i}>{text}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )
+              )}
+              {result.data.resume.limitations.map((text, i) => (
+                <p key={i}>{text}</p>
+              ))}
+              <Link href="/profile" className="ws-text-button">
+                Review and edit profile records
+              </Link>
+            </section>
+          )}
           {result.data.tables.map((t, i) => (
             <section className="workspace-panel vault-table-wrap" key={i}>
               <h2>Extracted table {i + 1}</h2>
+              {t.semester && <p>Printed semester: {t.semester}</p>}
+              {t.continuationOf && (
+                <p>Possible continuation of {t.continuationOf}; verify repeated headers.</p>
+              )}
+              {!!t.mergedCells?.length && (
+                <p role="status">
+                  Merged cells detected. Column associations require manual review; no automatic
+                  total was inferred.
+                </p>
+              )}
               <p>
                 Source: {t.page ? `page ${t.page}` : 'DOCX table'} · {t.method}. Check cell
                 alignment against the original.
@@ -506,6 +586,9 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                             }
                           />
                           <small>Machine: {c}</small>
+                          {r.uncertainColumns?.includes(k) && (
+                            <small>Cell association or number requires review</small>
+                          )}
                         </td>
                       ))}
                     </tr>

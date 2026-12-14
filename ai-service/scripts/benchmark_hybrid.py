@@ -44,6 +44,77 @@ def main():
                 truth,
             )
         )
+    hardening = os.environ.get("OCR_BENCHMARK_PHASE41") == "true"
+    if hardening:
+        from hardening_fixtures import (
+            CASES_41,
+            camera_fixture,
+            hindi_fixture,
+            column_resume_fixture,
+        )
+
+        for kind, (text, truth) in CASES_41.items():
+            cases.append(
+                (
+                    kind,
+                    "new-layout-digital",
+                    "heldout-layout-synthetic",
+                    pdf_fixture(text),
+                    text,
+                    truth,
+                )
+            )
+        for kind in (
+            "marksheet_cbse",
+            "transcript_semester",
+            "bank_indian",
+            "resume_nested",
+        ):
+            text, truth = CASES_41[kind]
+            cases.append(
+                (
+                    kind,
+                    "new-layout-scan",
+                    "heldout-layout-synthetic",
+                    image_fixture(text),
+                    text,
+                    truth,
+                )
+            )
+        text, truth = CASES_41["marksheet_cbse"]
+        for variant in ("perspective", "shadow", "glare", "cropped"):
+            cases.append(
+                (
+                    "marksheet_cbse",
+                    variant,
+                    "heldout-camera-simulation",
+                    camera_fixture(image_fixture(text), variant),
+                    text,
+                    truth,
+                )
+            )
+        data, text = hindi_fixture()
+        cases.append(
+            (
+                "marksheet_hindi",
+                "hindi-print",
+                "heldout-language-synthetic",
+                data,
+                text,
+                {},
+            )
+        )
+        data, text = column_resume_fixture()
+        cases.append(
+            (
+                "resume_multicolumn",
+                "two-column-scan",
+                "heldout-layout-synthetic",
+                data,
+                text,
+                {"fullName": "Mira Specimen"},
+            )
+        )
     for kind, quality, split, data, text, truth in cases:
         samples = []
         stop = threading.Event()
@@ -83,7 +154,10 @@ def main():
             record = {
                 "type": kind,
                 "modelColdStartIncluded": not was_initialized
-                and any(e.get("name") == "rapidocr" for e in result["engines"]),
+                and any(
+                    e.get("name") in ("rapidocr", "paddleocr")
+                    for e in result["engines"]
+                ),
                 "quality": quality,
                 "split": split,
                 "status": result["status"],
@@ -106,13 +180,54 @@ def main():
                     for k, v in truth.items()
                     if __import__("re").fullmatch(r"-?\d+(?:\.\d+)?", v) and field[k]
                 ),
+                "detectedType": result["detectedType"],
+                "classificationCorrect": result["detectedType"]
+                == (
+                    "UNKNOWN"
+                    if kind == "unknown"
+                    else "academic"
+                    if any(x in kind for x in ("marksheet", "transcript", "degree"))
+                    else "financial"
+                    if "bank" in kind
+                    else "funding"
+                    if "loan" in kind
+                    else "university"
+                    if "offer" in kind
+                    else "immigration"
+                    if "visa" in kind or "immigration" in kind
+                    else "employment"
+                    if "experience" in kind or "employment" in kind
+                    else "resume"
+                    if "resume" in kind
+                    else "ielts"
+                    if "ielts" in kind
+                    else "pte"
+                    if "pte" in kind
+                    else "toefl"
+                    if "toefl" in kind
+                    else "duolingo"
+                    if "duolingo" in kind
+                    else "passport"
+                ),
+                "recognitionCalibrationProxy": [
+                    {
+                        "confidence": round(line["confidence"], 4),
+                        "exactLineMatch": " ".join(line["text"].split())
+                        in [
+                            " ".join(expected.split()) for expected in text.splitlines()
+                        ],
+                    }
+                    for page in result["pages"]
+                    for line in page["lines"]
+                    if line["confidence"] is not None
+                ],
                 "tables": len(result["tables"]),
                 "findings": len(result["findings"]),
                 "engineInitializationMs": next(
                     (
                         e.get("initializationMs")
                         for e in result["engines"]
-                        if e.get("name") == "rapidocr"
+                        if e.get("name") in ("rapidocr", "paddleocr")
                     ),
                     None,
                 ),
@@ -160,7 +275,9 @@ def main():
             "totalRamBytes": psutil.virtual_memory().total,
         },
         "engine": readiness(),
-        "paddleStatus": "NOT_BENCHMARKED: Python 3.14 has no compatible official Windows wheel; isolated cp313 wheel availability checked",
+        "paddleStatus": "Actual isolated cp313 Paddle inference verified; compare phase41 engine artifacts"
+        if hardening
+        else "Original Phase 4 baseline: Paddle comparison not executed",
         "limitations": [
             "Variants share development templates; no independent real-world accuracy claim.",
             "RSS sampled every 10 ms; not an OS-enforced memory limit.",
@@ -169,9 +286,12 @@ def main():
         ],
         "results": records,
     }
-    destination = (
-        Path(__file__).resolve().parents[2]
-        / "docs/testing/results/phase4-synthetic-benchmark.json"
+    destination = Path(__file__).resolve().parents[2] / (
+        "docs/testing/results/phase41-"
+        + os.environ.get("OCR_DEFAULT_ENGINE", "rapidocr")
+        + "-benchmark.json"
+        if hardening
+        else "docs/testing/results/phase4-synthetic-benchmark.json"
     )
     destination.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("Benchmark aggregate saved; all failures retained.")

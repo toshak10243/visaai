@@ -1,0 +1,73 @@
+{
+  "provenance": "Official Paddle model download; locally observed integrity hashes, not independent publisher attestation",
+  "models": [
+    {
+      "name": "devanagari_PP-OCRv5_mobile_rec",
+      "source": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/devanagari_PP-OCRv5_mobile_rec_infer.tar",
+      "files": [
+        {
+          "path": "export_result.json",
+          "sha256": "bfe8d9e1bc2c2a306bf46a12f9510b693df33a76380fdaf0f5afe17f7b087c8e",
+          "bytes": 114
+        },
+        {
+          "path": "inference.json",
+          "sha256": "20d3b121184ec6b7de1705015022f4b22117990f6e5728a5d21c314bac9c1444",
+          "bytes": 217712
+        },
+        {
+          "path": "inference.pdiparams",
+          "sha256": "719be7d20bfe9530e2deae324c999e9911087496bce5e70846767c448d023a01",
+          "bytes": 7836203
+        },
+        {
+          "path": "inference.yml",
+          "sha256": "9bd172dd26440c8ce94d1cde5d5baea6aefdc7cf3c5c8492e0beedef656d4e54",
+          "bytes": 5027
+        }
+      ]
+    },
+    {
+      "name": "en_PP-OCRv5_mobile_rec",
+      "source": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/en_PP-OCRv5_mobile_rec_infer.tar",
+      "files": [
+        {
+          "path": "inference.json",
+          "sha256": "fd1b6ec722ea841a72d3ba43e527df1d1066d5d7808e0503ee3eec7265188753",
+          "bytes": 217712
+        },
+        {
+          "path": "inference.pdiparams",
+          "sha256": "3ec8a97ed6cefe8568d3e2ee90bb193299b566a7661aa4fd52d224b96b59f66b",
+          "bytes": 7772315
+        },
+        {
+          "path": "inference.yml",
+          "sha256": "27e91d0582f40168aa218303c76e184bc78fa7a5d105aad0cfbad8458b441067",
+          "bytes": 3964
+        }
+      ]
+    },
+    {
+      "name": "PP-OCRv5_mobile_det",
+      "source": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv5_mobile_det_infer.tar",
+      "files": [
+        {
+          "path": "inference.json",
+          "sha256": "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c",
+          "bytes": 229777
+        },
+        {
+          "path": "inference.pdiparams",
+          "sha256": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b",
+          "bytes": 4692937
+        },
+        {
+          "path": "inference.yml",
+          "sha256": "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699",
+          "bytes": 903
+        }
+      ]
+    }
+  ]
+}

@@ -11,7 +11,10 @@ import { User } from '../users/entities/user.entity';
 import { VisaDocument } from './entities/document.entity';
 @Entity('document_extraction_jobs')
 @Index(['status', 'nextAttemptAt'])
+@Index('ocr_terminal_usage_pending', { synchronize: false })
+@Index('ocr_jobs_owner_created', { synchronize: false })
 export class DocumentExtractionJob {
+  @Column({ type: 'boolean', default: false }) usage_settled: boolean;
   @Column({ type: 'text', default: 'legacy-v1' }) pipeline: string;
   @Column({ type: 'text', default: 'QUEUED' }) stage: string;
   @Column({ type: 'int', default: 0 }) progress_page: number;

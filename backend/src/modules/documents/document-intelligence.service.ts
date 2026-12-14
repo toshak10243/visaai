@@ -20,6 +20,7 @@ import {
   normalizeRecords,
 } from '../profiles/portfolio-schema';
 import { usageContext, reserveUsage, releaseUsage } from './usage-policy';
+import { settleOcrUsage } from './ocr-accounting';
 
 export function normalizedCompare(a: unknown, b: unknown, dataType?: string) {
   if (a == null || a === '') return 'MISSING_IN_DOCUMENT';
@@ -106,7 +107,7 @@ export class DocumentIntelligenceService {
   ) {}
   async onModuleInit() {
     const [schema] = await this.db.query(
-      "SELECT to_regclass('document_extraction_results') IS NOT NULL AS ready",
+      "SELECT to_regclass('document_extraction_results') IS NOT NULL AND EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='document_extraction_jobs' AND column_name='usage_settled') AS ready",
     );
     if (!schema.ready)
       throw new Error(
@@ -379,7 +380,7 @@ export class DocumentIntelligenceService {
     });
   }
   async cancel(owner: string, id: string, jobId: string) {
-    return this.db.transaction(async (m) => {
+    const result = await this.db.transaction(async (m) => {
       await this.document(m, owner, id, true);
       const rows = await m.query(
         'UPDATE document_extraction_jobs SET cancel_requested=true,status=\'cancelled\',stage=\'CANCELLED\',"claimToken"=NULL,"lockedAt"=NULL,completed_at=now() WHERE id=$1 AND "documentId"=$2 AND "userId"=$3 AND status IN(\'pending\',\'processing\') RETURNING "versionId"',
@@ -390,6 +391,8 @@ export class DocumentIntelligenceService {
       await this.vault.event(m, owner, id, 'ocr.cancelled', { jobId });
       return { status: 'cancelled' };
     });
+    await settleOcrUsage(this.db, owner);
+    return result;
   }
   private async comparisons(
     m: EntityManager,

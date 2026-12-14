@@ -10,6 +10,7 @@ import { Repository } from 'typeorm';
 import { randomUUID } from 'crypto';
 import { DocumentExtractionJob } from './extraction-job.entity';
 import { DocumentIntelligenceService } from './document-intelligence.service';
+import { settleOcrUsage } from './ocr-accounting';
 
 /** Existing PostgreSQL extraction queue, upgraded in place; no second queue/backend. */
 @Injectable()
@@ -62,6 +63,8 @@ export class ExtractionQueueService implements OnModuleInit, OnModuleDestroy {
     });
   }
   async process() {
+    // Settlement remains available even when new OCR computation is disabled.
+    await settleOcrUsage(this.jobs.manager.connection);
     if (
       this.running ||
       !process.env.OCR_SERVICE_KEY ||

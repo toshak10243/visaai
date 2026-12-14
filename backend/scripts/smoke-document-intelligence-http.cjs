@@ -463,6 +463,19 @@ const { hashPassword } = require('../dist/auth/passwords'),
         assert.equal(extraction.data.pageCount, null);
         checks++;
       }
+      if (fixture.expect.nested) {
+        assert.equal(extraction.data.resume.employment.length, 2);
+        checks++;
+        assert.equal(extraction.data.resume.education.length, 2);
+        checks++;
+        assert.equal(
+          extraction.data.resume.employment[0].organization,
+          'Specimen Alpha',
+        );
+        checks++;
+        assert.equal(extraction.data.resume.experienceMonths, 48);
+        checks++;
+      }
 
       if (fixture.type === 'ielts_trf') {
         let portfolio = await (

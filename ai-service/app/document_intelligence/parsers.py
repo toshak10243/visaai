@@ -8,7 +8,7 @@ from .contracts import ExtractedField, Finding, Source
 
 # Shared keys do not imply equivalent grading systems or issuer verification.
 LABELS = {
-    "fullName": r"(?:student(?:\s+name)?|candidate(?:\s+name)?|full\s+name|name|account\s+holder|applicant(?:\s+name)?|employee(?:\s+name)?)",
+    "fullName": r"(?:नाम|विद्यार्थी का नाम|name\s+of\s+(?:student|candidate|applicant)|student(?:\s+name)?|candidate(?:\s+name)?|full\s+name|name|account\s+holder|applicant(?:\s+name)?|employee(?:\s+name)?)",
     "dateOfBirth": r"(?:date\s+of\s+birth|dob)",
     "passportNumber": r"(?:passport\s*(?:number|no\.?))",
     "surname": r"surname",
@@ -30,8 +30,8 @@ LABELS = {
     "enrollmentNumber": r"(?:enrol[l]?ment|registration)\s*(?:number|no\.?)",
     "passingYear": r"(?:passing\s+year|year\s+of\s+passing|examination\s+year)",
     "awardDate": r"award\s+date",
-    "obtainedMarks": r"(?:total\s+obtained(?:\s+marks)?|obtained\s+marks|marks\s+obtained)",
-    "maximumMarks": r"(?:maximum\s+marks|total\s+maximum|maximum\s+total)",
+    "obtainedMarks": r"(?:कुल अंक|प्राप्तांक|total\s+obtained(?:\s+marks)?|obtained\s+marks|marks\s+obtained)",
+    "maximumMarks": r"(?:पूर्णांक|maximum\s+marks|total\s+maximum|maximum\s+total)",
     "percentage": r"(?:percentage|percent)",
     "cgpa": r"cgpa",
     "gradingScale": r"(?:grading\s+scale|cgpa\s+scale)",
@@ -56,7 +56,7 @@ LABELS = {
     "endDate": r"(?:end\s+date|employment\s+end)",
     "employmentType": r"employment\s+type",
     "bankName": r"(?:bank|bank\s+name)",
-    "accountNumber": r"account\s*(?:number|no\.?)",
+    "accountNumber": r"(?:account\s*(?:number|no\.?)|a/?c\s*(?:number|no\.?))",
     "statementStart": r"(?:statement\s+start|period\s+from)",
     "statementEnd": r"(?:statement\s+end|period\s+to)",
     "currency": r"currency",
@@ -230,7 +230,7 @@ GROUPS = {
 }
 PATTERNS = {
     "passport": r"\bpassport\b|P<[A-Z<]{10}",
-    "academic": r"\bmarksheet\b|\bmark\s*sheet\b|\btranscript\b|\bdegree\b|statement of marks",
+    "academic": r"अंकतालिका|अंक पत्र|\bmarksheet\b|\bmark\s*sheet\b|\btranscript\b|\bdegree\b|statement of marks",
     "ielts": r"\bIELTS\b",
     "pte": r"\bPTE(?: Academic)?\b",
     "toefl": r"\bTOEFL\b",
@@ -257,7 +257,10 @@ def decimal_value(value):
         .strip()
     )
     if "," in text:
-        if not re.fullmatch(r"-?\d{1,3}(?:,\d{3})+(?:\.\d+)?", text):
+        if not (
+            re.fullmatch(r"-?\d{1,3}(?:,\d{3})+(?:\.\d+)?", text)
+            or re.fullmatch(r"-?\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?", text)
+        ):
             return None
         text = text.replace(",", "")
     try:
@@ -268,6 +271,9 @@ def decimal_value(value):
 
 def classify(text, selected):
     matches = {k: re.findall(v, text, re.I) for k, v in PATTERNS.items()}
+    hindi_marks_labels = re.findall(r"(?:कुल अंक|प्राप्तांक|पूर्णांक)", text)
+    if len(set(hindi_marks_labels)) >= 2:
+        matches.setdefault("academic", []).extend(hindi_marks_labels)
     ordered = sorted(((len(v), k) for k, v in matches.items() if v), reverse=True)
     detected = ordered[0][1] if ordered else "UNKNOWN"
     return detected, [str(x)[:100] for x in matches.get(detected, [])[:20]]
@@ -575,6 +581,11 @@ def structured(pages, selected, extra_tables=None):
                 "date.order", last, "End date precedes start date.", severity="ERROR"
             )
     if group == "passport":
+        from .mrz import additional_mrz
+
+        extra_fields, extra_findings = additional_mrz(raw)
+        fields.extend(extra_fields)
+        findings.extend(extra_findings)
         lines = [re.sub(r"\s", "", s) for s in raw.splitlines()]
         for i, l1 in enumerate(lines[:-1]):
             l2 = lines[i + 1]

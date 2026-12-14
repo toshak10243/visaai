@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     OCR_SERVICE_KEY: Optional[str] = None
     OCR_ENABLED: bool = True
     OCR_DEFAULT_ENGINE: str = 'rapidocr'
+    OCR_PADDLE_LANGUAGE: str = 'en'
     OCR_MAX_PAGES: int = 50
     OCR_MAX_RENDER_PIXELS: int = 12000000
     OCR_MAX_TOTAL_PIXELS: int = 120000000

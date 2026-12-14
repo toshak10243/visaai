@@ -22,6 +22,7 @@ import { PrivateFileAccessEvent } from './file-access.entity';
 import { evidenceChecks, CHECK_VERSION, MRZ_SOURCE } from './evidence-checks';
 import { reserveUsage, releaseUsage, UsageReservation } from './usage-policy';
 import { extractionReport } from './document-rules';
+import { LegacyOcrMigration } from './legacy-ocr-migration';
 
 @Injectable()
 export class DocumentsService implements OnModuleInit, OnModuleDestroy {
@@ -123,7 +124,16 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
       where: { userId },
       order: { createdAt: 'DESC' },
     });
-    return docs.map((doc) => this.publicDocument(doc));
+    return Promise.all(
+      docs.map(async (doc) => {
+        if (doc.verificationReport?.legacyEncrypted)
+          doc.verificationReport = await new LegacyOcrMigration(
+            this.docRepo.manager.connection,
+            this.security,
+          ).read(userId, doc.id, doc.verificationReport);
+        return this.publicDocument(doc);
+      }),
+    );
   }
 
   private publicDocument(doc: VisaDocument) {
@@ -155,6 +165,11 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
         .getRepository(VisaDocument)
         .findOne({ where: { id, userId }, lock: { mode: 'pessimistic_read' } });
       if (!doc) throw new NotFoundException('Document not found');
+      if (doc.verificationReport?.legacyEncrypted)
+        doc.verificationReport = await new LegacyOcrMigration(
+          this.docRepo.manager.connection,
+          this.security,
+        ).read(userId, doc.id, doc.verificationReport);
       const safe = this.publicDocument(doc);
       const events = await manager.getRepository(DocumentReviewEvent).find({
         where: { documentId: id, ownerId: userId },
@@ -502,7 +517,10 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
         lock: { mode: 'pessimistic_write' },
       });
       if (!current) throw new NotFoundException('Document not found');
-      if (current.verificationReport?.intelligenceSchema === 'ocr-v2')
+      if (
+        current.verificationReport?.intelligenceSchema === 'ocr-v2' ||
+        current.verificationReport?.legacyEncrypted
+      )
         throw new ConflictException(
           'Use structured extraction review; new corrections are stored encrypted',
         );
