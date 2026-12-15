@@ -1177,6 +1177,7 @@ export class DocumentIntelligenceService {
   }
   private async aiGate(owner: string) {
     if (
+      process.env.LOCAL_OCR_ACCEPTANCE === 'true' ||
       process.env.NODE_ENV === 'production' ||
       process.env.OCR_AI_LIVE_APPROVED !== 'true' ||
       process.env.OCR_AI_SYNTHETIC_ONLY !== 'true' ||

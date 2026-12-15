@@ -6,6 +6,7 @@ Tests inject MockTransport; no provider key or paid request is needed.
 
 import base64
 import json
+import os
 import re
 from typing import Literal
 from pydantic import Field
@@ -75,6 +76,9 @@ class VisionProvider:
         crop: bytes | None = None,
     ):
         import httpx
+
+        if os.environ.get('LOCAL_OCR_ACCEPTANCE') == 'true':
+            raise PermissionError('External generation disabled during local acceptance')
 
         if (
             permit.provider != self.provider

@@ -56,7 +56,8 @@ async function bootstrap() {
   app.setGlobalPrefix('api/v1')
 
   const port = config.get<number>('PORT') ?? 4000
-  await app.listen(port)
+  if (process.env.LOCAL_OCR_ACCEPTANCE === 'true') await app.listen(port, '127.0.0.1')
+  else await app.listen(port)
   console.log(`🚀 Backend running on http://localhost:${port}/api/v1`)
 }
 

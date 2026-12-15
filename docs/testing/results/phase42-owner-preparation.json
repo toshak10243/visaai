@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-15",
+  "baseline": "1ef929c",
+  "realDocumentsEvaluated": 0,
+  "externalGenerationRequests": 0,
+  "services": {
+    "frontend3000": "HTTP 200",
+    "backend4000": "HTTP 200",
+    "native8000": "HTTP 200",
+    "paddleEnglish8001": "HTTP 200",
+    "paddleHindi8002": "HTTP 200",
+    "clamav": "PONG",
+    "postgresql": "SELECT 1"
+  },
+  "externalGenerationDisabled": true,
+  "tests": {
+    "python": 120,
+    "pythonSubtests": 4,
+    "targetedBackend": 18,
+    "metricUnit": 7,
+    "privateWorkflowSynthetic": 15,
+    "syntheticBrowser": 19
+  },
+  "operations": {
+    "restart": "Executed successfully with bounded scanner warm-up",
+    "backup": "Restricted encrypted acceptance-case copy, hash and restore-read tested; not full app recovery",
+    "queryPlans": "Two bounded owner read-only EXPLAIN ANALYZE probes stored privately; representative plans remain open",
+    "hindiRouting": "Actual generated-specimen native/private route passed"
+  },
+  "ledger": "Unchanged: 13 admitted; 4 successful, 9 uncertain; USD 0.21342130 accounted",
+  "limitations": [
+    "Owner-authorized representative documents and independent ground truth still required.",
+    "No real-data metrics, issuer authenticity, full DB/storage recovery, cloud/shared storage or staged capacity claim.",
+    "Earlier eight acceptance gates and Phase 3 production operational gates remain open. Phase 5 on hold."
+  ]
+}

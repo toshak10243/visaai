@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-15T10:41:13.763Z",
+  "generationRequestsMade": 0,
+  "categories": {
+    "NOT_RECORDED": 3,
+    "HTTP_400": 1,
+    "SCHEMA_CONFIGURATION": 2,
+    "SCHEMA_CONFIGURATION_ENUM_FORMAT": 2,
+    "HTTP_503": 1
+  },
+  "usage": [
+    {
+      "status": "SUCCEEDED",
+      "requests": 4,
+      "accounted_usd": "0.00272410"
+    },
+    {
+      "status": "UNCERTAIN",
+      "requests": 9,
+      "accounted_usd": "0.21069720"
+    }
+  ],
+  "ledgerSha256": "fb0e7b7a9f77cd5a86fb8c3f5c43f36406fb67ea6c1214eb6c4083b824beea65",
+  "conclusions": [
+    "Four recorded schema-configuration failures, one other HTTP 400, one HTTP 503, three without retained diagnostic category.",
+    "Schema enum/format compatibility was corrected in the intermediate delivery; no fresh provider call was made to reconfirm it.",
+    "HTTP 503 is provider-unavailable evidence, not proof of a permanent outage. Exact cause of the first three failures cannot be reconstructed from the retained redacted evidence.",
+    "UNCERTAIN is conservative reservation accounting, not a claim that all nine calls were billed. No refunds, reconciliation, deletions or approval resets were performed."
+  ]
+}

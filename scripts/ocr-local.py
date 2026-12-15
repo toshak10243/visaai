@@ -12,8 +12,10 @@ import psutil
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=['start','status','stop'])
+    parser.add_argument('--acceptance',action='store_true',help='Force local real-document mode with provider generation denied')
     args=parser.parse_args()
     env={**os.environ,**{key:value for key,value in dotenv_values(ROOT/'.env').items() if value is not None},**{key:value for key,value in dotenv_values(AI/'.env').items() if value is not None}}
+    if args.acceptance:env['LOCAL_OCR_ACCEPTANCE']='true'
     if not env.get('OCR_SERVICE_KEY'):raise RuntimeError('Private OCR service key is required locally')
     runtime=ROOT/'.local-tools/ocr-runtime';runtime.mkdir(parents=True,exist_ok=True)
     state=runtime/'processes.json';owned=json.loads(state.read_text()) if state.exists() else []
@@ -41,7 +43,7 @@ def main():
         if args.action=='status':output.append({'port':port,'status':'unavailable'});continue
       if not Path(python).is_file():raise RuntimeError('Configured isolated Python is not installed')
       systemkeys={'PATH','SYSTEMROOT','TEMP','TMP','USERPROFILE','APPDATA','LOCALAPPDATA','COMSPEC','WINDIR','PATHEXT','PROGRAMFILES','PROGRAMFILES(X86)','ALLUSERSPROFILE','NUMBER_OF_PROCESSORS','PROCESSOR_ARCHITECTURE','PYTHONIOENCODING'}
-      childenv={**{key:value for key,value in os.environ.items() if key.upper() in systemkeys},**{key:value for key,value in env.items() if key.startswith('OCR_') and not key.startswith('OCR_AI_')},'PYTHONPATH':str(AI/'.packages')+os.pathsep+str(AI) if engine=='rapidocr' else str(AI),'OCR_DEFAULT_ENGINE':engine,'OCR_PADDLE_LANGUAGE':language,'OCR_SECONDARY_ENABLED':'true' if engine=='rapidocr' else 'false','OCR_AI_FALLBACK_ENABLED':'false'}
+      childenv={**{key:value for key,value in os.environ.items() if key.upper() in systemkeys},**{key:value for key,value in env.items() if key.startswith('OCR_') and not key.startswith('OCR_AI_')},'PYTHONPATH':str(AI/'.packages')+os.pathsep+str(AI) if engine=='rapidocr' else str(AI),'OCR_DEFAULT_ENGINE':engine,'OCR_PADDLE_LANGUAGE':language,'OCR_SECONDARY_ENABLED':'true' if engine=='rapidocr' else 'false','OCR_AI_FALLBACK_ENABLED':'false','LOCAL_OCR_ACCEPTANCE':env.get('LOCAL_OCR_ACCEPTANCE','false'),'OPENAI_API_KEY':'','GEMINI_API_KEY':'','ANTHROPIC_API_KEY':''}
       log=(runtime/f'port-{port}.log').open('ab')
       try:
         process=subprocess.Popen([python,'-m','uvicorn','app.main:app' if engine=='rapidocr' else 'app.document_intelligence.server:app','--host','127.0.0.1','--port',str(port)],cwd=AI,env=childenv,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)

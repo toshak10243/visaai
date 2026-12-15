@@ -89,7 +89,9 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
     if time.perf_counter() - started > 120:
         result['multiEngine'] = {'status': 'TIME_LIMIT_REVIEW_REQUIRED', 'fields': [], 'tables': []}
         return result
-    return selective(data, selected, result, settings)
+    result = selective(data, selected, result, settings)
+    result['durationMs'] = round((time.perf_counter() - started) * 1000, 2)
+    return result
 
 
 def analyze_local(data, selected, progress=lambda stage, page, total: None):

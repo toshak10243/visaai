@@ -3,6 +3,7 @@ describe('Gemini minimized transport', () => {
   const original = global.fetch;
   afterEach(() => {
     global.fetch = original;
+    delete process.env.LOCAL_OCR_ACCEPTANCE;
   });
   const input = {
     key: 'fixture-private',
@@ -12,6 +13,12 @@ describe('Gemini minimized transport', () => {
     signal: new AbortController().signal,
     maximumOutputTokens: 1500,
   };
+  it('rejects generation before transport in local acceptance mode', async () => {
+    process.env.LOCAL_OCR_ACCEPTANCE = 'true';
+    global.fetch = jest.fn();
+    await expect(geminiExtract(input)).rejects.toThrow('disabled');
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
   it('counts all output including thinking and never enables tools', async () => {
     global.fetch = jest.fn(async (_url, init: any) => {
       const body = JSON.parse(init.body);

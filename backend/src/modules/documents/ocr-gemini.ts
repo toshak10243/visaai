@@ -8,6 +8,10 @@ export async function geminiExtract(input: {
   maximumOutputTokens: number;
   image?: { mimeType: string; data: string };
 }) {
+  if (process.env.LOCAL_OCR_ACCEPTANCE === 'true')
+    throw Error(
+      'External generation disabled during local real-document acceptance',
+    );
   if (
     !/^[A-Za-z0-9._-]{1,100}$/.test(input.model) ||
     !input.key ||
