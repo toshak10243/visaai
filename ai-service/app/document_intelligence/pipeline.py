@@ -4,7 +4,7 @@ import io
 import time
 from PIL import Image
 from app.core.config import settings
-from .contracts import Page, Result, Source
+from .contracts import Page, Result, Source, ExtractedField, Finding
 from .engines import recognize
 from .parsers import structured
 
@@ -464,6 +464,15 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
         if kind == 'resume':
             from .resume import parse_resume, pdf_link_candidates
             resume = parse_resume(pages)
+            skill_sources = resume.get('sectionSources', {}).get('skills', [])
+            if skill_sources:
+                # Complete printed content from every recognized skills section,
+                # separately from the normalized/deduplicated structured list.
+                skill_text = '\n'.join(source['text'] for source in skill_sources)
+                fields = [field for field in fields if field.key != 'skillsText']
+                fields.append(ExtractedField(key='skillsText',label='Skills text',original=skill_text[:2000],normalized=skill_text[:2000],source=Source(text=skill_text[:2000],method='section-text',page=skill_sources[0]['page'] if len({source['page'] for source in skill_sources})==1 else None)))
+                if len(skill_text) > 2000:
+                    findings.append(Finding(ruleId='resume.skills-text-limit',field='skillsText',severity='REVIEW_REQUIRED',message='Combined skills exceed the structured text limit; full original page text and section evidence remain available for review.'))
             if pdf is not None:
                 for link in pdf_link_candidates(pdf):
                     if link not in resume['professionalLinks'] and len(resume['professionalLinks']) < 20:

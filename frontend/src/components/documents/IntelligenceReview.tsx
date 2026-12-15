@@ -5,6 +5,7 @@ import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
 import { DocumentOriginal } from './DocumentOriginal'
 import { ResumeEditor } from './ResumeEditor'
+import { selectedProcessingJob } from '@/lib/processing-selection'
 import { ExternalOcrReview } from './ExternalOcrReview'
 import type { OcrResult, OcrJob, OcrSource } from '@/lib/document-intelligence'
 
@@ -112,6 +113,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
   const active =
     jobs.some((j) => ['pending', 'processing'].includes(j.status)) ||
     Boolean(doc?.versions.some((version) => ['QUARANTINED', 'SCANNING'].includes(version.state)))
+  const selectedJob = selectedProcessingJob(jobs, result)
   useEffect(() => {
     if (!active) return
     let disposed = false
@@ -140,7 +142,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
     setError('')
     try {
       await api.post(`/documents/${documentId}/${path}`, body)
-      setMessage('Saved.')
+      setMessage(path.endsWith('/cancel') ? 'Cancellation requested. Previous extraction remains available.' : 'Saved.')
       await load()
       if (result) await loadResult(result.id)
     } catch (e) {
@@ -227,7 +229,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
           <p>Expert review is pending. Withdraw your request to make corrections or reprocess. The previous request and readings remain in audit history; withdrawal is not expert approval.</p>
           <button className="ws-button secondary" disabled={busy} onClick={()=>void review('WITHDRAWN')}>Withdraw pending review request</button>
         </div>}
-        {jobs.slice(0, 5).map((j) => (
+        {(selectedJob ? [selectedJob] : []).map((j) => (
           <div key={j.id} className="section-row">
             <p role="status">
               {j.stage.replaceAll('_', ' ')}

@@ -399,6 +399,7 @@ export class DocumentIntelligenceService {
       return {
         id: r.id,
         documentId: id,
+        jobId: r.job_id,
         versionId: r.version_id,
         mime: v.mime,
         currentVersion:

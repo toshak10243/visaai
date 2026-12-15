@@ -273,10 +273,16 @@ async function main() {
       .first()
       .click();
     await page
-      .getByText(/CANCELLED/)
+      .getByText('Cancellation requested. Previous extraction remains available.',{exact:true})
       .first()
       .waitFor({ timeout: 10000 });
-    check('student can cancel a queued or running job', true);
+    let cancellationRecorded=false;
+    for(let attempt=0;attempt<40;attempt++) {
+      const state=await db.query('SELECT 1 FROM document_extraction_jobs WHERE "userId"=$1 AND status=\'cancelled\' LIMIT 1',[id]);
+      if(state.rows.length){cancellationRecorded=true;break;}
+      await page.waitForTimeout(250);
+    }
+    check('student can cancel a queued or running job', cancellationRecorded);
     await page
       .getByRole('button', { name: 'Reprocess document', exact: true })
       .click();
@@ -286,6 +292,8 @@ async function main() {
       { timeout: 120000 },
     );
     check('retry creates a new extraction while retaining history', true);
+    await page.waitForFunction(()=>document.querySelectorAll('.section-row p[role="status"]').length===1,{}, {timeout:10000});
+    check('selected extraction shows one progress status despite retained job history',await page.locator('.section-row p[role="status"]').count()===1);
     await page.screenshot({
       path: path.join(evidence, 'desktop.png'),
       fullPage: true,
@@ -483,6 +491,10 @@ async function main() {
       await role.waitFor({timeout:120000});
       check('multi-column resume role excludes adjacent technical skills',await role.inputValue()==='Software Engineer');
       check('unlabelled resume location visible',await page.locator('#ocr-location').inputValue()==='Exampletown, Region');
+      if(process.env.BROWSER_SKILLS_STATUS==='true') {
+        const skillsText=await page.locator('#ocr-skillsText').inputValue();
+        check('upper skills text contains both printed skills sections',skillsText.includes('Python, React') && skillsText.includes('Backend: Node.js, Python') && skillsText.includes('Frontend: React, TypeScript'));
+      }
       await role.fill('Senior Engineer');
       await page.getByLabel('Employment 1 responsibilities',{exact:true}).fill('Reviewed synthetic releases\nDelivered 200 recorded test requests');
       await page.locator('#resume-skills').fill('Python\nReact');
@@ -620,7 +632,7 @@ async function main() {
       ],
     };
     await fs.writeFile(
-      path.resolve('docs/testing/results/'+(process.env.BROWSER_RESUME_REVIEW==='true'?'phase43-resume-review':process.env.BROWSER_REPORT_FIX==='true'?'phase43-report-fix':process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
+      path.resolve('docs/testing/results/'+(process.env.BROWSER_SKILLS_STATUS==='true'?'phase43-skills-status':process.env.BROWSER_RESUME_REVIEW==='true'?'phase43-resume-review':process.env.BROWSER_REPORT_FIX==='true'?'phase43-report-fix':process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
       JSON.stringify(report, null, 2),
     );
     await context.close();

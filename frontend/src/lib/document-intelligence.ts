@@ -27,6 +27,7 @@ export type OcrFinding = {
 export type ResumeCorrections = Record<string, unknown>
 export type OcrResult = {
   id: string
+  jobId?: string
   versionId: string
   mime: string
   currentVersion: boolean

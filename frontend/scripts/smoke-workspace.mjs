@@ -7,6 +7,14 @@ import ts from 'typescript';
 import {z} from 'zod';
 function load(relative){const filename=path.resolve(relative);const compiled=ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;const instance=new Module(filename);instance.paths=Module._nodeModulePaths(path.dirname(filename));instance._compile(compiled,filename);return instance.exports;}
 async function main(){let checks=0;const ok=(condition)=>{assert.ok(condition,'check '+(++checks));};
+ const {selectedProcessingJob}=load('src/lib/processing-selection.ts');
+ const jobs=Array.from({length:5},(_,i)=>({id:'job-'+i,versionId:'version',status:'succeeded',stage:'AWAITING_REVIEW'}));
+ ok(selectedProcessingJob(jobs,{jobId:'job-3',versionId:'version',currentVersion:true}).id==='job-3');
+ ok(selectedProcessingJob(jobs,{jobId:'job-4',versionId:'version',currentVersion:false}).id==='job-4');
+ ok(selectedProcessingJob([{id:'running',versionId:'version',status:'processing'},...jobs],{jobId:'job-3',versionId:'version',currentVersion:true}).id==='running');
+ ok(selectedProcessingJob([{id:'running',versionId:'version',status:'processing'},...jobs],{jobId:'job-3',versionId:'version',currentVersion:false}).id==='job-3');
+ ok(selectedProcessingJob(jobs,{jobId:'missing',versionId:'version',currentVersion:false})===undefined);
+ ok(selectedProcessingJob([],null)===undefined);
  const {zodResolver}=load('src/lib/zod-resolver.ts');const options={fields:{},shouldUseNativeValidation:false};
  const schema=z.object({email:z.string().trim().email(),password:z.string().min(8).regex(/[A-Z]/),confirm:z.string()}).refine(v=>v.password===v.confirm,{path:['confirm'],message:'Passwords must match'});
  const resolve=zodResolver(schema);let r=await resolve({email:'  demo@example.test  ',password:'Secure123!',confirm:'Secure123!'},undefined,options);ok(r.values.email==='demo@example.test');ok(Object.keys(r.errors).length===0);

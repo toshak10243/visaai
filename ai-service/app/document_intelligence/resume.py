@@ -68,6 +68,20 @@ PERIOD = re.compile(
 )
 YEAR_PERIOD = re.compile(r'\b((?:19|20)\d{2})\s*(?:to|[-\u2013\u2014])\s*((?:19|20)\d{2}|present|current|ongoing)\b',re.I)
 ROLE = r'(?:developer|engineer|designer|analyst|manager|consultant|intern|officer|specialist|architect|scientist|administrator|associate)'
+SKILL_ALIASES = {
+    'react': 'React', 'react.js': 'React', 'reactjs': 'React',
+    'mssql': 'Microsoft SQL Server', 'ms sql server': 'Microsoft SQL Server',
+    'microsoft sql server': 'Microsoft SQL Server',
+    'rest api': 'REST API', 'rest apis': 'REST API',
+    'restful api': 'REST API', 'restful apis': 'REST API',
+}
+
+
+def normalized_skill(value):
+    # Deliberately small exact alias set: no fuzzy matching or inferred skills.
+    return SKILL_ALIASES.get(value.casefold(), value)
+
+
 HEADINGS = {
     "education": "education",
     "academic qualifications": "education",
@@ -323,6 +337,9 @@ def parse_resume(pages, as_of=None):
                 value = re.sub(r'^[\s\u2022\uf0b7*-]+','',v).strip()[:1000]
                 if section == 'skills':
                     value = re.sub(r'\s+',' ',value).rstrip('.,;')
+                printed_value = value
+                if section == 'skills':
+                    value = normalized_skill(value)
                 limit = 100 if section == "skills" else 40
                 if (
                     value
@@ -334,8 +351,8 @@ def parse_resume(pages, as_of=None):
                     key = category[1].strip()
                     if key in result.skillCategories or len(result.skillCategories) < 30:
                         items = result.skillCategories.setdefault(key,[])
-                        if value.casefold() not in {x.casefold() for x in items} and len(items) < 100:
-                            items.append(value)
+                        if printed_value.casefold() not in {x.casefold() for x in items} and len(items) < 100:
+                            items.append(printed_value)
     flush()
     for page in pages:
         for match in re.finditer(r"https?://[^\s<>\"']{1,400}", page.text):

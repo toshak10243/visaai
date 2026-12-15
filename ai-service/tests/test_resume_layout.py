@@ -6,6 +6,18 @@ from intelligence_fixtures import multicolumn_resume_fixture
 from intelligence_fixtures import complete_resume_fixture, COMPLETENESS_SUMMARY, COMPLETENESS_RESPONSIBILITIES, COMPLETENESS_PROJECTS, pdf_fixture
 
 
+def test_complete_printed_skills_and_conservative_semantic_aliases():
+    result=analyze(pdf_fixture('RESUME\nNora Example\nSoftware Engineer\nSUMMARY\nBuilds reliable systems.\nSKILLS\nPython, React.js\nSQL\nEXPERIENCE\nCompany: Example Systems\nRole: Engineer\n01 2020 - Present\nPROJECTS\nExample scheduling tool\nTECHNOLOGIES USED\nBackend: MSSQL, RESTful APIs\nFrontend: React, MS SQL Server, REST API\nMobile: React Native\nVersions: React 18'), 'resume')
+    field=next(field for field in result['fields'] if field['key']=='skillsText')
+    printed='\n'.join(source['text'] for source in result['resume']['sectionSources']['skills'])
+    assert field['original'] == printed == field['normalized']
+    assert 'Python, React.js' in printed and 'Backend: MSSQL, RESTful APIs' in printed
+    assert set(result['resume']['skills']) == {'Python','React','SQL','Microsoft SQL Server','REST API','React Native','React 18'}
+    assert len(result['resume']['skills']) == 7
+    assert result['resume']['skillCategories']['Backend'] == ['MSSQL','RESTful APIs']
+    assert len([field for field in result['fields'] if field['key']=='skillsText']) == 1
+
+
 def test_complete_summary_education_locations_and_wrapped_paragraphs():
     result = analyze(complete_resume_fixture(), 'resume')
     fields = {field['key']:field for field in result['fields']}

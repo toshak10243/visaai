@@ -1,5 +1,7 @@
 # Phase 4.3 engineering delivery and owner acceptance report
 
+Latest minor follow-up: [complete skills, exact aliases and one selected processing status](PHASE43_SKILLS_STATUS_FIX.md). Owner verified major searchable-PDF resume checks. Scanned-image and real academic-document tests, final acceptance and previous production gates remain open.
+
 Latest targeted retest follow-up: [education locations and full resume text](PHASE43_RESUME_COMPLETENESS_FIX.md). Same authorized resume reprocessed with complete source comparison and actual rendered-report verification; owner final acceptance and all previous gates remain open.
 
 Latest follow-up: [resume layout, validation and structured review corrections](PHASE43_RESUME_REVIEW_FIX.md), 16 December 2026. Owner resume reprocessed locally after explicitly approved audited request withdrawal; final owner retest remains pending. This supersedes no production gate and does not authorize Phase 5.
