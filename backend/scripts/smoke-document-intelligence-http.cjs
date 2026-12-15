@@ -535,6 +535,16 @@ const { hashPassword } = require('../dist/auth/passwords'),
         assert.equal(extraction.data.pageCount, null);
         checks++;
       }
+      if (fixture.expect.completeResume) {
+        assert.deepEqual(extraction.data.resume.education.map(record=>record.location),['Lakeside, Country','Hilltown, Region']);checks++;
+        assert.deepEqual(extraction.data.resume.employment[0].responsibilities,fixture.expect.responsibilities);checks++;
+        assert.deepEqual(new Set(extraction.data.resume.skills),new Set(['Python','React','SQL','Docker','TypeScript']));checks++;
+        for(const line of fixture.expect.projectLines) {assert.ok(extraction.data.resume.projects.includes(line));checks++;}
+        assert.equal(serialized.ocr.fields.find(field=>field.key==='summary').normalized,fixture.expect.value);checks++;
+        assert.deepEqual(serialized.effectiveOcr.resume.employment[0].responsibilities,fixture.expect.responsibilities);checks++;
+        assert.ok(html.includes('100+'));checks++;
+        assert.equal(serialized.confirmedOcr,null);checks++;
+      }
       if (fixture.expect.multicolumnResume) {
         assert.equal(extraction.data.resume.employment[0].title,'Software Engineer');
         assert.equal(extraction.data.resume.employment.length,2);
@@ -750,7 +760,7 @@ const { hashPassword } = require('../dist/auth/passwords'),
       productionReady: false,
     };
     require('fs').writeFileSync(
-      require('path').resolve('../docs/testing/results/phase43-resume-review-http.json'),
+      require('path').resolve('../docs/testing/results/phase43-resume-completeness-http.json'),
       JSON.stringify(report, null, 2),
     );
     console.log(checks + ' real hybrid OCR API checks passed.');

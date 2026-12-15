@@ -3,6 +3,47 @@ from app.document_intelligence.pipeline import analyze
 from app.document_intelligence.resume import union_months
 from app.document_intelligence.contracts import ResumeRecord,Source
 from intelligence_fixtures import multicolumn_resume_fixture
+from intelligence_fixtures import complete_resume_fixture, COMPLETENESS_SUMMARY, COMPLETENESS_RESPONSIBILITIES, COMPLETENESS_PROJECTS, pdf_fixture
+
+
+def test_complete_summary_education_locations_and_wrapped_paragraphs():
+    result = analyze(complete_resume_fixture(), 'resume')
+    fields = {field['key']:field for field in result['fields']}
+    assert fields['summary']['original'] == '\n'.join(COMPLETENESS_SUMMARY)
+    assert fields['summary']['source']['text'] == '\n'.join(COMPLETENESS_SUMMARY)
+    education = result['resume']['education']
+    assert [record['location'] for record in education] == ['Lakeside, Country', 'Hilltown, Region']
+    assert all(record['location'] in record['source']['text'] for record in education)
+    assert [record['gradeText'] for record in education] == ['CGPA - 8.15 ', 'Percentage - 76%']
+    paragraphs = result['resume']['employment'][0]['responsibilities']
+    assert paragraphs == [' '.join(COMPLETENESS_RESPONSIBILITIES[i:i+2]) for i in range(0,6,2)]
+    assert set(result['resume']['skills']) == {'Python','React','SQL','Docker','TypeScript'}
+    assert len(result['resume']['skills']) == 5
+    for line in COMPLETENESS_PROJECTS:
+        assert line.lstrip('- ') in result['resume']['projects']
+    assert result['aiFallback']['externalRequests'] == 0
+
+
+def test_location_is_not_copied_from_header_and_explicit_record_location_is_kept():
+    result = analyze(pdf_fixture('RESUME\nNora Example\nSoftware Engineer\nHarbortown, Region | nora@example.test\nEDUCATION\nInstitution: Example College\nDegree: BSc\n01 2017 - 06 2020\nInstitution: Other University\nDegree: MSc\nLocation: Lakeside, Country\n01 2020 - 06 2022\nSKILLS\nPython, SQL'), 'resume')
+    assert result['resume']['education'][0]['location'] is None
+    assert result['resume']['education'][1]['location'] == 'Lakeside, Country'
+
+
+def test_long_summary_limit_is_explicit_and_full_source_remains_available():
+    summary = ('A detailed printed narrative with supported work and education history. '*35).strip()
+    # DOCX keeps the complete paragraph without running beyond a PDF page edge.
+    import io
+    from docx import Document
+    document = Document()
+    for text in ['Nora Example','Software Engineer','PROFESSIONAL SUMMARY',summary,'EDUCATION','University: Example University','Degree: BSc','01 2020 - 06 2023','SKILLS','Python, SQL']:
+        document.add_paragraph(text)
+    output = io.BytesIO();document.save(output)
+    result = analyze(output.getvalue(), 'resume')
+    field = next(field for field in result['fields'] if field['key'] == 'summary')
+    assert len(field['normalized']) == 2000
+    assert any(f['ruleId'] == 'resume.summary-limit' for f in result['findings'])
+    assert summary in result['rawText']
 
 def test_coordinate_order_and_final_candidates():
     result=analyze(multicolumn_resume_fixture(),'resume')

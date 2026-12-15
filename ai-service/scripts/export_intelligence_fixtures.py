@@ -24,6 +24,8 @@ def add(name, kind, mime, data, expect):
 
 
 from intelligence_fixtures import multicolumn_resume_fixture
+from intelligence_fixtures import complete_resume_fixture, COMPLETENESS_SUMMARY, COMPLETENESS_RESPONSIBILITIES, COMPLETENESS_PROJECTS
+add('complete-resume.pdf','resume','application/pdf',complete_resume_fixture(),{'field':'summary','value':'\n'.join(COMPLETENESS_SUMMARY),'method':'pdf-text','completeResume':True,'responsibilities':[' '.join(COMPLETENESS_RESPONSIBILITIES[i:i+2]) for i in range(0,6,2)],'projectLines':[line.lstrip('- ') for line in COMPLETENESS_PROJECTS]})
 add('multicolumn-resume.pdf','resume','application/pdf',multicolumn_resume_fixture(),{'field':'location','value':'Exampletown, Region','method':'pdf-text','multicolumnResume':True})
 
 add('unlabelled-resume.pdf', 'resume', 'application/pdf', pdf_fixture(

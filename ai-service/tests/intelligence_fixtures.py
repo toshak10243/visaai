@@ -147,6 +147,40 @@ def docx_fixture():
     return output.getvalue()
 
 
+COMPLETENESS_SUMMARY = [
+    'Product engineer building reliable services for distributed teams.',
+    'Experienced with Python, PostgreSQL and audited delivery workflows.',
+    'Maintains accessible interfaces and carefully documented release procedures.',
+    'Final summary line preserves the complete printed narrative.',
+]
+COMPLETENESS_RESPONSIBILITIES = [
+    'Developed customer-facing services using', 'Python, SQL, and React.',
+    'Implemented delivery controls covering testing,', 'reviews, and accessibility.',
+    'Managed release procedures across shared services,', 'with monitored rollback and recovery controls.',
+]
+COMPLETENESS_PROJECTS = [
+    'Example Scheduler', '- Delivered planning and reporting tools for 120+ teams,',
+    'including audited schedules and published release notes.',
+    '- Created Example Shop (100+) with supported printed claims.',
+]
+
+
+def complete_resume_fixture():
+    return pdf_fixture('\n'.join([
+        'Nora Example', 'Software Engineer', 'Harbortown, Region | nora@example.test | 9876543210',
+        'SUMMARY', *COMPLETENESS_SUMMARY,
+        'EDUCATION', 'Example University 08 2020 - 06 2022', 'MSc- CGPA - 8.15 Lakeside, Country',
+        'Example College 07 2017 - 05 2020', 'BSc- Percentage - 76% Hilltown, Region',
+        'SKILLS', 'Python, React, SQL', 'REACT, Python, Docker',
+        'EXPERIENCE', 'Company: Example Systems', 'Role: Software Engineer', '12 2022 - Present',
+        '- '+COMPLETENESS_RESPONSIBILITIES[0], COMPLETENESS_RESPONSIBILITIES[1],
+        '- '+COMPLETENESS_RESPONSIBILITIES[2], COMPLETENESS_RESPONSIBILITIES[3],
+        '- '+COMPLETENESS_RESPONSIBILITIES[4], COMPLETENESS_RESPONSIBILITIES[5],
+        'PROJECTS', *COMPLETENESS_PROJECTS,
+        'TECHNOLOGIES USED', 'Backend: Python, SQL', 'Frontend: React, TypeScript',
+    ]))
+
+
 def multicolumn_resume_fixture():
     # Deliberately draw one skills column after the employment heading in PDF stream order.
     segments = [

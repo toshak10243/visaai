@@ -790,6 +790,30 @@ def structured(pages, selected, extra_tables=None):
             )
     # Section text preserves multiple records without inventing employer/date relationships.
     if group == "resume":
+        from .resume import HEADINGS, logical_lines
+        summary_lines = []
+        in_summary = False
+        summary_input = []
+        for page in pages:
+            if page.quality.get('readingOrder') == 'coordinate-section-bands':
+                summary_input.extend(logical_lines([page]))
+            else:
+                # Raw paragraph text may exceed the bounded evidence snippet.
+                summary_input.extend((text.strip(),Source(text=text[:2000],page=page.number,method=page.method)) for text in page.text.splitlines())
+        for text, source in summary_input:
+            heading = HEADINGS.get(text.lower().strip(': '))
+            if heading:
+                if in_summary:
+                    break
+                in_summary = heading == 'summary'
+            elif in_summary and text:
+                summary_lines.append((text, source))
+        if summary_lines:
+            summary = '\n'.join(text for text, _ in summary_lines)
+            fields = [field for field in fields if field.key != 'summary']
+            add('summary', summary[:2000], Source(text=summary[:2000], page=summary_lines[0][1].page if len({source.page for _,source in summary_lines}) == 1 else None, method='section-text'))
+            if len(summary) > 2000:
+                finding('resume.summary-limit', 'summary', 'Summary exceeds the structured field limit; full printed text remains in the original pages and requires review.')
         header = [line for page in pages[:1] for line in page.lines if line.text.strip()][:4]
         # An unlabelled header is a candidate, not an assertion of identity.
         if len(header) >= 2 and re.search(r'(?i)\b(?:developer|engineer|designer|analyst|manager|student|consultant)\b', header[1].text):

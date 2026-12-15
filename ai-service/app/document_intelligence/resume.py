@@ -86,6 +86,7 @@ HEADINGS = {
     "achievements": "awards",
     "languages": "languages",
     "summary": "summary",
+    "professional summary": "summary",
     "profile": "summary",
 }
 
@@ -198,7 +199,7 @@ def parse_resume(pages, as_of=None):
             continue
         if section in ("education", "employment"):
             keyvalue = re.match(
-                r"(?i)^(company|employer|organization|institution|university|school|college|role|job title|position|designation|qualification|degree|specialization|major)\s*:\s*(.+)$",
+                r"(?i)^(company|employer|organization|institution|university|school|college|role|job title|position|designation|qualification|degree|specialization|major|location)\s*:\s*(.+)$",
                 text,
             )
             month_period = PERIOD.search(text)
@@ -239,6 +240,8 @@ def parse_resume(pages, as_of=None):
                     if key in ("qualification", "degree")
                     else "specialization"
                     if key in ("specialization", "major")
+                    else "location"
+                    if key == "location"
                     else "title"
                 )
                 record[target] = keyvalue[2][:500]
@@ -272,6 +275,11 @@ def parse_resume(pages, as_of=None):
                 grade = re.search(r"(?i)\b(?:CGPA|GPA|percentage)\s*[:\-\u2013\u2014]?\s*\d+(?:\.\d+)?\s*%?", text)
                 if grade:
                     record["gradeText"] = grade[0][:100]
+                    # Only a printed city/region suffix after the explicit grade;
+                    # never copy the resume header location into education records.
+                    location = re.fullmatch(r"\s*(?:[|;]\s*)?([^\W\d_][\w .'-]{1,60},\s*[^\W\d_][\w .'-]{1,60})\s*", text[grade.end():])
+                    if location:
+                        record['location'] = location[1].strip()
                 record.setdefault("responsibilities", []).append(text[:1000])
             elif not record.get(
                 "title" if section == "employment" else "qualification"
@@ -290,7 +298,7 @@ def parse_resume(pages, as_of=None):
                     bullet = bool(re.match(r'^[\u2022\uf0b7*-]',text))
                     cleaned = re.sub(r'^[\s\u2022\uf0b7*-]+','',text)
                     # A short comma-separated technology list is not a responsibility.
-                    if ',' in cleaned and len(cleaned.split()) < 6 and not re.search(r'(?i)\b(built|developed|managed|led|implemented|delivered|designed)\b',cleaned):
+                    if (bullet or not record['responsibilities']) and ',' in cleaned and len(cleaned.split()) < 6 and not re.search(r'(?i)\b(built|developed|managed|led|implemented|delivered|designed)\b',cleaned):
                         continue
                     if not bullet and record['responsibilities']:
                         record['responsibilities'][-1] = (record['responsibilities'][-1]+' '+cleaned)[:1000]
@@ -312,9 +320,9 @@ def parse_resume(pages, as_of=None):
                 else [text]
             )
             for v in values:
-                value = re.sub(r'^[\s\u2022\uf0b7*-]+','',v).strip().rstrip(',;')[:1000]
+                value = re.sub(r'^[\s\u2022\uf0b7*-]+','',v).strip()[:1000]
                 if section == 'skills':
-                    value = re.sub(r'\s+',' ',value).rstrip('.')
+                    value = re.sub(r'\s+',' ',value).rstrip('.,;')
                 limit = 100 if section == "skills" else 40
                 if (
                     value

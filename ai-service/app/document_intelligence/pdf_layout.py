@@ -2,7 +2,7 @@
 import re
 from .contracts import Source
 
-HEADINGS = re.compile(r'(?i)^(summary|profile|education|academic qualifications|academic background|experience|employment|work experience|professional experience|skills|technical skills|technologies used|technologies|projects|certifications|awards|achievements|languages)\s*:?$')
+HEADINGS = re.compile(r'(?i)^(summary|professional summary|profile|education|academic qualifications|academic background|experience|employment|work experience|professional experience|skills|technical skills|technologies used|technologies|projects|certifications|awards|achievements|languages)\s*:?$')
 
 
 def reading_order(lines, width):
