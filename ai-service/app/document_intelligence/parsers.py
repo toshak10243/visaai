@@ -34,6 +34,15 @@ LABELS = {
     "maximumMarks": r"(?:पूर्णांक|maximum\s+marks|total\s+maximum|maximum\s+total)",
     "percentage": r"(?:percentage|percent)",
     "cgpa": r"cgpa",
+    "sgpa": r"sgpa",
+    "academicSession": r"academic\s+(?:session|year)|session",
+    "division": r"division|class\s+awarded",
+    "backlogs": r"(?:number\s+of\s+)?backlogs?(?:\s+count)?",
+    "branch": r"branch(?:\s+name)?",
+    "compensation": r"(?:gross\s+salary|annual\s+salary|compensation|stipend)",
+    "compensationPeriod": r"(?:salary|compensation|stipend)\s+(?:period|frequency)",
+    "sponsorshipAmount": r"sponsorship\s+amount",
+    "feePaid": r"(?:fee|fees)\s+paid|payment\s+amount",
     "gradingScale": r"(?:grading\s+scale|cgpa\s+scale)",
     "semester": r"semester",
     "credits": r"(?:credits|credits\s+earned)",
@@ -88,6 +97,11 @@ NUMERIC = {
     "maximumMarks",
     "percentage",
     "cgpa",
+    "sgpa",
+    "backlogs",
+    "compensation",
+    "sponsorshipAmount",
+    "feePaid",
     "gradingScale",
     "credits",
     "overall",
@@ -149,6 +163,10 @@ GROUPS = {
         "maximumMarks",
         "percentage",
         "cgpa",
+        "sgpa",
+        "academicSession",
+        "division",
+        "backlogs",
         "gradingScale",
         "semester",
         "credits",
@@ -175,10 +193,15 @@ GROUPS = {
         "endDate",
         "issueDate",
         "employmentType",
+        "compensation",
+        "compensationPeriod",
+        "currency",
     ],
     "financial": [
         "fullName",
         "bankName",
+        "branch",
+        "feePaid",
         "accountNumber",
         "statementStart",
         "statementEnd",
@@ -191,6 +214,7 @@ GROUPS = {
     "funding": [
         "fullName",
         "sponsorName",
+        "sponsorshipAmount",
         "relationship",
         "provider",
         "loanAmount",
@@ -209,6 +233,7 @@ GROUPS = {
         "startDate",
         "endDate",
         "tuitionFee",
+        "feePaid",
         "currency",
         "depositAmount",
         "applicationReference",
@@ -288,7 +313,19 @@ def classify(text, selected):
         matches.setdefault("academic", []).extend(hindi_marks_labels)
     ordered = sorted(((len(v), k) for k, v in matches.items() if v), reverse=True)
     detected = ordered[0][1] if ordered else "UNKNOWN"
+    # A resume's education section or an employment offer's generic title is
+    # not sufficient to override an explicit document heading.
+    heading = '\n'.join([line.strip() for line in text.splitlines() if line.strip()][:3])
+    strong = {k for k, pattern in PATTERNS.items() if re.search(r'(?im)^\s*(?:SPECIMEN\s+)?(?:'+pattern+r')\s*(?:$|[-:])',heading)}
+    if len(strong)==1:
+        detected=next(iter(strong))
     return detected, [str(x)[:100] for x in matches.get(detected, [])[:20]]
+
+
+def page_classifications(pages, selected):
+    return [{'page':p.number,'detectedType':classify(p.text,selected)[0],
+             'evidence':classify(p.text,selected)[1], 'confidence':None,
+             'reviewRequired':True} for p in pages]
 
 
 def group_type(kind):
@@ -331,6 +368,11 @@ def structured(pages, selected, extra_tables=None):
     # infer it from nationality, currency or student preferences.
     numeric_locale = 'decimal-comma' if re.search(r'(?im)^\s*number\s+format\s*:\s*decimal\s+comma\s+and\s+dot\s+grouping\s*$', raw) else None
     kind, evidence = classify(raw, selected)
+    page_types = page_classifications(pages,selected)
+    groups = {group_type(p['detectedType']) for p in page_types if p['detectedType']!='UNKNOWN'}
+    mixed = len(pages)>1 and len(groups)>1
+    if mixed:
+        kind,evidence='UNKNOWN',['MIXED_DOCUMENT_BUNDLE; split and review each document separately']
     group = group_type(kind)
     fields = []
     findings = []
@@ -400,15 +442,28 @@ def structured(pages, selected, extra_tables=None):
             )
         )
 
+    if mixed:
+        finding('document.mixed-bundle',None,'Different document categories were detected across logical pages. Upload separate documents; no combined identity or academic fields were inferred.')
+    employment_sentence = {}
+    if group == 'employment':
+        # Only this explicit paragraph grammar; no employer/title/date inference.
+        paragraph = re.compile(r"(?:this is to certify that\s+)?(?P<fullName>[^|:;]{2,100}?)\s+(?:was|is)\s+employed\s+(?:with|by)\s+(?P<organization>[^|:;]{2,120}?)\s+as\s+(?P<jobTitle>[^|:;]{2,100}?)\s+from\s+(?P<startDate>\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})\s+to\s+(?P<endDate>\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})(?:[.;]|$)", re.I)
+        for page in pages:
+            for line in page.lines:
+                match = paragraph.fullmatch(line.text.strip())
+                if match:
+                    employment_sentence = {key:(value.strip(),line) for key,value in match.groupdict().items()}
+                    break
+            if employment_sentence:break
     for key in GROUPS.get(group, []):
         candidates = []
-        pattern = re.compile(r"^\s*" + LABELS[key] + r"\s*[:：]\s*(.+?)\s*$", re.I)
+        pattern = re.compile(r"^\s*(?:" + LABELS[key] + r")\s*[:：]\s*(.+?)\s*$", re.I)
         for page in pages:
             for index, line in enumerate(page.lines):
                 match = pattern.match(line.text)
                 if match:
                     candidates.append((match.group(1), line))
-                elif re.fullmatch(r"\s*" + LABELS[key] + r"\s*[:：]?\s*", line.text, re.I):
+                elif re.fullmatch(r"\s*(?:" + LABELS[key] + r")\s*[:：]?\s*", line.text, re.I):
                     # Only an adjacent value on the same page is eligible. Never consume
                     # another label/table row or cross a page boundary as a value.
                     if index + 1 >= len(page.lines):
@@ -417,7 +472,7 @@ def structured(pages, selected, extra_tables=None):
                     value = following.text.strip()
                     if not value or len(value) > 250 or re.search(r"[:：|\t]", value):
                         continue
-                    if any(re.fullmatch(r"\s*" + label + r"\s*[:：]?\s*", value, re.I) for label in LABELS.values()):
+                    if any(re.fullmatch(r"\s*(?:" + label + r")\s*[:：]?\s*", value, re.I) for label in LABELS.values()):
                         continue
                     if line.bbox and following.bbox:
                         left = min(point[0] for point in line.bbox)
@@ -426,6 +481,8 @@ def structured(pages, selected, extra_tables=None):
                         if abs(left - next_left) > max(30, width * 0.5):
                             continue
                     candidates.append((value, following))
+        if not candidates and key in employment_sentence:
+            candidates.append(employment_sentence[key])
         if candidates:
             value, source = candidates[0]
             add(key, value, source)
@@ -584,6 +641,15 @@ def structured(pages, selected, extra_tables=None):
                     severity="ERROR",
                     expected=str(percentage),
                 )
+    if group == 'academic':
+        scale = decimal_value(values.get('gradingScale'))
+        for key in ('cgpa','sgpa'):
+            number = decimal_value(values.get(key))
+            if number is not None and (number < 0 or scale is not None and (scale <= 0 or number > scale)):
+                finding('academic.printed-scale',key,'Printed grade is outside the explicitly stated scale; no grade conversion was applied.',severity='ERROR')
+        backlogs = decimal_value(values.get('backlogs'))
+        if backlogs is not None and (backlogs < 0 or backlogs != backlogs.to_integral_value()):
+            finding('academic.backlog-count','backlogs','An explicitly printed backlog count must be a nonnegative whole number; no missing count was inferred.',severity='ERROR')
     if group == "financial":
         numbers = [
             decimal_value(values.get(k))

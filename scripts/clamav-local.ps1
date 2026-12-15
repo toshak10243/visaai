@@ -71,12 +71,20 @@ TestDatabases yes
   Get-Content -LiteralPath (Join-Path $scannerRoot 'logs\clamd.log') -Tail 8 -ErrorAction SilentlyContinue
  }
  'Stop' {
-  if(!(Test-Path -LiteralPath $pidFile)){throw 'No project-managed scanner PID recorded.'}
-  $managedId=[int](Get-Content -LiteralPath $pidFile)
+  if(Test-Path -LiteralPath $pidFile){$managedId=[int](Get-Content -LiteralPath $pidFile)}
+  else {
+   # Recover only a uniquely listening process whose executable AND exact project config match below.
+   $owners=@(Get-NetTCPConnection -State Listen -LocalPort 3310 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique)
+   if($owners.Count -ne 1){throw 'No unique project scanner owner; refusing to stop.'}
+   $managedId=[int]$owners[0]
+  }
   $managed=Get-CimInstance Win32_Process -Filter "ProcessId=$managedId"
   if(!$managed -or $managed.ExecutablePath -ne $daemon -or !$managed.CommandLine.Contains($config)){throw 'PID/path/config mismatch; refusing to stop an unrelated process.'}
   Stop-Process -Id $managedId
-  Remove-Item -LiteralPath $pidFile
+  # Stop-Process can return before the listening socket is released; do not race Start.
+  try { Wait-Process -Id $managedId -Timeout 15 -ErrorAction Stop }
+  catch { if(Get-Process -Id $managedId -ErrorAction SilentlyContinue){throw 'Scanner did not stop within the bounded wait.'} }
+  if(Test-Path -LiteralPath $pidFile){Remove-Item -LiteralPath $pidFile}
   Write-Output 'Stopped only the project-managed ClamD process. Uploads remain fail-closed.'
  }
 }

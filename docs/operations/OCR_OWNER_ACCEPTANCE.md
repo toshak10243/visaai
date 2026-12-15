@@ -1,5 +1,57 @@
 # Owner-assisted real-document OCR acceptance
 
+## Phase 4.3 current workflow
+
+The local application stays at **http://localhost:3000/documents**. Normal app/worker external generation remains disabled even when the ignored environment contains Gemini credentials. A separate disposable synthetic harness used the new owner approval; see `docs/testing/results/phase43-gemini-ledger.json`. No real-document acceptance cases have been provided yet, so final OCR closure remains pending.
+
+1. Sign in with the existing owner account. Upload only documents you are authorized to use. Do not send passports or bank statements through chat or GitHub.
+2. Choose the closest category; wait for **Security scan passed**, then select **Extraction & review** and **Extract information**. Use the Hindi extraction option when appropriate. Scan failures remain quarantined; never bypass them.
+3. Compare every important field against the original, including nested education/employment records, tables, alternative readings, missing-field and consistency findings. DOCX text/tables are logical blocks; embedded raster images have private image previews rather than invented Word pagination.
+4. Save corrections as a draft. The review category is saved separately from the original machine category; it does not rerun extraction or verify authenticity. Confirm only checked information; request expert review as required. Explicit profile reconciliation is a separate user action and does not import whole records automatically.
+5. Capture each clean version privately before parser tuning. Keep development cases separate from an untouched held-out set. Include readable and difficult examples across passports, school/semester marksheets, degrees/transcripts, resumes, English reports, employment, bank/loan/fee documents, offer/immigration documents, Hindi/mixed language, mobile images, searchable/scanned/mixed PDFs and embedded-image Word files.
+
+Private annotation commands run at repository root:
+
+```powershell
+# Replace DOCUMENT_UUID / CASE_UUID with the local document/case identifiers.
+node --env-file=.env backend/scripts/ocr-owner-acceptance.cjs capture DOCUMENT_UUID --authorized
+# Capture a separate untouched evaluation case instead:
+node --env-file=.env backend/scripts/ocr-owner-acceptance.cjs capture DOCUMENT_UUID --authorized --heldout
+node --env-file=.env backend/scripts/ocr-owner-acceptance.cjs edit CASE_UUID
+```
+
+Open the private annotation file path returned by `edit` in a local editor. For each printed scalar set `reviewed=true`, `critical` explicitly and `expected` to the correct canonical value. An OCR omission must still have the printed expected value; use null only for genuinely absent information. Add omitted field/record/cell paths manually. `classification.document` can score the original machine category. Record unsupported regions/layouts explicitly. Never copy the OCR output as ground truth. Table and nested-record indices need manual alignment.
+
+```powershell
+node --env-file=.env backend/scripts/ocr-owner-acceptance.cjs score CASE_UUID
+node --env-file=.env backend/scripts/ocr-owner-acceptance.cjs report CASE_UUID
+# Close the editor/viewer, then remove temporary plaintext exports:
+node --env-file=.env backend/scripts/ocr-owner-acceptance.cjs seal CASE_UUID
+```
+
+Cases, expected values, errors and reports remain encrypted under ignored restricted `.local-tools/ocr-acceptance`. Editor/report scratch files are private plaintext until sealed; filesystem/backup retention remains an operational policy dependency. Do not commit these files or screenshots. Supply only case UUIDs when requesting a reproducible fix. A held-out case must not be used for tuning; explicit `promote CASE_UUID --authorized` reclassifies it as development and requires a fresh independent evaluation replacement. Metrics report critical-field matches, missing values, table-cell matches and saved pipeline time; sparse annotations do not establish full-document accuracy or a universal percentage.
+
+### Phase 4.3 local operation additions
+
+`python scripts/acceptance-local.py start|status|stop|restart` remains the exact stack interface described below. Startup now owns a project-local scanner watcher: daily definition-update attempts with cooldown, availability/freshness checks and guarded restart. Stop terminates the owned watcher before stopping ClamAV. It is not installed as a Windows service and does not auto-start after PC reboot. After reboot, run `start`. Scanner freshness is also checked before releasing new uploads; stale/unavailable definitions retain quarantine.
+
+```powershell
+# Standalone bounded scanner health/update check, if the stack watcher is stopped:
+python scripts/scanner-watch.py once
+# Optional foreground supervision; stop with Ctrl+C before stopping ClamAV:
+python scripts/scanner-watch.py run
+# Read-only OAuth start/state/PKCE checks, no provider sign-in:
+node --env-file=.env backend/scripts/check-google-local.cjs
+# Read-only preserved approval ledger:
+node --env-file=.env backend/scripts/report-phase43-gemini.cjs
+```
+
+Spawned Windows OCR/preview workers now install per-child Job Object limits (default 3072 MiB committed memory, 50% CPU hard cap). Pixel/page/time/response limits and global serial OCR queue remain. This is not a filesystem/network sandbox or a 10,000-user capacity certification. Deployment-wide resource budgets remain open.
+
+An authorized local database/vault recovery drill is available via `node --env-file=.env backend/scripts/ocr-recovery-local.cjs --authorized`. It writes a private encrypted logical backup, restores only a newly created isolated database, verifies data/files/keys/ledger and drops only that temporary restore database. It never overwrites the working database. This requires local create-database privilege, installed PostgreSQL tools, bounded inventory and existing encryption keys. It is not an off-host/PITR disaster recovery claim.
+
+Google callback testing reached `LINK_REQUIRED` for the existing unlinked account. Sign in with the existing password, open **http://localhost:3000/settings/security**, authorize linking with the current password, then complete Google. Matching email alone never links accounts. Successful linked login/logout remains owner verification until completed; generic callback failures log fixed categories only, without codes, tokens, email addresses or provider bodies.
+
 15 December 2026. Commit `1ef929c` is accepted only as a substantial intermediate milestone. Phase 5 remains on hold. This workflow prepares local testing; no owner-provided real documents have yet been evaluated and no real accuracy result is claimed.
 
 ## Local URL and startup

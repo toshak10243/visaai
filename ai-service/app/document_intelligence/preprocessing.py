@@ -168,3 +168,16 @@ def map_point(point, matrix):
     if abs(p[2]) < 1e-9:
         raise ValueError("Invalid source-coordinate homography")
     return [float(p[0] / p[2]), float(p[1] / p[2])]
+
+
+def photometric_candidate(image):
+    """One bounded candidate, not an unconditional replacement or recovered detail."""
+    from app.core.config import settings
+    if image.width * image.height > settings.OCR_MAX_RENDER_PIXELS:
+        raise ValueError('Photometric candidate pixel limit')
+    gray = cv2.cvtColor(np.asarray(image.convert('RGB')), cv2.COLOR_RGB2GRAY)
+    # Median is bounded to 3x3; threshold preserves coordinates and cannot fill cropped content.
+    cleaned = cv2.medianBlur(gray, 3)
+    threshold = cv2.adaptiveThreshold(cleaned, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+                                      cv2.THRESH_BINARY, 31, 12)
+    return Image.fromarray(cv2.cvtColor(threshold, cv2.COLOR_GRAY2RGB))

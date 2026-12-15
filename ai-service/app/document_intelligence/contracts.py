@@ -56,6 +56,9 @@ class ResumeRecord(StrictModel):
     specialization: str | None = None
     startMonth: str | None = None
     endMonth: str | None = None
+    startYear: int | None = None
+    endYear: int | None = None
+    datePrecision: Literal['month','year','unknown'] = 'unknown'
     current: bool = False
     dateText: str | None = None
     responsibilities: list[str] = Field(default_factory=list, max_length=40)
@@ -72,6 +75,7 @@ class Resume(StrictModel):
     certifications: list[str] = Field(default_factory=list, max_length=40)
     awards: list[str] = Field(default_factory=list, max_length=40)
     languages: list[str] = Field(default_factory=list, max_length=40)
+    professionalLinks: list[str] = Field(default_factory=list, max_length=20)
     experienceMonths: int | None = None
     experienceAsOf: str
     experienceMethod: str = "union-of-explicit-month-intervals; inclusive printed end month; excludes current incomplete month"
@@ -84,6 +88,7 @@ class Result(StrictModel):
     detectedType: str
     classificationEvidence: list[str]
     classificationConfidence: float | None = None
+    pageClassifications: list[dict] = Field(default_factory=list, max_length=50)
     language: str = "undetermined"
     pages: list[Page] = Field(max_length=50)
     pageCount: int | None

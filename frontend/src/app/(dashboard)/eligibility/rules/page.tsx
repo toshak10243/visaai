@@ -89,7 +89,8 @@ export default function RuleManagementPage() {
           <p className="ws-eyebrow">RULE MANAGEMENT</p>
           <h1>Verified programme requirements</h1>
           <p>
-            Canada, Australia and Germany. No default eligibility thresholds are seeded. Drafts
+            Launch destinations: Canada, Ireland, Dubai (UAE), Australia and the UK. Availability
+            depends on verified country rules. No default eligibility thresholds are seeded. Drafts
             require source evidence and administrator approval.
           </p>
         </div>

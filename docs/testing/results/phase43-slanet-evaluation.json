@@ -1,0 +1,79 @@
+{
+  "model": "SLANet",
+  "license": "Apache-2.0 per official model card, reviewed 2026-12-15",
+  "source": "https://huggingface.co/PaddlePaddle/SLANet",
+  "modelFiles": [
+    {
+      "file": ".gitattributes",
+      "sha256": "a3a43406012ee8c7b9b38dfab1b11610f33e8245cd864a9a9302d042616a859e",
+      "bytes": 1575
+    },
+    {
+      "file": "config.json",
+      "sha256": "2d35f2a26774908d720d3c3ad9d985fda806c5613d4aa7d1fcf017ee2ad7902f",
+      "bytes": 4892
+    },
+    {
+      "file": "inference.json",
+      "sha256": "aba91cd956f4a1648b0f89df94c3cf8acaa066b47e2b689d109843b40d8545a2",
+      "bytes": 315660
+    },
+    {
+      "file": "inference.pdiparams",
+      "sha256": "9d33d47b174bcb9fb63f94dac54a4d01a974da6d0c56ddb51cf0e38ed43f7a60",
+      "bytes": 7666515
+    },
+    {
+      "file": "inference.yml",
+      "sha256": "3c9b4189ccb7368f55d3f93cf60957ec3448ad2c778f3d98cece0c1399a13c3e",
+      "bytes": 2030
+    },
+    {
+      "file": "README.md",
+      "sha256": "3309a8b0dde3c6efbb73f3eeeeff4fbaa7cfd04af19dee0f67911cad16f62bcc",
+      "bytes": 15174
+    }
+  ],
+  "initializationMs": 235477.47,
+  "records": [
+    {
+      "bordered": true,
+      "mergedHeader": false,
+      "expectedRows": 3,
+      "predictedRows": 3,
+      "expectedCells": 9,
+      "predictedCells": 9,
+      "structureExactCounts": true,
+      "latencyMs": 1610.55,
+      "rssBytesAfter": 350191616
+    },
+    {
+      "bordered": false,
+      "mergedHeader": false,
+      "expectedRows": 3,
+      "predictedRows": 3,
+      "expectedCells": 9,
+      "predictedCells": 9,
+      "structureExactCounts": true,
+      "latencyMs": 1235.73,
+      "rssBytesAfter": 347824128
+    },
+    {
+      "bordered": true,
+      "mergedHeader": true,
+      "expectedRows": 3,
+      "predictedRows": 3,
+      "expectedCells": 7,
+      "predictedCells": 7,
+      "structureExactCounts": true,
+      "latencyMs": 1088.97,
+      "rssBytesAfter": 355655680
+    }
+  ],
+  "promotedToStudentPipeline": false,
+  "limitations": [
+    "Three synthetic crops, not independent layout validation.",
+    "Structure model does not itself provide text/cell associations or establish table accuracy.",
+    "Student routing requires measured cell alignment benefit; current conservative parsers/review remain authoritative."
+  ]
+}

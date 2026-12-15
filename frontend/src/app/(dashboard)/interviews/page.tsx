@@ -1,86 +1,84 @@
-'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { api } from '@/lib/axios';
-import { apiErrorMessage } from '@/lib/api-error';
-import { ConfirmDialog } from '@/components/layout/ConfirmDialog';
-type Dimension = { score: number; reason: string; quote: string };
+'use client'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { api } from '@/lib/axios'
+import { apiErrorMessage } from '@/lib/api-error'
+import { ConfirmDialog } from '@/components/layout/ConfirmDialog'
+type Dimension = { score: number; reason: string; quote: string }
 type Feedback = {
-  relevance: Dimension;
-  specificity: Dimension;
-  clarity: Dimension;
-  strengths: string[];
-  improvements: string[];
-  consistency_notes: string[];
-  answer_outline: string;
-};
+  relevance: Dimension
+  specificity: Dimension
+  clarity: Dimension
+  strengths: string[]
+  improvements: string[]
+  consistency_notes: string[]
+  answer_outline: string
+}
 type Turn = {
-  question: { text: string; category: string; followUp: boolean };
-  answer: string;
-  wordCount: number;
-  feedback: Feedback | null;
-  answeredAt: string;
-};
+  question: { text: string; category: string; followUp: boolean }
+  answer: string
+  wordCount: number
+  feedback: Feedback | null
+  answeredAt: string
+}
 type Report = {
-  answerQualityScore: number | null;
-  evaluatedAnswers: number;
-  totalAnswers: number;
-  strongestQuestions: string[];
-  practicePriorities: string[];
-  notice: string;
-};
+  answerQualityScore: number | null
+  evaluatedAnswers: number
+  totalAnswers: number
+  strongestQuestions: string[]
+  practicePriorities: string[]
+  notice: string
+}
 type Session = {
-  id: string;
-  country: string;
-  mode: 'ai' | 'practice';
-  status: string;
-  revision: number;
-  processing: boolean;
-  createdAt: string;
-  profileSnapshot: Record<string, string>;
-  currentQuestion: { text: string; category: string; followUp: boolean } | null;
-  turns: Turn[];
-  report: Report | null;
-};
+  id: string
+  country: string
+  mode: 'ai' | 'practice'
+  status: string
+  revision: number
+  processing: boolean
+  createdAt: string
+  profileSnapshot: Record<string, string>
+  currentQuestion: { text: string; category: string; followUp: boolean } | null
+  turns: Turn[]
+  report: Report | null
+}
 type Listed = Pick<
   Session,
   'id' | 'country' | 'mode' | 'status' | 'createdAt' | 'revision' | 'report'
->;
-type Capabilities = { aiAvailable: boolean; provider: string; notice: string };
+>
+type Capabilities = { aiAvailable: boolean; provider: string; notice: string }
 type Recognition = {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  onresult:
-    | ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void)
-    | null;
-  onerror: (() => void) | null;
-  onend: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-  abort: () => void;
-};
+  lang: string
+  continuous: boolean
+  interimResults: boolean
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
+  onerror: (() => void) | null
+  onend: (() => void) | null
+  start: () => void
+  stop: () => void
+  abort: () => void
+}
 type SpeechWindow = Window & {
-  SpeechRecognition?: new () => Recognition;
-  webkitSpeechRecognition?: new () => Recognition;
-};
+  SpeechRecognition?: new () => Recognition
+  webkitSpeechRecognition?: new () => Recognition
+}
 const names: Record<string, string> = {
   CA: 'Canada',
   AU: 'Australia',
-  DE: 'Germany',
-};
+  DE: 'Germany (historical)',
+}
 function FeedbackCard({ turn }: { turn: Turn }) {
-  const f = turn.feedback;
+  const f = turn.feedback
   if (!f)
     return (
       <p>
-        Question practice saved your answer ({turn.wordCount} words). No AI
-        model was called; no evaluation or score is available.
+        Question practice saved your answer ({turn.wordCount} words). No AI model was called; no
+        evaluation or score is available.
       </p>
-    );
+    )
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {(['relevance', 'specificity', 'clarity'] as const).map((k) => (
           <div key={k}>
             <h4 className="font-semibold capitalize">
@@ -116,145 +114,135 @@ function FeedbackCard({ turn }: { turn: Turn }) {
       <h4>Answer outline — fill gaps truthfully</h4>
       <p className="whitespace-pre-wrap">{f.answer_outline}</p>
     </div>
-  );
+  )
 }
 export default function InterviewPage() {
   const [cap, setCap] = useState<Capabilities | null>(null),
     [history, setHistory] = useState<Listed[]>([]),
-    [session, setSession] = useState<Session | null>(null);
+    [session, setSession] = useState<Session | null>(null)
   const [country, setCountry] = useState('CA'),
     [mode, setMode] = useState('practice'),
     [consent, setConsent] = useState(false),
-    [voiceConsent, setVoiceConsent] = useState(false);
+    [voiceConsent, setVoiceConsent] = useState(false)
   const [answer, setAnswer] = useState(''),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false),
     [recording, setRecording] = useState(false),
-    [voiceSupported, setVoiceSupported] = useState(false);
+    [voiceSupported, setVoiceSupported] = useState(false)
   const recognition = useRef<Recognition | null>(null),
     request = useRef<{
-      sessionId: string;
-      revision: number;
-      answer: string;
-      id: string;
-    } | null>(null);
-  const [deleteId, setDeleteId] = useState<string | null>(null);
+      sessionId: string
+      revision: number
+      answer: string
+      id: string
+    } | null>(null)
+  const [deleteId, setDeleteId] = useState<string | null>(null)
   const refresh = useCallback(async () => {
     const [c, h] = await Promise.all([
       api.get<Capabilities>('/interviews/capabilities'),
       api.get<Listed[]>('/interviews'),
-    ]);
-    setCap(c.data);
-    setHistory(h.data);
-  }, []);
+    ])
+    setCap(c.data)
+    setHistory(h.data)
+  }, [])
   useEffect(() => {
-    let alive = true;
+    let alive = true
     Promise.all([
       api.get<Capabilities>('/interviews/capabilities'),
       api.get<Listed[]>('/interviews'),
     ])
       .then(([c, h]) => {
         if (alive) {
-          setCap(c.data);
-          setHistory(h.data);
-          const w = window as SpeechWindow;
-          setVoiceSupported(
-            !!(w.SpeechRecognition || w.webkitSpeechRecognition),
-          );
+          setCap(c.data)
+          setHistory(h.data)
+          const w = window as SpeechWindow
+          setVoiceSupported(!!(w.SpeechRecognition || w.webkitSpeechRecognition))
         }
       })
       .catch((e) => {
-        if (alive) setError(apiErrorMessage(e, 'Could not load interviews.'));
-      });
+        if (alive) setError(apiErrorMessage(e, 'Could not load interviews.'))
+      })
     return () => {
-      alive = false;
-      recognition.current?.abort();
-      window.speechSynthesis?.cancel();
-    };
-  }, []);
+      alive = false
+      recognition.current?.abort()
+      window.speechSynthesis?.cancel()
+    }
+  }, [])
   const stopVoice = () => {
     if (recognition.current) {
-      recognition.current.onresult = null;
-      recognition.current.onend = null;
-      recognition.current.onerror = null;
+      recognition.current.onresult = null
+      recognition.current.onend = null
+      recognition.current.onerror = null
     }
-    recognition.current?.abort();
-    recognition.current = null;
-    setRecording(false);
-    window.speechSynthesis?.cancel();
-  };
+    recognition.current?.abort()
+    recognition.current = null
+    setRecording(false)
+    window.speechSynthesis?.cancel()
+  }
   async function perform(task: () => Promise<void>) {
-    setBusy(true);
-    setError('');
+    setBusy(true)
+    setError('')
     try {
-      await task();
+      await task()
     } catch (e) {
-      setError(
-        apiErrorMessage(
-          e,
-          'Could not complete this action. Your draft is preserved.',
-        ),
-      );
+      setError(apiErrorMessage(e, 'Could not complete this action. Your draft is preserved.'))
     } finally {
-      setBusy(false);
+      setBusy(false)
     }
   }
   async function load(id: string) {
-    stopVoice();
+    stopVoice()
     await perform(async () => {
-      const { data } = await api.get<Session>(`/interviews/${id}`);
-      setSession(data);
-      setAnswer('');
-      request.current = null;
-    });
+      const { data } = await api.get<Session>(`/interviews/${id}`)
+      setSession(data)
+      setAnswer('')
+      request.current = null
+    })
   }
   function dictate() {
-    if (!voiceConsent || !voiceSupported || recording || busy) return;
+    if (!voiceConsent || !voiceSupported || recording || busy) return
     const Constructor =
-      (window as SpeechWindow).SpeechRecognition ||
-      (window as SpeechWindow).webkitSpeechRecognition;
-    if (!Constructor) return;
-    window.speechSynthesis?.cancel();
-    const r = new Constructor();
-    recognition.current = r;
-    r.lang = 'en-IN';
-    r.continuous = false;
-    r.interimResults = false;
-    const before = answer;
+      (window as SpeechWindow).SpeechRecognition || (window as SpeechWindow).webkitSpeechRecognition
+    if (!Constructor) return
+    window.speechSynthesis?.cancel()
+    const r = new Constructor()
+    recognition.current = r
+    r.lang = 'en-IN'
+    r.continuous = false
+    r.interimResults = false
+    const before = answer
     r.onresult = (e) => {
       const text = Array.from(e.results)
         .map((row) => row[0].transcript)
-        .join(' ');
-      setAnswer((before + ' ' + text).trim().slice(0, 4000));
-    };
+        .join(' ')
+      setAnswer((before + ' ' + text).trim().slice(0, 4000))
+    }
     r.onerror = () => {
-      setError(
-        'Microphone dictation failed or permission was denied. You can type your answer.',
-      );
-      setRecording(false);
-    };
-    r.onend = () => setRecording(false);
+      setError('Microphone dictation failed or permission was denied. You can type your answer.')
+      setRecording(false)
+    }
+    r.onend = () => setRecording(false)
     try {
-      r.start();
-      setRecording(true);
+      r.start()
+      setRecording(true)
     } catch {
-      setError('Microphone could not start. Please type your answer.');
+      setError('Microphone could not start. Please type your answer.')
     }
   }
   function speak(text: string) {
     if (!window.speechSynthesis) {
-      setError('Read-aloud is not available in this browser.');
-      return;
+      setError('Read-aloud is not available in this browser.')
+      return
     }
-    stopVoice();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-IN';
-    utterance.rate = 0.95;
-    window.speechSynthesis.speak(utterance);
+    stopVoice()
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = 'en-IN'
+    utterance.rate = 0.95
+    window.speechSynthesis.speak(utterance)
   }
   const active = session?.status === 'active',
     last = session?.turns.at(-1),
-    words = answer.trim() ? answer.trim().split(/\s+/).length : 0;
+    words = answer.trim() ? answer.trim().split(/\s+/).length : 0
   return (
     <div className="workspace-page space-y-6">
       <header className="workspace-title">
@@ -262,8 +250,8 @@ export default function InterviewPage() {
           <p className="ws-eyebrow">STUDY VISA PRACTICE</p>
           <h1>Mock interview studio</h1>
           <p>
-            Practise explaining your real plans, receive answer-specific
-            coaching and keep a private preparation history.
+            Practise explaining your real plans, receive answer-specific coaching and keep a private
+            preparation history.
           </p>
         </div>
         <Link href="/dashboard">Back to dashboard</Link>
@@ -274,10 +262,9 @@ export default function InterviewPage() {
             'Practice only. This is not an official interview or a prediction of your visa outcome.'}
         </p>
         <p className="mt-2">
-          AI feedback uses relevance, specificity and written clarity (0–4
-          each). The summary scales their average to 100 for practice
-          comparison. Confidence, accent, emotion and document authenticity are
-          not assessed.
+          AI feedback uses relevance, specificity and written clarity (0–4 each). The summary scales
+          their average to 100 for practice comparison. Confidence, accent, emotion and document
+          authenticity are not assessed.
         </p>
       </section>
       {error && (
@@ -297,67 +284,67 @@ export default function InterviewPage() {
         <section className="workspace-panel">
           <h2>Start a session</h2>
           <p>
-            Six topic questions, with up to two AI follow-ups. Only one active
-            session is allowed; resume it from history.
+            Six topic questions, with up to two AI follow-ups. Only one active session is allowed;
+            resume it from history.
           </p>
           <form
             onSubmit={(e) => {
-              e.preventDefault();
-              stopVoice();
+              e.preventDefault()
+              stopVoice()
               void perform(async () => {
                 const { data } = await api.post<Session>('/interviews', {
                   country,
                   mode,
                   externalAiConsent: consent,
-                });
-                setSession(data);
-                setAnswer('');
-                request.current = null;
-                await refresh();
-              });
+                })
+                setSession(data)
+                setAnswer('')
+                request.current = null
+                await refresh()
+              })
             }}
           >
-            <fieldset disabled={busy || !cap} className="space-y-4 mt-4">
+            <fieldset disabled={busy || !cap} className="mt-4 space-y-4">
               <legend>Interview setup</legend>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label>
                   Country
                   <select
-                    className="block border rounded p-3 w-full"
+                    className="block w-full rounded border p-3"
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
                   >
-                    {Object.entries(names).map(([v, l]) => (
-                      <option key={v} value={v}>
-                        {l}
-                      </option>
-                    ))}
+                    {Object.entries(names)
+                      .filter(([code]) => code !== 'DE')
+                      .map(([v, l]) => (
+                        <option key={v} value={v}>
+                          {l}
+                        </option>
+                      ))}
                   </select>
                 </label>
                 <label>
                   Session mode
                   <select
-                    className="block border rounded p-3 w-full"
+                    className="block w-full rounded border p-3"
                     value={mode}
                     onChange={(e) => {
-                      setMode(e.target.value);
-                      setConsent(false);
+                      setMode(e.target.value)
+                      setConsent(false)
                     }}
                   >
                     <option value="ai" disabled={!cap?.aiAvailable}>
                       AI interview and feedback
                       {!cap?.aiAvailable ? ' — not enabled' : ''}
                     </option>
-                    <option value="practice">
-                      Question practice — no AI evaluation
-                    </option>
+                    <option value="practice">Question practice — no AI evaluation</option>
                   </select>
                 </label>
               </div>
               {!cap?.aiAvailable && (
                 <p>
-                  AI coaching is not available yet. Question practice lets you
-                  rehearse and save your answers without an AI score.
+                  AI coaching is not available yet. Question practice lets you rehearse and save
+                  your answers without an AI score.
                 </p>
               )}
               {mode === 'ai' && (
@@ -367,11 +354,10 @@ export default function InterviewPage() {
                     checked={consent}
                     onChange={(e) => setConsent(e.target.checked)}
                   />{' '}
-                  I agree to send my answers and limited profile context to{' '}
-                  {cap?.provider}: qualification, major, intended
-                  institution/programme, career goals, funding source and
-                  reported study gap. Do not include identity numbers, bank
-                  details or other private identifiers.
+                  I agree to send my answers and limited profile context to {cap?.provider}:
+                  qualification, major, intended institution/programme, career goals, funding source
+                  and reported study gap. Do not include identity numbers, bank details or other
+                  private identifiers.
                 </label>
               )}
               <button
@@ -391,9 +377,7 @@ export default function InterviewPage() {
             <div>
               <p className="ws-eyebrow">
                 {names[session.country]} ·{' '}
-                {session.mode === 'ai'
-                  ? 'AI COACHING'
-                  : 'QUESTION PRACTICE — NO AI'}
+                {session.mode === 'ai' ? 'AI COACHING' : 'QUESTION PRACTICE — NO AI'}
               </p>
               <h2>{active ? 'Your interview' : 'Session report'}</h2>
               <p>
@@ -409,10 +393,7 @@ export default function InterviewPage() {
                 Refresh session
               </button>
               {!active && (
-                <button
-                  className="ws-button secondary"
-                  onClick={() => window.print()}
-                >
+                <button className="ws-button secondary" onClick={() => window.print()}>
                   Print report
                 </button>
               )}
@@ -421,8 +402,7 @@ export default function InterviewPage() {
           <details>
             <summary>Profile context captured for this session</summary>
             <p>
-              Self-reported context; not verified. Later profile changes do not
-              alter this snapshot.
+              Self-reported context; not verified. Later profile changes do not alter this snapshot.
             </p>
             <dl>
               {Object.entries(session.profileSnapshot).map(([k, v]) => (
@@ -434,7 +414,7 @@ export default function InterviewPage() {
             </dl>
           </details>
           {last && (
-            <article className="border rounded p-4 bg-slate-50">
+            <article className="rounded border bg-slate-50 p-4">
               <h3 className="mb-3">Latest answer feedback</h3>
               <FeedbackCard turn={last} />
             </article>
@@ -443,11 +423,11 @@ export default function InterviewPage() {
             <form
               className="space-y-4"
               onSubmit={(e) => {
-                e.preventDefault();
-                stopVoice();
+                e.preventDefault()
+                stopVoice()
                 void perform(async () => {
-                  const text = answer.trim();
-                  let current = request.current;
+                  const text = answer.trim()
+                  let current = request.current
                   if (
                     !current ||
                     current.sessionId !== session.id ||
@@ -459,8 +439,8 @@ export default function InterviewPage() {
                       revision: session.revision,
                       answer: text,
                       id: crypto.randomUUID(),
-                    };
-                    request.current = current;
+                    }
+                    request.current = current
                   }
                   const { data } = await api.post<Session>(
                     `/interviews/${session.id}/answers`,
@@ -469,13 +449,13 @@ export default function InterviewPage() {
                       revision: current.revision,
                       answer: current.answer,
                     },
-                    { timeout: 60000 },
-                  );
-                  setSession(data);
-                  setAnswer('');
-                  request.current = null;
-                  await refresh();
-                });
+                    { timeout: 60000 }
+                  )
+                  setSession(data)
+                  setAnswer('')
+                  request.current = null
+                  await refresh()
+                })
               }}
             >
               <h3 className="text-xl font-semibold">
@@ -490,10 +470,7 @@ export default function InterviewPage() {
                 >
                   Read question aloud
                 </button>
-                <button
-                  type="button"
-                  onClick={() => window.speechSynthesis?.cancel()}
-                >
+                <button type="button" onClick={() => window.speechSynthesis?.cancel()}>
                   Stop read-aloud
                 </button>
               </div>
@@ -505,7 +482,7 @@ export default function InterviewPage() {
                   value={answer}
                   disabled={busy || session.processing || recording}
                   onChange={(e) => setAnswer(e.target.value)}
-                  className="block w-full min-h-40 border rounded p-3 mt-2"
+                  className="mt-2 block min-h-40 w-full rounded border p-3"
                   placeholder="Explain your actual circumstances. If something is undecided, say so."
                 />
               </label>
@@ -515,17 +492,17 @@ export default function InterviewPage() {
               <details>
                 <summary>Optional microphone dictation</summary>
                 <p>
-                  Browser support varies. Your browser may send audio to its
-                  speech-recognition provider. AbroadOS does not record or store
-                  audio here. Review the transcript before submitting.
+                  Browser support varies. Your browser may send audio to its speech-recognition
+                  provider. AbroadOS does not record or store audio here. Review the transcript
+                  before submitting.
                 </p>
-                <label className="block my-2">
+                <label className="my-2 block">
                   <input
                     type="checkbox"
                     checked={voiceConsent}
                     onChange={(e) => {
-                      setVoiceConsent(e.target.checked);
-                      if (!e.target.checked) stopVoice();
+                      setVoiceConsent(e.target.checked)
+                      if (!e.target.checked) stopVoice()
                     }}
                   />{' '}
                   I agree to browser speech processing for dictation.
@@ -534,29 +511,19 @@ export default function InterviewPage() {
                   type="button"
                   className="ws-button secondary"
                   disabled={
-                    !voiceSupported ||
-                    !voiceConsent ||
-                    busy ||
-                    recording ||
-                    session.processing
+                    !voiceSupported || !voiceConsent || busy || recording || session.processing
                   }
                   onClick={dictate}
                 >
                   Start microphone
                 </button>
                 {recording && (
-                  <button
-                    type="button"
-                    onClick={() => recognition.current?.stop()}
-                  >
+                  <button type="button" onClick={() => recognition.current?.stop()}>
                     Stop dictation
                   </button>
                 )}
                 {!voiceSupported && (
-                  <p>
-                    Dictation unavailable in this browser; type your answer
-                    instead.
-                  </p>
+                  <p>Dictation unavailable in this browser; type your answer instead.</p>
                 )}
               </details>
               <p role="status" aria-live="polite">
@@ -570,13 +537,9 @@ export default function InterviewPage() {
               </p>
               <button
                 className="ws-button"
-                disabled={
-                  busy || recording || session.processing || !answer.trim()
-                }
+                disabled={busy || recording || session.processing || !answer.trim()}
               >
-                {session.mode === 'ai'
-                  ? 'Submit for AI feedback'
-                  : 'Save answer and continue'}
+                {session.mode === 'ai' ? 'Submit for AI feedback' : 'Save answer and continue'}
               </button>
               <button
                 type="button"
@@ -584,13 +547,11 @@ export default function InterviewPage() {
                 disabled={busy || recording || session.processing}
                 onClick={() =>
                   void perform(async () => {
-                    stopVoice();
-                    const { data } = await api.post<Session>(
-                      `/interviews/${session.id}/end`,
-                    );
-                    setSession(data);
-                    setAnswer('');
-                    await refresh();
+                    stopVoice()
+                    const { data } = await api.post<Session>(`/interviews/${session.id}/end`)
+                    setSession(data)
+                    setAnswer('')
+                    await refresh()
                   })
                 }
               >
@@ -599,7 +560,7 @@ export default function InterviewPage() {
             </form>
           )}
           {session.report && (
-            <article className="border rounded p-4">
+            <article className="rounded border p-4">
               <h3>Preparation summary</h3>
               <p>
                 Answer-quality score:{' '}
@@ -608,9 +569,8 @@ export default function InterviewPage() {
                   : `${session.report.answerQualityScore}/100`}
               </p>
               <p>
-                {session.report.evaluatedAnswers} evaluated /{' '}
-                {session.report.totalAnswers} answered. This is not a
-                visa-readiness percentage.
+                {session.report.evaluatedAnswers} evaluated / {session.report.totalAnswers}{' '}
+                answered. This is not a visa-readiness percentage.
               </p>
               <h4 className="mt-3">Practice priorities</h4>
               <ul>
@@ -630,14 +590,13 @@ export default function InterviewPage() {
           <details>
             <summary>Full saved transcript and feedback</summary>
             {session.turns.map((t, i) => (
-              <article key={i} className="border-b py-4 space-y-3">
+              <article key={i} className="space-y-3 border-b py-4">
                 <h4>
                   {i + 1}. {t.question.text}
                 </h4>
                 <p className="whitespace-pre-wrap break-words">{t.answer}</p>
                 <p>
-                  {t.wordCount} words ·{' '}
-                  {new Date(t.answeredAt).toLocaleString()}
+                  {t.wordCount} words · {new Date(t.answeredAt).toLocaleString()}
                 </p>
                 <FeedbackCard turn={t} />
               </article>
@@ -648,25 +607,22 @@ export default function InterviewPage() {
       <section className="workspace-panel">
         <h2>Private session history</h2>
         <p>
-          Resume sessions, review transcripts or delete an ended session. Scores
-          are model-dependent practice feedback, not calibrated visa
-          predictions.
+          Resume sessions, review transcripts or delete an ended session. Scores are model-dependent
+          practice feedback, not calibrated visa predictions.
         </p>
         {history.length === 0 && <p>No sessions yet.</p>}
-        <div className="space-y-3 mt-4">
+        <div className="mt-4 space-y-3">
           {history.map((s) => (
             <article
               key={s.id}
-              className="border rounded p-4 flex flex-wrap items-center justify-between gap-3"
+              className="flex flex-wrap items-center justify-between gap-3 rounded border p-4"
             >
               <div>
                 <h3>
-                  {names[s.country]} ·{' '}
-                  {s.mode === 'ai' ? 'AI' : 'Question practice'} · {s.status}
+                  {names[s.country]} · {s.mode === 'ai' ? 'AI' : 'Question practice'} · {s.status}
                 </h3>
                 <p>
-                  {new Date(s.createdAt).toLocaleString()} · {s.revision} saved
-                  steps
+                  {new Date(s.createdAt).toLocaleString()} · {s.revision} saved steps
                   {s.report?.answerQualityScore != null
                     ? ` · Answer quality ${s.report.answerQualityScore}/100`
                     : ''}
@@ -681,10 +637,7 @@ export default function InterviewPage() {
                   {s.status === 'active' ? 'Resume' : 'Review'}
                 </button>
                 {s.status !== 'active' && (
-                  <button
-                    disabled={busy || recording}
-                    onClick={() => setDeleteId(s.id)}
-                  >
+                  <button disabled={busy || recording} onClick={() => setDeleteId(s.id)}>
                     Delete transcript
                   </button>
                 )}
@@ -701,15 +654,15 @@ export default function InterviewPage() {
         busy={busy}
         onCancel={() => setDeleteId(null)}
         onConfirm={() => {
-          if (!deleteId) return;
-          const id = deleteId;
+          if (!deleteId) return
+          const id = deleteId
           void perform(async () => {
-            await api.delete(`/interviews/${id}`);
-            if (session?.id === id) setSession(null);
-            await refresh();
-          }).finally(() => setDeleteId(null));
+            await api.delete(`/interviews/${id}`)
+            if (session?.id === id) setSession(null)
+            await refresh()
+          }).finally(() => setDeleteId(null))
         }}
       />
     </div>
-  );
+  )
 }

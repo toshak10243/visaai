@@ -56,3 +56,8 @@ The browser harness uses an ignored local Playwright runtime and existing Chromi
 [Model metadata API](https://ai.google.dev/api/models), [configured model](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite), [structured output](https://ai.google.dev/gemini-api/docs/structured-output), [thinking configuration](https://ai.google.dev/gemini-api/docs/thinking), [pricing](https://ai.google.dev/gemini-api/docs/pricing), [terms](https://ai.google.dev/gemini-api/terms).
 
 Recheck model/account availability, paid/free processing terms, age/region restrictions, retention and actual prices before any expansion. Draft product policies do not authorize sensitive real-document transfer. Real-data approval, provider billing reconciliation, shared storage and staged capacity remain open.
+
+
+## Phase 4.3 superseding test authorization
+
+The owner later approved a separate additional USD 0.40 / 100 synthetic generation requests. Its stable approval reference is `owner-20261215-phase43-040`; the earlier ledger is never reset. Normal app acceptance remains local-only. The explicit harness `backend/scripts/smoke-gemini-phase43.cjs` temporarily enables only its disposable synthetic owner in its own process; no real owner identity is allowlisted. Current evidence/limits: [Phase 4.3 report](../planning/PHASE43_FINAL_ACCEPTANCE.md) and `backend/scripts/report-phase43-gemini.cjs`. Do not infer further generation needs from unused budget or enable billing. Root `.env` remains private and uncommitted.

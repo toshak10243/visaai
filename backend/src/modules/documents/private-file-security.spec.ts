@@ -14,6 +14,10 @@ describe('private file encryption', () => {
       let bytes = Buffer.alloc(0);
       socket.on('data', (chunk) => {
         bytes = Buffer.concat([bytes, chunk]);
+        if (bytes.toString().startsWith('zVERSION\0')) {
+          socket.end('ClamAV 1.4.7/12345/' + new Date().toUTCString() + '\0');
+          return;
+        }
         if (bytes.length >= 22) {
           received =
             bytes.subarray(0, 10).toString() === 'zINSTREAM\0' &&
@@ -84,7 +88,10 @@ describe('private file encryption', () => {
   it('requires explicit opt-in and labels development uploads as unscanned', async () => {
     await expect(
       new PrivateFileSecurity(
-        new ConfigService({ NODE_ENV: 'development', DOCUMENT_ALLOW_UNSCANNED_DEVELOPMENT: 'true' }),
+        new ConfigService({
+          NODE_ENV: 'development',
+          DOCUMENT_ALLOW_UNSCANNED_DEVELOPMENT: 'true',
+        }),
       ).scan(Buffer.from('x')),
     ).resolves.toBe('development_unscanned');
   });

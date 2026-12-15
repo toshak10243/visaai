@@ -1,0 +1,20 @@
+{
+  "approvalReference": "owner-20261215-phase43-040",
+  "records": [
+    {
+      "type": "passport",
+      "status": "SUCCEEDED",
+      "visionCropUsed": true,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "actualUsd": "0.00049000",
+      "fieldOutcomes": {
+        "fullName": true,
+        "passportNumber": false
+      },
+      "annotatedFields": 2,
+      "fieldMatches": 1,
+      "durationMs": 3946
+    }
+  ]
+}

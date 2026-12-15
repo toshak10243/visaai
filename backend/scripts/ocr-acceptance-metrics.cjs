@@ -4,12 +4,17 @@ function reading(result, path) {
   if (
     typeof path !== 'string' ||
     path.length > 220 ||
-    !/^(fields|resume|tables)\.[A-Za-z0-9_.-]+$/.test(path)
+    !/^(fields|resume|tables|classification)\.[A-Za-z0-9_.-]+$/.test(path)
   )
     throw Error('Invalid annotation path');
   const keys = path.split('.');
   if (keys.some((k) => ['__proto__', 'constructor', 'prototype'].includes(k)))
     throw Error('Unsafe annotation path');
+  if (keys[0] === 'classification') {
+    if (path !== 'classification.document')
+      throw Error('Unsupported classification annotation');
+    return result.detectedType ?? null;
+  }
   if (keys[0] === 'fields') {
     if (keys.length !== 2) throw Error('Field path must name one field');
     return result.fields.find((f) => f.key === keys[1])?.normalized ?? null;
@@ -157,6 +162,12 @@ function template(result) {
         walk(v, path + '.' + k);
       }
   }
+  entries.push({
+    path: 'classification.document',
+    reviewed: false,
+    critical: false,
+    expected: null,
+  });
   if (result.resume) walk(result.resume, 'resume');
   for (const [t, table] of result.tables.entries())
     for (const [r, row] of table.rows.entries())

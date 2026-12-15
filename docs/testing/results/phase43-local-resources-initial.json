@@ -1,0 +1,14 @@
+{
+  "seconds": 30.38,
+  "samples": 53,
+  "peakAggregateRssBytes": 523071488,
+  "peakCpuPercentOfOneCore": 10.96,
+  "minimumHostAvailableBytes": 2687471616,
+  "maximumObservedProcesses": 10,
+  "limitations": [
+    "Local observation, not capacity or 10,000-user acceptance.",
+    "Summed RSS can double-count shared pages; not private committed RAM.",
+    "Short-lived processes between samples may be missed.",
+    "No OS memory or CPU sandbox is established by observation."
+  ]
+}

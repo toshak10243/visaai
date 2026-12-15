@@ -117,7 +117,7 @@ export function destinationLabel(value?: string | null) {
       {
         CA: 'Canada',
         AU: 'Australia',
-        DE: 'Germany',
+        DE: 'Germany (historical)',
         IE: 'Ireland',
         AE: 'Dubai, UAE',
         GB: 'United Kingdom',

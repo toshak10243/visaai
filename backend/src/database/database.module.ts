@@ -1,3 +1,4 @@
+import { databasePoolPolicy } from './pool-policy'
 import { FinancialReadinessSnapshot, CountryFinancialSnapshot } from '../modules/financial/readiness.entity'
 import { InterviewSession } from '../modules/interviews/interview.entity'
 import { PrivateFileAccessEvent } from '../modules/documents/file-access.entity'
@@ -33,6 +34,7 @@ import { EligibilityRuleSet, EligibilityAssessment } from '../modules/eligibilit
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
+        extra: databasePoolPolicy(config),
         host: config.get<string>('DB_HOST', 'localhost'),
         port: config.get<number>('DB_PORT', 5432),
         username: config.get<string>('DB_USERNAME', 'postgres'),

@@ -104,7 +104,7 @@ export function Sidebar() {
           className="sidebar-toggle"
           type="button"
           onClick={toggleSidebar}
-          aria-label="Toggle compact sidebar"
+          aria-label="Toggle sidebar compact mode"
         >
           Toggle sidebar
         </button>

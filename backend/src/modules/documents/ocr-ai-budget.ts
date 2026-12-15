@@ -142,9 +142,21 @@ export class OcrAiBudget {
         if (
           !Number.isSafeInteger(policy.approvedTotalRequests) ||
           policy.approvedTotalRequests! < 1 ||
-          policy.approvedTotalRequests! > 20
+          policy.approvedTotalRequests! > 100
         )
           throw Error('Bounded total approval required');
+        const approved =
+          policy.approvalReference === 'owner-20261215-phase43-040'
+            ? { usd: '0.40', requests: 100 }
+            : policy.approvalReference === 'owner-20261215-ocr-synthetic-025'
+              ? { usd: '0.25', requests: 20 }
+              : null;
+        if (
+          !approved ||
+          usdUnits(policy.approvedTotalUsd) > usdUnits(approved.usd) ||
+          policy.approvedTotalRequests! > approved.requests
+        )
+          throw Error('Unknown or exceeded owner approval envelope');
         const [total] = await m.query(
           'SELECT COALESCE(sum(COALESCE(actual_amount,reserved_amount)),0)::text AS spent,count(*)::int AS requests FROM ocr_ai_usage WHERE approval_reference=$1',
           [policy.approvalReference],

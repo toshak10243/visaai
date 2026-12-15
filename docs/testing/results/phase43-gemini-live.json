@@ -1,0 +1,110 @@
+{
+  "approval": {
+    "maximumUsd": "0.40",
+    "maximumRequests": 100,
+    "date": "2026-12-15"
+  },
+  "source": "Fixed synthetic SPECIMEN images only; clean scan and local OCR before external processing",
+  "records": [
+    {
+      "type": "ielts_trf",
+      "status": "SUCCEEDED",
+      "visionCropUsed": true,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "actualUsd": "0.00095240",
+      "fieldOutcomes": {
+        "fullName": true,
+        "overallScore": false
+      },
+      "annotatedFields": 2,
+      "fieldMatches": 1,
+      "durationMs": 4057
+    },
+    {
+      "type": "offer_letter",
+      "status": "SUCCEEDED",
+      "visionCropUsed": true,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "actualUsd": "0.00048700",
+      "fieldOutcomes": {
+        "fullName": true
+      },
+      "annotatedFields": 1,
+      "fieldMatches": 1,
+      "durationMs": 2500
+    },
+    {
+      "type": "resume",
+      "status": "SUCCEEDED",
+      "visionCropUsed": true,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "actualUsd": "0.00099750",
+      "fieldOutcomes": {
+        "fullName": true,
+        "email": true
+      },
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "durationMs": 3038
+    },
+    {
+      "type": "marksheet_12",
+      "status": "SUCCEEDED",
+      "visionCropUsed": true,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "actualUsd": "0.00051490",
+      "fieldOutcomes": {
+        "fullName": true
+      },
+      "annotatedFields": 1,
+      "fieldMatches": 1,
+      "durationMs": 3233
+    },
+    {
+      "type": "bank_statement",
+      "status": "SUCCEEDED",
+      "visionCropUsed": true,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "actualUsd": "0.00156580",
+      "fieldOutcomes": {
+        "fullName": true,
+        "closingBalance": true
+      },
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "durationMs": 4346
+    },
+    {
+      "type": "marksheet_12",
+      "status": "UNAVAILABLE_OR_UNCERTAIN",
+      "reason": "HTTP_503",
+      "durationMs": 4459
+    }
+  ],
+  "usage": [
+    {
+      "status": "SUCCEEDED",
+      "requests": 5,
+      "accounted_usd": "0.00451760",
+      "input_tokens": "6292",
+      "output_tokens": "1052"
+    },
+    {
+      "status": "UNCERTAIN",
+      "requests": 1,
+      "accounted_usd": "0.02341080",
+      "input_tokens": null,
+      "output_tokens": null
+    }
+  ],
+  "limitations": [
+    "Ten synthetic generated layouts: development verification, not independent real-document accuracy. Nested/table values are not scored as Gemini table reconstruction.",
+    "Unknown delivery retains reserved spend. Provider invoice is not independently reconciled.",
+    "Persistent root-database usage records retained; synthetic account disabled, files logically deleted."
+  ]
+}

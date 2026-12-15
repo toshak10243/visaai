@@ -17,9 +17,12 @@ type Checkout = {
 type Billing = {
   currentPlan: 'free' | 'starter' | 'pro' | 'premium'
   checkoutReady: boolean
-  checkoutBlockedReason?:string|null
-  policiesRequired?:boolean
-  policies?:Record<PaidPlan,{version:string;policyUrl:string;limits:Record<string,number>}|null>
+  checkoutBlockedReason?: string | null
+  policiesRequired?: boolean
+  policies?: Record<
+    PaidPlan,
+    { version: string; policyUrl: string; limits: Record<string, number> } | null
+  >
   mode: string
   legacyReview: boolean
   planStartedAt: string | null
@@ -27,7 +30,7 @@ type Billing = {
   checkouts: Checkout[]
 }
 type Order = {
-  policyVersion:string|null
+  policyVersion: string | null
   keyId: string
   orderId: string
   amount: number
@@ -85,7 +88,9 @@ export default function PlansPage() {
     setBilling(r.data)
   }, [])
   useEffect(() => {
-    void Promise.resolve().then(load).catch((e) => setError(apiErrorMessage(e, 'Could not load billing.')))
+    void Promise.resolve()
+      .then(load)
+      .catch((e) => setError(apiErrorMessage(e, 'Could not load billing.')))
   }, [load])
   async function purchase(plan: PaidPlan) {
     if (!window.Razorpay || !ready) return
@@ -103,10 +108,12 @@ export default function PlansPage() {
         return
       }
       const order = r.data
-      if(order.policyVersion!==(billing?.policies?.[plan]?.version||null)){
+      if (order.policyVersion !== (billing?.policies?.[plan]?.version || null)) {
         delete requestKeys.current[plan]
         await load()
-        setError('Service terms changed. Review the refreshed policy before starting checkout again.')
+        setError(
+          'Service terms changed. Review the refreshed policy before starting checkout again.'
+        )
         setBusy(false)
         return
       }
@@ -200,8 +207,10 @@ export default function PlansPage() {
           <p className="ws-eyebrow">PLANS AND PAYMENTS</p>
           <h1>Your AbroadOS plan</h1>
           <p>
-            Canada, Australia and Germany. Programme data and external services depend on verified
-            availability. No visa, admission, document-authenticity or job guarantee is included.
+            Launch destinations: Canada, Ireland, Dubai (UAE), Australia and the UK. Availability
+            depends on verified country rules. Programme data and external services depend on
+            verified availability. No visa, admission, document-authenticity or job guarantee is
+            included.
           </p>
         </div>
       </header>
@@ -222,16 +231,16 @@ export default function PlansPage() {
           </p>
         )}
         {billing && !billing.checkoutReady && (
-          <p>
-            {billing.checkoutBlockedReason || 'Checkout is currently unavailable.'}
-          </p>
+          <p>{billing.checkoutBlockedReason || 'Checkout is currently unavailable.'}</p>
         )}
         <button
           className="ws-button secondary"
           disabled={busy}
           onClick={() => {
             setError('')
-            void Promise.resolve().then(load).catch((e) => setError(apiErrorMessage(e, 'Could not refresh billing.')))
+            void Promise.resolve()
+              .then(load)
+              .catch((e) => setError(apiErrorMessage(e, 'Could not refresh billing.')))
           }}
         >
           Refresh billing
@@ -245,7 +254,25 @@ export default function PlansPage() {
               INR {p.price} / {p.months} months
             </strong>
             <p>{p.description}</p>
-            {billing?.policies?.[p.id]&&<div><p>Service policy: {billing.policies[p.id]!.version}</p><ul>{Object.entries(billing.policies[p.id]!.limits).map(([metric,value])=><li key={metric}>{metric.replace(/([A-Z])/g,' $1')}: {value}</li>)}</ul><a href={billing.policies[p.id]!.policyUrl} target="_blank" rel="noopener noreferrer">Read approved service terms</a></div>}
+            {billing?.policies?.[p.id] && (
+              <div>
+                <p>Service policy: {billing.policies[p.id]!.version}</p>
+                <ul>
+                  {Object.entries(billing.policies[p.id]!.limits).map(([metric, value]) => (
+                    <li key={metric}>
+                      {metric.replace(/([A-Z])/g, ' $1')}: {value}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={billing.policies[p.id]!.policyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Read approved service terms
+                </a>
+              </div>
+            )}
             <p>
               Validity starts when the captured payment is confirmed. Both plans start at purchase,
               including the 30-month plan. Session/page limits and service terms require the
@@ -257,7 +284,7 @@ export default function PlansPage() {
                 busy ||
                 !ready ||
                 !billing?.checkoutReady ||
-                !!billing?.policiesRequired&&!billing?.policies?.[p.id] ||
+                (!!billing?.policiesRequired && !billing?.policies?.[p.id]) ||
                 billing.legacyReview ||
                 billing.currentPlan === p.id ||
                 billing.currentPlan === 'pro' ||

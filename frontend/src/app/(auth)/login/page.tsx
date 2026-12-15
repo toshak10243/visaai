@@ -1,29 +1,51 @@
-'use client';
+'use client'
 
-import { useState, Suspense } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@/lib/zod-resolver';
-import { z } from 'zod';
-import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { toast } from 'sonner';
-import { useAuthStore } from '@/store/auth.store';
-import { apiErrorMessage } from '@/lib/api-error';
+import { useState, Suspense } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@/lib/zod-resolver'
+import { z } from 'zod'
+import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { toast } from 'sonner'
+import { useAuthStore } from '@/store/auth.store'
+import { apiErrorMessage } from '@/lib/api-error'
 
 const schema = z.object({
   email: z.string().trim().email('Please enter a valid email address'),
   password: z.string().min(1, 'Password is required'),
   rememberMe: z.boolean(),
-});
-type FormData = z.infer<typeof schema>;
+})
+type FormData = z.infer<typeof schema>
 
-function OAuthNotice(){const query=useSearchParams();return query.get('oauth')==='failed'?<p role="alert" className="rounded border border-error-border bg-error-bg p-3 text-sm text-error">Google sign-in was cancelled, expired or could not complete. Sign in with your existing method or retry after Google setup is configured.</p>:null}
+function OAuthNotice() {
+  const query = useSearchParams()
+  const status = query.get('oauth')
+  if (!['failed', 'link-required'].includes(status || '')) return null
+  return (
+    <p
+      role="alert"
+      className="border-error-border bg-error-bg text-error rounded border p-3 text-sm"
+    >
+      {status === 'link-required' ? (
+        <>
+          This account needs secure Google linking. Sign in with your existing password, then open{' '}
+          <Link href="/settings/security" className="underline">
+            Settings / Security
+          </Link>{' '}
+          and choose Authorize Google linking.
+        </>
+      ) : (
+        'Google sign-in was cancelled, expired or could not complete. Retry, or sign in with your existing method.'
+      )}
+    </p>
+  )
+}
 
 export default function LoginPage() {
-  const router = useRouter();
-  const login = useAuthStore((s) => s.login);
-  const [showPw, setShowPw] = useState(false);
-  const [loginError, setLoginError] = useState('');
+  const router = useRouter()
+  const login = useAuthStore((s) => s.login)
+  const [showPw, setShowPw] = useState(false)
+  const [loginError, setLoginError] = useState('')
 
   const {
     register,
@@ -36,70 +58,64 @@ export default function LoginPage() {
       password: '',
       rememberMe: false,
     },
-  });
+  })
 
   const onSubmit = async (data: FormData) => {
-    setLoginError('');
+    setLoginError('')
     try {
-      const cleanEmail = data.email.trim().toLowerCase();
-      await login(cleanEmail, data.password, data.rememberMe);
-      toast.success('Welcome back!');
-      router.push('/dashboard');
+      const cleanEmail = data.email.trim().toLowerCase()
+      await login(cleanEmail, data.password, data.rememberMe)
+      toast.success('Welcome back!')
+      router.push('/dashboard')
     } catch (err: unknown) {
       const errorText = apiErrorMessage(
         err,
-        'Could not sign in. Check your details and connection, then retry.',
-      );
-      toast.error(errorText);
-      setLoginError(errorText);
+        'Could not sign in. Check your details and connection, then retry.'
+      )
+      toast.error(errorText)
+      setLoginError(errorText)
 
       if (
         typeof errorText === 'string' &&
-        (errorText.toLowerCase().includes('verify') ||
-          errorText.toLowerCase().includes('otp'))
+        (errorText.toLowerCase().includes('verify') || errorText.toLowerCase().includes('otp'))
       ) {
-        router.push(
-          `/verify-email?email=${encodeURIComponent(data.email.trim().toLowerCase())}`,
-        );
+        router.push(`/verify-email?email=${encodeURIComponent(data.email.trim().toLowerCase())}`)
       }
     }
-  };
+  }
 
   return (
-    <div className="w-full flex flex-col gap-6">
+    <div className="flex w-full flex-col gap-6">
       {/* Title Header */}
       <div>
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#C9A84C]">
           Student Portal
         </span>
-        <h1 className="text-2xl font-bold text-[#111827] mt-1 tracking-tight">
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#111827]">
           Sign in to AbroadOS
         </h1>
-        <p className="text-xs text-[#6B7280] mt-1">
-          Access your document audits, university matches, and mock visa
-          sessions.
+        <p className="mt-1 text-xs text-[#6B7280]">
+          Access your document audits, university matches, and mock visa sessions.
         </p>
       </div>
 
-      <Suspense fallback={null}><OAuthNotice/></Suspense>
+      <Suspense fallback={null}>
+        <OAuthNotice />
+      </Suspense>
       {loginError && (
         <p
           role="alert"
-          className="rounded-md border border-error-border bg-error-bg p-3 text-sm text-error"
+          className="border-error-border bg-error-bg text-error rounded-md border p-3 text-sm"
         >
           {loginError}
         </p>
       )}
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        noValidate
-        className="flex flex-col gap-4"
-      >
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
         {/* Email */}
         <div>
           <label
             htmlFor="login-email"
-            className="block text-xs font-semibold text-[#374151] mb-1.5"
+            className="mb-1.5 block text-xs font-semibold text-[#374151]"
           >
             Email Address
           </label>
@@ -111,7 +127,7 @@ export default function LoginPage() {
             aria-describedby={errors.email ? 'login-email-error' : undefined}
             type="email"
             placeholder="name@example.com"
-            className={`w-full px-3.5 py-2.5 rounded-md border text-sm outline-none transition-all bg-white text-[#111827] placeholder:text-[#9CA3AF] ${
+            className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-[#111827] outline-none transition-all placeholder:text-[#9CA3AF] ${
               errors.email
                 ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]'
                 : 'border-[#D1D5DB] focus:border-[#1B3A6B] focus:ring-1 focus:ring-[#1B3A6B]'
@@ -121,7 +137,7 @@ export default function LoginPage() {
             <p
               id="login-email-error"
               role="alert"
-              className="mt-1 text-xs text-[#DC2626] font-medium"
+              className="mt-1 text-xs font-medium text-[#DC2626]"
             >
               {errors.email.message}
             </p>
@@ -130,16 +146,13 @@ export default function LoginPage() {
 
         {/* Password */}
         <div>
-          <div className="flex items-center justify-between mb-1.5">
-            <label
-              htmlFor="login-password"
-              className="block text-xs font-semibold text-[#374151]"
-            >
+          <div className="mb-1.5 flex items-center justify-between">
+            <label htmlFor="login-password" className="block text-xs font-semibold text-[#374151]">
               Password
             </label>
             <Link
               href="/forgot-password"
-              className="text-xs text-[#1B3A6B] font-medium hover:underline"
+              className="text-xs font-medium text-[#1B3A6B] hover:underline"
             >
               Forgot password?
             </Link>
@@ -150,12 +163,10 @@ export default function LoginPage() {
               id="login-password"
               autoComplete="current-password"
               aria-invalid={!!errors.password}
-              aria-describedby={
-                errors.password ? 'login-password-error' : undefined
-              }
+              aria-describedby={errors.password ? 'login-password-error' : undefined}
               type={showPw ? 'text' : 'password'}
               placeholder="Enter your password"
-              className={`w-full px-3.5 py-2.5 pr-10 rounded-md border text-sm outline-none transition-all bg-white text-[#111827] placeholder:text-[#9CA3AF] ${
+              className={`w-full rounded-md border bg-white px-3.5 py-2.5 pr-10 text-sm text-[#111827] outline-none transition-all placeholder:text-[#9CA3AF] ${
                 errors.password
                   ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]'
                   : 'border-[#D1D5DB] focus:border-[#1B3A6B] focus:ring-1 focus:ring-[#1B3A6B]'
@@ -169,7 +180,7 @@ export default function LoginPage() {
             >
               {showPw ? (
                 <svg
-                  className="w-4 h-4"
+                  className="h-4 w-4"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
@@ -188,7 +199,7 @@ export default function LoginPage() {
                 </svg>
               ) : (
                 <svg
-                  className="w-4 h-4"
+                  className="h-4 w-4"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
@@ -207,7 +218,7 @@ export default function LoginPage() {
             <p
               id="login-password-error"
               role="alert"
-              className="mt-1 text-xs text-[#DC2626] font-medium"
+              className="mt-1 text-xs font-medium text-[#DC2626]"
             >
               {errors.password.message}
             </p>
@@ -218,15 +229,11 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-2.5 px-4 bg-[#1B3A6B] hover:bg-[#152D54] text-white text-sm font-semibold rounded-md shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+          className="mt-2 flex w-full items-center justify-center gap-2 rounded-md bg-[#1B3A6B] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#152D54] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? (
             <>
-              <svg
-                className="animate-spin h-4 w-4 text-white"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
+              <svg className="h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
                 <circle
                   className="opacity-25"
                   cx="12"
@@ -248,14 +255,14 @@ export default function LoginPage() {
           )}
         </button>
 
-        <label className="flex items-center gap-2 text-xs text-text-secondary"><input type="checkbox" {...register('rememberMe')} />Remember me for up to 30 days on this device</label>
+        <label className="text-text-secondary flex items-center gap-2 text-xs">
+          <input type="checkbox" {...register('rememberMe')} />
+          Remember me for up to 30 days on this device
+        </label>
         {/* New Account Link */}
-        <p className="text-center text-xs text-[#6B7280] mt-1">
+        <p className="mt-1 text-center text-xs text-[#6B7280]">
           Don&apos;t have an account yet?{' '}
-          <Link
-            href="/register"
-            className="text-[#1B3A6B] font-semibold hover:underline"
-          >
+          <Link href="/register" className="font-semibold text-[#1B3A6B] hover:underline">
             Create an AbroadOS account
           </Link>
         </p>
@@ -263,17 +270,15 @@ export default function LoginPage() {
 
       {/* Divider */}
       <div className="flex items-center gap-3">
-        <div className="flex-1 h-px bg-[#E5E7EB]" />
-        <span className="text-xs text-[#9CA3AF] uppercase tracking-wider font-medium">
-          or
-        </span>
-        <div className="flex-1 h-px bg-[#E5E7EB]" />
+        <div className="h-px flex-1 bg-[#E5E7EB]" />
+        <span className="text-xs font-medium uppercase tracking-wider text-[#9CA3AF]">or</span>
+        <div className="h-px flex-1 bg-[#E5E7EB]" />
       </div>
 
       {/* Google Sign In */}
       <a
         href={`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/auth/google`}
-        className="flex items-center justify-center gap-3 w-full py-2.5 px-4 rounded-md border border-[#D1D5DB] bg-white hover:bg-[#F8F9FB] text-xs font-semibold text-[#374151] transition-colors shadow-xs"
+        className="shadow-xs flex w-full items-center justify-center gap-3 rounded-md border border-[#D1D5DB] bg-white px-4 py-2.5 text-xs font-semibold text-[#374151] transition-colors hover:bg-[#F8F9FB]"
       >
         <svg width="16" height="16" viewBox="0 0 48 48">
           <path
@@ -296,5 +301,5 @@ export default function LoginPage() {
         Continue with Google
       </a>
     </div>
-  );
+  )
 }

@@ -55,6 +55,20 @@ export class IntelligenceReviewDto {
     'CORRECTION_REQUIRED',
   ])
   action: string;
+  @IsOptional()
+  @IsIn([
+    'passport',
+    'academic',
+    'degree',
+    'english',
+    'resume',
+    'employment',
+    'financial',
+    'university',
+    'immigration',
+    'UNKNOWN',
+  ])
+  documentClassification?: string;
   @IsObject() corrections: Record<string, string | null>;
   @IsOptional() @IsObject() tableCorrections?: Record<string, string | null>;
   @IsOptional() @IsString() @MaxLength(3000) note?: string;

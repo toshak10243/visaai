@@ -100,4 +100,9 @@ finally:
     merged.close()
     first.close()
     second.close()
+# Additional Phase 4.3 formats, still entirely synthetic.
+word_scan = Document()
+word_scan.add_picture(io.BytesIO(image_fixture('SPECIMEN MARKSHEET\nStudent Name: Embedded Specimen\nObtained Marks: 81\nMaximum Marks: 100')))
+word_bytes = io.BytesIO();word_scan.save(word_bytes)
+add('embedded-scan.docx','marksheet_12','application/vnd.openxmlformats-officedocument.wordprocessingml.document',word_bytes.getvalue(),{'field':'obtainedMarks','value':'81','methods':['docx-text','rapidocr'],'embeddedPreview':2})
 print(json.dumps(rows))

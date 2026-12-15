@@ -1,0 +1,14 @@
+{
+  "scope": "Synthetic document review desktop",
+  "violations": [
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "nodes": 2
+    }
+  ],
+  "incomplete": 1,
+  "limitations": [
+    "Automated subset, not a full manual accessibility or physical-device audit."
+  ]
+}

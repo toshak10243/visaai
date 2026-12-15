@@ -1,4 +1,8 @@
-﻿export const eligibilityCountries = { CA: 'Canada', AU: 'Australia', DE: 'Germany' } as const
+﻿export const eligibilityCountries = {
+  CA: 'Canada',
+  AU: 'Australia',
+  DE: 'Germany (historical)',
+} as const
 export type EligibilityCountry = keyof typeof eligibilityCountries
 export interface EnglishCriterion {
   type: 'IELTS' | 'TOEFL' | 'PTE' | 'Duolingo'

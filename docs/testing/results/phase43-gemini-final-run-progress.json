@@ -1,0 +1,84 @@
+{
+  "approvalReference": "owner-20261215-phase43-040",
+  "records": [
+    {
+      "type": "ielts_trf",
+      "status": "SUCCEEDED",
+      "visionCropUsed": true,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "actualUsd": "0.00095240",
+      "fieldOutcomes": {
+        "fullName": true,
+        "overallScore": false
+      },
+      "annotatedFields": 2,
+      "fieldMatches": 1,
+      "durationMs": 4057
+    },
+    {
+      "type": "offer_letter",
+      "status": "SUCCEEDED",
+      "visionCropUsed": true,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "actualUsd": "0.00048700",
+      "fieldOutcomes": {
+        "fullName": true
+      },
+      "annotatedFields": 1,
+      "fieldMatches": 1,
+      "durationMs": 2500
+    },
+    {
+      "type": "resume",
+      "status": "SUCCEEDED",
+      "visionCropUsed": true,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "actualUsd": "0.00099750",
+      "fieldOutcomes": {
+        "fullName": true,
+        "email": true
+      },
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "durationMs": 3038
+    },
+    {
+      "type": "marksheet_12",
+      "status": "SUCCEEDED",
+      "visionCropUsed": true,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "actualUsd": "0.00051490",
+      "fieldOutcomes": {
+        "fullName": true
+      },
+      "annotatedFields": 1,
+      "fieldMatches": 1,
+      "durationMs": 3233
+    },
+    {
+      "type": "bank_statement",
+      "status": "SUCCEEDED",
+      "visionCropUsed": true,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "actualUsd": "0.00156580",
+      "fieldOutcomes": {
+        "fullName": true,
+        "closingBalance": true
+      },
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "durationMs": 4346
+    },
+    {
+      "type": "marksheet_12",
+      "status": "UNAVAILABLE_OR_UNCERTAIN",
+      "reason": "HTTP_503",
+      "durationMs": 4459
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# External issuer verification and policy decisions
+
+Reviewed 15 December 2026. This is implementation research, not an agreement, legal approval or completed issuer integration. OCR, mathematical checks, matching documents and consultant review do not establish issuer authenticity. The existing OCR result remains `issuerVerification=NOT_PERFORMED` and `authenticityVerified=false`.
+
+| Document | Official mechanism | Access, consent and cost dependency |
+| --- | --- | --- |
+| Academic awards | [DigiLocker partner onboarding](https://api.apisetu.gov.in/), [NAD verifier information](https://nad.digilocker.gov.in/faq) | Requester/verifier onboarding and an approved purpose are required. The student authorizes access to issuer-provided records. An arbitrary uploaded scan is not an issuer record. No AbroadOS credentials, agreement or quoted price supplied. |
+| IELTS | [Results Service terms](https://ielts.org/legal/ielts-results-service-terms-and-conditions), [official verification guide](https://ielts.org/cdn/Guides/ielts-results-service-user-guide.pdf) | Organisation registration/eligibility, permitted verification purpose and applicable data-controller duties must be confirmed. No protected portal scraping or credential sharing. No AbroadOS access or approved commercial terms supplied. |
+| PTE | [Pearson score sharing and institutional review](https://www.pearsonpte.com/help-center/scoring/) | Student shares scores/report code with an eligible institution through the official workflow. Pearson describes free student score sharing; that does not establish an unrestricted public API or AbroadOS institutional eligibility. Institutional access/API pricing remains unconfirmed. |
+| TOEFL | [ETS institutional services](https://www.ets.org/toefl/institutions.html), [score-user registration](https://www.ca.ets.org/en/toefl/institutions/ibt/become-a-score-user.html) | Institutional/DI registration and approved score access are dependencies. Current ETS services and score scales must be checked against the actual report version. No universal public verification API or price is assumed. |
+| University offer/degree | Issuing university's official authorized admissions/registry channel | No partner/API agreement supplied. Student consent, issuer identity, permitted access, receipt evidence and any fees must be agreed individually. Never infer authenticity from an email domain or PDF logo alone. |
+| Bank/loan/financial records | Approved issuer/banking partner channel | No bank, lender or financial-data access agreement supplied. No net-banking credentials, scraping or unapproved financial aggregation. Consent, regulatory/contractual scope, data minimization and provider fees require review. |
+
+`backend/src/modules/documents/issuer-verification.ts` supplies a transport-neutral internal contract and an unconfigured implementation that makes no network calls and returns `NOT_CONFIGURED`. It is not a functioning verification provider, public API or ability to set OCR authenticity flags. A future adapter must bind an encrypted issuer receipt to the exact clean document version, purpose and valid consent; suspension, withdrawal and access controls still apply.
+
+## Decisions required before production or external real-document processing
+
+Public `/terms` and `/privacy` remain explicitly authorized drafts. Production public registration restrictions stay enabled. Do not invent an operating entity, address, jurisdiction, legal contact, complaint channel or policy approval date.
+
+The client/legal reviewer must approve operating identity and contact, lawful processing purposes, minors/registration eligibility, document/annotation/audit/backup retention periods, deletion and legal-hold handling, international transfers, approved subprocessors and provider terms, incident procedure, staff access and student rights. Define retention for source documents, extracted results, corrections, acceptance cases, screenshots, private scratch files and backups separately. An unlink is not a promise of immediate forensic erasure from devices/backups.
+
+Real passport, academic and financial material must remain local until a separately authorized provider/data-processing policy exists. Current Gemini approval permits only bounded synthetic testing; it does not authorize real-data transfer. Review [Gemini terms](https://ai.google.dev/gemini-api/terms) and [pricing](https://ai.google.dev/gemini-api/docs/pricing) for the actual project tier, region and selected model. No billing upgrade was performed. Standard token-rate estimates are not invoices or proof of free-tier consumption.
+
+Credentials previously exposed in conversation remain an owner-coordinated rotation gate. Do not rotate document encryption keys destructively: inventory key IDs, retain old decrypt keys, test backup recovery and perform an explicitly approved versioned migration before retiring any key. The local recovery drill verifies an isolated old/new-key compatibility scenario; it does not rotate live keys or secure off-host custody.
+
+## Local table model evaluation
+
+[Official SLANet model card](https://huggingface.co/PaddlePaddle/SLANet) identifies Apache-2.0 licensing; [PaddleOCR usage](https://www.paddleocr.ai/latest/en/version3.x/module_usage/table_structure_recognition.html) documents the CPU-compatible structure module. The existing isolated Python/Paddle runtime was reused. Explicit setup downloaded model files only into ignored local storage; no student document was transferred.
+
+Three generated table crops matched expected row/cell counts, including a merged header. This does not measure cell-text association, table-content accuracy or representative layouts. File hashes and timing are recorded in `docs/testing/results/phase43-slanet-evaluation.json`. SLANet was not promoted into the student pipeline because an incremental cell-alignment benefit has not been demonstrated. Keep native tables, OCR evidence, uncertain column warnings and human corrections; no new heavy model dependency is required for owner acceptance.

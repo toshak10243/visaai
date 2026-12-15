@@ -70,3 +70,17 @@ test('blank reviewed expectation cannot inflate a denominator', () => {
     score(result, { entries: [e('fields.name', '  ', true)] }),
   );
 });
+
+test('document category can be annotated without altering the machine reading', () => {
+  assert.equal(
+    reading({ detectedType: 'UNKNOWN' }, 'classification.document'),
+    'UNKNOWN',
+  );
+  assert.equal(
+    score(
+      { ...result, detectedType: 'passport' },
+      { entries: [e('classification.document', 'academic', true)] },
+    ).criticalFields.accuracy,
+    0,
+  );
+});

@@ -15,6 +15,7 @@ from fastapi import UploadFile, File, Header, Form, HTTPException
 from fastapi.responses import StreamingResponse, Response
 from app.core.config import settings
 from .engines import readiness
+from .worker_limits import install_worker_limits
 
 _slot = threading.BoundedSemaphore(1)
 _pool = None
@@ -58,6 +59,21 @@ def render_page_job(data, number):
     import pypdfium2 as pdfium
     from app.api.v1.endpoints.documents import inspect_document_bytes
     metadata = inspect_document_bytes(data, vault=True)
+    if data.startswith(b'PK'):
+        from docx import Document
+        from PIL import Image, ImageOps
+        from .docx_images import embedded_images
+        items,_=embedded_images(Document(io.BytesIO(data)),min(8,settings.OCR_MAX_PAGES-1),settings.OCR_MAX_RENDER_PIXELS)
+        if not 2 <= number <= len(items)+1:
+            raise ValueError('DOCX logical image number required; text blocks are not rendered pages')
+        with Image.open(io.BytesIO(items[number-2]['bytes'])) as original:
+            image=ImageOps.exif_transpose(original).convert('RGB')
+            try:
+                image.thumbnail((1800,1800))
+                output=io.BytesIO();image.save(output,format='PNG')
+                if output.tell()>8388608:raise ValueError('Preview byte limit')
+                return output.getvalue()
+            finally:image.close()
     if not data.startswith(b'%PDF') or not 1 <= number <= min(50, metadata.get('pageCount', 0)):
         raise ValueError('Supported PDF page required')
     document = pdfium.PdfDocument(data)
@@ -163,6 +179,7 @@ def register(router):
             "selectiveRouting": {"enabled": settings.OCR_SECONDARY_ENABLED,
                                  "languageSelection": "explicit Hindi hint or observed Devanagari; otherwise English"},
             "workerIsolation": "persistent-spawn-process",
+            "workerResourceBoundary": "Windows Job Object: per-child committed memory and CPU hard cap; not a security sandbox" if __import__("os").name == "nt" else "Deployment OS limits require configuration",
             "formats": ["PDF", "PNG", "JPEG", "DOCX"],
         }
 
@@ -196,11 +213,14 @@ def register(router):
                 _manager = multiprocessing.get_context("spawn").Manager()
             if _pool is None:
                 _pool = ProcessPoolExecutor(
-                    max_workers=1, mp_context=multiprocessing.get_context("spawn")
+                    max_workers=1, mp_context=multiprocessing.get_context("spawn"), initializer=install_worker_limits
                 )
             events = _manager.Queue(maxsize=200)
             future = _pool.submit(run_job, data, selected_type, events)
-        except Exception:
+        except Exception as error:
+            if isinstance(error, BrokenProcessPool) and _pool is not None:
+                terminate_pool(_pool)
+                _pool = None
             _slot.release()
             raise HTTPException(503, "OCR worker unavailable")
         cleaned = False
@@ -254,7 +274,7 @@ def register(router):
             except Exception as exc:
                 code = (
                     "RESOURCE_LIMIT"
-                    if isinstance(exc, TimeoutError)
+                    if isinstance(exc, (TimeoutError, MemoryError))
                     or isinstance(exc, ValueError)
                     and "limit" in str(exc).lower()
                     else "UNREADABLE_DOCUMENT"
@@ -306,7 +326,7 @@ def register(router):
             raise HTTPException(429,'Document worker busy; retry shortly')
         try:
             if _pool is None:
-                _pool=ProcessPoolExecutor(max_workers=1,mp_context=multiprocessing.get_context('spawn'))
+                _pool=ProcessPoolExecutor(max_workers=1,mp_context=multiprocessing.get_context('spawn'),initializer=install_worker_limits)
             future=_pool.submit(render_page_job,data,page)
             try:
                 rendered=future.result(timeout=20)

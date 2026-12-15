@@ -1,0 +1,36 @@
+{
+  "checks": [
+    "real UI login",
+    "upload and real clean scan",
+    "real extraction result visible",
+    "draft persists",
+    "review category persists without replacing machine classification",
+    "machine classification remains visible",
+    "no serious or critical automated accessibility violations",
+    "confirmation action executed",
+    "source action available",
+    "student can cancel a queued or running job",
+    "retry creates a new extraction while retaining history",
+    "tablet no viewport overflow",
+    "mobile no viewport overflow",
+    "keyboard focus visible in DOM",
+    "form controls have accessible labels",
+    "authorized PDF page image loaded",
+    "PDF image zoom control",
+    "synthetic profile record created through API",
+    "explicit profile reconciliation preserves record identity",
+    "assigned consultant can review protected PDF",
+    "student sees consultant decision",
+    "no uncaught page errors"
+  ],
+  "liveProviderStatus": "NOT_REQUESTED",
+  "completed": true,
+  "uncaughtPageErrors": [],
+  "scope": "Real local student login/upload/ClamAV/OCR/draft/confirmation with synthetic data",
+  "screenshots": "Ignored .local-tools/browser-evidence only",
+  "limitations": [
+    "Viewport checks are not physical-device tests.",
+    "Provider failure is a labelled browser simulation. Physical mobile devices and full assistive-technology audit remain external verification gates.",
+    "Automated label/focus checks are not a full accessibility audit."
+  ]
+}

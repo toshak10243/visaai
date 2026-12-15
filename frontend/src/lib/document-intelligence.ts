@@ -36,6 +36,7 @@ export type OcrResult = {
     schemaVersion: 'ocr-v2'
     detectedType: string
     selectedType: string
+    pageClassifications?: { page: number; detectedType: string; reviewRequired: boolean }[]
     rawText: string
     pageCount: number | null
     status: string
@@ -91,6 +92,9 @@ export type OcrResult = {
         qualification: string | null
         startMonth: string | null
         endMonth: string | null
+        startYear?: number | null
+        endYear?: number | null
+        datePrecision?: string
         source: OcrSource
       }[]
       employment: {
@@ -98,6 +102,9 @@ export type OcrResult = {
         title: string | null
         startMonth: string | null
         endMonth: string | null
+        startYear?: number | null
+        endYear?: number | null
+        datePrecision?: string
         current: boolean
         responsibilities: string[]
         source: OcrSource
@@ -107,6 +114,7 @@ export type OcrResult = {
       certifications: string[]
       awards: string[]
       languages: string[]
+      professionalLinks?: string[]
       experienceMonths: number | null
       experienceAsOf: string
       experienceMethod: string
@@ -124,6 +132,7 @@ export type OcrResult = {
     aiFallback: { enabled: false; status: string }
   }
   review: {
+    documentClassification?: string | null
     corrections: Record<string, string | null>
     tableCorrections?: Record<string, string | null>
     note?: string

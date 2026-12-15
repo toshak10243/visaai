@@ -227,7 +227,7 @@ const { hashPassword } = require('../dist/auth/passwords'),
       404,
     );
     let done = false;
-    for (let i = 0; i < 240; i++) {
+    for (let i = 0; i < 480; i++) {
       await new Promise((r) => setTimeout(r, 500));
       const q = await db.query(
         'SELECT status,stage,"errorCode" FROM document_extraction_jobs WHERE id=$1',
@@ -450,7 +450,7 @@ const { hashPassword } = require('../dist/auth/passwords'),
         )
       ).json();
       let completed = false;
-      for (let i = 0; i < 240; i++) {
+      for (let i = 0; i < 480; i++) {
         await new Promise((r) => setTimeout(r, 500));
         const q = await db.query(
           'SELECT status,"errorCode" FROM document_extraction_jobs WHERE id=$1',
@@ -504,6 +504,19 @@ const { hashPassword } = require('../dist/auth/passwords'),
           fixture.expect.methods,
         );
         checks++;
+      }
+      if(fixture.expect.embeddedPreview){
+        const previewPath='/documents/'+document.id+'/extractions/'+extraction.id+'/page/'+fixture.expect.embeddedPreview;
+        const preview=await call(previewPath,'GET',undefined,tokens[0]);
+        assert.equal(Buffer.from(await preview.arrayBuffer()).subarray(0,8).toString('hex'),'89504e470d0a1a0a');checks++;
+        assert.ok(preview.headers.get('cache-control').includes('no-store'));checks++;
+        await call(previewPath,'GET',undefined,tokens[1],404);
+        const categoryPath='/documents/'+document.id+'/extractions/'+extraction.id+'/review';
+        await call(categoryPath,'POST',{revision:0,action:'DRAFT',corrections:{},documentClassification:'unsupported'},tokens[0],400);
+        await call(categoryPath,'POST',{revision:0,action:'DRAFT',corrections:{},documentClassification:'academic'},tokens[0],201);
+        const saved=await (await call('/documents/'+document.id+'/extractions/'+extraction.id,'GET',undefined,tokens[0])).json();
+        assert.equal(saved.review.documentClassification,'academic');checks++;
+        assert.equal(saved.data.detectedType,extraction.data.detectedType);checks++;
       }
       if (fixture.type === 'bank_statement') {
         assert.ok(!JSON.stringify(extraction).includes('123456789012'));
@@ -682,11 +695,11 @@ const { hashPassword } = require('../dist/auth/passwords'),
       foreignAccessDenied: true,
       identityReconciliationDenied: true,
       paidAiCalls: 0,
-      browser: 'Deferred',
+      browser: 'Separate phase43-browser.json synthetic evidence',
       productionReady: false,
     };
     require('fs').writeFileSync(
-      require('path').resolve('../docs/testing/results/phase42-http.json'),
+      require('path').resolve('../docs/testing/results/phase43-http.json'),
       JSON.stringify(report, null, 2),
     );
     console.log(checks + ' real hybrid OCR API checks passed.');

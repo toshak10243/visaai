@@ -117,7 +117,7 @@ export class AuthService {
     if (!user) {
       const existing = await this.usersService.findByEmail(profile.email)
       if (existing) {
-        throw new UnauthorizedException('Google sign-in is not linked to this account. Sign in with your existing method.')
+        throw new UnauthorizedException({ message: 'Google sign-in is not linked to this account. Sign in with your existing method.', oauthCode: 'LINK_REQUIRED' })
       }
       const policies=this.security.policies()
       this.security.assertPolicies(policies.termsVersion,policies.privacyVersion)

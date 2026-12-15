@@ -358,7 +358,7 @@ const rejects = async (fn) => {
       recursive: true,
     });
     await fs.writeFile(
-      path.resolve('../docs/testing/results/phase3-live-clamav.json'),
+      path.resolve('../docs/testing/results/phase43-live-clamav.json'),
       JSON.stringify(report, null, 2),
     );
     console.log(

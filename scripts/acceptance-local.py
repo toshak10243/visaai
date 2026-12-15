@@ -20,6 +20,16 @@ def main():
  def app_process(p,folder,marker):
   return Path(p.cwd()).resolve()==(ROOT/folder).resolve() and marker in ' '.join(p.cmdline())
  if args.action in ('stop','restart'):
+  watchstate=runtime/'scanner-watch.json'
+  if watchstate.exists():
+   watch=json.loads(watchstate.read_text())
+   try:
+    watcher=psutil.Process(watch['pid'])
+    if abs(watcher.create_time()-watch['created'])<1 and str(ROOT/'scripts/scanner-watch.py') in watcher.cmdline():
+     for child in watcher.children(recursive=True):child.terminate()
+     watcher.terminate()
+   except psutil.NoSuchProcess:pass
+   watchstate.unlink()
   # User authorizes repository app restart; verify cwd/entry before stopping any PID.
   for port,folder,marker in [(3000,'frontend','next'),(4000,'backend','dist/main')]:
    for p in listeners(port):
@@ -48,6 +58,17 @@ def main():
    try:p=subprocess.Popen(command,cwd=ROOT/folder,env=childenv,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
    finally:log.close()
    owned=[item for item in owned if item['port']!=port]+[{'pid':p.pid,'port':port}];state.write_text(json.dumps(owned))
+  watchstate=runtime/'scanner-watch.json'
+  watch=json.loads(watchstate.read_text()) if watchstate.exists() else None
+  alive=False
+  if watch:
+   try:
+    watcher=psutil.Process(watch['pid']);alive=abs(watcher.create_time()-watch['created'])<1 and str(ROOT/'scripts/scanner-watch.py') in watcher.cmdline()
+   except psutil.NoSuchProcess:pass
+  if not alive:
+   with (runtime/'scanner-watch.log').open('ab') as log:
+    watcher=subprocess.Popen([sys.executable,str(ROOT/'scripts/scanner-watch.py'),'run'],cwd=ROOT,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
+   watchstate.write_text(json.dumps({'pid':watcher.pid,'created':psutil.Process(watcher.pid).create_time()}))
   for _ in range(30):
    if listeners(3000) and listeners(4000):break
    time.sleep(1)

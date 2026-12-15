@@ -38,6 +38,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
     [error, setError] = useState(''),
     [message, setMessage] = useState(''),
     [busy, setBusy] = useState(false),
+    [documentClassification, setDocumentClassification] = useState(''),
     [selectedPage, setSelectedPage] = useState(1),
     [profile, setProfile] = useState<Profile | null>(null),
     [section, setSection] = useState('education'),
@@ -58,6 +59,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
     async (id: string) => {
       const r = (await api.get<OcrResult>(`/documents/${documentId}/extractions/${id}`)).data
       setResult(r)
+      setDocumentClassification(r.review.documentClassification || '')
       setAlternativeSource(null)
       setCorrections(r.review.corrections || {})
       setTableCorrections(r.review.tableCorrections || {})
@@ -144,6 +146,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
         revision: result.revision,
         action: state,
         corrections,
+        ...(documentClassification ? { documentClassification } : {}),
         tableCorrections,
       })
   }
@@ -344,6 +347,37 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
             </section>
             <section className="workspace-panel">
               <h2>Extracted information</h2>
+              <div className="ws-field">
+                <label htmlFor="review-document-category">Review document category</label>
+                <select
+                  id="review-document-category"
+                  value={documentClassification}
+                  disabled={busy || !result.currentVersion}
+                  onChange={(e) => setDocumentClassification(e.target.value)}
+                >
+                  <option value="">Keep machine classification</option>
+                  {[
+                    'passport',
+                    'academic',
+                    'degree',
+                    'english',
+                    'resume',
+                    'employment',
+                    'financial',
+                    'university',
+                    'immigration',
+                    'UNKNOWN',
+                  ].map((type) => (
+                    <option key={type} value={type}>
+                      {type === 'UNKNOWN' ? 'Unknown / mixed bundle' : type}
+                    </option>
+                  ))}
+                </select>
+                <p className="section-description">
+                  Saved with your review. Original machine classification stays unchanged; this does
+                  not rerun extraction or verify authenticity.
+                </p>
+              </div>
               <p>
                 Detected: {result.data.detectedType} · {result.data.status} ·{' '}
                 {result.reviewStatus.replaceAll('_', ' ')}
@@ -352,6 +386,18 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                 <p role="status">
                   Historical version. Review changes and profile updates are disabled.
                 </p>
+              )}
+              {result.data.pageClassifications && result.data.pageClassifications.length > 1 && (
+                <details>
+                  <summary>Document categories by page or Word image block</summary>
+                  <ul>
+                    {result.data.pageClassifications.map((p) => (
+                      <li key={p.page}>
+                        Block {p.page}: {p.detectedType} — review required
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               )}
               {result.data.fields.map((f) => {
                 const compared = result.data.profileComparisons.find((c) => c.field === f.key)
@@ -619,8 +665,13 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                   <strong>{record.qualification || 'Qualification not detected'}</strong>
                   <p>
                     {record.organization || 'Institution not detected'} ·{' '}
-                    {record.startMonth || 'Start not detected'} —{' '}
-                    {record.endMonth || 'End not detected'}
+                    {record.startMonth ||
+                      (record.startYear
+                        ? `${record.startYear} (year only)`
+                        : 'Start not detected')}{' '}
+                    —{' '}
+                    {record.endMonth ||
+                      (record.endYear ? `${record.endYear} (year only)` : 'End not detected')}
                   </p>
                   <details>
                     <summary>Source evidence</summary>
@@ -634,8 +685,15 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                   <strong>{record.title || 'Role not detected'}</strong>
                   <p>
                     {record.organization || 'Company not detected'} ·{' '}
-                    {record.startMonth || 'Start not detected'} —{' '}
-                    {record.current ? 'Present' : record.endMonth || 'End not detected'}
+                    {record.startMonth ||
+                      (record.startYear
+                        ? `${record.startYear} (year only)`
+                        : 'Start not detected')}{' '}
+                    —{' '}
+                    {record.current
+                      ? 'Present'
+                      : record.endMonth ||
+                        (record.endYear ? `${record.endYear} (year only)` : 'End not detected')}
                   </p>
                   <ul>
                     {record.responsibilities.map((text, i) => (
@@ -667,6 +725,17 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                     </ul>
                   </div>
                 )
+              )}
+              {!!result.data.resume.professionalLinks?.length && (
+                <div>
+                  <h3>Printed professional links</h3>
+                  <ul>
+                    {result.data.resume.professionalLinks.map((link) => (
+                      <li key={link}>{link}</li>
+                    ))}
+                  </ul>
+                  <p>Extracted text only; ownership and link safety are not verified.</p>
+                </div>
               )}
               {result.data.resume.limitations.map((text, i) => (
                 <p key={i}>{text}</p>

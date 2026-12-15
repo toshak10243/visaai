@@ -1,0 +1,46 @@
+{
+  "approval": {
+    "reference": "owner-20261215-phase43-040",
+    "additionalMaximumUsd": "0.40",
+    "maximumGenerationRequests": 100,
+    "syntheticOnly": true
+  },
+  "historicalLedgerUnchanged": true,
+  "historicalLedgerSha256": "fb0e7b7a9f77cd5a86fb8c3f5c43f36406fb67ea6c1214eb6c4083b824beea65",
+  "total": {
+    "requests": 11,
+    "accounted_usd": "0.03133110"
+  },
+  "usage": [
+    {
+      "status": "SUCCEEDED",
+      "requests": 10,
+      "accounted_usd": "0.00792030",
+      "measured_standard_rate_usd": "0.00792030",
+      "input_tokens": "12351",
+      "output_tokens": "1686"
+    },
+    {
+      "status": "UNCERTAIN",
+      "requests": 1,
+      "accounted_usd": "0.02341080",
+      "measured_standard_rate_usd": null,
+      "input_tokens": null,
+      "output_tokens": null
+    }
+  ],
+  "source": "Persistent local PostgreSQL ledger; read only",
+  "pricing": {
+    "inputUsdPerMillion": "0.30",
+    "outputUsdPerMillion": "2.50",
+    "model": "gemini-3.5-flash-lite",
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "reviewed": "2026-12-15"
+  },
+  "limitations": [
+    "Standard-rate estimate, not an invoice or proof of billed/free project tier.",
+    "HTTP 503 retains its maximum uncertain reservation; no automatic refund or retry.",
+    "Generation limited to disposable synthetic accounts. Normal owner real-document application remains local-only.",
+    "No automatic import of unconfirmed suggestions; sparse scalar readings are not Gemini table/nested-record accuracy."
+  ]
+}

@@ -725,9 +725,30 @@ export class DocumentIntelligenceService {
       corrections: Record<string, string | null>;
       note?: string;
       tableCorrections?: Record<string, string | null>;
+      documentClassification?: string;
     },
   ) {
     const existing = await this.result(actor, id, resultId);
+    const documentClassification =
+      body.documentClassification ??
+      existing.review.documentClassification ??
+      null;
+    if (
+      documentClassification !== null &&
+      ![
+        'passport',
+        'academic',
+        'degree',
+        'english',
+        'resume',
+        'employment',
+        'financial',
+        'university',
+        'immigration',
+        'UNKNOWN',
+      ].includes(documentClassification)
+    )
+      throw new BadRequestException('Unsupported review classification');
     const ownerId = (
       await this.db.query(
         'SELECT owner_id FROM document_extraction_results WHERE id=$1',
@@ -863,6 +884,7 @@ export class DocumentIntelligenceService {
           this.seal(
             {
               corrections: body.corrections,
+              documentClassification,
               tableCorrections,
               action: body.action,
               actorRole: actor.role,
@@ -1097,8 +1119,14 @@ export class DocumentIntelligenceService {
     if (!Number.isInteger(page) || page < 1 || page > 50)
       throw new BadRequestException('Bounded page number required');
     const original = await this.vault.readyVersion(owner, id, version);
-    if (original.mime !== 'application/pdf' || original.scan_result !== 'clean')
-      throw new ConflictException('Security-approved PDF required');
+    if (
+      ![
+        'application/pdf',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      ].includes(original.mime) ||
+      original.scan_result !== 'clean'
+    )
+      throw new ConflictException('Security-approved PDF or DOCX required');
     if (this.previewRequests >= 2)
       throw new HttpException('Preview capacity busy; retry shortly', 429);
     this.previewRequests++;
@@ -1113,8 +1141,8 @@ export class DocumentIntelligenceService {
       const form = new FormData();
       form.append(
         'file',
-        new Blob([new Uint8Array(file.buffer)], { type: 'application/pdf' }),
-        'document.pdf',
+        new Blob([new Uint8Array(file.buffer)], { type: original.mime }),
+        original.mime === 'application/pdf' ? 'document.pdf' : 'document.docx',
       );
       form.append('page', String(page));
       const response = await fetch(
@@ -1341,21 +1369,31 @@ export class DocumentIntelligenceService {
       maximumInputTokens: 65536,
       maximumOutputTokens: 1500,
     };
+    // Owner approvals are separate lifetime envelopes; never reset historical usage.
+    const phase43 =
+      process.env.OCR_AI_APPROVAL_REFERENCE === 'owner-20261215-phase43-040';
+    const maximumUsd = phase43 ? '0.40' : '0.25';
+    const maximumRequests = phase43 ? 100 : 20;
+    const approvalReference = phase43
+      ? 'owner-20261215-phase43-040'
+      : 'owner-20261215-ocr-synthetic-025';
     const cap = (value: string | undefined) => {
-      const configured = value ?? '0.25';
-      return usdUnits(configured) < usdUnits('0.25') ? configured : '0.25';
+      const configured = value ?? maximumUsd;
+      return usdUnits(configured) < usdUnits(maximumUsd)
+        ? configured
+        : maximumUsd;
     };
     const policy = {
       dailyUsd: cap(process.env.OCR_AI_DAILY_BUDGET_USD),
       monthlyUsd: cap(process.env.OCR_AI_MONTHLY_BUDGET_USD),
       userDailyUsd: cap(process.env.OCR_AI_USER_DAILY_BUDGET_USD),
       userMonthlyUsd: cap(process.env.OCR_AI_USER_MONTHLY_BUDGET_USD),
-      dailyRequests: 20,
-      userDailyRequests: 20,
+      dailyRequests: phase43 ? 120 : 20,
+      userDailyRequests: maximumRequests,
       documentRequests: 3,
-      approvedTotalUsd: '0.25',
-      approvedTotalRequests: 20,
-      approvalReference: 'owner-20261215-ocr-synthetic-025',
+      approvedTotalUsd: maximumUsd,
+      approvedTotalRequests: maximumRequests,
+      approvalReference,
     };
     const gate = async () => {
       await this.aiGate(actor.id);

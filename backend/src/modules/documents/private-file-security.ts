@@ -6,10 +6,12 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { createCipheriv, createDecipheriv, randomBytes } from 'crypto';
 import { createConnection } from 'net';
+import { definitionExpiry, scannerVersion } from './clamav-freshness';
 
 const MAGIC = Buffer.from('ABRDOC01');
 @Injectable()
 export class PrivateFileSecurity {
+  private freshUntil = 0;
   constructor(private readonly config: ConfigService) {}
   private keys() {
     try {
@@ -111,6 +113,19 @@ export class PrivateFileSecurity {
       throw new ServiceUnavailableException(
         'Document scanner configuration is invalid.',
       );
+    if (Date.now() >= this.freshUntil) {
+      try {
+        const expiry = definitionExpiry(
+          await scannerVersion(host, port),
+          Number(this.config.get('CLAMAV_MAX_DEFINITION_AGE_HOURS') || 168),
+        );
+        this.freshUntil = Math.min(expiry, Date.now() + 60000);
+      } catch {
+        throw new ServiceUnavailableException(
+          'Scanner freshness unavailable or definitions stale; file remains quarantined.',
+        );
+      }
+    }
     const reply = await new Promise<string>((resolve, reject) => {
       const socket = createConnection({ host, port });
       let result = '',

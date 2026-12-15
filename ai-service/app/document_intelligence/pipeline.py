@@ -157,6 +157,24 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
             rotation = 0
             best = recognition_score(lines)
             if best < 0.82 and quality.get("inkFraction", 0) > 0.0001:
+                from .preprocessing import photometric_candidate
+                bounded()
+                candidate_image = photometric_candidate(prepared)
+                try:
+                    candidate_lines, _ = recognize(candidate_image)
+                finally:
+                    candidate_image.close()
+                candidate_score = recognition_score(candidate_lines)
+                baseline_chars = sum(len(x['text']) for x in lines)
+                candidate_chars = sum(len(x['text']) for x in candidate_lines)
+                selected_candidate = candidate_score > best + 0.03 and candidate_chars >= max(1, baseline_chars * .8)
+                quality['photometricCandidate'] = {'attempted': True, 'selected': selected_candidate,
+                    'method': '3x3-median-adaptive-gaussian-threshold', 'reviewRequired': True}
+                if selected_candidate:
+                    lines = candidate_lines
+                    best = candidate_score
+                    quality['operations'].append('recognition-selected-threshold-candidate')
+            if best < 0.82 and quality.get("inkFraction", 0) > 0.0001:
                 # Try a bounded orientation search only when actual recognition is weak.
                 for angle, operation in [
                     (90, Image.Transpose.ROTATE_90),
@@ -355,55 +373,14 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
                 if isinstance(block, Paragraph):
                     chunks.append(block.text)
                 elif isinstance(block, Table):
-                    rows = [[c.text for c in row.cells] for row in block.rows]
-                    merged = []
-                    from docx.oxml.ns import qn
-
-                    for ri, row in enumerate(block.rows):
-                        seen_cells = set()
-                        for ci, cell in enumerate(row.cells):
-                            identity = id(cell._tc)
-                            span = (
-                                cell._tc.tcPr.find(qn("w:gridSpan"))
-                                if cell._tc.tcPr is not None
-                                else None
-                            )
-                            vertical = (
-                                cell._tc.tcPr.find(qn("w:vMerge"))
-                                if cell._tc.tcPr is not None
-                                else None
-                            )
-                            if (
-                                identity in seen_cells
-                                or span is not None
-                                or vertical is not None
-                            ):
-                                merged.append(
-                                    {
-                                        "row": ri,
-                                        "column": ci,
-                                        "columnSpan": int(span.get(qn("w:val")))
-                                        if span is not None
-                                        else None,
-                                        "verticalMerge": vertical is not None,
-                                    }
-                                )
-                            seen_cells.add(identity)
-                    if rows:
-                        tables.append(
-                            {
-                                "page": None,
-                                "headers": rows[0],
-                                "rows": [
-                                    {"cells": r, "reviewRequired": True}
-                                    for r in rows[1:]
-                                ],
-                                "method": "docx-table",
-                                "mergedCells": merged,
-                                "reviewRequired": True,
-                            }
-                        )
-                    chunks.extend(" | ".join(r) for r in rows)
+                    from .docx_tables import table_tree
+                    parsed_tables=table_tree(block,'body.table.'+str(len(tables)))
+                    if len(tables)+len(parsed_tables)>100:
+                        raise ValueError('DOCX table count limit')
+                    tables.extend(parsed_tables)
+                    for table in parsed_tables:
+                        chunks.append(' | '.join(table['headers']))
+                        chunks.extend(' | '.join(row['cells']) for row in table['rows'])
             for section in doc.sections:
                 chunks.extend(
                     p.text
@@ -430,8 +407,19 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
                 "version": package_version("python-docx"),
                 "model": None,
             }
+            from .docx_images import embedded_images
+            embedded, skipped = embedded_images(doc, min(8,max_pages-1), max_pixels)
+            for index, item in enumerate(embedded):
+                bounded()
+                with Image.open(io.BytesIO(item['bytes'])) as image:
+                    embedded_page=page_from_image(image,index+2,len(embedded)+1)
+                embedded_page.quality['docxImage']={'occurrences':item['occurrences'],'sha256':item['sha256'],'logicalImage':index+1}
+                embedded_page.quality.setdefault('messages',[]).append('Embedded image coordinates refer to this image, not a rendered Word page.')
+                pages.append(embedded_page)
+            if skipped:
+                limitations.append('Unsupported embedded image formats were not executed or rendered; inspect the original DOCX.')
             limitations.append(
-                "DOCX has logical blocks, not rendered page coordinates; embedded images require separate review."
+                "DOCX has logical text and embedded-image blocks, not rendered pagination. Embedded raster readings require review against the original."
             )
             progress("EXTRACTING", 1, 1)
         else:
@@ -439,6 +427,8 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
                 pages.append(page_from_image(image, 1, 1))
         progress("VALIDATING", len(pages), len(pages))
         kind, evidence, fields, tables, findings = structured(pages, selected, tables)
+        from .parsers import page_classifications
+        page_types=page_classifications(pages, selected)
         from .tables import enrich_tables
 
         tables = enrich_tables(tables, pages)
@@ -447,7 +437,7 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
             raise ValueError(
                 "Document text limit; extraction not published as complete"
             )
-        if kind == "financial":
+        if kind == "financial" or any(p['detectedType']=='financial' for p in page_types):
             # Minimize account identifiers in ordinary text/line responses; originals remain only in encrypted source file.
             from .privacy import mask_identifiers, redact_tree
 
@@ -478,6 +468,7 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
             selectedType=selected,
             detectedType=kind,
             classificationEvidence=evidence,
+            pageClassifications=page_types,
             pages=pages,
             pageCount=None if data.startswith(b"PK") else len(pages),
             rawText=text,

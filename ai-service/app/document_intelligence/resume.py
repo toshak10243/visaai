@@ -30,6 +30,7 @@ DATE = r"(?:\d{4}-(?:0[1-9]|1[0-2])|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr
 PERIOD = re.compile(
     rf"(?i)({DATE})\s*(?:to|[-–—])\s*({DATE}|present|current|ongoing)\b"
 )
+YEAR_PERIOD = re.compile(r'\b((?:19|20)\d{2})\s*(?:to|[-\u2013\u2014])\s*((?:19|20)\d{2}|present|current|ongoing)\b',re.I)
 HEADINGS = {
     "education": "education",
     "academic qualifications": "education",
@@ -151,7 +152,8 @@ def parse_resume(pages, as_of=None):
                 r"(?i)^(company|employer|organization|institution|university|school|college|role|job title|position|designation|qualification|degree|specialization|major)\s*:\s*(.+)$",
                 text,
             )
-            period = PERIOD.search(text)
+            month_period = PERIOD.search(text)
+            period = month_period or YEAR_PERIOD.search(text)
             firstkey = keyvalue and keyvalue[1].lower() in (
                 "company",
                 "employer",
@@ -192,14 +194,17 @@ def parse_resume(pages, as_of=None):
                 record[target] = keyvalue[2][:500]
             elif period:
                 record["dateText"] = period[0]
-                record["startMonth"] = month(period[1])
+                record['datePrecision'] = 'month' if month_period else 'year'
+                record['startYear'] = int(month(period[1])[:4]) if month_period else int(period[1])
+                record["startMonth"] = month(period[1]) if month_period else None
                 record["current"] = period[2].lower() in (
                     "present",
                     "current",
                     "ongoing",
                 )
-                record["endMonth"] = None if record["current"] else month(period[2])
-                if record["endMonth"] and record["endMonth"] < record["startMonth"]:
+                record['endYear'] = None if record['current'] else int(month(period[2])[:4]) if month_period else int(period[2])
+                record["endMonth"] = None if record["current"] or not month_period else month(period[2])
+                if record["endYear"] and record["endYear"] < record["startYear"] or record["endMonth"] and record["endMonth"] < record["startMonth"]:
                     result.limitations.append(
                         "A record has reversed dates; excluded from experience total."
                     )
@@ -238,6 +243,11 @@ def parse_resume(pages, as_of=None):
                 ):
                     getattr(result, section).append(value)
     flush()
+    for page in pages:
+        for match in re.finditer(r"https?://[^\s<>\"']{1,400}", page.text):
+            link = match.group(0).rstrip('.,);]')
+            if link not in result.professionalLinks and len(result.professionalLinks) < 20:
+                result.professionalLinks.append(link)
     result.experienceMonths = union_months(result.employment, as_of)
     if any(
         not r.organization or not r.startMonth

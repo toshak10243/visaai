@@ -1,8 +1,9 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Image from 'next/image'
 import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
+const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 
 export function DocumentOriginal({
   endpoint,
@@ -17,15 +18,26 @@ export function DocumentOriginal({
   imageRegion?: { width: number; height: number; bbox: number[][] } | null
   pdfPageEndpoint?: string
 }) {
-  const [file, setFile] = useState<{ url: string; type: string } | null>(null)
-  const [error, setError] = useState('')
+  const [loadedFile, setFile] = useState<{ url: string; type: string; endpoint: string } | null>(
+    null
+  )
+  const file = loadedFile?.endpoint === endpoint ? loadedFile : null
+  const [failure, setFailure] = useState<{ message: string; endpoint: string } | null>(null)
+  const error = failure?.endpoint === endpoint ? failure.message : ''
+  const setError = useCallback((message: string) => setFailure({ message, endpoint }), [endpoint])
   const [retry, setRetry] = useState(0)
   const [zoom, setZoom] = useState(100)
   const [rendered, setRendered] = useState<{ url: string; page: number; endpoint: string } | null>(
     null
   )
   useEffect(() => {
-    if (file?.type !== 'application/pdf' || !pdfPageEndpoint) return
+    if (
+      !file ||
+      !['application/pdf', DOCX].includes(file.type) ||
+      (file.type === DOCX && pageNumber === 1) ||
+      !pdfPageEndpoint
+    )
+      return
     let active = true,
       url = ''
     const abort = new AbortController()
@@ -52,7 +64,7 @@ export function DocumentOriginal({
       abort.abort()
       if (url) URL.revokeObjectURL(url)
     }
-  }, [file?.type, pdfPageEndpoint, pageNumber, retry])
+  }, [file, pdfPageEndpoint, pageNumber, retry, setError])
   useEffect(() => {
     let active = true,
       url = ''
@@ -61,10 +73,10 @@ export function DocumentOriginal({
       .get<Blob>(endpoint, { responseType: 'blob', signal: abort.signal })
       .then((response) => {
         if (!active) return
-        if (!['application/pdf', 'image/png', 'image/jpeg'].includes(response.data.type))
+        if (!['application/pdf', DOCX, 'image/png', 'image/jpeg'].includes(response.data.type))
           throw new Error('Unsupported preview format')
         url = URL.createObjectURL(response.data)
-        setFile({ url, type: response.data.type })
+        setFile({ url, type: response.data.type, endpoint })
         setError('')
       })
       .catch((cause) => {
@@ -81,7 +93,7 @@ export function DocumentOriginal({
       abort.abort()
       if (url) URL.revokeObjectURL(url)
     }
-  }, [endpoint, retry])
+  }, [endpoint, retry, setError])
   return (
     <section className="original-preview">
       <h3>Original document</h3>
@@ -104,7 +116,12 @@ export function DocumentOriginal({
           <a className="ws-button secondary" href={file.url} download={filename}>
             Download original
           </a>
-          {file.type === 'application/pdf' && !pdfPageEndpoint ? (
+          {file.type === DOCX && pageNumber === 1 ? (
+            <p>
+              Word text and tables are logical blocks, not rendered pages. Select an extracted
+              embedded image to inspect it, or download the original Word document.
+            </p>
+          ) : file.type === 'application/pdf' && !pdfPageEndpoint ? (
             <>
               <iframe
                 title="Original PDF document"
@@ -113,7 +130,7 @@ export function DocumentOriginal({
               />
               <p>If the browser cannot display this PDF, download it for inspection.</p>
             </>
-          ) : file.type === 'application/pdf' &&
+          ) : ['application/pdf', DOCX].includes(file.type) &&
             (!rendered || rendered.page !== pageNumber || rendered.endpoint !== pdfPageEndpoint) ? (
             <p role="status">Rendering private PDF page…</p>
           ) : (
@@ -146,11 +163,13 @@ export function DocumentOriginal({
                 <div style={{ position: 'relative', width: `${zoom}%` }}>
                   <Image
                     unoptimized
-                    src={file.type === 'application/pdf' ? rendered!.url : file.url}
+                    src={['application/pdf', DOCX].includes(file.type) ? rendered!.url : file.url}
                     alt={
-                      file.type === 'application/pdf'
-                        ? 'Rendered PDF page for comparison'
-                        : 'Uploaded document for comparison'
+                      file.type === DOCX
+                        ? 'Original embedded Word document image'
+                        : file.type === 'application/pdf'
+                          ? 'Rendered PDF page for comparison'
+                          : 'Uploaded document for comparison'
                     }
                     width={1200}
                     height={1600}

@@ -134,6 +134,7 @@ async function main() {
       .click();
     await page.locator('#ocr-fullName').waitFor({ timeout: 120000 });
     check('real extraction result visible', true);
+    if(process.env.BROWSER_EVIDENCE_PHASE==='phase43') await page.getByLabel('Review document category',{exact:true}).selectOption('academic');
     await page.locator('#ocr-fullName').fill('Synthetic Browser Corrected');
     await page.getByRole('button', { name: 'Save draft', exact: true }).click();
     await page.waitForTimeout(1000);
@@ -144,6 +145,16 @@ async function main() {
       (await page.locator('#ocr-fullName').inputValue()) ===
         'Synthetic Browser Corrected',
     );
+    if(process.env.BROWSER_EVIDENCE_PHASE==='phase43') {
+      check('review category persists without replacing machine classification',(await page.getByLabel('Review document category',{exact:true}).inputValue())==='academic');
+      const machine=await page.getByText(/Detected: academic/).count();
+      check('machine classification remains visible',machine>0);
+      const axePath=path.resolve('.local-tools/browser-test/node_modules/axe-core/axe.min.js');
+      await page.addScriptTag({path:axePath});
+      const audit=await page.evaluate(async()=>{const result=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return {violations:result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),incomplete:result.incomplete.length}});
+      await fs.writeFile(path.resolve('docs/testing/results/phase43-accessibility.json'),JSON.stringify({scope:'Synthetic document review desktop',...audit,limitations:['Automated subset, not a full manual accessibility or physical-device audit.']},null,2));
+      check('no serious or critical automated accessibility violations',!audit.violations.some(v=>['serious','critical'].includes(v.impact)));
+    }
     await page
       .getByRole('button', { name: 'Confirm information', exact: true })
       .click();
@@ -546,7 +557,7 @@ async function main() {
       ],
     };
     await fs.writeFile(
-      path.resolve('docs/testing/results/phase42-browser.json'),
+      path.resolve('docs/testing/results/'+(process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
       JSON.stringify(report, null, 2),
     );
     await context.close();

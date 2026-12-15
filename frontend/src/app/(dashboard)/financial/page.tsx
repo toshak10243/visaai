@@ -1,43 +1,41 @@
-'use client';
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { api } from '@/lib/axios';
-import { apiErrorMessage } from '@/lib/api-error';
-import CountryRequirements from '@/components/CountryRequirements';
+'use client'
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { api } from '@/lib/axios'
+import { apiErrorMessage } from '@/lib/api-error'
+import CountryRequirements from '@/components/CountryRequirements'
 
-type Cost = { label: string; amount: string };
-type Fund = Cost & { reference: string; kind: string; confirmed: boolean };
+type Cost = { label: string; amount: string }
+type Fund = Cost & { reference: string; kind: string; confirmed: boolean }
 type Snapshot = {
-  id: string;
-  createdAt: string;
-  inputs: { country: string; currency: string };
+  id: string
+  createdAt: string
+  inputs: { country: string; currency: string }
   result: {
-    status: string;
-    requiredMinor: number;
-    confirmedMinor: number;
-    unconfirmedMinor: number;
-    shortfallMinor: number;
-    surplusMinor: number;
-    reasons: string[];
-    nextAction: string;
-  };
-};
+    status: string
+    requiredMinor: number
+    confirmedMinor: number
+    unconfirmedMinor: number
+    shortfallMinor: number
+    surplusMinor: number
+    reasons: string[]
+    nextAction: string
+  }
+}
 const minor = (value: string) => {
   if (!/^\d{1,9}(\.\d{1,2})?$/.test(value))
-    throw new Error(
-      'Enter a non-negative amount with up to two decimal places.',
-    );
-  const [whole, fraction = ''] = value.split('.');
-  return Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
-};
+    throw new Error('Enter a non-negative amount with up to two decimal places.')
+  const [whole, fraction = ''] = value.split('.')
+  return Number(whole) * 100 + Number(fraction.padEnd(2, '0'))
+}
 export default function FinancialPage() {
   const [country, setCountry] = useState('CA'),
-    [currency, setCurrency] = useState('CAD');
+    [currency, setCurrency] = useState('CAD')
   const [costs, setCosts] = useState<Cost[]>([
     { label: 'Tuition for the selected period', amount: '' },
     { label: 'Living expenses for the selected period', amount: '' },
     { label: 'Insurance and other costs', amount: '' },
-  ]);
+  ])
   const [funds, setFunds] = useState<Fund[]>([
     {
       label: 'Remaining savings after transfers',
@@ -46,30 +44,29 @@ export default function FinancialPage() {
       kind: 'savings',
       confirmed: false,
     },
-  ]);
+  ])
   const [complete, setComplete] = useState(false),
     [reconciled, setReconciled] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
-    [history, setHistory] = useState<Snapshot[]>([]);
+    [history, setHistory] = useState<Snapshot[]>([])
   useEffect(() => {
-    let active = true;
+    let active = true
     api
       .get<Snapshot[]>('/financial-readiness')
       .then((r) => {
-        if (active) setHistory(r.data);
+        if (active) setHistory(r.data)
       })
       .catch((e) => {
-        if (active)
-          setError(apiErrorMessage(e, 'Could not load saved assessments.'));
-      });
+        if (active) setError(apiErrorMessage(e, 'Could not load saved assessments.'))
+      })
     return () => {
-      active = false;
-    };
-  }, []);
+      active = false
+    }
+  }, [])
   async function save() {
-    setBusy(true);
-    setError('');
+    setBusy(true)
+    setError('')
     try {
       const { data } = await api.post<Snapshot>('/financial-readiness', {
         country,
@@ -87,16 +84,16 @@ export default function FinancialPage() {
         })),
         costsComplete: complete,
         balancesExcludeTransfers: reconciled,
-      });
-      setHistory((h) => [data, ...h].slice(0, 20));
+      })
+      setHistory((h) => [data, ...h].slice(0, 20))
     } catch (e) {
       setError(
         e instanceof Error && !('response' in e)
           ? e.message
-          : apiErrorMessage(e, 'Could not save assessment.'),
-      );
+          : apiErrorMessage(e, 'Could not save assessment.')
+      )
     } finally {
-      setBusy(false);
+      setBusy(false)
     }
   }
   return (
@@ -106,9 +103,9 @@ export default function FinancialPage() {
           <p className="ws-eyebrow">FUNDING PREPARATION</p>
           <h1>Financial readiness</h1>
           <p>
-            Understand your costs and funding gap. Use the country comparison
-            for a supported funding route, and the personal budget for your own
-            planning. Funding evidence still needs consultant review.
+            Understand your costs and funding gap. Use the country comparison for a supported
+            funding route, and the personal budget for your own planning. Funding evidence still
+            needs consultant review.
           </p>
         </div>
         <Link href="/dashboard">Back to dashboard</Link>
@@ -116,9 +113,7 @@ export default function FinancialPage() {
       <nav className="journey-tools funding-tools" aria-label="Financial planning tools">
         <a className="journey-tool" href="#country-funding">
           <strong>Country funding comparison</strong>
-          <span>
-            Use sourced living-cost benchmarks and your application context.
-          </span>
+          <span>Use sourced living-cost benchmarks and your application context.</span>
           <small>Open country comparison →</small>
         </a>
         <a className="journey-tool" href="#personal-budget">
@@ -137,46 +132,43 @@ export default function FinancialPage() {
         className="workspace-panel"
         id="personal-budget"
         onSubmit={(e) => {
-          e.preventDefault();
-          void save();
+          e.preventDefault()
+          void save()
         }}
       >
         <fieldset disabled={busy}>
           <legend>Budget assumptions</legend>
           <p>
-            Use one currency and the same cost period throughout. Convert
-            amounts yourself using a dated quote; no exchange rate is assumed.
-            Changing currency resets amounts.
+            Use one currency and the same cost period throughout. Convert amounts yourself using a
+            dated quote; no exchange rate is assumed. Changing currency resets amounts.
           </p>
           <div className="flex flex-wrap gap-4">
             <label>
               Destination
               <select
-                className="block border rounded p-2"
+                className="block rounded border p-2"
                 value={country}
                 onChange={(e) => {
-                  setCountry(e.target.value);
-                  setComplete(false);
+                  setCountry(e.target.value)
+                  setComplete(false)
                 }}
               >
                 <option value="CA">Canada</option>
                 <option value="AU">Australia</option>
-                <option value="DE">Germany</option>
+                <option disabled>Ireland / UAE (Dubai) / UK: verified rules pending</option>
               </select>
             </label>
             <label>
               Currency
               <select
-                className="block border rounded p-2"
+                className="block rounded border p-2"
                 value={currency}
                 onChange={(e) => {
-                  setCurrency(e.target.value);
-                  setCosts((c) => c.map((v) => ({ ...v, amount: '' })));
-                  setFunds((f) =>
-                    f.map((v) => ({ ...v, amount: '', confirmed: false })),
-                  );
-                  setComplete(false);
-                  setReconciled(false);
+                  setCurrency(e.target.value)
+                  setCosts((c) => c.map((v) => ({ ...v, amount: '' })))
+                  setFunds((f) => f.map((v) => ({ ...v, amount: '', confirmed: false })))
+                  setComplete(false)
+                  setReconciled(false)
                 }}
               >
                 {['CAD', 'AUD', 'EUR', 'INR'].map((c) => (
@@ -187,21 +179,19 @@ export default function FinancialPage() {
           </div>
           <h2 className="mt-6">Costs</h2>
           {costs.map((c, i) => (
-            <div key={i} className="flex flex-wrap gap-3 my-3">
+            <div key={i} className="my-3 flex flex-wrap gap-3">
               <label className="min-w-0 flex-1">
                 Cost and period
                 <input
                   required
                   maxLength={80}
-                  className="block border rounded p-2 w-full"
+                  className="block w-full rounded border p-2"
                   value={c.label}
                   onChange={(e) => {
                     setCosts((rows) =>
-                      rows.map((r, j) =>
-                        i === j ? { ...r, label: e.target.value } : r,
-                      ),
-                    );
-                    setComplete(false);
+                      rows.map((r, j) => (i === j ? { ...r, label: e.target.value } : r))
+                    )
+                    setComplete(false)
                   }}
                 />
               </label>
@@ -210,15 +200,13 @@ export default function FinancialPage() {
                 <input
                   required
                   inputMode="decimal"
-                  className="block border rounded p-2 w-full"
+                  className="block w-full rounded border p-2"
                   value={c.amount}
                   onChange={(e) => {
                     setCosts((rows) =>
-                      rows.map((r, j) =>
-                        i === j ? { ...r, amount: e.target.value } : r,
-                      ),
-                    );
-                    setComplete(false);
+                      rows.map((r, j) => (i === j ? { ...r, amount: e.target.value } : r))
+                    )
+                    setComplete(false)
                   }}
                 />
               </label>
@@ -226,8 +214,8 @@ export default function FinancialPage() {
                 type="button"
                 disabled={costs.length === 1}
                 onClick={() => {
-                  setCosts((rows) => rows.filter((_, j) => j !== i));
-                  setComplete(false);
+                  setCosts((rows) => rows.filter((_, j) => j !== i))
+                  setComplete(false)
                 }}
               >
                 Remove cost {i + 1}
@@ -239,33 +227,31 @@ export default function FinancialPage() {
             className="ws-button secondary"
             disabled={costs.length >= 20}
             onClick={() => {
-              setCosts((c) => [...c, { label: '', amount: '' }]);
-              setComplete(false);
+              setCosts((c) => [...c, { label: '', amount: '' }])
+              setComplete(false)
             }}
           >
             Add cost
           </button>
           <h2 className="mt-6">Funding sources</h2>
           <p>
-            Give every source a unique nickname, not an account number. Count
-            only the remaining savings balance after transfers to GIC/blocked
-            accounts. A pending loan or scholarship is not confirmed funding.
+            Give every source a unique nickname, not an account number. Count only the remaining
+            savings balance after transfers to GIC/blocked accounts. A pending loan or scholarship
+            is not confirmed funding.
           </p>
           {funds.map((f, i) => (
-            <div className="border rounded p-3 my-3" key={i}>
+            <div className="my-3 rounded border p-3" key={i}>
               <div className="flex flex-wrap gap-3">
                 <label>
                   Source label
                   <input
                     required
                     maxLength={80}
-                    className="block border rounded p-2 w-full"
+                    className="block w-full rounded border p-2"
                     value={f.label}
                     onChange={(e) =>
                       setFunds((rows) =>
-                        rows.map((r, j) =>
-                          i === j ? { ...r, label: e.target.value } : r,
-                        ),
+                        rows.map((r, j) => (i === j ? { ...r, label: e.target.value } : r))
                       )
                     }
                   />
@@ -275,13 +261,11 @@ export default function FinancialPage() {
                   <input
                     required
                     maxLength={80}
-                    className="block border rounded p-2 w-full"
+                    className="block w-full rounded border p-2"
                     value={f.reference}
                     onChange={(e) =>
                       setFunds((rows) =>
-                        rows.map((r, j) =>
-                          i === j ? { ...r, reference: e.target.value } : r,
-                        ),
+                        rows.map((r, j) => (i === j ? { ...r, reference: e.target.value } : r))
                       )
                     }
                   />
@@ -289,28 +273,21 @@ export default function FinancialPage() {
                 <label>
                   Source type
                   <select
-                    className="block border rounded p-2"
+                    className="block rounded border p-2"
                     value={f.kind}
                     onChange={(e) =>
                       setFunds((rows) =>
-                        rows.map((r, j) =>
-                          i === j ? { ...r, kind: e.target.value } : r,
-                        ),
+                        rows.map((r, j) => (i === j ? { ...r, kind: e.target.value } : r))
                       )
                     }
                   >
-                    {[
-                      'savings',
-                      'loan',
-                      'scholarship',
-                      'gic',
-                      'blocked_account',
-                      'other',
-                    ].map((k) => (
-                      <option key={k} value={k}>
-                        {k.replaceAll('_', ' ')}
-                      </option>
-                    ))}
+                    {['savings', 'loan', 'scholarship', 'gic', 'blocked_account', 'other'].map(
+                      (k) => (
+                        <option key={k} value={k}>
+                          {k.replaceAll('_', ' ')}
+                        </option>
+                      )
+                    )}
                   </select>
                 </label>
                 <label>
@@ -318,39 +295,34 @@ export default function FinancialPage() {
                   <input
                     required
                     inputMode="decimal"
-                    className="block border rounded p-2 w-full"
+                    className="block w-full rounded border p-2"
                     value={f.amount}
                     onChange={(e) => {
                       setFunds((rows) =>
-                        rows.map((r, j) =>
-                          i === j ? { ...r, amount: e.target.value } : r,
-                        ),
-                      );
-                      setReconciled(false);
+                        rows.map((r, j) => (i === j ? { ...r, amount: e.target.value } : r))
+                      )
+                      setReconciled(false)
                     }}
                   />
                 </label>
               </div>
-              <label className="block my-3">
+              <label className="my-3 block">
                 <input
                   type="checkbox"
                   checked={f.confirmed}
                   onChange={(e) =>
                     setFunds((rows) =>
-                      rows.map((r, j) =>
-                        i === j ? { ...r, confirmed: e.target.checked } : r,
-                      ),
+                      rows.map((r, j) => (i === j ? { ...r, confirmed: e.target.checked } : r))
                     )
                   }
                 />{' '}
-                I have confirmation of this funding (consultant verification
-                remains pending)
+                I have confirmation of this funding (consultant verification remains pending)
               </label>
               <button
                 type="button"
                 onClick={() => {
-                  setFunds((rows) => rows.filter((_, j) => i !== j));
-                  setReconciled(false);
+                  setFunds((rows) => rows.filter((_, j) => i !== j))
+                  setReconciled(false)
                 }}
               >
                 Remove source {i + 1}
@@ -371,13 +343,13 @@ export default function FinancialPage() {
                   kind: 'savings',
                   confirmed: false,
                 },
-              ]);
-              setReconciled(false);
+              ])
+              setReconciled(false)
             }}
           >
             Add funding source
           </button>
-          <label className="block my-4">
+          <label className="my-4 block">
             <input
               type="checkbox"
               checked={complete}
@@ -385,7 +357,7 @@ export default function FinancialPage() {
             />{' '}
             I included all known costs for the same period, labelled above.
           </label>
-          <label className="block my-4">
+          <label className="my-4 block">
             <input
               type="checkbox"
               checked={reconciled}
@@ -401,8 +373,8 @@ export default function FinancialPage() {
       <section className="workspace-panel">
         <h2>Saved assessments</h2>
         <p>
-          Snapshots preserve the inputs at assessment time. They do not update
-          automatically when your profile or funding changes.
+          Snapshots preserve the inputs at assessment time. They do not update automatically when
+          your profile or funding changes.
         </p>
         {history.length === 0 ? (
           <p>No saved assessments.</p>
@@ -412,14 +384,14 @@ export default function FinancialPage() {
               new Intl.NumberFormat('en-IN', {
                 style: 'currency',
                 currency: s.inputs.currency,
-              }).format(n / 100);
+              }).format(n / 100)
             return (
-              <article className="border rounded p-4 my-4" key={s.id}>
+              <article className="my-4 rounded border p-4" key={s.id}>
                 <h3>{s.result.status.replaceAll('_', ' ')}</h3>
                 <p>
                   {s.inputs.country} · {new Date(s.createdAt).toLocaleString()}
                 </p>
-                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {[
                     ['Planned costs', s.result.requiredMinor],
                     ['Confirmed funding', s.result.confirmedMinor],
@@ -434,8 +406,8 @@ export default function FinancialPage() {
                   ))}
                 </dl>
                 <p>
-                  Personal budget snapshot only. Use the separate official
-                  country comparison above to assess a supported funding route.
+                  Personal budget snapshot only. Use the separate official country comparison above
+                  to assess a supported funding route.
                 </p>
                 <ul>
                   {s.result.reasons.map((r) => (
@@ -446,10 +418,10 @@ export default function FinancialPage() {
                   <strong>Next action:</strong> {s.result.nextAction}
                 </p>
               </article>
-            );
+            )
           })
         )}
       </section>
     </div>
-  );
+  )
 }

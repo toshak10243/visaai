@@ -17,5 +17,5 @@ fields={item['field']:item for item in comparison['fields']}
 assert any(candidate['normalized']=='420' for candidate in fields['obtainedMarks']['candidates'])
 assert all(field['reviewRequired'] for field in result['fields'])
 report={'status':'passed','route':comparison['status'],'secondaryType':comparison['secondaryType'],'fieldCandidates':len(fields),'sourceEvidencePreserved':all(candidate.get('source') is not None for item in fields.values() for candidate in item['candidates'] if candidate['normalized'] is not None),'limitations':['One generated route check, not representative Hindi accuracy.','Primary values were not silently replaced.']}
-(Path(__file__).resolve().parents[2]/'docs/testing/results/phase42-hindi-routing.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+(Path(__file__).resolve().parents[2]/('docs/testing/results/phase43-hindi-routing.json' if '--phase43' in sys.argv else 'docs/testing/results/phase42-hindi-routing.json')).write_text(json.dumps(report,indent=2),encoding='utf-8')
 print('Native/private Hindi routing and review-required candidates verified.')

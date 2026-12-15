@@ -330,7 +330,10 @@ const rejects = async (fn) => {
       maximumInputTokens: 1000,
       maximumOutputTokens: 1000,
     };
-    const lifetimePolicy={...budget,dailyUsd:'10',monthlyUsd:'10',userDailyUsd:'10',userMonthlyUsd:'10',dailyRequests:100,userDailyRequests:100,documentRequests:100,approvedTotalUsd:'0.01',approvedTotalRequests:1,approvalReference:'fixture-approval'};
+    const lifetimePolicy={...budget,dailyUsd:'10',monthlyUsd:'10',userDailyUsd:'10',userMonthlyUsd:'10',dailyRequests:100,userDailyRequests:100,documentRequests:100,approvedTotalUsd:'0.01',approvedTotalRequests:1,approvalReference:'owner-20261215-phase43-040'};
+    await rejects(()=>ai.reserve({...request,requestKey:'ocr-ai:'+doc.id+':unknown-approval'}, {...lifetimePolicy,approvalReference:'unauthorized-envelope'}));
+    await rejects(()=>ai.reserve({...request,requestKey:'ocr-ai:'+doc.id+':inflated-approval'}, {...lifetimePolicy,approvedTotalUsd:'0.41'}));
+    await rejects(()=>ai.reserve({...request,requestKey:'ocr-ai:'+doc.id+':inflated-count'}, {...lifetimePolicy,approvedTotalRequests:101}));
     const lifetimeRequests=[0,1].map(index=>({...request,requestKey:'ocr-ai:'+doc.id+':lifetime-'+index,pricingVersion:'approval-fixture',maximumUsd:'0.01'}));
     const lifetime=await Promise.allSettled(lifetimeRequests.map(item=>ai.reserve(item,lifetimePolicy)));
     ok(lifetime.filter(item=>item.status==='fulfilled').length===1);

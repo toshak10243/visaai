@@ -69,7 +69,8 @@ export function Header() {
       )}
       <NotificationLink />
       <details ref={menu} className="account-dropdown">
-        <summary className="header-account" aria-label="Open account menu">
+        <summary className="header-account">
+          <span className="sr-only">Open account menu for </span>
           <ProfileAvatar url={user?.avatarUrl} name={user?.firstName} />
           <span>
             <strong>
