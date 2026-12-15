@@ -90,6 +90,7 @@ export type OcrResult = {
       education: {
         organization: string | null
         qualification: string | null
+          gradeText?: string | null
         startMonth: string | null
         endMonth: string | null
         startYear?: number | null

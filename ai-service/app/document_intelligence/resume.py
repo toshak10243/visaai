@@ -5,6 +5,42 @@ from datetime import date
 from .contracts import ResumeRecord, Resume
 
 
+def pdf_link_candidates(pdf):
+    """Read bounded URI annotations as untrusted text; never follow a link."""
+    import ctypes
+    from urllib.parse import urlsplit
+    import pypdfium2.raw as raw
+
+    links = []
+    for number in range(min(len(pdf), 50)):
+        page = pdf[number]
+        try:
+            position = ctypes.c_int(0)
+            link = raw.FPDF_LINK()
+            for _ in range(100):
+                if not raw.FPDFLink_Enumerate(page.raw, ctypes.byref(position), ctypes.byref(link)):
+                    break
+                action = raw.FPDFLink_GetAction(link)
+                size = raw.FPDFAction_GetURIPath(pdf.raw, action, None, 0) if action else 0
+                if not 1 < size <= 2049:
+                    continue
+                buffer = ctypes.create_string_buffer(size)
+                raw.FPDFAction_GetURIPath(pdf.raw, action, buffer, size)
+                value = buffer.value.decode('utf-8', errors='replace')
+                try:
+                    url = urlsplit(value)
+                    valid = url.scheme in ('https', 'http') and bool(url.hostname) and not url.username and not url.password
+                except ValueError:
+                    valid = False
+                if valid and not any(ord(c) < 32 for c in value) and value not in links:
+                    links.append(value)
+                    if len(links) == 20:
+                        return links
+        finally:
+            page.close()
+    return links
+
+
 MONTHS = {
     name.lower(): i
     for i, name in enumerate(
@@ -26,7 +62,7 @@ MONTHS = {
     )
 }
 MONTHS.update({k[:3]: v for k, v in list(MONTHS.items())})
-DATE = r"(?:\d{4}-(?:0[1-9]|1[0-2])|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4})"
+DATE = r"(?:(?:0[1-9]|1[0-2])\s+\d{4}|\d{4}-(?:0[1-9]|1[0-2])|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4})"
 PERIOD = re.compile(
     rf"(?i)({DATE})\s*(?:to|[-–—])\s*({DATE}|present|current|ongoing)\b"
 )
@@ -55,6 +91,9 @@ HEADINGS = {
 def month(value):
     if re.fullmatch(r"\d{4}-\d{2}", value):
         return value
+    if re.fullmatch(r"(?:0[1-9]|1[0-2])\s+\d{4}", value):
+        m, y = value.split()
+        return f"{y}-{m}"
     parts = value.lower().split()
     return f"{int(parts[1]):04d}-{MONTHS[parts[0]]:02d}"
 
@@ -193,6 +232,9 @@ def parse_resume(pages, as_of=None):
                 )
                 record[target] = keyvalue[2][:500]
             elif period:
+                prefix = text[:period.start()].strip(" ,|\u2013\u2014-")
+                if prefix and not record.get("organization"):
+                    record["organization"] = prefix[:500]
                 record["dateText"] = period[0]
                 record['datePrecision'] = 'month' if month_period else 'year'
                 record['startYear'] = int(month(period[1])[:4]) if month_period else int(period[1])
@@ -214,6 +256,12 @@ def parse_resume(pages, as_of=None):
                     :500
                 ]
                 record["organization"] = b[:500]
+            elif section == "education" and re.match(r"(?i)^(?:[BM](?:CA|BA|Sc|Tech)|Bachelor|Master|Diploma|PhD)\b", text):
+                record["qualification"] = re.split(r"\s*[-\u2013\u2014]\s*", text, maxsplit=1)[0][:500]
+                grade = re.search(r"(?i)\b(?:CGPA|GPA|percentage)\s*[:\-\u2013\u2014]?\s*\d+(?:\.\d+)?\s*%?", text)
+                if grade:
+                    record["gradeText"] = grade[0][:100]
+                record.setdefault("responsibilities", []).append(text[:1000])
             elif not record.get(
                 "title" if section == "employment" else "qualification"
             ):

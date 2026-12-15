@@ -23,6 +23,7 @@ import { evidenceChecks, CHECK_VERSION, MRZ_SOURCE } from './evidence-checks';
 import { reserveUsage, releaseUsage, UsageReservation } from './usage-policy';
 import { extractionReport } from './document-rules';
 import { LegacyOcrMigration } from './legacy-ocr-migration';
+import { hasStructuredExtraction } from './extraction-usability';
 
 @Injectable()
 export class DocumentsService implements OnModuleInit, OnModuleDestroy {
@@ -176,6 +177,32 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
         order: { revision: 'ASC' },
       });
       const report = safe.verificationReport || {};
+      if (report.intelligenceSchema === 'ocr-v2' || report.intelligenceResultId) {
+        const [result] = await manager.query(
+          `SELECT r.*,v.state,v.scan_result,v.deleted_at FROM document_extraction_results r
+           JOIN document_file_versions v ON v.id=r.version_id AND v.document_id=r.document_id AND v.owner_id=r.owner_id
+           WHERE r.id=$1 AND r.document_id=$2 AND r.owner_id=$3 AND r.version_id=$4`,
+          [report.intelligenceResultId, id, userId, doc.currentVersionId],
+        );
+        if (!result || result.state !== 'READY' || result.scan_result !== 'clean' || result.deleted_at)
+          throw new ConflictException('Current security-approved extraction is unavailable');
+        const data = JSON.parse(this.security.decrypt(result.payload, 'ocr:' + result.id, userId).toString('utf8'));
+        if (data.schemaVersion !== 'ocr-v2' || !data.rawText?.trim() || !Array.isArray(data.pages) || !data.pages.length)
+          throw new ConflictException('No usable extraction is available. Review or retry extraction.');
+        const [latest] = await manager.query(
+          'SELECT * FROM document_extraction_reviews WHERE result_id=$1 ORDER BY revision DESC LIMIT 1', [result.id],
+        );
+        const review = latest ? JSON.parse(this.security.decrypt(latest.payload, 'ocr-review:' + latest.id, userId).toString('utf8')) : {action:'DRAFT',corrections:{}};
+        await manager.getRepository(PrivateFileAccessEvent).save({documentId:id,actorId:userId,action:'report_export'});
+        return {
+          reportVersion:'document-preparation-v2', exportedAt:new Date().toISOString(),
+          document:{id:doc.id,title:doc.title,type:doc.documentType,versionId:result.version_id,resultId:result.id,revision:result.review_revision},
+          stage:report.stage, reviewStatus:result.review_status, authenticityVerified:false,
+          structuredDataAvailable:hasStructuredExtraction(data),
+          ocr:data, studentReview:review,
+          notice:'Machine readings are preserved separately from student corrections. Partial extraction requires review; this report does not certify authenticity.',
+        };
+      }
       await manager
         .getRepository(PrivateFileAccessEvent)
         .save({ documentId: id, actorId: userId, action: 'report_export' });

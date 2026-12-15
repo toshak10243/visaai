@@ -1,5 +1,9 @@
 # Phase 4.3 engineering delivery and owner acceptance report
 
+## Owner-discovered report failure and corrective follow-up
+
+The first authorized resume test failed: the legacy preparation export read obsolete slots while actual v2 text was encrypted elsewhere; name-first resume classification also prevented nested parsing. Historical synthetic passes did not cover this exporter. See [confirmed causes, implementation, new regression evidence and retest workflow](PHASE43_REPORT_EXPORT_FIX.md). The same resume was reprocessed locally with history preserved. **Owner retest and final OCR acceptance remain pending.** No external processing or automatic profile import was performed.
+
 15 December 2026. **Owner real-document acceptance and final Phase 4 closure remain pending. Phase 5 has not started. This is not a production-readiness certificate.** Phase 4.2/4.1 historical successes and failures remain in their original reports; they are not relabelled independent accuracy results.
 
 This cycle preserves existing accounts, passwords, profiles, encryption compatibility, document versions, PostgreSQL queues/accounting, ClamAV, native RapidOCR and isolated English/Hindi Paddle, Instrument Sans and the navy/gold light UI. No automatic real-data migration, profile import, live key rotation, paid infrastructure provisioning or public production registration enablement was performed.

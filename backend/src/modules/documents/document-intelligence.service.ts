@@ -26,6 +26,7 @@ import { OcrAiBudget, usdUnits } from './ocr-ai-budget';
 import { OcrAiCoordinator } from './ocr-ai-coordinator';
 import { geminiExtract } from './ocr-gemini';
 import sharp from 'sharp';
+import { hasStructuredExtraction } from './extraction-usability';
 
 export function privateOcrOrigin(
   value = process.env.OCR_SERVICE_URL || 'http://127.0.0.1:8000',
@@ -729,6 +730,10 @@ export class DocumentIntelligenceService {
     },
   ) {
     const existing = await this.result(actor, id, resultId);
+    if (body.action === 'STUDENT_CONFIRMED' &&
+        (!existing.data.rawText?.trim() ||
+         !hasStructuredExtraction(existing.data)))
+      throw new BadRequestException('No structured extraction is available to confirm. Retry extraction or request expert review.');
     const documentClassification =
       body.documentClassification ??
       existing.review.documentClassification ??

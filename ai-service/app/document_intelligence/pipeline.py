@@ -464,6 +464,15 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
             limitations.append(
                 "UNKNOWN classification; generic text only, no mandatory fields invented."
             )
+        resume = None
+        if kind == 'resume':
+            from .resume import parse_resume, pdf_link_candidates
+            resume = parse_resume(pages)
+            if pdf is not None:
+                for link in pdf_link_candidates(pdf):
+                    if link not in resume['professionalLinks'] and len(resume['professionalLinks']) < 20:
+                        resume['professionalLinks'].append(link)
+                resume['limitations'].append('PDF URI annotations are untrusted document metadata, not verified professional identities; links were not opened.')
         return Result(
             selectedType=selected,
             detectedType=kind,
@@ -474,11 +483,7 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
             rawText=text,
             fields=fields,
             tables=tables,
-            resume=__import__(
-                "app.document_intelligence.resume", fromlist=["parse_resume"]
-            ).parse_resume(pages)
-            if kind == "resume"
-            else None,
+            resume=resume,
             findings=findings,
             engines=list(engines.values()),
             durationMs=round((time.perf_counter() - started) * 1000, 2),

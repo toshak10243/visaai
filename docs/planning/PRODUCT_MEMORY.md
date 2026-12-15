@@ -1,5 +1,9 @@
 # AbroadOS — persistent product requirements and decisions
 
+## 15 December 2026: owner resume export defect
+
+Owner's first real resume acceptance failed at preparation report export. Do not treat historical synthetic OCR passes as proof of that workflow. Follow [Phase 4.3 report/export correction](PHASE43_REPORT_EXPORT_FIX.md): current security-approved encrypted v2 result must drive export and detailed review, not obsolete document JSON fields. Job success is separate from usable structured extraction. Authorized resume tuning remains a development case, not independent accuracy evidence. Real document data stays private/local; owner retest pending; Phase 5 remains on hold.
+
 Updated: 14 December 2026. This document records the user's intended product, not a declaration that every feature exists. Read module implementation notes and inspect code before reporting completion. Historical planning documents remain useful history; explicit decisions here supersede conflicting historical assumptions.
 
 ## Product outcome

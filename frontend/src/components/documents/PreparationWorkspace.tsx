@@ -13,6 +13,7 @@ import { apiErrorMessage } from '@/lib/api-error';
 import { ConfirmDialog } from '@/components/layout/ConfirmDialog';
 
 type Report = ReviewReport & {
+  intelligenceResultId?: string;
   stage?: string;
   rawText?: string;
   fields?: Record<string, string>;
@@ -319,6 +320,9 @@ export default function DocumentsPage() {
                   doc.status.replaceAll('_', ' ')}
               </p>
               <p>{documentNextAction(doc.verificationReport?.stage)}</p>
+              {doc.verificationReport?.intelligenceResultId && (
+                <p>Processing finished. Review the original, extracted records and limitations before confirming. A completed job does not guarantee complete extraction.</p>
+              )}
               {jobs
                 .filter((j) => j.documentId === doc.id)
                 .slice(0, 1)
@@ -417,7 +421,12 @@ export default function DocumentsPage() {
                     </button>
                   </>
                 )}
-                {doc.verificationReport?.rawText !== undefined && (
+                {doc.verificationReport?.intelligenceResultId && (
+                  <Link className="ws-button" href={`/documents/${doc.id}/review`}>
+                    Review extracted details
+                  </Link>
+                )}
+                {!doc.verificationReport?.intelligenceResultId && doc.verificationReport?.rawText !== undefined && (
                   <button
                     className="ws-button secondary"
                     onClick={() => review(doc)}

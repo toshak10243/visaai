@@ -27,6 +27,8 @@ Phase 4.1 OCR completion/hardening authorized from ff2c175 on 15 December 2026. 
 
 Phase 4.2 authorized on 15 December 2026 from 1854dcc. See docs/planning/PHASE42_ACCEPTANCE.md (initial batch, incomplete). User will supply Gemini values later; external fallback remains disabled. Former five first-use fixtures are now development cases, historical failures preserved. No Phase 5, browser checks remain deferred, all prior gates stay open.
 
+Phase 4.3 owner real-resume report correction: read PHASE43_FINAL_ACCEPTANCE.md and PHASE43_REPORT_EXPORT_FIX.md. Owner authorized synthetic local browser checks and local diagnosis/reprocessing of the supplied resume; never transmit real documents externally. Legacy preparation export must resolve the current security-approved encrypted v2 result and latest review. Job completion is not usable extraction or accuracy acceptance. Preserve all prior results and student data. Owner retest remains pending, external generation stays disabled, all production gates remain open and Phase 5 is prohibited without explicit approval.
+
 
 15 December 2026 Phase 4.2 continuation: d243e53 accepted only as intermediate milestone. Owner explicitly renewed browser authorization for synthetic local desktop/mobile/keyboard/accessibility workflows. Previous browser deferral is superseded for this scope only. Owner approved a lifetime maximum USD 0.25 and 20 Gemini generation requests for synthetic specimens; preserve persistent usage evidence, no sensitive real documents. Configured model metadata is available, not proof of successful inference. Continue all feasible Phase 4.2 work; no Phase 5 or production readiness.
 

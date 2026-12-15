@@ -2,6 +2,8 @@
 
 ## Phase 4.3 current workflow
 
+The first authorized resume test exposed a legacy preparation export/classification defect. See [the corrective report and retest instructions](../planning/PHASE43_REPORT_EXPORT_FIX.md). Preparation now links **Review extracted details** to the modern workspace; download a fresh report after reviewing because previously downloaded HTML does not update. Owner retest remains pending. Do not overwrite extracted readings with expected answers or automatically import them into profiles.
+
 The local application stays at **http://localhost:3000/documents**. Normal app/worker external generation remains disabled even when the ignored environment contains Gemini credentials. A separate disposable synthetic harness used the new owner approval; see `docs/testing/results/phase43-gemini-ledger.json`. No real-document acceptance cases have been provided yet, so final OCR closure remains pending.
 
 1. Sign in with the existing owner account. Upload only documents you are authorized to use. Do not send passports or bank statements through chat or GitHub.

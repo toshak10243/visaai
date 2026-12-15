@@ -7,6 +7,12 @@ import { DocumentOriginal } from './DocumentOriginal'
 import { ExternalOcrReview } from './ExternalOcrReview'
 import type { OcrResult, OcrJob, OcrSource } from '@/lib/document-intelligence'
 
+function hasStructuredExtraction(data: OcrResult['data']) {
+  return data.fields.some(field => Boolean(field.normalized?.trim() || field.original?.trim())) ||
+    data.tables.some(table => table.rows.some(row => row.cells.some(cell => String(cell ?? '').trim()))) ||
+    Boolean(data.resume && ['education','employment','skills','projects','certifications','professionalLinks'].some(key => (data.resume as unknown as Record<string, unknown[]>)[key]?.length))
+}
+
 type History = {
   id: string
   version_id: string
@@ -526,9 +532,12 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                 >
                   Save draft
                 </button>
+                {!hasStructuredExtraction(result.data) && (
+                  <p role="status">No structured extraction is available. Inspect the original and raw text, then retry or request expert review.</p>
+                )}
                 <button
                   className="ws-button"
-                  disabled={busy || !result.currentVersion}
+                  disabled={busy || !result.currentVersion || !hasStructuredExtraction(result.data)}
                   onClick={() => void review('STUDENT_CONFIRMED')}
                 >
                   Confirm information
@@ -663,6 +672,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
               {result.data.resume.education.map((record, index) => (
                 <div className="ocr-field" key={index}>
                   <strong>{record.qualification || 'Qualification not detected'}</strong>
+                  {record.gradeText && <p>Printed grade: {record.gradeText}</p>}
                   <p>
                     {record.organization || 'Institution not detected'} ·{' '}
                     {record.startMonth ||

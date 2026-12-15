@@ -486,6 +486,15 @@ const { hashPassword } = require('../dist/auth/passwords'),
           tokens[0],
         )
       ).json();
+      const exported = await call('/documents/' + document.id + '/report', 'GET', undefined, tokens[0]);
+      const html = await exported.text();
+      const serialized = JSON.parse(html.match(/<pre>([\s\S]*?)<\/pre>/)[1].replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'));
+      assert.equal(serialized.reportVersion, 'document-preparation-v2');
+      assert.equal(serialized.document.versionId, extraction.versionId);
+      assert.deepEqual(serialized.ocr, extraction.data);
+      assert.equal(exported.headers.get('cache-control'), 'no-store');
+      await call('/documents/' + document.id + '/report', 'GET', undefined, tokens[1], 404);
+      checks += 4;
       if (fixture.expect.field) {
         assert.equal(
           extraction.data.fields.find((f) => f.key === fixture.expect.field)
@@ -522,9 +531,17 @@ const { hashPassword } = require('../dist/auth/passwords'),
         assert.ok(!JSON.stringify(extraction).includes('123456789012'));
         checks++;
       }
-      if (fixture.type === 'resume') {
+      if (fixture.type === 'resume' && fixture.mime.includes('wordprocessingml')) {
         assert.equal(extraction.data.pageCount, null);
         checks++;
+      }
+      if (fixture.expect.unlabelledResume) {
+        assert.equal(extraction.data.detectedType, 'resume');
+        assert.equal(extraction.data.resume.education.length, 2);
+        assert.equal(extraction.data.resume.employment.length, 1);
+        assert.equal(extraction.data.resume.education[0].gradeText, 'CGPA - 8.20');
+        assert.deepEqual(extraction.data.resume.professionalLinks, ['https://example.test/portfolio']);
+        checks += 5;
       }
       if (fixture.expect.nested) {
         assert.equal(extraction.data.resume.employment.length, 2);
@@ -695,11 +712,11 @@ const { hashPassword } = require('../dist/auth/passwords'),
       foreignAccessDenied: true,
       identityReconciliationDenied: true,
       paidAiCalls: 0,
-      browser: 'Separate phase43-browser.json synthetic evidence',
+      browser: 'Separate phase43-report-fix-browser.json synthetic evidence',
       productionReady: false,
     };
     require('fs').writeFileSync(
-      require('path').resolve('../docs/testing/results/phase43-http.json'),
+      require('path').resolve('../docs/testing/results/phase43-report-fix-http.json'),
       JSON.stringify(report, null, 2),
     );
     console.log(checks + ' real hybrid OCR API checks passed.');

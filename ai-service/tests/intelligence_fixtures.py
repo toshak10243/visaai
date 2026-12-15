@@ -90,8 +90,8 @@ def image_fixture(text, variation="clear"):
     return output.getvalue()
 
 
-def pdf_fixture(text, white=False):
-    # Real searchable PDF, no actions/external resources.
+def pdf_fixture(text, white=False, links=None):
+    # Real searchable PDF; optional inert URI metadata, no fetched resources.
     commands = [("1 g " if white else "") + "BT /F1 12 Tf 40 780 Td"]
     for i, line in enumerate(text.splitlines()):
         if i:
@@ -111,6 +111,11 @@ def pdf_fixture(text, white=False):
         + stream
         + "\nendstream",
     ]
+    if links:
+        objects[2] = objects[2][:-2] + '/Annots [' + ' '.join(f'{6+i} 0 R' for i in range(len(links))) + '] >>'
+        for link in links:
+            uri = link.replace('\\', '\\\\').replace('(', '\\(').replace(')', '\\)')
+            objects.append('<< /Type /Annot /Subtype /Link /Rect [40 760 200 780] /A << /S /URI /URI (' + uri + ') >> >>')
     output = "%PDF-1.4\n"
     offsets = []
     for i, obj in enumerate(objects, 1):
@@ -118,9 +123,9 @@ def pdf_fixture(text, white=False):
         output += f"{i} 0 obj\n{obj}\nendobj\n"
     xref = len(output.encode("ascii"))
     output += (
-        "xref\n0 6\n0000000000 65535 f \n"
+        f"xref\n0 {len(objects)+1}\n0000000000 65535 f \n"
         + "".join(f"{o:010d} 00000 n \n" for o in offsets)
-        + f"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n"
+        + f"trailer\n<< /Size {len(objects)+1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n"
     )
     return output.encode("ascii")
 

@@ -184,3 +184,38 @@ def test_invisible_text_layer_is_not_trusted():
     )
     assert r["pages"][0]["method"] == "rapidocr"
     assert "Asha Sharma" not in r["rawText"]
+
+
+def test_unlabelled_resume_sections_numeric_month_records():
+    text = """Morgan Example
+Software Engineer
+EDUCATION
+Example University, Sampletown 08 2022 - 06 2024
+MCA- CGPA - 8.20
+Example College, Sampletown 07 2019 - 05 2022
+BCA- Percentage -72%
+SKILLS
+Python, React
+EXPERIENCE
+Company: Example Systems
+Role: Developer
+12 2023 - Present
+PROJECTS
+Sample scheduling application
+"""
+    r = analyze(pdf_fixture(text, links=['https://example.test/portfolio', 'javascript:alert(1)']), 'resume')
+    assert r['detectedType'] == 'resume'
+    assert len(r['resume']['education']) == 2
+    assert r['resume']['education'][0]['startMonth'] == '2022-08'
+    assert r['resume']['education'][0]['qualification'] == 'MCA'
+    assert r['resume']['education'][0]['gradeText'] == 'CGPA - 8.20'
+    assert r['resume']['education'][1]['qualification'] == 'BCA'
+    assert r['resume']['employment'][0]['current'] is True
+    assert r['rawText'] and r['fields']
+    assert r['resume']['professionalLinks'] == ['https://example.test/portfolio']
+    assert next(f for f in r['fields'] if f['key'] == 'fullName')['normalized'] == 'Morgan Example'
+
+
+def test_upload_type_alone_cannot_classify_resume():
+    from app.document_intelligence.parsers import classify
+    assert classify('Unrelated document with no supported sections', 'resume')[0] == 'UNKNOWN'

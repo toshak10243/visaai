@@ -304,6 +304,17 @@ def decimal_value(value, locale=None):
 
 def classify(text, selected):
     matches = {k: re.findall(v, text, re.I) for k, v in PATTERNS.items()}
+    # Many CVs start with a person's name, not the word "resume". Require
+    # several independent section headings rather than trusting upload type.
+    resume_sections = set(x.lower() for x in re.findall(
+        r"(?im)^\s*(education|academic qualifications|experience|work experience|professional experience|employment|skills|technical skills|projects)\s*:?\s*$", text
+    ))
+    families = set('education' if x in ('education', 'academic qualifications') else
+                   'employment' if x in ('experience', 'work experience', 'professional experience', 'employment') else
+                   'skills' if x in ('skills', 'technical skills') else 'projects'
+                   for x in resume_sections)
+    if len(families) >= 3 and ('employment' in families or 'projects' in families):
+        matches['resume'].extend(sorted(families))
     if re.search(r"\bacademic\s+record\b", text, re.I) and re.search(
         r"\b(?:cgpa|semester|qualification|credits)\b", text, re.I
     ):
@@ -779,6 +790,25 @@ def structured(pages, selected, extra_tables=None):
             )
     # Section text preserves multiple records without inventing employer/date relationships.
     if group == "resume":
+        header = [line for page in pages[:1] for line in page.lines if line.text.strip()][:4]
+        # An unlabelled header is a candidate, not an assertion of identity.
+        if len(header) >= 2 and re.search(r'(?i)\b(?:developer|engineer|designer|analyst|manager|student|consultant)\b', header[1].text):
+            name = header[0].text.strip()
+            if re.fullmatch(r"[^\W\d_]+(?:[ .'-]+[^\W\d_]+){1,4}", name, re.UNICODE) and not re.search(r'(?i)resume|curriculum|specimen|engineer|developer', name):
+                current = next((f for f in fields if f.key == 'fullName'), None)
+                if current is not None and current.original is None:
+                    fields.remove(current)
+                    add('fullName', name, header[0])
+                    finding('resume.header-candidate', 'fullName', 'Unlabelled name candidate from resume header; confirm against the original.', header[0])
+                add('designation', header[1].text.strip()[:500], header[1])
+        for key, pattern in [('email', r'[A-Za-z0-9.!#$%&\x27*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'),
+                             ('phone', r'(?<!\d)(?:\+\d{1,3}[ -]?)?\d{10}(?!\d)')]:
+            current = next((f for f in fields if f.key == key), None)
+            if current is not None and current.original is None:
+                candidates = [(match[0], line) for line in header for match in re.finditer(pattern, line.text)]
+                if len({value for value, _ in candidates}) == 1:
+                    fields.remove(current)
+                    add(key, candidates[0][0], candidates[0][1])
         for heading in [
             "Education",
             "Experience",

@@ -54,6 +54,7 @@ class ResumeRecord(StrictModel):
     title: str | None = None
     qualification: str | None = None
     specialization: str | None = None
+    gradeText: str | None = None
     startMonth: str | None = None
     endMonth: str | None = None
     startYear: int | None = None

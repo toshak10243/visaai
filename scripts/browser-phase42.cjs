@@ -160,6 +160,22 @@ async function main() {
       .click();
     await page.waitForTimeout(1000);
     check('confirmation action executed', true);
+    const resultUrl = page.url();
+    const docId = new URL(resultUrl).pathname.split('/')[2];
+    await page.goto('http://localhost:3000/documents/preparation');
+    const detailsLink = page.locator('a[href="/documents/' + docId + '/review"]');
+    await detailsLink.waitFor();
+    check('preparation exposes v2 Review extracted details', (await detailsLink.textContent()).includes('Review extracted details'));
+    const card = detailsLink.locator('xpath=ancestor::article');
+    const downloadEvent = page.waitForEvent('download');
+    await card.getByRole('button', {name:'Download preparation report',exact:true}).click();
+    const reportDownload = await downloadEvent;
+    const reportPath = await reportDownload.path();
+    const reportHtml = await fs.readFile(reportPath, 'utf8');
+    check('preparation download contains encrypted v2 extraction and saved correction', reportHtml.includes('document-preparation-v2') && reportHtml.includes('Synthetic Browser Corrected') && reportHtml.includes('rawText'));
+    await detailsLink.click();
+    await page.locator('#ocr-fullName').waitFor();
+
     await page
       .getByRole('button', { name: 'Show source', exact: true })
       .first()
@@ -557,7 +573,7 @@ async function main() {
       ],
     };
     await fs.writeFile(
-      path.resolve('docs/testing/results/'+(process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
+      path.resolve('docs/testing/results/'+(process.env.BROWSER_REPORT_FIX==='true'?'phase43-report-fix':process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
       JSON.stringify(report, null, 2),
     );
     await context.close();
