@@ -1,0 +1,234 @@
+{
+  "approval": {
+    "maximumUsd": "0.25",
+    "maximumRequests": 20,
+    "date": "2026-12-15"
+  },
+  "source": "Fixed synthetic SPECIMEN images only; clean scan and local OCR before external processing",
+  "records": [
+    {
+      "type": "bank_statement",
+      "status": "SUCCEEDED",
+      "visionCropUsed": true,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "actualUsd": "0.00077630",
+      "fieldOutcomes": {
+        "fullName": true,
+        "closingBalance": true
+      },
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "durationMs": 2006
+    }
+  ],
+  "usage": [
+    {
+      "status": "SUCCEEDED",
+      "requests": 1,
+      "accounted_usd": "0.00077630",
+      "input_tokens": "1171",
+      "output_tokens": "170"
+    }
+  ],
+  "limitations": [
+    "Three generated layouts, not representative accuracy.",
+    "Unknown delivery retains reserved spend. Provider invoice is not independently reconciled.",
+    "Persistent root-database usage records retained; synthetic account disabled, files logically deleted."
+  ],
+  "previousRuns": [
+    {
+      "records": [
+        {
+          "type": "marksheet_12",
+          "status": "UNAVAILABLE_OR_UNCERTAIN",
+          "durationMs": 997
+        },
+        {
+          "type": "bank_statement",
+          "status": "UNAVAILABLE_OR_UNCERTAIN",
+          "durationMs": 479
+        },
+        {
+          "type": "resume",
+          "status": "UNAVAILABLE_OR_UNCERTAIN",
+          "durationMs": 462
+        }
+      ],
+      "usage": [
+        {
+          "status": "UNCERTAIN",
+          "requests": 3,
+          "accounted_usd": "0.07023240",
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "type": "marksheet_12",
+          "status": "UNAVAILABLE_OR_UNCERTAIN",
+          "reason": "HTTP_400",
+          "durationMs": 952
+        }
+      ],
+      "usage": [
+        {
+          "status": "UNCERTAIN",
+          "requests": 1,
+          "accounted_usd": "0.02341080",
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "type": "marksheet_12",
+          "status": "UNAVAILABLE_OR_UNCERTAIN",
+          "reason": "SCHEMA_CONFIGURATION",
+          "durationMs": 2872
+        }
+      ],
+      "usage": [
+        {
+          "status": "UNCERTAIN",
+          "requests": 1,
+          "accounted_usd": "0.02341080",
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "type": "marksheet_12",
+          "status": "UNAVAILABLE_OR_UNCERTAIN",
+          "reason": "SCHEMA_CONFIGURATION",
+          "durationMs": 2926
+        }
+      ],
+      "usage": [
+        {
+          "status": "UNCERTAIN",
+          "requests": 1,
+          "accounted_usd": "0.02341080",
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "type": "marksheet_12",
+          "status": "UNAVAILABLE_OR_UNCERTAIN",
+          "reason": "SCHEMA_CONFIGURATION_ENUM_FORMAT",
+          "durationMs": 2160
+        }
+      ],
+      "usage": [
+        {
+          "status": "UNCERTAIN",
+          "requests": 1,
+          "accounted_usd": "0.02341080",
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "type": "marksheet_12",
+          "status": "UNAVAILABLE_OR_UNCERTAIN",
+          "reason": "SCHEMA_CONFIGURATION_ENUM_FORMAT",
+          "durationMs": 3202
+        }
+      ],
+      "usage": [
+        {
+          "status": "UNCERTAIN",
+          "requests": 1,
+          "accounted_usd": "0.02341080",
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "type": "marksheet_12",
+          "status": "SUCCEEDED",
+          "visionCropUsed": true,
+          "model": "gemini-3.5-flash-lite",
+          "modelVersion": "gemini-3.5-flash-lite",
+          "actualUsd": "0.00078010",
+          "fieldOutcomes": {
+            "fullName": true,
+            "obtainedMarks": true,
+            "maximumMarks": true
+          },
+          "annotatedFields": 3,
+          "fieldMatches": 3,
+          "durationMs": 7570
+        }
+      ],
+      "usage": [
+        {
+          "status": "SUCCEEDED",
+          "requests": 1,
+          "accounted_usd": "0.00078010",
+          "input_tokens": "1192",
+          "output_tokens": "169"
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "type": "bank_statement",
+          "status": "UNAVAILABLE_OR_UNCERTAIN",
+          "reason": "HTTP_503",
+          "durationMs": 2306
+        },
+        {
+          "type": "resume",
+          "status": "SUCCEEDED",
+          "visionCropUsed": true,
+          "model": "gemini-3.5-flash-lite",
+          "modelVersion": "gemini-3.5-flash-lite",
+          "actualUsd": "0.00067420",
+          "fieldOutcomes": {
+            "fullName": true,
+            "email": true
+          },
+          "annotatedFields": 2,
+          "fieldMatches": 2,
+          "durationMs": 2615
+        }
+      ],
+      "usage": [
+        {
+          "status": "SUCCEEDED",
+          "requests": 1,
+          "accounted_usd": "0.00067420",
+          "input_tokens": "1189",
+          "output_tokens": "127"
+        },
+        {
+          "status": "UNCERTAIN",
+          "requests": 1,
+          "accounted_usd": "0.02341080",
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ]
+    }
+  ]
+}

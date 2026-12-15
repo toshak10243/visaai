@@ -1,0 +1,151 @@
+{
+  "missingCases": [
+    {
+      "case": 0,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 1,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 2,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 3,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 4,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 5,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 6,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 7,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 8,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 9,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 10,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 11,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 12,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 13,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 14,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 15,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 16,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 17,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 18,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    },
+    {
+      "case": 19,
+      "expectedMissing": 2,
+      "correctMissing": 2,
+      "automaticAcceptanceCount": 0
+    }
+  ],
+  "tables": [
+    {
+      "separator": "' | '",
+      "annotatedCells": 6,
+      "matchedCells": 6,
+      "cellEvidenceAvailable": true
+    },
+    {
+      "separator": "'\\t'",
+      "annotatedCells": 6,
+      "matchedCells": 6,
+      "cellEvidenceAvailable": true
+    },
+    {
+      "separator": "'   '",
+      "annotatedCells": 6,
+      "matchedCells": 6,
+      "cellEvidenceAvailable": true
+    }
+  ],
+  "conflictDetected": true,
+  "limitations": [
+    "Generated development safety cases; no representative real-document accuracy claim.",
+    "All values require review; zero automatic acceptance does not prove zero OCR mistakes.",
+    "No recognition-confidence denominator on direct PDF text; high-confidence false-extraction rate is not estimated.",
+    "Table fixtures have explicit column boundaries; merged/borderless visual reconstruction remains limited."
+  ]
+}

@@ -8,9 +8,10 @@ import {
   ConflictException,
   NotFoundException,
   ServiceUnavailableException,
+  HttpException,
 } from '@nestjs/common';
 import { DataSource, EntityManager } from 'typeorm';
-import { randomUUID } from 'crypto';
+import { randomUUID, createHash } from 'crypto';
 import { DocumentVaultService } from './document-vault.service';
 import { VisaDocument } from './entities/document.entity';
 import { User } from '../users/entities/user.entity';
@@ -21,7 +22,34 @@ import {
 } from '../profiles/portfolio-schema';
 import { usageContext, reserveUsage, releaseUsage } from './usage-policy';
 import { settleOcrUsage } from './ocr-accounting';
+import { OcrAiBudget, usdUnits } from './ocr-ai-budget';
+import { OcrAiCoordinator } from './ocr-ai-coordinator';
+import { geminiExtract } from './ocr-gemini';
+import sharp from 'sharp';
 
+export function privateOcrOrigin(
+  value = process.env.OCR_SERVICE_URL || 'http://127.0.0.1:8000',
+) {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error('Invalid private OCR origin configuration');
+  }
+  if (
+    !['http:', 'https:'].includes(url.protocol) ||
+    !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) ||
+    url.username ||
+    url.password ||
+    !['', '/'].includes(url.pathname) ||
+    url.search ||
+    url.hash
+  )
+    throw new Error(
+      'Approved loopback OCR origin required; remote deployment needs infrastructure review',
+    );
+  return url.origin;
+}
 export function normalizedCompare(a: unknown, b: unknown, dataType?: string) {
   if (a == null || a === '') return 'MISSING_IN_DOCUMENT';
   if (b == null || b === '') return 'MISSING_IN_PROFILE';
@@ -101,24 +129,26 @@ export function validateIntelligenceResult(r: any) {
 }
 @Injectable()
 export class DocumentIntelligenceService {
+  private previewRequests = 0;
   constructor(
     readonly db: DataSource,
     private readonly vault: DocumentVaultService,
   ) {}
   async onModuleInit() {
+    privateOcrOrigin();
     const [schema] = await this.db.query(
-      "SELECT to_regclass('document_extraction_results') IS NOT NULL AND EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='document_extraction_jobs' AND column_name='usage_settled') AS ready",
+      "SELECT to_regclass('document_extraction_results') IS NOT NULL AND to_regclass('document_extraction_ai_suggestions') IS NOT NULL AND to_regclass('ocr_ai_reconciliations') IS NOT NULL AND (SELECT count(*)=2 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='document_extraction_jobs' AND column_name IN ('usage_settled','language_hint')) AND EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='ocr_ai_usage' AND column_name='approval_reference') AS ready",
     );
     if (!schema.ready)
       throw new Error(
-        'Apply the Phase 4 document intelligence migration before starting',
+        'Apply the Phase 4 and Phase 4.2 document intelligence migrations before starting',
       );
     if (
       process.env.OCR_AI_FALLBACK_ENABLED &&
       process.env.OCR_AI_FALLBACK_ENABLED !== 'false'
     )
       throw new Error(
-        'External OCR AI fallback is not authorized; keep it disabled',
+        'Automatic external OCR fallback remains disabled; use the separately approved synthetic workflow',
       );
     for (const key of ['OCR_ENABLED', 'OCR_WORKER_ENABLED'])
       if (process.env[key] && !['true', 'false'].includes(process.env[key]!))
@@ -190,15 +220,19 @@ export class DocumentIntelligenceService {
     if (!key)
       throw new ServiceUnavailableException('Private OCR not configured');
     const r = await fetch(
-      (process.env.OCR_SERVICE_URL || 'http://127.0.0.1:8000') +
-        '/api/v1/documents/capabilities',
+      privateOcrOrigin() + '/api/v1/documents/capabilities',
       { headers: { 'X-Service-Key': key }, signal: AbortSignal.timeout(5000) },
     ).catch(() => null);
     if (!r?.ok)
       throw new ServiceUnavailableException('Private OCR service unavailable');
     return r.json();
   }
-  async enqueue(owner: string, id: string, reprocess = false) {
+  async enqueue(
+    owner: string,
+    id: string,
+    reprocess = false,
+    language = 'auto',
+  ) {
     if (process.env.OCR_ENABLED === 'false')
       throw new ServiceUnavailableException('Local OCR is disabled');
     if (!process.env.OCR_SERVICE_KEY)
@@ -260,6 +294,12 @@ export class DocumentIntelligenceService {
       await m.query(
         'INSERT INTO document_extraction_jobs(id,"documentId","versionId","userId",status,attempts,"nextAttemptAt",pipeline,stage,total_pages)VALUES($1,$2,$3,$4,\'pending\',0,now(),\'ocr-v2\',\'QUEUED\',$5)',
         [jobId, id, v.id, owner, v.page_count],
+      );
+      if (!['auto', 'en', 'hi'].includes(language))
+        throw new BadRequestException('Unsupported OCR language');
+      await m.query(
+        'UPDATE document_extraction_jobs SET language_hint=$2 WHERE id=$1',
+        [jobId, language],
       );
       await m.query(
         "UPDATE document_file_versions SET processing_status='QUEUED' WHERE id=$1",
@@ -517,13 +557,16 @@ export class DocumentIntelligenceService {
         new Blob([new Uint8Array(buffer)], { type: mime }),
         'document',
       );
-      form.append('selected_type', doc.documentType);
+      form.append(
+        'selected_type',
+        doc.documentType + (job.language_hint === 'hi' ? '_hindi' : ''),
+      );
       const response = await fetch(
-        (process.env.OCR_SERVICE_URL || 'http://127.0.0.1:8000') +
-          '/api/v1/documents/analyze',
+        privateOcrOrigin() + '/api/v1/documents/analyze',
         {
           method: 'POST',
           headers: { 'X-Service-Key': process.env.OCR_SERVICE_KEY! },
+          redirect: 'error',
           body: form,
           signal: abort.signal,
         },
@@ -1022,5 +1065,393 @@ export class DocumentIntelligenceService {
       });
       return { profileRevision: body.profileRevision + 1 };
     });
+  }
+  async previewResultPage(
+    actor: User,
+    id: string,
+    resultId: string,
+    page: number,
+  ) {
+    const result = await this.result(actor, id, resultId);
+    const [row] = await this.db.query(
+      'SELECT owner_id FROM document_extraction_results WHERE id=$1 AND document_id=$2',
+      [resultId, id],
+    );
+    const bytes = await this.previewPage(
+      actor,
+      id,
+      result.versionId,
+      page,
+      row.owner_id,
+    );
+    await this.result(actor, id, resultId);
+    return bytes;
+  }
+  async previewPage(
+    actor: User,
+    id: string,
+    version: string,
+    page: number,
+    owner = actor.id,
+  ) {
+    if (!Number.isInteger(page) || page < 1 || page > 50)
+      throw new BadRequestException('Bounded page number required');
+    const original = await this.vault.readyVersion(owner, id, version);
+    if (original.mime !== 'application/pdf' || original.scan_result !== 'clean')
+      throw new ConflictException('Security-approved PDF required');
+    if (this.previewRequests >= 2)
+      throw new HttpException('Preview capacity busy; retry shortly', 429);
+    this.previewRequests++;
+    try {
+      const file = await this.vault.download(
+        owner,
+        id,
+        version,
+        actor.id,
+        'document.page.preview',
+      );
+      const form = new FormData();
+      form.append(
+        'file',
+        new Blob([new Uint8Array(file.buffer)], { type: 'application/pdf' }),
+        'document.pdf',
+      );
+      form.append('page', String(page));
+      const response = await fetch(
+        privateOcrOrigin() + '/api/v1/documents/preview-page',
+        {
+          method: 'POST',
+          redirect: 'error',
+          headers: { 'X-Service-Key': process.env.OCR_SERVICE_KEY! },
+          body: form,
+          signal: AbortSignal.timeout(25000),
+        },
+      );
+      if (!response.ok || !response.body) {
+        await response.body?.cancel();
+        if ([413, 422].includes(response.status))
+          throw new BadRequestException(
+            'Page unavailable or exceeds safe preview limits; download the original',
+          );
+        throw new ServiceUnavailableException(
+          'Page preview unavailable; download the original or retry shortly',
+        );
+      }
+      const reader = response.body.getReader(),
+        chunks: Uint8Array[] = [];
+      let size = 0;
+      try {
+        while (true) {
+          const item = await reader.read();
+          if (item.done) break;
+          size += item.value.length;
+          if (size > 8388608)
+            throw new ServiceUnavailableException('Preview byte limit');
+          chunks.push(item.value);
+        }
+      } finally {
+        await reader.cancel();
+      }
+      const bytes = Buffer.concat(chunks);
+      if (
+        bytes.length < 8 ||
+        bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a'
+      )
+        throw new ServiceUnavailableException('Invalid private preview');
+      const current = await this.vault.readyVersion(owner, id, version);
+      if (current.scan_result !== 'clean')
+        throw new ConflictException('Preview source is no longer available');
+      return bytes;
+    } finally {
+      this.previewRequests--;
+    }
+  }
+  async aiStatus(actor: User, id: string) {
+    await this.eligible(this.db.manager, actor.id, id);
+    try {
+      await this.aiGate(actor.id);
+      return { available: true, syntheticOnly: true };
+    } catch {
+      return { available: false, syntheticOnly: true };
+    }
+  }
+  private async aiGate(owner: string) {
+    if (
+      process.env.NODE_ENV === 'production' ||
+      process.env.OCR_AI_LIVE_APPROVED !== 'true' ||
+      process.env.OCR_AI_SYNTHETIC_ONLY !== 'true' ||
+      !process.env.GEMINI_API_KEY ||
+      !(process.env.OCR_AI_TEST_OWNER_IDS || '').split(',').includes(owner)
+    )
+      throw new ServiceUnavailableException(
+        'External processing disabled; approved synthetic test identity required',
+      );
+    if (
+      (process.env.OCR_AI_PROVIDER &&
+        process.env.OCR_AI_PROVIDER !== 'gemini') ||
+      (process.env.OCR_AI_REQUIRE_CONSENT &&
+        process.env.OCR_AI_REQUIRE_CONSENT !== 'true')
+    )
+      throw new ServiceUnavailableException(
+        'Consented Gemini configuration required',
+      );
+    if (process.env.GEMINI_MODEL !== 'gemini-3.5-flash-lite')
+      throw new ServiceUnavailableException(
+        'Selected model requires approved pricing and capability verification',
+      );
+  }
+  async aiConsent(actor: User, id: string, revoke = false) {
+    const { v } = await this.eligible(this.db.manager, actor.id, id);
+    if (revoke) {
+      await this.db.query(
+        'UPDATE ocr_ai_consents SET revoked_at=now() WHERE owner_id=$1 AND document_id=$2 AND revoked_at IS NULL',
+        [actor.id, id],
+      );
+      await this.vault.event(
+        this.db.manager,
+        actor.id,
+        id,
+        'ocr.ai.consent.revoked',
+        { versionId: v.id },
+      );
+      return { status: 'REVOKED' };
+    }
+    await this.aiGate(actor.id);
+    const reference = randomUUID();
+    await this.db.query(
+      `INSERT INTO ocr_ai_consents(reference,owner_id,document_id,version_id,provider,policy_version,expires_at) VALUES($1,$2,$3,$4,'gemini','synthetic-excerpts-v1',now()+interval '1 hour')`,
+      [reference, actor.id, id, v.id],
+    );
+    await this.vault.event(this.db.manager, actor.id, id, 'ocr.ai.consent', {
+      versionId: v.id,
+      policyVersion: 'synthetic-excerpts-v1',
+    });
+    return {
+      reference,
+      versionId: v.id,
+      expiresInSeconds: 3600,
+      scope: 'synthetic minimized excerpts only',
+    };
+  }
+  async aiSuggestions(actor: User, id: string, resultId: string) {
+    const result = await this.result(actor, id, resultId);
+    const rows = await this.db.query(
+      'SELECT id,owner_id,payload FROM document_extraction_ai_suggestions WHERE result_id=$1 ORDER BY created_at DESC LIMIT 10',
+      [result.id],
+    );
+    return rows.map((row: any) =>
+      this.open(row.payload, 'ocr-ai:' + row.id, row.owner_id),
+    );
+  }
+  async aiSuggest(
+    actor: User,
+    id: string,
+    resultId: string,
+    reference: string,
+    requestId: string,
+  ) {
+    await this.aiGate(actor.id);
+    const result = await this.result(actor, id, resultId);
+    if (!result.currentVersion)
+      throw new ConflictException('Current extraction required');
+    const { v } = await this.eligible(
+      this.db.manager,
+      actor.id,
+      id,
+      result.versionId,
+    );
+    const text = result.data.rawText.slice(0, 12000);
+    const allowed = result.data.fields
+      .filter(
+        (f: any) =>
+          f.origin !== 'calculated' &&
+          !['accountNumber', 'iban', 'pan', 'aadhaar'].includes(f.key),
+      )
+      .map((f: any) => f.key)
+      .slice(0, 40);
+    if (!allowed.length || !text.trim())
+      throw new BadRequestException('Supported local excerpt required');
+    let image: { mimeType: string; data: string } | undefined;
+    let imageEvidence:
+      | {
+          sha256: string;
+          page: number;
+          bbox: number[][];
+          allowedFields: string[];
+        }
+      | undefined;
+    const imageField = result.data.fields.find(
+      (f: any) =>
+        allowed.includes(f.key) && f.source?.bbox && f.source.page === 1,
+    );
+    const source = imageField?.source;
+    if (source && ['image/png', 'image/jpeg'].includes(v.mime)) {
+      const file = await this.vault.download(
+        actor.id,
+        id,
+        v.id,
+        actor.id,
+        'ocr.ai.crop',
+      );
+      const upright = await sharp(file.buffer, { limitInputPixels: 12000000 })
+        .rotate()
+        .png()
+        .toBuffer({ resolveWithObject: true });
+      const normalized = sharp(upright.data);
+      const meta = upright.info;
+      const xs = source.bbox.map((point: number[]) => point[0]),
+        ys = source.bbox.map((point: number[]) => point[1]);
+      const left = Math.max(0, Math.floor(Math.min(...xs)) - 8),
+        top = Math.max(0, Math.floor(Math.min(...ys)) - 8);
+      const width = Math.min(
+          (meta.width || 0) - left,
+          Math.ceil(Math.max(...xs)) - left + 8,
+        ),
+        height = Math.min(
+          (meta.height || 0) - top,
+          Math.ceil(Math.max(...ys)) - top + 8,
+        );
+      if (width > 0 && height > 0 && width * height <= 1000000) {
+        const crop = await normalized
+          .extract({ left, top, width, height })
+          .png()
+          .toBuffer();
+        if (crop.length <= 256000) {
+          image = { mimeType: 'image/png', data: crop.toString('base64') };
+          imageEvidence = {
+            sha256: createHash('sha256').update(crop).digest('hex'),
+            page: 1,
+            bbox: [
+              [left, top],
+              [left + width, top],
+              [left + width, top + height],
+              [left, top + height],
+            ],
+            allowedFields: [imageField.key],
+          };
+        }
+      }
+    }
+    const pricing = {
+      version: 'google-standard-20261215-gemini35lite-synthetic-approval',
+      model: process.env.GEMINI_MODEL!,
+      inputUsdPerMillion: '0.30',
+      outputUsdPerMillion: '2.50',
+      maximumInputTokens: 65536,
+      maximumOutputTokens: 1500,
+    };
+    const cap = (value: string | undefined) => {
+      const configured = value ?? '0.25';
+      return usdUnits(configured) < usdUnits('0.25') ? configured : '0.25';
+    };
+    const policy = {
+      dailyUsd: cap(process.env.OCR_AI_DAILY_BUDGET_USD),
+      monthlyUsd: cap(process.env.OCR_AI_MONTHLY_BUDGET_USD),
+      userDailyUsd: cap(process.env.OCR_AI_USER_DAILY_BUDGET_USD),
+      userMonthlyUsd: cap(process.env.OCR_AI_USER_MONTHLY_BUDGET_USD),
+      dailyRequests: 20,
+      userDailyRequests: 20,
+      documentRequests: 3,
+      approvedTotalUsd: '0.25',
+      approvedTotalRequests: 20,
+      approvalReference: 'owner-20261215-ocr-synthetic-025',
+    };
+    const gate = async () => {
+      await this.aiGate(actor.id);
+      await this.eligible(this.db.manager, actor.id, id, result.versionId);
+      const [consent] = await this.db.query(
+        'SELECT reference FROM ocr_ai_consents WHERE reference=$1 AND owner_id=$2 AND document_id=$3 AND version_id=$4 AND revoked_at IS NULL AND expires_at>now()',
+        [reference, actor.id, id, v.id],
+      );
+      if (!consent) throw new ConflictException('Current consent required');
+    };
+    let usage: any;
+    const response = await new OcrAiCoordinator(
+      new OcrAiBudget(this.db),
+      false,
+      gate,
+    ).execute(
+      {
+        owner: actor.id,
+        documentId: id,
+        requestKey: 'ocr-ai:' + id + ':' + requestId,
+        provider: 'gemini',
+        consentReference: reference,
+        necessaryText: text,
+        allowedFields: allowed,
+        imageEvidence,
+      },
+      policy,
+      pricing,
+      async (permit) => {
+        usage = await geminiExtract({
+          key: process.env.GEMINI_API_KEY!,
+          model: permit.model,
+          text,
+          allowed,
+          signal: permit.signal,
+          maximumOutputTokens: permit.maximumOutputTokens,
+          image,
+        });
+        await this.db.query(
+          'UPDATE ocr_ai_usage SET input_tokens=$2,output_tokens=$3,model_version=$4 WHERE id=$1',
+          [
+            permit.reservationId,
+            usage.inputTokens,
+            usage.outputTokens,
+            usage.modelVersion,
+          ],
+        );
+        return usage;
+      },
+    );
+    if (response.reused) return { status: response.status, reused: true };
+    await this.db.transaction(async (m) => {
+      await this.eligible(m, actor.id, id, result.versionId, true);
+      const [active] = await m.query(
+        'SELECT reference FROM ocr_ai_consents WHERE reference=$1 AND revoked_at IS NULL AND expires_at>now() FOR SHARE',
+        [reference],
+      );
+      if (!active)
+        throw new ConflictException(
+          'Consent withdrawn; suggestions not published',
+        );
+      const suggestionId = randomUUID();
+      const payload = {
+        ...response,
+        model: pricing.model,
+        modelVersion: usage.modelVersion,
+        fields: response.fields,
+        visionCropUsed: !!image,
+        reviewRequired: true,
+        authenticityVerified: false,
+      };
+      await m.query(
+        'INSERT INTO document_extraction_ai_suggestions(id,result_id,owner_id,version_id,reservation_id,payload)VALUES($1,$2,$3,$4,$5,$6)',
+        [
+          suggestionId,
+          resultId,
+          actor.id,
+          v.id,
+          response.reservationId,
+          this.seal(payload, 'ocr-ai:' + suggestionId, actor.id),
+        ],
+      );
+      await m.query(
+        'UPDATE ocr_ai_usage SET input_tokens=$2,output_tokens=$3,model_version=$4 WHERE id=$1',
+        [
+          response.reservationId,
+          usage.inputTokens,
+          usage.outputTokens,
+          usage.modelVersion,
+        ],
+      );
+      await this.vault.event(m, actor.id, id, 'ocr.ai.suggested', {
+        resultId,
+        versionId: v.id,
+        reservationId: response.reservationId,
+      });
+    });
+    return { status: 'SUCCEEDED', reviewRequired: true };
   }
 }

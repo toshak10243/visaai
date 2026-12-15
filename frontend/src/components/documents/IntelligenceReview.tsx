@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
 import { DocumentOriginal } from './DocumentOriginal'
-import type { OcrResult, OcrJob } from '@/lib/document-intelligence'
+import { ExternalOcrReview } from './ExternalOcrReview'
+import type { OcrResult, OcrJob, OcrSource } from '@/lib/document-intelligence'
 
 type History = {
   id: string
@@ -27,6 +28,7 @@ type Profile = {
 }
 export function IntelligenceReview({ documentId }: { documentId: string }) {
   const [doc, setDoc] = useState<Doc | null>(null),
+    [ocrLanguage, setOcrLanguage] = useState('auto'),
     [history, setHistory] = useState<History[]>([]),
     [jobs, setJobs] = useState<OcrJob[]>([]),
     [result, setResult] = useState<OcrResult | null>(null),
@@ -42,6 +44,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
     [recordId, setRecordId] = useState(''),
     [fieldKey, setFieldKey] = useState(''),
     [selectedSource, setSelectedSource] = useState<string | null>(null),
+    [alternativeSource, setAlternativeSource] = useState<OcrSource | null>(null),
     [reviewHistory, setReviewHistory] = useState<
       {
         revision: number
@@ -55,6 +58,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
     async (id: string) => {
       const r = (await api.get<OcrResult>(`/documents/${documentId}/extractions/${id}`)).data
       setResult(r)
+      setAlternativeSource(null)
       setCorrections(r.review.corrections || {})
       setTableCorrections(r.review.tableCorrections || {})
       setSelectedPage(1)
@@ -94,7 +98,9 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
       active = false
     }
   }, [load, loadResult])
-  const active = jobs.some((j) => ['pending', 'processing'].includes(j.status))
+  const active =
+    jobs.some((j) => ['pending', 'processing'].includes(j.status)) ||
+    Boolean(doc?.versions.some((version) => ['QUARANTINED', 'SCANNING'].includes(version.state)))
   useEffect(() => {
     if (!active) return
     let disposed = false
@@ -151,7 +157,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
   const version = doc?.versions.find((v) => v.id === doc.currentVersionId),
     eligible = version?.state === 'READY' && version.scan_result === 'clean'
   const page = result?.data.pages.find((p) => p.number === selectedPage),
-    source = result?.data.fields.find((f) => f.key === selectedSource)?.source
+    source = alternativeSource || result?.data.fields.find((f) => f.key === selectedSource)?.source
   return (
     <div className="workspace-page">
       <header className="workspace-title">
@@ -180,14 +186,28 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
           <button
             className="ws-button"
             disabled={busy || active || !eligible}
-            onClick={() => void action(result ? 'reprocess' : 'extract')}
+            onClick={() =>
+              void action(result ? 'reprocess' : 'extract-with-language', { language: ocrLanguage })
+            }
           >
             {result ? 'Reprocess document' : 'Extract information'}
           </button>
+          <label htmlFor="ocr-language">Printed document language</label>
+          <select
+            id="ocr-language"
+            value={ocrLanguage}
+            disabled={busy || active}
+            onChange={(event) => setOcrLanguage(event.target.value)}
+          >
+            <option value="auto">Automatic / English</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi / mixed Hindi-English</option>
+          </select>
         </div>
         <p className="ws-muted">
           Extraction, validation and human review do not establish document authenticity. Issuer
-          verification is not performed. External AI fallback is disabled.
+          verification is not performed. Optional external processing is separately controlled and
+          requires permission.
         </p>
         {jobs.slice(0, 5).map((j) => (
           <div key={j.id} className="section-row">
@@ -264,11 +284,16 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                 </p>
               ) : (
                 <DocumentOriginal
+                  key={documentId + result.versionId}
                   endpoint={`/documents/${documentId}/versions/${result.versionId}/preview`}
                   filename={doc?.title || 'document'}
                   pageNumber={selectedPage}
+                  pdfPageEndpoint={`/documents/${documentId}/versions/${result.versionId}/page`}
                   imageRegion={
-                    source?.bbox && page?.width && page?.height && result.mime.startsWith('image/')
+                    source?.bbox &&
+                    page?.width &&
+                    page?.height &&
+                    (result.mime.startsWith('image/') || result.mime === 'application/pdf')
                       ? { width: page.width, height: page.height, bbox: source.bbox }
                       : null
                   }
@@ -310,8 +335,8 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                   <blockquote>{source.text}</blockquote>
                   {source.bbox && (
                     <p>
-                      Detected source region available ({source.bbox.length} points). Images support
-                      a source overlay; native PDF zoom cannot reliably align an overlay.
+                      Detected source region available ({source.bbox.length} points). The
+                      highlighted region maps to the original image or rendered PDF page.
                     </p>
                   )}
                 </aside>
@@ -365,12 +390,68 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                           : ''}
                       </p>
                     )}
+                    {result.data.multiEngine?.fields
+                      .filter((item) => item.field === f.key)
+                      .map((item) => (
+                        <details key={item.field}>
+                          <summary>
+                            {item.outcome === 'CONFLICT'
+                              ? 'Different readings — review the original'
+                              : item.outcome === 'ALTERNATIVE_ONLY'
+                                ? 'Another reading is available'
+                                : 'Two readings agree — confirmation still required'}
+                          </summary>
+                          {item.candidates.map((candidate, index) => (
+                            <div key={index}>
+                              <p>
+                                {candidate.engine}: {candidate.normalized ?? 'Not detected'}
+                              </p>
+                              <blockquote>{candidate.source?.text}</blockquote>
+                              <small>
+                                Source page: {candidate.source?.page ?? 'Logical document block'}
+                              </small>
+                              {candidate.source && (
+                                <button
+                                  type="button"
+                                  className="ws-text-button"
+                                  onClick={() => {
+                                    setAlternativeSource(candidate.source)
+                                    if (candidate.source?.page)
+                                      setSelectedPage(candidate.source.page)
+                                  }}
+                                >
+                                  Show this source
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                className="ws-text-button"
+                                disabled={
+                                  !result.currentVersion ||
+                                  busy ||
+                                  !candidate.normalized ||
+                                  f.origin === 'calculated'
+                                }
+                                onClick={() =>
+                                  setCorrections((values) => ({
+                                    ...values,
+                                    [f.key]: candidate.normalized,
+                                  }))
+                                }
+                              >
+                                Use in my draft
+                              </button>
+                            </div>
+                          ))}
+                        </details>
+                      ))}
                     <div className="button-row">
                       {f.source && (
                         <button
                           className="ws-text-button"
                           onClick={() => {
                             setSelectedSource(f.key)
+                            setAlternativeSource(null)
                             if (f.source?.page) setSelectedPage(f.source.page)
                           }}
                         >
@@ -418,6 +499,62 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
           </div>
           <section className="workspace-panel">
             <h2>Validation and consistency findings</h2>
+            {result.data.multiEngine && (
+              <p role="status">
+                Additional local review:{' '}
+                {result.data.multiEngine.status.replaceAll('_', ' ').toLowerCase()}. Agreement does
+                not establish correctness.
+              </p>
+            )}
+            {result.data.multiEngine?.secondaryType && (
+              <p>
+                Additional document-type candidate: {result.data.multiEngine.secondaryType}. Review
+                the original if classifications differ.
+              </p>
+            )}
+            {result.data.multiEngine?.tables.map((item) => (
+              <details key={item.secondaryIndex}>
+                <summary>
+                  Alternative table {item.secondaryIndex + 1}:{' '}
+                  {item.outcome.replaceAll('_', ' ').toLowerCase()}
+                </summary>
+                <p>
+                  Compare against the original. Cells are not automatically merged into your
+                  confirmed table.
+                </p>
+                <div className="review-table-wrap">
+                  <table className="review-table">
+                    <thead>
+                      <tr>
+                        {item.candidate.headers.map((header, index) => (
+                          <th key={index} scope="col">
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {item.candidate.rows.map((row, index) => (
+                        <tr key={index}>
+                          {row.cells.map((cell, column) => (
+                            <td key={column}>{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            ))}
+            <ExternalOcrReview
+              key={result.id}
+              documentId={documentId}
+              resultId={result.id}
+              current={result.currentVersion}
+              onCandidate={(key, value) =>
+                setCorrections((values) => ({ ...values, [key]: value }))
+              }
+            />
             {result.review.note && (
               <aside>
                 <h3>Expert feedback</h3>

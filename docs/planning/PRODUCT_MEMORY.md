@@ -129,3 +129,8 @@ Owner conditionally accepted Phase 4 core at ff2c175 and authorized OCR hardenin
 
 
 Phase 4.2 authorized on 15 December 2026 from 1854dcc. See docs/planning/PHASE42_ACCEPTANCE.md (initial batch, incomplete). User will supply Gemini values later; external fallback remains disabled. Former five first-use fixtures are now development cases, historical failures preserved. No Phase 5, browser checks remain deferred, all prior gates stay open.
+
+
+15 December 2026 Phase 4.2 continuation: d243e53 accepted only as intermediate milestone. Owner explicitly renewed browser authorization for synthetic local desktop/mobile/keyboard/accessibility workflows. Previous browser deferral is superseded for this scope only. Owner approved a lifetime maximum USD 0.25 and 20 Gemini generation requests for synthetic specimens; preserve persistent usage evidence, no sensitive real documents. Configured model metadata is available, not proof of successful inference. Continue all feasible Phase 4.2 work; no Phase 5 or production readiness.
+
+Phase 4.2 continuation delivered locally on 15 December 2026; see docs/planning/PHASE42_ACCEPTANCE.md. Selective Rapid/Paddle comparison, synthetic-only live Gemini consent/budget/encrypted suggestions, 200-file per-route benchmark and 19 local browser checks are verified within documented scope. Four successful/13 admitted generation requests; US$0.21342130 accounted including uncertain reservations, within lifetime approval. Live dispatch restored disabled. Independent real-data accuracy, production/operational gates and Phase 5 remain open/on hold. Historical browser deferral is superseded only for authorized synthetic local workflows.

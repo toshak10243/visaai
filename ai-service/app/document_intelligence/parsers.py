@@ -245,17 +245,23 @@ PATTERNS = {
 }
 
 
-def decimal_value(value):
+def decimal_value(value, locale=None):
     if value is None:
         return None
     # Accept explicit two-separator European grouping, but abstain on ambiguous 1,250 / 1.250 locales.
     text = (
         re.sub(
-            r"^(?:INR|USD|CAD|AUD|GBP|EUR|AED)\s*", "", str(value).strip(), flags=re.I
+            r"^(?:INR|USD|CAD|AUD|GBP|EUR|AED|\u20b9|\u20ac|\u00a3|\$)\s*", "", str(value).strip(), flags=re.I
         )
         .rstrip("%")
         .strip()
     )
+    if text.startswith('(') and text.endswith(')'):
+        text = '-' + text[1:-1].strip()
+    if locale == 'decimal-comma':
+        if re.fullmatch(r'-?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?', text):
+            return Decimal(text.replace('.', '').replace(',', '.'))
+        return None
     if "," in text:
         if re.fullmatch(r"-?\d{1,3}(?:\.\d{3})+,\d{2}", text):
             return Decimal(text.replace(".", "").replace(",", "."))
@@ -321,6 +327,9 @@ def mrz_check(value):
 
 def structured(pages, selected, extra_tables=None):
     raw = "\n".join(p.text for p in pages)
+    # Only an explicit printed number-format declaration changes locale. Never
+    # infer it from nationality, currency or student preferences.
+    numeric_locale = 'decimal-comma' if re.search(r'(?im)^\s*number\s+format\s*:\s*decimal\s+comma\s+and\s+dot\s+grouping\s*$', raw) else None
     kind, evidence = classify(raw, selected)
     group = group_type(kind)
     fields = []
@@ -348,7 +357,7 @@ def structured(pages, selected, extra_tables=None):
         dtype = "text"
         if key in NUMERIC:
             dtype = "decimal"
-            parsed = decimal_value(normalized)
+            parsed = decimal_value(normalized, numeric_locale)
             if parsed is not None:
                 normalized = str(parsed)
             elif value is not None:
@@ -440,7 +449,15 @@ def structured(pages, selected, extra_tables=None):
                 if c.strip()
             ]
             lowered = [c.casefold() for c in cells]
-            if len(cells) >= 2 and any(
+            if len(cells) == 1 and re.fullmatch(r'subject(?: name)?\s+(?:maximum(?: marks)?|max)\s+(?:obtained(?: marks)?|marks obtained)', line.text.strip(), re.I):
+                cells = ['Subject','Maximum','Obtained']
+                lowered = [cell.lower() for cell in cells]
+            elif len(cells) == 1 and header and [value.lower() for value in header] == ['subject','maximum','obtained']:
+                row_match = re.fullmatch(r'(.+?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)',line.text.strip())
+                if row_match:
+                    cells = list(row_match.groups())
+                    lowered = [cell.lower() for cell in cells]
+            if len(cells) >= 2 and not any(decimal_value(cell, numeric_locale) is not None for cell in cells) and any(
                 x in " ".join(lowered)
                 for x in [
                     "subject",

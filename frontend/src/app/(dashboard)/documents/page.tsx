@@ -833,6 +833,7 @@ export default function DocumentsPage() {
                   key={preview.id}
                   endpoint={'/documents/' + selected.id + '/versions/' + preview.id + '/preview'}
                   filename={preview.original_name}
+                  pdfPageEndpoint={`/documents/${selected.id}/versions/${preview.id}/page`}
                 />
               )}
             </>

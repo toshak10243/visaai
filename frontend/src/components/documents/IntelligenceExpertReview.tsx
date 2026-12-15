@@ -37,6 +37,7 @@ export function IntelligenceExpertReview({
         revision: result.revision,
         action: decision,
         corrections: result.review.corrections,
+        tableCorrections: result.review.tableCorrections || {},
         note,
       })
       setResult((await api.get<OcrResult>(`/documents/${documentId}/extractions/${resultId}`)).data)

@@ -9,6 +9,8 @@
   UseFilters,
   Header,
   Query,
+  Res,
+  ParseIntPipe,
 } from '@nestjs/common';
 import {
   IsInt,
@@ -20,6 +22,8 @@ import {
   MaxLength,
   IsUUID,
   Max,
+  IsBoolean,
+  Equals,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
@@ -27,8 +31,19 @@ import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { User } from '../users/entities/user.entity';
 import { DocumentIntelligenceService } from './document-intelligence.service';
 import { DocumentFailureFilter } from './document-failure.filter';
+import type { Response } from 'express';
 export class IntelligenceHistoryDto {
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(1000) page?: number;
+}
+export class AiConsentDto {
+  @IsBoolean() @Equals(true) acknowledgeExternalProcessing: boolean;
+}
+export class AiSuggestionDto {
+  @IsUUID('4') consentReference: string;
+  @IsUUID('4') requestId: string;
+}
+export class IntelligenceLanguageDto {
+  @IsOptional() @IsIn(['auto', 'en', 'hi']) language?: 'auto' | 'en' | 'hi';
 }
 export class IntelligenceReviewDto {
   @IsInt() @Min(0) revision: number;
@@ -56,6 +71,102 @@ export class IntelligenceReconcileDto {
 @Controller('documents')
 export class DocumentIntelligenceController {
   constructor(private readonly intelligence: DocumentIntelligenceService) {}
+  @Get(':id/extractions/:result/page/:page')
+  @Header('Cache-Control', 'no-store')
+  async previewResultPage(
+    @CurrentUser() user: User,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('result', ParseUUIDPipe) result: string,
+    @Param('page', ParseIntPipe) page: number,
+    @Res() response: Response,
+  ) {
+    const bytes = await this.intelligence.previewResultPage(
+      user,
+      id,
+      result,
+      page,
+    );
+    response
+      .set({
+        'Content-Type': 'image/png',
+        'Cache-Control': 'private, no-store',
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Disposition': 'inline; filename="preview.png"',
+      })
+      .send(bytes);
+  }
+  @Get(':id/versions/:version/page/:page')
+  @Header('Cache-Control', 'no-store')
+  async previewPage(
+    @CurrentUser() user: User,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('version', ParseUUIDPipe) version: string,
+    @Param('page', ParseIntPipe) page: number,
+    @Res() response: Response,
+  ) {
+    const bytes = await this.intelligence.previewPage(user, id, version, page);
+    response
+      .set({
+        'Content-Type': 'image/png',
+        'Cache-Control': 'private, no-store',
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Disposition': 'inline; filename="preview.png"',
+      })
+      .send(bytes);
+  }
+  @Post(':id/extract-with-language')
+  @Header('Cache-Control', 'no-store')
+  extractLanguage(
+    @CurrentUser() user: User,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() body: IntelligenceLanguageDto,
+  ) {
+    return this.intelligence.enqueue(user.id, id, false, body?.language);
+  }
+  @Get(':id/ai-status') @Header('Cache-Control', 'no-store') aiStatus(
+    @CurrentUser() user: User,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.intelligence.aiStatus(user, id);
+  }
+  @Post(':id/ai-consent') @Header('Cache-Control', 'no-store') aiConsent(
+    @CurrentUser() user: User,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() _body: AiConsentDto,
+  ) {
+    return this.intelligence.aiConsent(user, id);
+  }
+  @Post(':id/ai-consent/revoke') @Header('Cache-Control', 'no-store') aiRevoke(
+    @CurrentUser() user: User,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.intelligence.aiConsent(user, id, true);
+  }
+  @Get(':id/extractions/:result/ai-suggestions')
+  @Header('Cache-Control', 'no-store')
+  aiSuggestions(
+    @CurrentUser() user: User,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('result', ParseUUIDPipe) result: string,
+  ) {
+    return this.intelligence.aiSuggestions(user, id, result);
+  }
+  @Post(':id/extractions/:result/ai-suggestions')
+  @Header('Cache-Control', 'no-store')
+  aiSuggest(
+    @CurrentUser() user: User,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('result', ParseUUIDPipe) result: string,
+    @Body() body: AiSuggestionDto,
+  ) {
+    return this.intelligence.aiSuggest(
+      user,
+      id,
+      result,
+      body.consentReference,
+      body.requestId,
+    );
+  }
   @Get('processing-capabilities')
   @Header('Cache-Control', 'no-store')
   capabilities() {
@@ -77,8 +188,9 @@ export class DocumentIntelligenceController {
   @Post(':id/reprocess') @Header('Cache-Control', 'no-store') reprocess(
     @CurrentUser() user: User,
     @Param('id', ParseUUIDPipe) id: string,
+    @Body() body: IntelligenceLanguageDto,
   ) {
-    return this.intelligence.enqueue(user.id, id, true);
+    return this.intelligence.enqueue(user.id, id, true, body?.language);
   }
   @Post(':id/processing/:job/cancel')
   @Header('Cache-Control', 'no-store')

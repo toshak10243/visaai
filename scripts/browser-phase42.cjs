@@ -1,0 +1,567 @@
+// Synthetic local workflow only. Requires ignored Playwright runtime; no real login.
+const {
+  chromium,
+} = require('../.local-tools/browser-test/node_modules/playwright');
+const { Client } = require('../backend/node_modules/pg'),
+  { randomUUID, randomBytes } = require('crypto'),
+  { hashPassword } = require('../backend/dist/auth/passwords');
+const fs = require('fs/promises'),
+  path = require('path'),
+  assert = require('assert/strict'),
+  sharp = require('../backend/node_modules/sharp');
+async function main() {
+  const db = new Client({
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT || 5432),
+    user: process.env.DB_USERNAME,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+  });
+  await db.connect();
+  const consultantId = randomUUID();
+  const id = process.env.BROWSER_SYNTHETIC_ID || randomUUID(),
+    email = 'browser-specimen-' + id + '@example.test',
+    password = randomBytes(24).toString('base64url') + ' Aa1!';
+  const evidence = path.resolve('.local-tools/browser-evidence');
+  await fs.mkdir(evidence, { recursive: true });
+  const policies = await (
+    await fetch('http://localhost:4000/api/v1/auth/policies')
+  ).json();
+  await db.query(
+    'INSERT INTO users(id,"firstName","lastName",email,phone,"passwordHash",role,provider,"isEmailVerified","isActive","notificationPreferences")VALUES($1,\'Synthetic\',\'Browser\',$2,\'+14165550123\',$3,\'student\',\'local\',true,true,$4)',
+    [
+      id,
+      email,
+      await hashPassword(password),
+      JSON.stringify({ email: false, inApp: false }),
+    ],
+  );
+  await db.query(
+    'INSERT INTO auth_account_controls(user_id,consents)VALUES($1,$2)',
+    [
+      id,
+      JSON.stringify({
+        termsVersion: policies.termsVersion,
+        privacyVersion: policies.privacyVersion,
+        acceptedAt: new Date().toISOString(),
+      }),
+    ],
+  );
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: path.join(
+      process.env.LOCALAPPDATA,
+      'ms-playwright/chromium-1255/chrome-win64/chrome.exe',
+    ),
+  });
+  const context = await browser.newContext({
+      viewport: { width: 1440, height: 1000 },
+    }),
+    page = await context.newPage();
+  let token = '';
+  page.on('request', (request) => {
+    if (request.url().startsWith('http://localhost:4000/api/v1/')) {
+      const header = request.headers()['authorization'];
+      if (header?.startsWith('Bearer ')) token = header.slice(7);
+    }
+  });
+  let providerBrowserStatus = 'NOT_REQUESTED';
+  let completed = false;
+  const errors = [],
+    checks = [];
+  page.on('pageerror', (error) => errors.push(error.name));
+  const check = (name, value) => {
+    assert.ok(value, name);
+    checks.push(name);
+    console.log(name);
+  };
+  try {
+    await page.goto('http://localhost:3000/login');
+    await page.locator('#login-email').fill(email);
+    await page.locator('#login-password').fill(password);
+    await page
+      .getByRole('button', { name: 'Sign In to Dashboard', exact: true })
+      .click();
+    await page.waitForURL((url) => !url.pathname.includes('/login'), {
+      timeout: 30000,
+    });
+    check('real UI login', true);
+    await page.goto('http://localhost:3000/documents');
+    await page
+      .getByRole('heading', { name: 'Upload documents', exact: true })
+      .waitFor();
+    await page.waitForFunction(
+      () => document.querySelector('#vault-upload-type')?.options.length > 0,
+    );
+    const type = page.locator('#vault-upload-type');
+    const options = await type
+      .locator('option')
+      .evaluateAll((nodes) => nodes.map((node) => node.value));
+    await type.selectOption(
+      options.includes('marksheet_12')
+        ? 'marksheet_12'
+        : options.find((value) => value.includes('marksheet')) || options[0],
+    );
+    const buffer = await sharp(
+      Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650"><rect width="100%" height="100%" fill="white"/><text x="40" y="60" font-size="30">SPECIMEN MARKSHEET</text><text x="40" y="120" font-size="30">Student Name: Synthetic Browser</text><text x="40" y="180" font-size="30">Obtained Marks: 412</text><text x="40" y="240" font-size="30">Maximum Marks: 500</text></svg>',
+      ),
+    )
+      .png()
+      .toBuffer();
+    await page.locator('#vault-file-input').setInputFiles({
+      name: 'SPECIMEN-browser.png',
+      mimeType: 'image/png',
+      buffer,
+    });
+    await page
+      .getByRole('button', { name: 'Upload / retry queued files', exact: true })
+      .click();
+    const review = page
+      .getByRole('link', { name: 'Extraction & review', exact: true })
+      .first();
+    await review.waitFor({ timeout: 60000 });
+    await review.click();
+    await page
+      .getByRole('button', { name: 'Extract information', exact: true })
+      .waitFor();
+    await page
+      .getByText('Security scan passed', { exact: true })
+      .waitFor({ timeout: 60000 });
+    check('upload and real clean scan', true);
+    await page
+      .getByRole('button', { name: 'Extract information', exact: true })
+      .click();
+    await page.locator('#ocr-fullName').waitFor({ timeout: 120000 });
+    check('real extraction result visible', true);
+    await page.locator('#ocr-fullName').fill('Synthetic Browser Corrected');
+    await page.getByRole('button', { name: 'Save draft', exact: true }).click();
+    await page.waitForTimeout(1000);
+    await page.reload();
+    await page.locator('#ocr-fullName').waitFor();
+    check(
+      'draft persists',
+      (await page.locator('#ocr-fullName').inputValue()) ===
+        'Synthetic Browser Corrected',
+    );
+    await page
+      .getByRole('button', { name: 'Confirm information', exact: true })
+      .click();
+    await page.waitForTimeout(1000);
+    check('confirmation action executed', true);
+    await page
+      .getByRole('button', { name: 'Show source', exact: true })
+      .first()
+      .click();
+    check('source action available', true);
+    if (process.env.BROWSER_TEST_GEMINI === 'true') {
+      const permission = page.getByLabel(
+        'I authorize external processing of this synthetic specimen for extraction suggestions.',
+      );
+      check(
+        'external consent starts unchecked',
+        !(await permission.isChecked()),
+      );
+      await permission.check();
+      await page
+        .getByRole('button', {
+          name: 'Request additional readings',
+          exact: true,
+        })
+        .click();
+      try {
+        await page
+          .getByText(
+            'Additional readings saved. Compare the source before using a value.',
+            { exact: true },
+          )
+          .waitFor({ timeout: 30000 });
+        check(
+          'budgeted live provider suggestion visible',
+          await page.getByText(/Saved additional reading 1/).isVisible(),
+        );
+        providerBrowserStatus = 'SUCCEEDED';
+      } catch {
+        providerBrowserStatus = 'UNAVAILABLE';
+        check(
+          'live provider failure keeps local review available',
+          await page.locator('#ocr-fullName').isVisible(),
+        );
+      }
+      await page
+        .getByRole('button', { name: 'Withdraw permission', exact: true })
+        .click();
+      await page
+        .getByText(
+          'Permission withdrawn for future requests. Processing already sent cannot be recalled.',
+          { exact: true },
+        )
+        .waitFor();
+      check('consent withdrawal visible', !(await permission.isChecked()));
+      const simulated = 'Simulated external processing unavailable';
+      const consentPath =
+        '**/api/v1/documents/' +
+        new URL(page.url()).pathname.split('/')[2] +
+        '/ai-consent';
+      await page.route(consentPath, (route) =>
+        route.request().method() === 'OPTIONS'
+          ? route.continue()
+          : route.fulfill({
+              status: 503,
+              contentType: 'application/json',
+              headers: {
+                'Access-Control-Allow-Origin': 'http://localhost:3000',
+                'Access-Control-Allow-Credentials': 'true',
+                'Access-Control-Allow-Methods': 'POST,OPTIONS',
+                'Access-Control-Allow-Headers': 'Authorization,Content-Type',
+              },
+              body: JSON.stringify({ message: simulated }),
+            }),
+      );
+      await permission.check();
+      await page
+        .getByRole('button', {
+          name: 'Request additional readings',
+          exact: true,
+        })
+        .click();
+      await page.getByText(simulated, { exact: true }).waitFor();
+      check(
+        'simulated provider failure preserves local review',
+        await page.locator('#ocr-fullName').isVisible(),
+      );
+      await page.unroute(consentPath);
+      await permission.uncheck();
+    }
+
+    await page
+      .getByRole('button', { name: 'Reprocess document', exact: true })
+      .click();
+    await page
+      .getByRole('button', { name: 'Cancel processing', exact: true })
+      .first()
+      .waitFor({ timeout: 10000 });
+    await page
+      .getByRole('button', { name: 'Cancel processing', exact: true })
+      .first()
+      .click();
+    await page
+      .getByText(/CANCELLED/)
+      .first()
+      .waitFor({ timeout: 10000 });
+    check('student can cancel a queued or running job', true);
+    await page
+      .getByRole('button', { name: 'Reprocess document', exact: true })
+      .click();
+    await page.waitForFunction(
+      () => document.querySelector('.ocr-history select')?.options.length >= 2,
+      {},
+      { timeout: 120000 },
+    );
+    check('retry creates a new extraction while retaining history', true);
+    await page.screenshot({
+      path: path.join(evidence, 'desktop.png'),
+      fullPage: true,
+    });
+    for (const [name, width, height] of [
+      ['tablet', 820, 1180],
+      ['mobile', 390, 844],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(250);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 1,
+      );
+      check(name + ' no viewport overflow', !overflow);
+      await page.screenshot({
+        path: path.join(evidence, name + '.png'),
+        fullPage: true,
+      });
+    }
+    await page.keyboard.press('Tab');
+    check(
+      'keyboard focus visible in DOM',
+      await page.evaluate(() => document.activeElement !== document.body),
+    );
+    const missingLabels = await page
+      .locator('input:not([type="hidden"]),select,textarea')
+      .evaluateAll(
+        (nodes) =>
+          nodes.filter(
+            (node) =>
+              !node.labels?.length &&
+              !node.getAttribute('aria-label') &&
+              !node.getAttribute('aria-labelledby'),
+          ).length,
+      );
+    check('form controls have accessible labels', missingLabels === 0);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto('http://localhost:3000/documents');
+    await page.waitForFunction(
+      () => document.querySelector('#vault-upload-type')?.options.length > 0,
+    );
+    const degreeOptions = await page
+      .locator('#vault-upload-type option')
+      .evaluateAll((nodes) => nodes.map((node) => node.value));
+    await page
+      .locator('#vault-upload-type')
+      .selectOption(
+        degreeOptions.find((value) => value.includes('degree')) ||
+          degreeOptions[0],
+      );
+    const code =
+      'import sys;sys.path[:0]=' +
+      JSON.stringify([
+        path.resolve('ai-service/tests'),
+        path.resolve('ai-service/.packages'),
+      ]) +
+      ';from intelligence_fixtures import pdf_fixture;sys.stdout.buffer.write(pdf_fixture(' +
+      JSON.stringify(
+        [
+          'SPECIMEN DEGREE CERTIFICATE',
+          'Student Name: Synthetic Browser',
+          'Qualification: Bachelor of Science',
+          'Institution: SPECIMEN Document Institute',
+        ].join('\n'),
+      ) +
+      '))';
+    const pdf = require('child_process').execFileSync('python', ['-c', code], {
+      maxBuffer: 1000000,
+    });
+    await page.locator('#vault-file-input').setInputFiles({
+      name: 'SPECIMEN-browser.pdf',
+      mimeType: 'application/pdf',
+      buffer: pdf,
+    });
+    const uploadedPdf = page.waitForResponse(
+      (response) =>
+        response.url().endsWith('/documents/upload') &&
+        response.request().method() === 'POST' &&
+        response.status() === 201,
+    );
+    await page
+      .getByRole('button', { name: 'Upload / retry queued files', exact: true })
+      .click();
+    const createdPdf = await (await uploadedPdf).json();
+    await page
+      .locator('a[href=\"/documents/' + createdPdf.id + '/review\"]')
+      .click();
+    await page
+      .getByText('Security scan passed', { exact: true })
+      .waitFor({ timeout: 60000 });
+    await page
+      .getByRole('button', { name: 'Extract information', exact: true })
+      .click();
+    await page
+      .getByAltText('Rendered PDF page for comparison')
+      .waitFor({ timeout: 120000 });
+    await page.waitForTimeout(1500);
+    check(
+      'authorized PDF page image loaded',
+      await page
+        .getByAltText('Rendered PDF page for comparison')
+        .evaluate((image) => image.complete && image.naturalWidth > 0),
+    );
+    await page
+      .getByAltText('Rendered PDF page for comparison')
+      .screenshot({ path: path.join(evidence, 'pdf-preview.png') });
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+    check(
+      'PDF image zoom control',
+      await page.getByText('150%', { exact: true }).isVisible(),
+    );
+    await page
+      .getByRole('button', { name: 'Confirm information', exact: true })
+      .click();
+    await page.waitForTimeout(500);
+    const headers = {
+      Origin: 'http://localhost:3000',
+      Authorization: 'Bearer ' + token,
+      'Content-Type': 'application/json',
+    };
+    const portfolio = await (
+      await fetch('http://localhost:4000/api/v1/profiles/portfolio', {
+        headers,
+      })
+    ).json();
+    const educationId = randomUUID();
+    const saved = await fetch(
+      'http://localhost:4000/api/v1/profiles/portfolio/education',
+      {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          revision: portfolio.revision,
+          step: portfolio.step,
+          records: [
+            {
+              id: educationId,
+              qualification: 'Bachelor',
+              institution: 'Original Synthetic Institute',
+              country: 'Canada',
+              programme: 'Computing',
+              status: 'Studying',
+              gradingSystem: 'Results pending',
+            },
+          ],
+        }),
+      },
+    );
+    check('synthetic profile record created through API', saved.ok);
+    await page
+      .getByRole('button', { name: 'Choose profile record', exact: true })
+      .click();
+    await page
+      .locator('label')
+      .filter({ hasText: /^Existing record/ })
+      .locator('select')
+      .selectOption(educationId);
+    await page
+      .locator('label')
+      .filter({ hasText: /^Confirmed document field/ })
+      .locator('select')
+      .selectOption('institution');
+    await page
+      .getByRole('button', {
+        name: 'Apply this field to selected record',
+        exact: true,
+      })
+      .click();
+    await page.waitForTimeout(750);
+    const updated = await (
+      await fetch('http://localhost:4000/api/v1/profiles/portfolio', {
+        headers,
+      })
+    ).json();
+    check(
+      'explicit profile reconciliation preserves record identity',
+      updated.records.education[0].id === educationId &&
+        updated.records.education[0].institution ===
+          'SPECIMEN Document Institute',
+    );
+    await db.query(
+      'INSERT INTO users(id,"firstName","lastName",email,phone,"passwordHash",role,provider,"isEmailVerified","isActive","notificationPreferences")VALUES($1,\'Synthetic\',\'Reviewer\',$2,\'+14165550124\',$3,\'consultant\',\'local\',true,true,$4)',
+      [
+        consultantId,
+        'browser-reviewer-' + consultantId + '@example.test',
+        await hashPassword(password),
+        JSON.stringify({ email: false, inApp: false }),
+      ],
+    );
+    await db.query(
+      'INSERT INTO auth_account_controls(user_id,consents)VALUES($1,$2)',
+      [
+        consultantId,
+        JSON.stringify({
+          termsVersion: policies.termsVersion,
+          privacyVersion: policies.privacyVersion,
+          acceptedAt: new Date().toISOString(),
+        }),
+      ],
+    );
+    await db.query(
+      'INSERT INTO student_consultant_assignments("studentId","consultantId",revision,"assignedBy","updatedAt")VALUES($1,$2,1,$2,now())',
+      [id, consultantId],
+    );
+    await page
+      .getByRole('button', { name: 'Request human review', exact: true })
+      .click();
+    await page.waitForTimeout(500);
+    const reviewerContext = await browser.newContext({
+        viewport: { width: 1440, height: 1000 },
+      }),
+      reviewer = await reviewerContext.newPage();
+    try {
+      await reviewer.goto('http://localhost:3000/login');
+      await reviewer
+        .locator('#login-email')
+        .fill('browser-reviewer-' + consultantId + '@example.test');
+      await reviewer.locator('#login-password').fill(password);
+      await reviewer
+        .getByRole('button', { name: 'Sign In to Dashboard', exact: true })
+        .click();
+      await reviewer.waitForURL((url) => !url.pathname.includes('/login'));
+      await reviewer.goto('http://localhost:3000/reviews');
+      await reviewer
+        .getByRole('button', { name: 'Review document', exact: true })
+        .first()
+        .click();
+      await reviewer
+        .getByAltText('Rendered PDF page for comparison')
+        .waitFor({ timeout: 30000 });
+      await reviewer
+        .getByLabel('Review reason', { exact: true })
+        .fill(
+          'Synthetic preparation review completed; issuer authenticity not established.',
+        );
+      await reviewer
+        .getByRole('button', { name: 'Save expert review', exact: true })
+        .click();
+      await reviewer.waitForTimeout(750);
+      await reviewer
+        .getByText(/HUMAN REVIEWED.*Issuer verification not performed/)
+        .waitFor();
+      check(
+        'assigned consultant can review protected PDF',
+        await reviewer
+          .getByText(/HUMAN REVIEWED.*Issuer verification not performed/)
+          .isVisible(),
+      );
+      await reviewer.screenshot({
+        path: path.join(evidence, 'consultant.png'),
+        fullPage: true,
+      });
+    } finally {
+      await reviewerContext.close();
+    }
+    await page.reload();
+    await page.locator('#ocr-institution').waitFor();
+    check(
+      'student sees consultant decision',
+      await page.getByText(/Detected: academic.*HUMAN REVIEWED/).isVisible(),
+    );
+    check('no uncaught page errors', errors.length === 0);
+    completed = true;
+  } finally {
+    await page.screenshot({
+      path: path.join(evidence, 'last-state.png'),
+      fullPage: true,
+    });
+    const alerts = await page
+      .locator('[role=alert],.field-error')
+      .allTextContents();
+    console.log(JSON.stringify({ alerts }));
+    const report = {
+      checks,
+      liveProviderStatus: providerBrowserStatus,
+      completed,
+      uncaughtPageErrors: errors,
+      scope:
+        'Real local student login/upload/ClamAV/OCR/draft/confirmation with synthetic data',
+      screenshots: 'Ignored .local-tools/browser-evidence only',
+      limitations: [
+        'Viewport checks are not physical-device tests.',
+        'Provider failure is a labelled browser simulation. Physical mobile devices and full assistive-technology audit remain external verification gates.',
+        'Automated label/focus checks are not a full accessibility audit.',
+      ],
+    };
+    await fs.writeFile(
+      path.resolve('docs/testing/results/phase42-browser.json'),
+      JSON.stringify(report, null, 2),
+    );
+    await context.close();
+    await browser.close();
+    await db.query(
+      'UPDATE users SET "isActive"=false WHERE id=ANY($1::uuid[])',
+      [[id, consultantId]],
+    );
+    await db.end();
+  }
+  console.log('Synthetic browser checks passed: ' + checks.length);
+}
+main().catch((error) => {
+  console.error(
+    error.message.replace(/browser-specimen-[^ ]+/g, 'synthetic-account'),
+  );
+  process.exitCode = 1;
+});

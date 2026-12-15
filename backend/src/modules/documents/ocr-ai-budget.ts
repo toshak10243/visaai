@@ -9,6 +9,9 @@ export type AiBudgetPolicy = {
   dailyRequests: number;
   userDailyRequests: number;
   documentRequests: number;
+  approvedTotalUsd?: string;
+  approvedTotalRequests?: number;
+  approvalReference?: string;
 };
 export function usdUnits(value: string) {
   if (!/^\d{1,8}(?:\.\d{1,8})?$/.test(value))
@@ -21,6 +24,49 @@ export function usdUnits(value: string) {
 /** No public endpoint and no provider calls. Persistent, serialized reservations before dispatch. */
 export class OcrAiBudget {
   constructor(private db: DataSource) {}
+  /** Offline operator workflow only; provider billing evidence is a prerequisite.
+   * No automatic zero-cost release, public route or retrospective key migration.
+   */
+  async reconcile(
+    id: string,
+    actualUsd: string,
+    receiptSha256: string,
+    actorId: string,
+  ) {
+    if (!/^[a-f0-9]{64}$/.test(receiptSha256))
+      throw Error('Provider receipt digest required');
+    const actual = usdUnits(actualUsd);
+    return this.db.transaction(async (m) => {
+      await m.query('SELECT pg_advisory_xact_lock(78421905)');
+      const [actor] = await m.query(
+        'SELECT id FROM users WHERE id=$1 AND role=\'admin\' AND "isActive"=true',
+        [actorId],
+      );
+      if (!actor) throw Error('Active administrator required');
+      const [usage] = await m.query(
+        'SELECT * FROM ocr_ai_usage WHERE id=$1 FOR UPDATE',
+        [id],
+      );
+      if (
+        !usage ||
+        !['RESERVED', 'UNCERTAIN'].includes(usage.status) ||
+        actual > usdUnits(usage.reserved_amount)
+      )
+        throw Error('Unsettled bounded usage required');
+      // Never reconcile a possibly active dispatch before its bounded timeout.
+      if (Date.now() - new Date(usage.created_at).getTime() < 600000)
+        throw Error('Wait for active dispatch and reconciliation grace period');
+      await m.query(
+        'INSERT INTO ocr_ai_reconciliations(id,usage_id,actor_id,receipt_sha256,actual_amount)VALUES($1,$2,$3,$4,$5)',
+        [randomUUID(), id, actorId, receiptSha256, actualUsd],
+      );
+      await m.query(
+        "UPDATE ocr_ai_usage SET status='SUCCEEDED',actual_amount=$2,completed_at=now() WHERE id=$1",
+        [id, actualUsd],
+      );
+      return { status: 'RECONCILED', actualUsd };
+    });
+  }
   async reserve(
     input: {
       owner: string;
@@ -84,10 +130,30 @@ export class OcrAiBudget {
           old.consent_reference !== input.consentReference ||
           old.pricing_version !== input.pricingVersion ||
           old.model !== input.model ||
+          (old.approval_reference || '') !== (policy.approvalReference || '') ||
           usdUnits(String(old.reserved_amount)) !== reserve
         )
           throw Error('Conflicting provider reservation');
         return { id: old.id, status: old.status, reused: true };
+      }
+      if (policy.approvedTotalUsd != null) {
+        if (!/^[a-zA-Z0-9:_-]{1,100}$/.test(policy.approvalReference || ''))
+          throw Error('Stable approval reference required');
+        if (
+          !Number.isSafeInteger(policy.approvedTotalRequests) ||
+          policy.approvedTotalRequests! < 1 ||
+          policy.approvedTotalRequests! > 20
+        )
+          throw Error('Bounded total approval required');
+        const [total] = await m.query(
+          'SELECT COALESCE(sum(COALESCE(actual_amount,reserved_amount)),0)::text AS spent,count(*)::int AS requests FROM ocr_ai_usage WHERE approval_reference=$1',
+          [policy.approvalReference],
+        );
+        if (
+          usdUnits(total.spent) + reserve > usdUnits(policy.approvedTotalUsd) ||
+          total.requests >= policy.approvedTotalRequests!
+        )
+          throw Error('Total approved synthetic budget exhausted');
       }
       const [usage] = await m.query(
         `SELECT COALESCE(sum(COALESCE(actual_amount,reserved_amount)) FILTER(WHERE created_at>=date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'),0)::text AS daily,COALESCE(sum(COALESCE(actual_amount,reserved_amount)),0)::text AS monthly,COALESCE(sum(COALESCE(actual_amount,reserved_amount)) FILTER(WHERE owner_id=$1 AND created_at>=date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'),0)::text AS user_daily,COALESCE(sum(COALESCE(actual_amount,reserved_amount)) FILTER(WHERE owner_id=$1),0)::text AS user_monthly,count(*) FILTER(WHERE created_at>=date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC')::int AS requests,count(*) FILTER(WHERE owner_id=$1 AND created_at>=date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC')::int AS user_requests,count(*) FILTER(WHERE request_key LIKE $2)::int AS document_requests FROM ocr_ai_usage WHERE created_at>=date_trunc('month',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'`,
@@ -113,7 +179,7 @@ export class OcrAiBudget {
         throw Error('External OCR request limit exhausted');
       const id = randomUUID();
       await m.query(
-        `INSERT INTO ocr_ai_usage(id,owner_id,request_key,provider,model,currency,reserved_amount,status,consent_reference,pricing_version)VALUES($1,$2,$3,$4,$5,'USD',$6,'RESERVED',$7,$8)`,
+        `INSERT INTO ocr_ai_usage(id,owner_id,request_key,provider,model,currency,reserved_amount,status,consent_reference,pricing_version,approval_reference)VALUES($1,$2,$3,$4,$5,'USD',$6,'RESERVED',$7,$8,$9)`,
         [
           id,
           input.owner,
@@ -123,6 +189,7 @@ export class OcrAiBudget {
           input.maximumUsd,
           input.consentReference,
           input.pricingVersion,
+          policy.approvalReference || '',
         ],
       );
       return { id, status: 'RESERVED', reused: false };

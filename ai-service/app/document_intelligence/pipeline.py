@@ -83,6 +83,16 @@ def group_ocr_rows(lines):
 
 
 def analyze(data, selected, progress=lambda stage, page, total: None):
+    from .multi_engine import selective
+    started = time.perf_counter()
+    result = analyze_local(data, selected, progress)
+    if time.perf_counter() - started > 120:
+        result['multiEngine'] = {'status': 'TIME_LIMIT_REVIEW_REQUIRED', 'fields': [], 'tables': []}
+        return result
+    return selective(data, selected, result, settings)
+
+
+def analyze_local(data, selected, progress=lambda stage, page, total: None):
     from app.api.v1.endpoints.documents import inspect_document_bytes
     from .engines import package_version
 

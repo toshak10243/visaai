@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from fastapi import UploadFile, File, Header, Form, HTTPException
-from fastapi.responses import StreamingResponse
+from fastapi.responses import StreamingResponse, Response
 from app.core.config import settings
 from .engines import readiness
 
@@ -20,6 +20,25 @@ _slot = threading.BoundedSemaphore(1)
 _pool = None
 _manager = None
 _worker_model_initialized = False
+
+
+def terminate_pool(pool):
+    """3.14 public API; owned-child fallback for the isolated 3.13 runtime."""
+    if hasattr(pool, 'terminate_workers'):
+        pool.terminate_workers()
+        return
+    processes = list((getattr(pool, '_processes', None) or {}).values())
+    for process in processes:
+        if process.is_alive():
+            process.terminate()
+    for process in processes:
+        process.join(timeout=1)
+        if process.is_alive():
+            process.kill()
+            process.join(timeout=1)
+        if process.is_alive():
+            raise RuntimeError('Owned OCR child could not be terminated')
+    pool.shutdown(wait=False, cancel_futures=True)
 
 
 def run_job(data, selected, events):
@@ -32,6 +51,47 @@ def run_job(data, selected, events):
             {"event": "progress", "stage": stage, "page": page, "total": total}
         ),
     )
+
+
+def render_page_job(data, number):
+    import io, math
+    import pypdfium2 as pdfium
+    from app.api.v1.endpoints.documents import inspect_document_bytes
+    metadata = inspect_document_bytes(data, vault=True)
+    if not data.startswith(b'%PDF') or not 1 <= number <= min(50, metadata.get('pageCount', 0)):
+        raise ValueError('Supported PDF page required')
+    document = pdfium.PdfDocument(data)
+    try:
+        page = document[number - 1]
+        try:
+            width, height = page.get_size()
+            if not math.isfinite(width) or not math.isfinite(height) or width <= 0 or height <= 0:
+                raise ValueError('Invalid PDF page')
+            scale = min(1.5, math.sqrt(settings.OCR_MAX_RENDER_PIXELS / (width * height)))
+            for _ in range(32):
+                if math.ceil(width*scale)*math.ceil(height*scale) <= settings.OCR_MAX_RENDER_PIXELS:
+                    break
+                scale *= .99
+            if math.ceil(width*scale)*math.ceil(height*scale) > settings.OCR_MAX_RENDER_PIXELS:
+                raise ValueError('Preview pixel limit')
+            bitmap = page.render(scale=scale)
+            try:
+                image = bitmap.to_pil()
+                try:
+                    if image.width * image.height > settings.OCR_MAX_RENDER_PIXELS:
+                        raise ValueError('Preview pixel limit')
+                    output = io.BytesIO(); image.save(output, format='PNG')
+                finally:
+                    image.close()
+            finally:
+                bitmap.close()
+        finally:
+            page.close()
+    finally:
+        document.close()
+    if output.tell() > 8388608:
+        raise ValueError('Preview byte limit')
+    return output.getvalue()
 
 
 def register(router):
@@ -68,7 +128,7 @@ def register(router):
     def shutdown_worker():
         global _pool, _manager, _worker_model_initialized
         if _pool is not None:
-            _pool.terminate_workers()
+            terminate_pool(_pool)
             _pool = None
         if _manager is not None:
             _manager.shutdown()
@@ -100,6 +160,8 @@ def register(router):
             else "not-initialized",
             "maxBytes": 26214400,
             "workerConcurrency": 1,
+            "selectiveRouting": {"enabled": settings.OCR_SECONDARY_ENABLED,
+                                 "languageSelection": "explicit Hindi hint or observed Devanagari; otherwise English"},
             "workerIsolation": "persistent-spawn-process",
             "formats": ["PDF", "PNG", "JPEG", "DOCX"],
         }
@@ -159,7 +221,7 @@ def register(router):
                     except Exception:
                         broken = True
                 if (not future.done() or broken) and _pool is not None:
-                    _pool.terminate_workers()
+                    terminate_pool(_pool)
                     _pool = None
                     _worker_model_initialized = False
             finally:
@@ -183,7 +245,7 @@ def register(router):
                     yield json.dumps(events.get()) + "\n"
                 result = future.result()
                 _worker_model_initialized = _worker_model_initialized or any(
-                    e.get("name") == "rapidocr" for e in result["engines"]
+                    e.get("name") in ('rapidocr','paddleocr') for e in result["engines"]
                 )
                 encoded = json.dumps({"event": "result", "result": result})
                 if len(encoded) > 2500000:
@@ -226,3 +288,36 @@ def register(router):
             media_type="application/x-ndjson",
             headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
         )
+
+    @router.post('/preview-page')
+    def preview_page(file: UploadFile = File(...), page: int = Form(default=1), x_service_key: str = Header(default='')):
+        global _pool, _worker_model_initialized
+        if not settings.OCR_SERVICE_KEY or not secrets.compare_digest(settings.OCR_SERVICE_KEY,x_service_key):
+            raise HTTPException(403,'Internal service authentication required')
+        if not settings.OCR_ENABLED:
+            raise HTTPException(503,'Document processing unavailable')
+        try:
+            data=file.file.read(26214401)
+        finally:
+            file.file.close()
+        if not data or len(data)>26214400 or not 1<=page<=50:
+            raise HTTPException(422,'Bounded PDF page required')
+        if not _slot.acquire(False):
+            raise HTTPException(429,'Document worker busy; retry shortly')
+        try:
+            if _pool is None:
+                _pool=ProcessPoolExecutor(max_workers=1,mp_context=multiprocessing.get_context('spawn'))
+            future=_pool.submit(render_page_job,data,page)
+            try:
+                rendered=future.result(timeout=20)
+            except TimeoutError:
+                terminate_pool(_pool);_pool=None;_worker_model_initialized=False
+                raise HTTPException(503,'Preview timed out; original download remains available')
+            except BrokenProcessPool:
+                terminate_pool(_pool);_pool=None;_worker_model_initialized=False
+                raise HTTPException(503,'Preview worker unavailable')
+            except Exception:
+                raise HTTPException(422,'Page cannot be rendered within safe limits')
+            return Response(rendered,media_type='image/png',headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})
+        finally:
+            _slot.release()

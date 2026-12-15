@@ -58,6 +58,11 @@ export async function logoutSession() {
 }
 
 api.interceptors.request.use((config) => {
+  // Let the browser encode multipart boundaries. A JSON default makes Axios
+  // serialize FormData into an object and turns the file into a rejected DTO key.
+  if (typeof FormData !== 'undefined' && config.data instanceof FormData) {
+    config.headers.delete('Content-Type')
+  }
   if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`
   else config.headers.delete('Authorization')
   return config

@@ -96,6 +96,7 @@ class Result(StrictModel):
     durationMs: float
     status: Literal["COMPLETED", "PARTIAL"]
     limitations: list[str]
+    multiEngine: dict | None = None
     aiFallback: dict = Field(
         default_factory=lambda: {
             "enabled": False,

@@ -32,3 +32,14 @@ def test_locale_abstention_and_signed_amounts():
     assert str(decimal_value("1,250.50")) == "1250.50"
     assert decimal_value("1,25") is None
     assert decimal_value("12.34,50") is None
+
+
+def test_explicit_printed_locale_and_accounting_negatives():
+    assert decimal_value('(USD 1,250.50)') is None  # unsupported nested currency prefix
+    assert str(decimal_value('USD (1,250.50)')) == '-1250.50'
+    assert str(decimal_value('0,00', 'decimal-comma')) == '0.00'
+    assert str(decimal_value('1.250', 'decimal-comma')) == '1250'
+    text='BANK STATEMENT\nNumber Format: decimal comma and dot grouping\nOpening Balance: 1.250\nClosing Balance: 0,00'
+    fields={field.key:field.normalized for field in parse(text)[2]}
+    assert fields['openingBalance']=='1250'
+    assert fields['closingBalance']=='0.00'

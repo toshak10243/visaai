@@ -34,6 +34,8 @@ def enrich_tables(tables, pages):
         signature = header_key(table["headers"])
         table["normalizedHeaders"] = list(signature)
         page = table.get("page")
+        actual_page = next((p for p in pages if p.number == page), None)
+        numeric_locale = 'decimal-comma' if actual_page and re.search(r'(?im)^\s*number\s+format\s*:\s*decimal\s+comma\s+and\s+dot\s+grouping\s*$',actual_page.text) else None
         context = None
         if page:
             actual = next((p for p in pages if p.number == page), None)
@@ -58,6 +60,21 @@ def enrich_tables(tables, pages):
         for row in table["rows"]:
             cells = row["cells"]
             row["sourcePage"] = page
+            source = row.get("source") or {}
+            row_text = source.get("text", "")
+            # A row box is not a cell box. Preserve exact supported character
+            # spans, and explicitly avoid claiming pixel precision we do not have.
+            row["cellEvidence"] = []
+            cursor = 0
+            for column, value in enumerate(cells):
+                position = row_text.find(value, cursor) if value and row_text else -1
+                span = [position, position + len(value)] if position >= 0 else None
+                if span:
+                    cursor = span[1]
+                row["cellEvidence"].append({"column": column, "text": value,
+                    "page": page, "spanInSourceRow": span, "sourceReference": "parent-row.source" if source else None,
+                    "coordinatePrecision": "ROW_ONLY" if source.get("bbox") else "UNAVAILABLE",
+                    "reviewRequired": True})
             row["semester"] = context
             row["uncertainColumns"] = []
             if len(cells) != len(signature):
@@ -76,7 +93,7 @@ def enrich_tables(tables, pages):
                         "credits",
                     )
                 ):
-                    parsed = decimal_value(value)
+                    parsed = decimal_value(value, numeric_locale)
                     numeric.append(
                         {
                             "column": col,

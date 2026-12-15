@@ -248,6 +248,7 @@ export default function ReviewsPage() {
               key={selected.id}
               endpoint={`/document-reviews/${selected.id}/file`}
               filename={selected.originalFileName}
+              pdfPageEndpoint={selected.verificationReport?.intelligenceResultId ? `/documents/${selected.id}/extractions/${selected.verificationReport.intelligenceResultId}/page` : undefined}
             />
             <div>
               {selected.verificationReport?.intelligenceResultId && (

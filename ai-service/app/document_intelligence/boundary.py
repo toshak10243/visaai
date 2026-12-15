@@ -17,6 +17,7 @@ class DocumentBodyBoundary:
             "/api/v1/documents/extract",
             "/api/v1/documents/inspect",
             "/api/v1/documents/capabilities",
+            "/api/v1/documents/preview-page",
         ]:
             return await self.app(scope, receive, send)
         headers = dict(scope.get("headers", []))

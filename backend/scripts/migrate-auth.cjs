@@ -32,6 +32,10 @@ const path = require('path');
       '20261214-document-intelligence',
       '20261215-ocr-hardening',
       '20261215-ocr-hardening-indexes',
+      '20261215-ocr-live',
+      '20261215-ocr-language',
+      '20261215-ocr-provider-reconciliation',
+      '20261215-ocr-approval-scope',
     ]) {
       const exists = await c.query(
         'SELECT 1 FROM auth_schema_migrations WHERE name=$1',

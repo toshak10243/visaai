@@ -168,6 +168,37 @@ const { hashPassword } = require('../dist/auth/passwords'),
     }
     assert.ok(ready, 'Security worker did not release synthetic PDF');
     checks++;
+    const aiStatus = await (
+      await call(
+        '/documents/' + doc.id + '/ai-status',
+        'GET',
+        undefined,
+        tokens[0],
+      )
+    ).json();
+    assert.equal(aiStatus.available, false);
+    checks++;
+    await call(
+      '/documents/' + doc.id + '/ai-consent',
+      'POST',
+      { acknowledgeExternalProcessing: false },
+      tokens[0],
+      400,
+    );
+    await call(
+      '/documents/' + doc.id + '/ai-consent',
+      'POST',
+      { acknowledgeExternalProcessing: true },
+      tokens[0],
+      503,
+    );
+    await call(
+      '/documents/' + doc.id + '/ai-status',
+      'GET',
+      undefined,
+      tokens[1],
+      404,
+    );
     const job = await (
       await call(
         '/documents/' + doc.id + '/extract',
@@ -224,6 +255,25 @@ const { hashPassword } = require('../dist/auth/passwords'),
     const id = history[0].id,
       path = '/documents/' + doc.id + '/extractions/' + id;
     let result = await (await call(path, 'GET', undefined, tokens[0])).json();
+    const rendered = await call(path + '/page/1', 'GET', undefined, tokens[0]);
+    assert.equal(rendered.headers.get('content-type'), 'image/png');
+    assert.match(rendered.headers.get('cache-control'), /(?:^|,\s*)no-store(?:,|$)/);
+    const png = Buffer.from(await rendered.arrayBuffer());
+    assert.deepEqual(
+      [...png.subarray(0, 8)],
+      [137, 80, 78, 71, 13, 10, 26, 10],
+    );
+    checks += 3;
+    await call(path + '/page/1', 'GET', undefined, undefined, 401);
+    await call(path + '/page/1', 'GET', undefined, tokens[1], 404);
+    await call(path + '/page/51', 'GET', undefined, tokens[0], 400);
+    await call(
+      '/documents/' + doc.id + '/versions/' + result.versionId + '/page/1',
+      'GET',
+      undefined,
+      tokens[1],
+      404,
+    );
     assert.equal(
       result.data.fields.find((f) => f.key === 'obtainedMarks').normalized,
       '391',
@@ -636,7 +686,7 @@ const { hashPassword } = require('../dist/auth/passwords'),
       productionReady: false,
     };
     require('fs').writeFileSync(
-      require('path').resolve('../docs/testing/results/phase4-http.json'),
+      require('path').resolve('../docs/testing/results/phase42-http.json'),
       JSON.stringify(report, null, 2),
     );
     console.log(checks + ' real hybrid OCR API checks passed.');

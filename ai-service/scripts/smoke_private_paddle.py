@@ -18,6 +18,12 @@ def main():
         assert (
             capability.status_code == 200 and capability.json()["engine"] == "paddleocr"
         )
+        # Cancel before completion, then prove the Python 3.13 pool is reusable.
+        with client.stream('POST',base+'/analyze',headers=headers,data={'selected_type':'marksheet_12'},files={'file':('SPECIMEN-cancel.png',image_fixture(CASES['marksheet_12'][0]),'image/png')}) as cancelled:
+            assert cancelled.status_code == 200
+            next(cancelled.iter_lines())
+        import time
+        time.sleep(1)
         result = client.post(
             base + "/analyze",
             headers=headers,
@@ -30,7 +36,7 @@ def main():
                 )
             },
         )
-        assert result.status_code == 200
+        assert result.status_code == 200, f'Private Paddle status {result.status_code}'
         events = [json.loads(line) for line in result.text.splitlines() if line.strip()]
         completed = [event for event in events if event.get("event") == "result"]
         assert len(completed) == 1
@@ -44,7 +50,7 @@ def main():
         )
     (
         Path(__file__).resolve().parents[2]
-        / "docs/testing/results/phase41-private-paddle-http.json"
+        / "docs/testing/results/phase42-private-paddle-http.json"
     ).write_text(
         json.dumps(
             {
@@ -52,6 +58,7 @@ def main():
                 "unauthorizedDenied": True,
                 "capabilitiesEngine": "paddleocr",
                 "streamResult": True,
+                "cancelledStreamRecovered": True,
                 "method": "paddleocr",
                 "annotatedMarksMatched": True,
                 "externalAiRequests": 0,

@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     OCR_JOB_TIMEOUT_SECONDS: int = 180
     OCR_WORKER_CONCURRENCY: int = 1
     OCR_AI_FALLBACK_ENABLED: bool = False
+    OCR_SECONDARY_ENABLED: bool = False
+    OCR_SECONDARY_URL: str = 'http://127.0.0.1:8001'
+    OCR_SECONDARY_HINDI_URL: str = 'http://127.0.0.1:8002'
     
     # Anthropic Claude API
     ANTHROPIC_API_KEY: Optional[str] = None

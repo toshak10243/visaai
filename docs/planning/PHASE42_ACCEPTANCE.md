@@ -1,24 +1,62 @@
-# Phase 4.2 acceptance tracker ? initial implementation batch, incomplete
+# Phase 4.2 delivery and acceptance report - owner review pending
 
-15 December 2026. Baseline `1854dcc`. Phase 4.2 is started, not accepted or complete. Phase 5 remains on hold. No browser launch, billable request, real-document external upload, migration, scanner change, production deployment or credential rotation occurred.
+15 December 2026. Continues intermediate commit `d243e53`; initial batch retained in [historical report](PHASE42_INITIAL_BATCH.md). This is a substantial local implementation and verification delivery, **not final acceptance, representative real-world accuracy or production readiness**. Phase 5 has not started.
 
-## Delivered in this batch
+## Scope and delivered behaviour
 
-- Context-supported academic-record classification, conservative adjacent stacked-label extraction with original value evidence, and exact decimal parsing of unambiguous European grouped amounts. Fields remain review-required. No locale inference from currency.
-- The three known failed layout classes are now development regressions. Original Phase 4.1 artifacts remain unchanged. Reruns write a new Phase 4.2 development artifact rather than overwrite historical failures.
-- Safe blank Gemini key/model placeholders in ignored local root env and examples. Existing values preserved, external fallback stays disabled.
-- Offline Gemini configuration preflight and explicit bounded model-metadata discovery, with redacted failures and mocked transport tests. This is not live document inference or full orchestration.
+- RapidOCR remains native primary. Selective private Paddle comparison runs for uncertain/missing/conflicting image extraction; explicit Hindi hints route to a separate Devanagari service. Direct text is not falsely counted as an independent second OCR reading. Original results stay immutable; alternative fields/tables, evidence and validation findings remain review-required.
+- Parser additions cover explicit stacked academic labels, European printed numeric locale, accounting negatives, currency prefixes, academic whitespace rows and per-cell source spans. Broad unseen layouts remain incomplete. Original historical failures and first-run artifacts are preserved.
+- Real Gemini Vision uses minimized excerpts or bounded server-created crops, fixed HTTPS host, no redirects/tools/retries, strict structured output and server field/evidence allowlists. Image-only readings carry IMAGE_REVIEW_REQUIRED with crop reference, never automatic profile changes. Suggestions are separately encrypted and version-bound.
+- Existing PostgreSQL consent, serialized budget admission, measured settlement and deduplication are connected to actual generation. Consent expires, can be withdrawn, and binds current clean document version. A stable approval reference prevents resetting the lifetime cap through repricing. Uncertain delivery retains its full reservation. Receipt-backed administrator reconciliation exists but has not been used on actual provider billing.
+- Student review exposes alternatives/source evidence, separate opt-in external suggestions, draft/confirm and explicit profile reconciliation. Assigned expert review preserves table corrections. File upload FormData handling and pending security-scan polling were corrected after real browser findings.
+- Browser PDF iframe was blank in an initial check. Protected bounded PDFium page rasterization now supplies a real image through owner/assigned-reviewer authorization, clean-version checks, private service authentication, bounded concurrency and zoom. Original encrypted PDF remains unchanged and privately downloadable.
+- Python 3.13 cancellation left an isolated Paddle pool unusable; owned-child cleanup now supports 3.13 and 3.14. Actual cancel/reuse private inference passed. New local start/status/stop helper manages only its own OCR processes, without Docker. It is not a production supervisor.
 
-## Executed evidence
+## Actual Gemini approval and costs
 
-- Full existing Python suite plus parser regressions: **96 passed, four subtests passed**; one existing Pydantic deprecation warning. Additional new Gemini preflight tests: **11 passed**. These are two runs, not a claimed full 107-test run.
-- Actual native RapidOCR/direct-PDF development rerun: **12/12 annotated fields** across five promoted synthetic specimens, versus historical first-use 7/12. Two annotated employment relationships also matched. This improvement is tuned development evidence, not independent general accuracy. See [artifact](../testing/results/phase42-rapidocr-promoted-development.json).
-- Offline preflight correctly reports missing GEMINI_API_KEY/GEMINI_MODEL and generation disabled. **Zero live Gemini requests, no measured provider cost, no live model discovery**. Metadata transport/error tests use mocks.
-- No frontend/backend behavior changed in this batch; their prior evidence is historical, not newly rerun. No new browser, live PostgreSQL, Paddle or ClamAV verification claimed.
+Owner approved **maximum US$0.25 and 20 generation requests**, synthetic SPECIMEN files only. Model metadata and official model/schema/pricing documentation were checked for `gemini-3.5-flash-lite` on 15 December 2026. No sensitive real documents were sent.
+
+Persistent all-time approval ledger: **13 admissions: four successful, nine uncertain**. Successful responses recorded **4,797 input and 514 output tokens**, standard-rate estimate **US$0.00272410**. Uncertain attempts retain **US$0.21069720**, giving **US$0.21342130 accounted**. This is not a provider invoice. Earlier incompatible schema requests and a provider-unavailable response remain in history and are not refunded or hidden. Three successful API fixtures matched 7/7 sparse annotations; the fourth success was the actual browser suggestion workflow. This small sample cannot establish provider accuracy or latency distribution.
+
+See [live attempts](../testing/results/phase42-gemini-live.json), [all-time approval aggregate](../testing/results/phase42-approval-ledger.json) and [live browser evidence](../testing/results/phase42-browser-live.json). Temporary owner allowlisting was removed and backend restarted with live dispatch disabled. Automatic fallback stays disabled; production dispatch is forbidden even with credentials configured.
+
+## Accuracy and benchmark interpretation
+
+Each local configuration processed **200 generated files**: 120 development variants from 14 known families and 80 first-use evaluation variants from eight additional families. Many are searchable PDFs/DOCX; only about 20 image cases per run. These are not 200 independent layouts. The evaluation was authored by the same engineering agent and is **not genuinely blinded independent validation**. No tuning was performed against the two held-out primary failures. Frozen manifest SHA256: `8d0a846c26851c9a26e451aec164710667275f3ce5389228729b49b0d51bca03`.
+
+| Route | Development annotated fields | First-use evaluation fields | Total annotated fields | Labelled evaluation classification |
+| --- | --- | --- | --- | --- |
+| RapidOCR/direct | 174/174 | 158/160 | 332/334 | 80/80 |
+| Paddle/direct | 174/174 | 160/160 | 334/334 | 80/80 |
+| Selective hybrid, primary retained | 174/174 | 158/160 | 332/334 | 80/80 |
+
+Hybrid retained primary values rather than claiming automatic accuracy improvement. It produced six comparisons, 152 not-needed decisions and 42 direct-text/manual-review decisions. [Rapid](../testing/results/phase42-200-rapidocr.json), [Paddle](../testing/results/phase42-200-paddleocr.json), [hybrid](../testing/results/phase42-200-hybrid.json), [initial hybrid run](../testing/results/phase42-200-hybrid-initial.json).
+
+Additional safety work: 40/40 annotated missing fields detected across 20 generated cases; duplicate-name conflict flagged. Explicit table cells improved from 12/18 to 18/18 after targeted development fixes; [initial failure](../testing/results/phase42-safety-metrics-initial.json) and [rerun](../testing/results/phase42-safety-metrics.json) remain separate. Twelve Hindi specimens across two fonts, sizes and controlled degradations matched 36/36 selected fields; CER/WER are recorded individually in [Hindi evidence](../testing/results/phase42-hindi.json). Neither result establishes representative accuracy. Zero automatic acceptance is an enforced review policy, **not zero false extraction**. Sparse annotations do not measure full-field precision/recall, high-confidence false positives or all table cells. A 99% real-world critical-field target is not proven.
+
+## Resource measurements
+
+| Route | Median / p95 wall ms | Maximum wall ms | Aggregate measured CPU seconds | Sampled peak RSS MiB |
+| --- | --- | --- | --- | --- |
+| Rapid/direct | 93.28 / 4,719.84 | 15,460.08 | 207.89 | 864.11 |
+| Paddle/direct | 66.17 / 14,614.75 | 26,646.84 | 485.75 | 627.78 |
+| Hybrid client/native | 201.05 / 12,177.61 | 86,899.65 | 259.61 | 824.86 |
+
+Shared busy Windows development host, different models/configurations, startup/cancellation and concurrent checks affect timings. Hybrid figures exclude separate Paddle workers, so they are not total system usage. Samples are not hard memory limits. No 10,000-user capacity claim, staged load or production sizing follows from these runs. Gemini was tested on three simple generated layouts plus one browser workflow, not all 200 files; a statistically comparable four-way accuracy/performance benchmark remains open.
+
+## Executed checks
+
+- Backend: production build/lint and **26 suites / 238 tests** passed.
+- Python: **117 tests plus four subtests** passed; one existing Pydantic class-config deprecation warning.
+- Frontend: production build, TypeScript, lint and **61** form/navigation checks passed.
+- Real local HTTP OCR: **130 checks**, including protected PDF raster signature/no-store, unauthorized/foreign denial and page bounds. Isolated PostgreSQL/encrypted storage/live OCR: **60 checks**, including lifetime cross-pricing cap, duplicate admission and receipt/reconciliation authorization. Serial rerun passed after shared single-worker contention in parallel attempts.
+- Existing auth PostgreSQL **55**, modern profile HTTP **23**, bounded portfolio PostgreSQL **28** checks passed. An obsolete profile/settings fixture failed the current consent/account guard; the guard was preserved and current harnesses verified instead.
+- Private Paddle transport/auth/cancel recovery and actual Hindi routing passed. Real ClamAV follow-up passed 34 live checks; existing vault regression passed 43 isolated checks. Scan bypass was not enabled in the running application; the isolated vault harness uses explicitly labelled controlled scanner fixtures.
+- Browser executed student login/upload/live clean scan/OCR/draft/confirm, cancel/retry/history, tablet/mobile overflow, keyboard focus/labels, protected PDF raster/zoom, actual live external suggestion/consent withdrawal. A separate provider-failure scenario is an explicitly labelled browser simulation, not a live outage measurement. Final synthetic browser run passed 19 checks including explicit profile reconciliation, assigned expert PDF review and student feedback; [artifact](../testing/results/phase42-browser.json). An earlier scoped run verified live Gemini/consent with a later test-fixture failure, preserved separately without calling it a complete run. Rendered PDF and mobile screenshots were privately inspected. Private screenshots stay ignored; no student files or credentials are published.
 
 ## Complete 35-requirement tracker
 
-Classifications are carried forward from Phase 4.1 (19 verified, 15 partial, one verification pending). Historical verification is attributed to that report, not newly established by this batch. New parser/preflight evidence above does not close broad document coverage or live-provider requirements.
+Twenty requirements have bounded local implementation/verification classification and fifteen remain partial. A verified row means the stated local scope, not universal coverage or production certification. Original Phase 4/4.1 evidence remains attributed to those reports; latest new evidence is listed above.
 
 | # | Requirement | Classification | Current evidence / limitation |
 | --- | --- | --- | --- |
@@ -40,28 +78,30 @@ Classifications are carried forward from Phase 4.1 (19 verified, 15 partial, one
 | 16 | Employment letters | Partially implemented | Additional employer/position/date aliases/fixtures; arbitrary prose relationships require review. |
 | 17 | Financial/funding | Partially implemented | Supported statements, scholarship/loan fields, Indian grouping, supported identifier masking and transaction cells. Unambiguous dot-grouped decimal-comma amounts supported; ambiguous decimal-comma-only amounts remain unresolved. |
 | 18 | Offers/immigration | Partially implemented | Additional offer conditions/reference/fee/date fixtures; actual issuer/institution/immigration systems not connected. |
-| 19 | Complex tables | Partially implemented | Header normalization, explicit semester context, consecutive-page continuation hints, DOCX merged-cell metadata and uncertain numeric columns. General multi-column/merged-cell reconstruction is not solved. |
+| 19 | Complex tables | Partially implemented | Header normalization, explicit semester context, consecutive-page continuation hints, DOCX merged-cell metadata and uncertain numeric columns. Per-cell original spans and bounded explicit whitespace reconstruction added. General multi-column/merged-cell reconstruction is not solved. |
 | 20 | Confidence/evidence | Implemented and verified | Real recognition scores, nullable direct-text confidence, original evidence and inverse geometry. Synthetic line-confidence reliability proxy recorded; no calibrated field probability claim. |
-| 21 | Deterministic validation | Implemented and verified | Existing decimal/date/marks/balance checks plus TD1/TD2 checksum and additional formats. Ambiguous numeric locales are not converted silently. |
+| 21 | Deterministic validation | Implemented and verified | Existing decimal/date/marks/balance checks plus TD1/TD2 checksum and additional formats. Ambiguous numeric locales are not converted silently; explicit printed locale, accounting negatives and currency prefixes have additional regressions. |
 | 22 | Profile comparison | Implemented and verified | Existing owned/grading-aware comparison preserved and regression-tested. |
 | 23 | Cross-document comparison | Implemented and verified | Same-owner current clean/current-selected results; no historical/foreign inference. |
-| 24 | Review UI | Implemented but verification pending | Existing shell plus nested resume/table warnings; build/lint/navigation pass. Browser/responsive/keyboard owner-deferred. |
+| 24 | Review UI | Implemented and locally verified | Existing shell, conflicting engine candidates, separate AI suggestions, nested resume/table warnings, protected raster PDF preview and zoom; build/lint/navigation pass. Synthetic browser verification is now authorized; executed scenarios are recorded below. Full accessibility and physical-device checks remain open. |
 | 25 | Controlled profile updates | Implemented and verified | Existing explicit field/record/revision checks preserved; nested records are not auto-imported or trusted interview data. |
 | 26 | Authorized expert review | Implemented and verified | Assignment/owner isolation and encrypted revisions preserved; encrypted historical readers maintain authorization. |
-| 27 | Optional AI infrastructure | Partially implemented | OpenAI/Gemini structured/vision contract adapters and closed budget-to-candidate coordinator tested with controlled transports. No public/live dispatch or provider verification; image-only unsupported evidence is rejected. |
-| 28 | AI privacy/cost controls | Partially implemented | Persistent current-version consent and request/budget ceilings, integer USD pricing, concurrency/deduplication/uncertain-spend retention verified. Approved legal consent UI, real prices/model/region/retention and reviewed live orchestration still required. |
+| 27 | Optional AI infrastructure | Partially implemented | Real Gemini generation verified for approved synthetic owners only, fixed HTTPS transport and strict schema/field/evidence checks. Image-only crop suggestions are separately marked unconfirmed. OpenAI remains contract-only; no ordinary-student/production dispatch. |
+| 28 | AI privacy/cost controls | Partially implemented | Persistent version-specific consent, unchecked opt-in and withdrawal UI, lifetime approval cap independent of price versions, serialized reservations, token settlement and retained uncertain spend verified. Provider invoice reconciliation and approved real-data terms/retention remain open. |
 | 29 | Durable jobs/accounting | Implemented and verified | Terminal settlement covers success, queued/claimed cancellation, deletion, duplicate, reprocess, lease expiry/exhaustion and stale publication locally. Multi-host fault/load gates remain open. |
 | 30 | Migrations/indexes | Implemented and verified | Additive settlement/AI/legacy tables and indexes applied. Development ORM metadata now preserves the settlement column and migration-owned indexes. Representative query plans remain open. |
 | 31 | Security hardening/tests | Implemented and verified | Live clean-only gate preserved; supported masking expanded. Legacy audit and bounded encrypted archive/rollback/authorized-read/tamper tests on synthetic DB. Existing reports not migrated; backups/retention remain open. |
-| 32 | OCR accuracy benchmark | Partially implemented | 45 expanded generated specimens per engine plus five first-use evaluation layouts per engine and a separate Hindi candidate. No authorized representative real-document dataset. |
-| 33 | CPU/RAM/performance | Partially implemented | Actual per-case CPU/wall/sample-RSS/hardware, both engines. No OS memory sandbox, controlled production capacity or 10,000-user validation. |
-| 34 | Complete regressions | Implemented and verified | Recorded local results below; provider/browser/production exclusions explicit. |
-| 35 | Documentation/GitHub | Implemented and verified | Current reports/scripts/evidence delivered with tested code; exact commits and verified push are recorded in the delivery message/Git history. |
+| 32 | OCR accuracy benchmark | Partially implemented | 200 generated files per local engine/hybrid, including 80 first-use evaluation variants from eight families; 12 Hindi specimens and missing/table safety cases. Agent-authored synthetic evaluation is not an independent representative real-document dataset. |
+| 33 | CPU/RAM/performance | Partially implemented | Actual per-case CPU/wall/sample-RSS across 200 cases per route. Separate Paddle resources are excluded from hybrid client RSS/CPU; shared host contention present. No OS memory sandbox, controlled production capacity or 10,000-user validation. |
+| 34 | Complete regressions | Implemented and verified | Current cross-service results below; representative real-data and production exclusions explicit. |
+| 35 | Documentation/GitHub | Implemented and verified | Current reports/scripts and aggregate evidence prepared; final commit/push status is recorded in the delivery message and Git history. |
 
-## Remaining Phase 4.2 work
+## Remaining work and acceptance dependencies
 
-Selective Rapid/Paddle routing and candidate conflict/evidence comparison; broader academic/financial/resume/table and multilingual calibration; complete consented Gemini orchestration and live approved-budget synthetic verification; persistent end-to-end cost settlement; new genuinely held-out dataset and 200-document target; per-engine/hybrid resource and accuracy measurement; review UI candidate presentation and pending visual checks; feasible storage/queue/load hardening and full cross-service regression. None of these are declared complete by the initial batch. Existing provider adapters and budget infrastructure remain partial, as recorded in Phase 4.1.
+The 200-file local target and feasible integration work are delivered; **Phase 4.2 is not fully accepted**. Independent representative accuracy, complex unseen academic/bank/merged-column layouts, arbitrary resume relationships, Hindi/real camera calibration and comparable Gemini-on-held-out evaluation remain open. Further parser work should be driven by authorized annotated samples; do not tune the published evaluation and relabel it independent. Provider billing reconciliation requires actual billing evidence. Ordinary-student external processing requires approved privacy/age/region/retention policy and separate authorization. OpenAI is not live-verified.
 
-All eight previous acceptance gates and Phase 3 production operational gates remain OPEN: owner-deferred browser/keyboard/responsive checks, interactive OAuth, exposed credential rotation, representative database plans, production infrastructure/distributed throttling, private shared storage/multi-replica, staged 10,000-user testing, client-approved legal policies. Live scanner supervision, backups/restore, host isolation, streaming limits and large-inventory operations remain open. Authorized real documents, real mobile devices, approved issuer integrations and external infrastructure are still dependencies. No production readiness claim.
+All eight earlier gates remain open: (1) complete visual/responsive/keyboard/assistive-tech verification, with the newly executed synthetic subset recorded above; (2) interactive Google OAuth; (3) exposed credential rotation; (4) representative DB plans/cardinalities/locks; (5) production infrastructure and distributed rate limiting; (6) shared private storage and multi-replica validation; (7) staged realistic load to 10,000 users; (8) client-approved legal policies. Browser is no longer owner-deferred for the approved synthetic scope, but limited automated checks do not close the whole gate.
 
-Gemini setup and primary-source references: [preparation guide](../operations/OCR_PHASE42_GEMINI_SETUP.md). Key/model will be supplied locally by the owner later. No spending approval is inferred from adding placeholders.
+Phase 3 operational gates also stay open: automated ClamAV definitions/restart/monitoring, live authorized S3/IAM/private policies, host ACL/isolation, backup/restore/key custody, large-file streaming/proxy limits and large-inventory cleanup. Local supervisor and resource bounds are not production orchestration or an OS sandbox. No bulk processing of historical documents, live legacy migration, key rotation, paid cloud provisioning or Phase 5 work occurred.
+
+Run/setup and primary-source references: [operations guide](../operations/OCR_PHASE42_GEMINI_SETUP.md), [external-AI boundary](../security/AI_FALLBACK_SECURITY.md). Credentials and private test artifacts are excluded from Git. Final delivery commit and remote synchronization are reported separately after checks.

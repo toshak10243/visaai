@@ -36,13 +36,14 @@ export function providerCost(
       1000000n,
   );
 }
-/** Closed orchestration boundary. Controlled transport is for isolated contract tests only.
- * No live route/provider dispatch is registered, and setting an env flag cannot enable it.
+/** Admission and evidence boundary. Controlled fixtures remain isolated; live use
+ * requires the application gate plus persistent consent and budget reservation.
  */
 export class OcrAiCoordinator {
   constructor(
     private budget: OcrAiBudget,
     private controlledFixture = false,
+    private liveGate?: () => Promise<void>,
   ) {}
   async execute(
     input: {
@@ -53,6 +54,12 @@ export class OcrAiCoordinator {
       consentReference: string;
       necessaryText: string;
       allowedFields: string[];
+      imageEvidence?: {
+        sha256: string;
+        page: number;
+        bbox: number[][];
+        allowedFields: string[];
+      };
     },
     policy: AiBudgetPolicy,
     pricing: ApprovedOcrPricing,
@@ -67,10 +74,30 @@ export class OcrAiCoordinator {
       outputTokens: number;
     }>,
   ) {
-    if (!this.controlledFixture || process.env.NODE_ENV === 'production')
+    if (
+      (!this.controlledFixture || process.env.NODE_ENV === 'production') &&
+      !this.liveGate
+    )
       throw Error(
         'External OCR dispatch disabled; reviewed live orchestration not authorized',
       );
+    if (this.liveGate) await this.liveGate();
+    if (
+      input.imageEvidence &&
+      (!/^[a-f0-9]{64}$/.test(input.imageEvidence.sha256) ||
+        input.imageEvidence.page !== 1 ||
+        !input.imageEvidence.allowedFields.length ||
+        input.imageEvidence.allowedFields.some(
+          (key) => !input.allowedFields.includes(key),
+        ) ||
+        input.imageEvidence.bbox.length !== 4 ||
+        input.imageEvidence.bbox.some(
+          (point) =>
+            point.length !== 2 ||
+            point.some((value) => !Number.isFinite(value) || value < 0),
+        ))
+    )
+      throw Error('Server-derived bounded image evidence required');
     if (
       input.necessaryText.length > 12000 ||
       !input.allowedFields.length ||
@@ -100,6 +127,7 @@ export class OcrAiCoordinator {
       };
     let timeout: ReturnType<typeof setTimeout> | undefined;
     try {
+      if (this.liveGate) await this.liveGate();
       // One bounded physical attempt. Ambiguous errors retain full reservation; retries need new admissions.
       const controller = new AbortController(),
         signal = controller.signal;
@@ -136,7 +164,8 @@ export class OcrAiCoordinator {
           typeof field.quote !== 'string' ||
           field.quote.length > 2000 ||
           !field.quote.includes(field.original) ||
-          !input.necessaryText.includes(field.quote)
+          (!input.necessaryText.includes(field.quote) &&
+            !input.imageEvidence?.allowedFields.includes(field.key))
         )
           throw Error('Unsubstantiated provider extraction');
         seen.add(field.key);
@@ -150,14 +179,31 @@ export class OcrAiCoordinator {
       return {
         reservationId: reservation.id,
         status: 'SUCCEEDED',
-        fields: response.fields,
+        fields: response.fields.map((field) => ({
+          ...field,
+          evidence: input.necessaryText.includes(field.quote)
+            ? 'TEXT_BOUND'
+            : 'IMAGE_REVIEW_REQUIRED',
+          imageReference: input.necessaryText.includes(field.quote)
+            ? null
+            : input.imageEvidence,
+        })),
         actualUsd,
         reviewRequired: true,
       };
-    } catch {
+    } catch (error) {
       await this.budget.finish(reservation.id, 'UNCERTAIN');
+      const reason =
+        error instanceof Error &&
+        /^Provider refused or unavailable:(HTTP_\d{3}|THINKING_CONFIGURATION|SCHEMA_CONFIGURATION[A-Z_]*)$/.test(
+          error.message,
+        )
+          ? error.message.split(':')[1]
+          : 'TRANSPORT_OR_VALIDATION';
       throw Error(
-        'External OCR unavailable; reservation held for reconciliation, local review remains available',
+        'External OCR unavailable; reservation held for reconciliation, local review remains available (' +
+          reason +
+          ')',
       );
     } finally {
       if (timeout) clearTimeout(timeout);

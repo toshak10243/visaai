@@ -40,6 +40,27 @@ export type OcrResult = {
     pageCount: number | null
     status: string
     fields: OcrField[]
+    multiEngine?: {
+      status: string
+      reasons?: string[]
+      classificationConflict?: boolean
+      secondaryType?: string
+      fields: {
+        field: string
+        outcome: string
+        candidates: {
+          engine: string
+          original: string | null
+          normalized: string | null
+          source: OcrSource | null
+        }[]
+      }[]
+      tables: {
+        secondaryIndex: number
+        outcome: string
+        candidate: { headers: string[]; rows: { cells: string[] }[]; page: number | null }
+      }[]
+    } | null
     pages: {
       number: number
       method: string

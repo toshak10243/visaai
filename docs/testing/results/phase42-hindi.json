@@ -1,0 +1,226 @@
+{
+  "documents": 12,
+  "results": [
+    {
+      "font": "Nirmala.ttc",
+      "fontSha256": "ad02cdfc06e144ac45f318e8e5a64cbe04c7479d4beb91d25f5a319a466b1767",
+      "size": 32,
+      "mixedEnglish": false,
+      "status": "COMPLETED",
+      "classification": "academic",
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true
+      },
+      "characterErrorRate": 0.015873015873015872,
+      "wordErrorRate": 0.1111111111111111,
+      "durationMs": 7426.5,
+      "cpuSeconds": 7.281,
+      "rssAtCompletionBytes": 370520064
+    },
+    {
+      "font": "Nirmala.ttc",
+      "fontSha256": "ad02cdfc06e144ac45f318e8e5a64cbe04c7479d4beb91d25f5a319a466b1767",
+      "size": 32,
+      "mixedEnglish": true,
+      "status": "COMPLETED",
+      "classification": "academic",
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true
+      },
+      "characterErrorRate": 0.015748031496062992,
+      "wordErrorRate": 0.13636363636363635,
+      "durationMs": 2987.03,
+      "cpuSeconds": 6.141,
+      "rssAtCompletionBytes": 373678080
+    },
+    {
+      "font": "Nirmala.ttc",
+      "fontSha256": "ad02cdfc06e144ac45f318e8e5a64cbe04c7479d4beb91d25f5a319a466b1767",
+      "size": 42,
+      "mixedEnglish": false,
+      "status": "COMPLETED",
+      "classification": "academic",
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true
+      },
+      "characterErrorRate": 0.015873015873015872,
+      "wordErrorRate": 0.1111111111111111,
+      "durationMs": 2164.74,
+      "cpuSeconds": 4.391,
+      "rssAtCompletionBytes": 373690368
+    },
+    {
+      "font": "Nirmala.ttc",
+      "fontSha256": "ad02cdfc06e144ac45f318e8e5a64cbe04c7479d4beb91d25f5a319a466b1767",
+      "size": 42,
+      "mixedEnglish": true,
+      "status": "COMPLETED",
+      "classification": "academic",
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true
+      },
+      "characterErrorRate": 0.007874015748031496,
+      "wordErrorRate": 0.045454545454545456,
+      "durationMs": 3158.82,
+      "cpuSeconds": 6.453,
+      "rssAtCompletionBytes": 373702656
+    },
+    {
+      "font": "Nirmala.ttc",
+      "fontSha256": "ad02cdfc06e144ac45f318e8e5a64cbe04c7479d4beb91d25f5a319a466b1767",
+      "size": 52,
+      "mixedEnglish": false,
+      "status": "COMPLETED",
+      "classification": "academic",
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true
+      },
+      "characterErrorRate": 0.031746031746031744,
+      "wordErrorRate": 0.1111111111111111,
+      "durationMs": 3284.69,
+      "cpuSeconds": 6.562,
+      "rssAtCompletionBytes": 375652352
+    },
+    {
+      "font": "Nirmala.ttc",
+      "fontSha256": "ad02cdfc06e144ac45f318e8e5a64cbe04c7479d4beb91d25f5a319a466b1767",
+      "size": 52,
+      "mixedEnglish": true,
+      "status": "COMPLETED",
+      "classification": "academic",
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true
+      },
+      "characterErrorRate": 0.015748031496062992,
+      "wordErrorRate": 0.09090909090909091,
+      "durationMs": 3753.49,
+      "cpuSeconds": 7.672,
+      "rssAtCompletionBytes": 375660544
+    },
+    {
+      "font": "NotoSansDevanagari.ttf",
+      "fontSha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e",
+      "size": 32,
+      "mixedEnglish": false,
+      "status": "COMPLETED",
+      "classification": "academic",
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true
+      },
+      "characterErrorRate": 0.015873015873015872,
+      "wordErrorRate": 0.1111111111111111,
+      "durationMs": 2723.92,
+      "cpuSeconds": 5.688,
+      "rssAtCompletionBytes": 376180736
+    },
+    {
+      "font": "NotoSansDevanagari.ttf",
+      "fontSha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e",
+      "size": 32,
+      "mixedEnglish": true,
+      "status": "COMPLETED",
+      "classification": "academic",
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true
+      },
+      "characterErrorRate": 0.007874015748031496,
+      "wordErrorRate": 0.045454545454545456,
+      "durationMs": 3824.69,
+      "cpuSeconds": 7.766,
+      "rssAtCompletionBytes": 376225792
+    },
+    {
+      "font": "NotoSansDevanagari.ttf",
+      "fontSha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e",
+      "size": 42,
+      "mixedEnglish": false,
+      "status": "COMPLETED",
+      "classification": "academic",
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true
+      },
+      "characterErrorRate": 0.015873015873015872,
+      "wordErrorRate": 0.1111111111111111,
+      "durationMs": 2578.59,
+      "cpuSeconds": 5.188,
+      "rssAtCompletionBytes": 376213504
+    },
+    {
+      "font": "NotoSansDevanagari.ttf",
+      "fontSha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e",
+      "size": 42,
+      "mixedEnglish": true,
+      "status": "COMPLETED",
+      "classification": "academic",
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true
+      },
+      "characterErrorRate": 0.007874015748031496,
+      "wordErrorRate": 0.045454545454545456,
+      "durationMs": 3651.5,
+      "cpuSeconds": 7.516,
+      "rssAtCompletionBytes": 371953664
+    },
+    {
+      "font": "NotoSansDevanagari.ttf",
+      "fontSha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e",
+      "size": 52,
+      "mixedEnglish": false,
+      "status": "COMPLETED",
+      "classification": "academic",
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true
+      },
+      "characterErrorRate": 0.015873015873015872,
+      "wordErrorRate": 0.1111111111111111,
+      "durationMs": 3044.06,
+      "cpuSeconds": 6.188,
+      "rssAtCompletionBytes": 376549376
+    },
+    {
+      "font": "NotoSansDevanagari.ttf",
+      "fontSha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e",
+      "size": 52,
+      "mixedEnglish": true,
+      "status": "COMPLETED",
+      "classification": "academic",
+      "fieldOutcomes": {
+        "fullName": true,
+        "obtainedMarks": true,
+        "maximumMarks": true
+      },
+      "characterErrorRate": 0.007874015748031496,
+      "wordErrorRate": 0.045454545454545456,
+      "durationMs": 6154.74,
+      "cpuSeconds": 9.484,
+      "rssAtCompletionBytes": 376643584
+    }
+  ],
+  "limitations": [
+    "Two printed font families and three sizes; not representative Hindi/handwriting/mobile-device calibration.",
+    "Noto font from Google Fonts OFL repository stored only in ignored local tools.",
+    "RSS is at completion, not peak; all failures retained."
+  ]
+}

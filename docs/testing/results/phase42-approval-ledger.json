@@ -1,0 +1,30 @@
+{
+  "approval": {
+    "maximumUsd": "0.25",
+    "maximumRequests": 20,
+    "syntheticOnly": true
+  },
+  "usage": [
+    {
+      "status": "SUCCEEDED",
+      "requests": 4,
+      "accounted_usd": "0.00272410",
+      "measured_standard_rate_usd": "0.00272410",
+      "input_tokens": "4797",
+      "output_tokens": "514"
+    },
+    {
+      "status": "UNCERTAIN",
+      "requests": 9,
+      "accounted_usd": "0.21069720",
+      "measured_standard_rate_usd": null,
+      "input_tokens": null,
+      "output_tokens": null
+    }
+  ],
+  "timestamp": "2026-12-15T09:55:37.817Z",
+  "limitations": [
+    "Aggregate includes retained failed/uncertain admissions across pricing versions. Unknown delivery retains worst-case reservation.",
+    "Token-based standard-rate estimates are not provider invoice reconciliation. No real student documents authorized."
+  ]
+}

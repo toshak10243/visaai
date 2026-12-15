@@ -1,24 +1,58 @@
-# Phase 4.2 Gemini preparation
+# Phase 4.2 local OCR and approved synthetic Gemini operations
 
-This first batch provides safe configuration preparation and metadata preflight. It does **not** enable live OCR fallback. Existing startup rejection of enabled external fallback remains in place until orchestration, version-specific consent, approved prices and usage settlement are integrated end to end.
+Automatic external fallback remains off. Local extraction needs no paid key. Preserve existing ignored `.env`; never print or commit its contents. Native development needs no Docker.
 
-Root `.env` has blank `GEMINI_API_KEY` and `GEMINI_MODEL` placeholders. Fill them locally; never commit the file. Existing values were preserved. Keep `OCR_AI_FALLBACK_ENABLED=false`. The daily/monthly example budgets are proposed ceilings, not price estimates or spending approval. Existing `OCR_DEFAULT_ENGINE=rapidocr` remains authoritative; no misleading primary/secondary engine aliases were added.
+## Local services
 
-From `ai-service` in PowerShell:
+Start PostgreSQL and the normal backend/frontend commands. From repository root, after a reboot:
+
+```powershell
+./scripts/clamav-local.ps1 Update
+./scripts/clamav-local.ps1 Start
+./scripts/clamav-local.ps1 Status
+python scripts/ocr-local.py start
+python scripts/ocr-local.py status
+```
+
+The helper starts native RapidOCR on loopback 8000, isolated Paddle English on 8001 and Hindi on 8002 when the existing local runtimes are available. It stores private logs/process IDs in ignored `.local-tools/ocr-runtime`. `python scripts/ocr-local.py stop` stops only verified helper-owned processes. It does not install a Windows service, provide production monitoring or bound total process memory. Daily ClamAV updates remain necessary; unscanned bypass must remain disabled. Existing isolated runtime installation is documented in Phase 4.1 operations; do not reinstall global Python or remove RapidOCR.
+
+Apply version-controlled additive migrations using the existing backend migration runner before startup. The four 20261215 OCR migrations add language hints, encrypted suggestions, token metadata, receipt reconciliation and a stable approval reference. They do not rewrite extraction payloads. Startup now checks these required tables/columns. Use configured backups and operator review for production migrations; local application is not a production rollout.
+
+## Provider configuration and scope
+
+The owner configured `GEMINI_API_KEY` and `GEMINI_MODEL` locally. Model `gemini-3.5-flash-lite` metadata and image/structured-output support were verified on 15 December 2026. Never place the key in NEXT_PUBLIC variables, browser code, logs, screenshots or chat. Exposed-key rotation remains an explicit acceptance gate.
+
+Keep these defaults:
+
+```dotenv
+OCR_AI_FALLBACK_ENABLED=false
+OCR_AI_LIVE_APPROVED=false
+OCR_AI_SYNTHETIC_ONLY=true
+OCR_AI_TEST_OWNER_IDS=
+OCR_AI_REQUIRE_CONSENT=true
+```
+
+Owner-approved synthetic test allowance is **lifetime US$0.25 / 20 generation requests**, not a recurring daily allowance. All admissions with approval reference `owner-20261215-ocr-synthetic-025` count across pricing/model versions; changing configuration cannot reset it. Lower daily/monthly ceilings are honored. Last aggregate: 13 admitted, four succeeded, nine uncertain, US$0.21342130 accounted. Do not infer additional approval from a remaining budget. No further live calls are needed for the delivered evidence.
+
+A future separately authorized synthetic run requires temporary process-local live flag and a specific disposable synthetic owner's UUID, current clean version, explicit version-bound consent and available reservation. Production always rejects live dispatch. Never add real student IDs to the test allowlist or persist enabled defaults. Restore false/empty values and restart the backend after testing. This was done after current live verification.
+
+Model/pricing selection is pinned, not discovered and selected automatically. Standard rate reviewed: US$0.30/M input and US$2.50/M output, including thinking usage. Cache discounts/invoices are not independently reconciled. Requests have fixed HTTPS host, no redirects/tools/automatic retries, 15-second total timeout, bounded excerpt/crop and strict schema/evidence validation. Unknown delivery retains the maximum reservation. Do not manually zero it: the offline reconciliation method requires an active administrator and a provider billing receipt digest, grace period and amount no greater than reserved; this workflow has only synthetic database verification so far.
+
+## Verification commands and evidence
+
+Offline preflight from `ai-service`:
 
 ```powershell
 $env:PYTHONPATH=".packages;$PWD"
 python scripts/gemini_preflight.py
 ```
 
-This default command is offline and prints missing key names, never values. It cannot enable generation. To explicitly request provider model metadata after configuring the key:
+`--discover-models` explicitly performs bounded authenticated metadata requests with no documents/generation. A listed model alone does not prove successful inference. Synthetic live calls were separately approved and recorded in [acceptance](../planning/PHASE42_ACCEPTANCE.md). Read-only root aggregate command: `node --env-file=.env backend/scripts/report-ocr-approval.cjs`. It exports aggregate counters only.
 
-```powershell
-python scripts/gemini_preflight.py --discover-models
-```
+The browser harness uses an ignored local Playwright runtime and existing Chromium. Run `node --env-file=.env scripts/browser-phase42.cjs` from root for local synthetic checks; do not set its optional Gemini test flag absent an appropriate temporary owner allowlist and remaining approved cap. It creates disposable accounts, disables them afterward, sends no emails and stores private screenshots only under ignored `.local-tools`. It is not a production end-to-end load tool.
 
-The explicit metadata request sends the key in an HTTPS header, no documents, and no generateContent request. Three pages maximum, bounded responses, no redirects or retries. A listed generateContent method alone does not establish vision or schema compatibility. No model is selected automatically. Provider failures are reported without raw responses or authenticated exception details.
+## Primary sources reviewed 15 December 2026
 
-Before generation: verify the selected model's supported inputs/schema and approved versioned pricing; integrate owner/current-clean-version consent and atomic budget reservation; obtain approval for a concrete maximum synthetic-test budget. Key configuration alone is insufficient. Live integration, token cost, cancellation reconciliation and unknown-spend behavior remain unverified in this batch.
+[Model metadata API](https://ai.google.dev/api/models), [configured model](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite), [structured output](https://ai.google.dev/gemini-api/docs/structured-output), [thinking configuration](https://ai.google.dev/gemini-api/docs/thinking), [pricing](https://ai.google.dev/gemini-api/docs/pricing), [terms](https://ai.google.dev/gemini-api/terms).
 
-Official references reviewed on 15 December 2026: [model metadata](https://ai.google.dev/api/models), [structured outputs](https://ai.google.dev/gemini-api/docs/structured-output), [provider terms](https://ai.google.dev/gemini-api/terms). Availability and terms must be rechecked for the actual selected model/account/deployment. Provider terms include age and region restrictions; legal/privacy review must cover the actual audience before real student documents are considered. No approval of those policies is implied here.
+Recheck model/account availability, paid/free processing terms, age/region restrictions, retention and actual prices before any expansion. Draft product policies do not authorize sensitive real-document transfer. Real-data approval, provider billing reconciliation, shared storage and staged capacity remain open.

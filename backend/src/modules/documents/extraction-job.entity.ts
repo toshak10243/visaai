@@ -14,6 +14,7 @@ import { VisaDocument } from './entities/document.entity';
 @Index('ocr_terminal_usage_pending', { synchronize: false })
 @Index('ocr_jobs_owner_created', { synchronize: false })
 export class DocumentExtractionJob {
+  @Column({ type: 'text', default: 'auto' }) language_hint: string;
   @Column({ type: 'boolean', default: false }) usage_settled: boolean;
   @Column({ type: 'text', default: 'legacy-v1' }) pipeline: string;
   @Column({ type: 'text', default: 'QUEUED' }) stage: string;

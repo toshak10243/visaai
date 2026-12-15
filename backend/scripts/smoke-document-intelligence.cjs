@@ -146,6 +146,7 @@ const rejects = async (fn) => {
         'utf8',
       ),
     );
+    for(const migration of ['20261215-ocr-language','20261215-ocr-provider-reconciliation','20261215-ocr-approval-scope']) await db.query(await fs.readFile(path.join(__dirname,'migrations',migration+'.sql'),'utf8'));
     const config = new ConfigService({
       ...process.env,
       PRIVATE_DOCUMENT_ROOT: directory,
@@ -329,6 +330,21 @@ const rejects = async (fn) => {
       maximumInputTokens: 1000,
       maximumOutputTokens: 1000,
     };
+    const lifetimePolicy={...budget,dailyUsd:'10',monthlyUsd:'10',userDailyUsd:'10',userMonthlyUsd:'10',dailyRequests:100,userDailyRequests:100,documentRequests:100,approvedTotalUsd:'0.01',approvedTotalRequests:1,approvalReference:'fixture-approval'};
+    const lifetimeRequests=[0,1].map(index=>({...request,requestKey:'ocr-ai:'+doc.id+':lifetime-'+index,pricingVersion:'approval-fixture',maximumUsd:'0.01'}));
+    const lifetime=await Promise.allSettled(lifetimeRequests.map(item=>ai.reserve(item,lifetimePolicy)));
+    ok(lifetime.filter(item=>item.status==='fulfilled').length===1);
+    ok(lifetime.filter(item=>item.status==='rejected').length===1);
+    await rejects(()=>ai.reserve({...lifetimeRequests[1],requestKey:'ocr-ai:'+doc.id+':lifetime-newprice',pricingVersion:'different-pricing'},lifetimePolicy));
+    const winning=lifetime.findIndex(item=>item.status==='fulfilled');
+    ok((await ai.reserve(lifetimeRequests[winning],lifetimePolicy)).reused===true);
+    const admin=randomUUID(), usageId=lifetime[winning].value.id;
+    await db.query('INSERT INTO users(id,"firstName","lastName",email,role,"isActive")VALUES($1,\'Synthetic\',\'Budget Admin\',$2,\'admin\',true)',[admin,admin+'@example.test']);
+    await db.query("UPDATE ocr_ai_usage SET created_at=now()-interval '11 minutes' WHERE id=$1",[usageId]);
+    await rejects(()=>ai.reconcile(usageId,'0','a'.repeat(64),owner));
+    await rejects(()=>ai.reconcile(usageId,'0','not-a-receipt',admin));
+    ok((await ai.reconcile(usageId,'0','a'.repeat(64),admin)).status==='RECONCILED');
+    await rejects(()=>ai.reconcile(usageId,'0','a'.repeat(64),admin));
     const coordinatorInput = {
       owner,
       documentId: doc.id,

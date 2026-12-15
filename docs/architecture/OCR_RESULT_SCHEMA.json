@@ -639,6 +639,19 @@
       "title": "Limitations",
       "type": "array"
     },
+    "multiEngine": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Multiengine"
+    },
     "aiFallback": {
       "additionalProperties": true,
       "title": "Aifallback",
