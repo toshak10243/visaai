@@ -67,6 +67,7 @@ PERIOD = re.compile(
     rf"(?i)({DATE})\s*(?:to|[-–—])\s*({DATE}|present|current|ongoing)\b"
 )
 YEAR_PERIOD = re.compile(r'\b((?:19|20)\d{2})\s*(?:to|[-\u2013\u2014])\s*((?:19|20)\d{2}|present|current|ongoing)\b',re.I)
+ROLE = r'(?:developer|engineer|designer|analyst|manager|consultant|intern|officer|specialist|architect|scientist|administrator|associate)'
 HEADINGS = {
     "education": "education",
     "academic qualifications": "education",
@@ -78,6 +79,7 @@ HEADINGS = {
     "skills": "skills",
     "technical skills": "skills",
     "technologies": "skills",
+    "technologies used": "skills",
     "projects": "projects",
     "certifications": "certifications",
     "awards": "awards",
@@ -106,8 +108,10 @@ def union_months(records, as_of):
         a = int(r.startMonth[:4]) * 12 + int(r.startMonth[5:]) - 1
         end = as_of[:7] if r.current else r.endMonth
         b = int(end[:4]) * 12 + int(end[5:]) - 1 + (0 if r.current else 1)
-        if b < a:
+        current_month = int(as_of[:4]) * 12 + int(as_of[5:7]) - 1
+        if b < a or a > current_month:
             continue
+        b = min(b, current_month)
         intervals.append((a, b))
     merged = []
     for a, b in sorted(intervals):
@@ -124,7 +128,7 @@ def logical_lines(pages):
         lines = list(page.lines)
         boxed = [x for x in lines if x.bbox]
         columns = [lines]
-        if len(boxed) >= 8 and page.width:
+        if len(boxed) >= 8 and page.width and page.quality.get("readingOrder") != "coordinate-section-bands":
             middle = page.width * 0.5
             left = [
                 x
@@ -157,15 +161,20 @@ def parse_resume(pages, as_of=None):
     texts = []
     record_source = None
     record_pages = set()
+    record_sources = []
 
     def flush():
-        nonlocal record, texts, record_source, record_pages
+        nonlocal record, texts, record_source, record_pages, record_sources
         if record and section in ("education", "employment"):
             record["source"] = record_source.model_copy(
                 update={
                     "text": "\n".join(texts)[:2000],
                     "span": None,
-                    "bbox": None,
+                    "bbox": ([[min(p[0] for s in record_sources for p in s.bbox),min(p[1] for s in record_sources for p in s.bbox)],
+                              [max(p[0] for s in record_sources for p in s.bbox),min(p[1] for s in record_sources for p in s.bbox)],
+                              [max(p[0] for s in record_sources for p in s.bbox),max(p[1] for s in record_sources for p in s.bbox)],
+                              [min(p[0] for s in record_sources for p in s.bbox),max(p[1] for s in record_sources for p in s.bbox)]]
+                             if len(record_pages)==1 and record_sources and all(s.bbox for s in record_sources) else None),
                     "page": record_source.page if len(record_pages) == 1 else None,
                 }
             )
@@ -177,6 +186,7 @@ def parse_resume(pages, as_of=None):
                 )
         record, texts, record_source = None, [], None
         record_pages = set()
+        record_sources = []
 
     for text, source in logical_lines(pages):
         if not text:
@@ -219,6 +229,7 @@ def parse_resume(pages, as_of=None):
                 record_source = source
             texts.append(text)
             record_pages.add(source.page)
+            record_sources.append(source)
             if keyvalue:
                 key = keyvalue[1].lower()
                 target = (
@@ -265,31 +276,58 @@ def parse_resume(pages, as_of=None):
             elif not record.get(
                 "title" if section == "employment" else "qualification"
             ):
-                record["title" if section == "employment" else "qualification"] = text[
-                    :500
-                ]
+                role_location = re.fullmatch(r'(?i)(.{1,100}?\b'+ROLE+r'\b)\s*(?:\||\s)\s*([A-Za-z][A-Za-z .\x27-]{1,60},\s*[A-Za-z][A-Za-z .\x27-]{1,60})',text)
+                if section == 'education':
+                    record['qualification'] = text[:500]
+                elif role_location:
+                    record['title'], record['location'] = role_location[1].strip(), role_location[2].strip()
+                elif re.search(r'(?i)\b'+ROLE+r'\b',text) and not re.match(r'^[\u2022\uf0b7*-]',text) and ',' not in text and len(text.split()) <= 12:
+                    record['title'] = text[:500]
+                else:
+                    result.limitations.append('Unassigned employment line retained in source; no role inferred from a skill list.')
             else:
                 if len(record.setdefault("responsibilities", [])) < 40:
-                    record["responsibilities"].append(text.lstrip("•- ")[:1000])
+                    bullet = bool(re.match(r'^[\u2022\uf0b7*-]',text))
+                    cleaned = re.sub(r'^[\s\u2022\uf0b7*-]+','',text)
+                    # A short comma-separated technology list is not a responsibility.
+                    if ',' in cleaned and len(cleaned.split()) < 6 and not re.search(r'(?i)\b(built|developed|managed|led|implemented|delivered|designed)\b',cleaned):
+                        continue
+                    if not bullet and record['responsibilities']:
+                        record['responsibilities'][-1] = (record['responsibilities'][-1]+' '+cleaned)[:1000]
+                    else:
+                        record["responsibilities"].append(cleaned[:1000])
                 else:
                     result.limitations.append(
                         "Responsibility limit reached; remaining text requires manual review."
                     )
         elif section in ("skills", "projects", "certifications", "awards", "languages"):
+            result.sectionSources.setdefault(section, [])
+            if len(result.sectionSources[section]) < 100:
+                result.sectionSources[section].append(source)
+            category = re.match(r'^([A-Za-z][A-Za-z /&-]{1,40}):\s*(.+)$',text) if section == 'skills' else None
+            value_text = category[2] if category else text
             values = (
-                re.split(r"[,;|•]", text)
+                re.split(r"[,;|\u2022\uf0b7]", value_text)
                 if section in ("skills", "languages")
                 else [text]
             )
             for v in values:
-                value = v.strip(" -•")[:1000]
+                value = re.sub(r'^[\s\u2022\uf0b7*-]+','',v).strip().rstrip(',;')[:1000]
+                if section == 'skills':
+                    value = re.sub(r'\s+',' ',value).rstrip('.')
                 limit = 100 if section == "skills" else 40
                 if (
                     value
-                    and value not in getattr(result, section)
+                    and value.casefold() not in {x.casefold() for x in getattr(result, section)}
                     and len(getattr(result, section)) < limit
                 ):
                     getattr(result, section).append(value)
+                if category and value:
+                    key = category[1].strip()
+                    if key in result.skillCategories or len(result.skillCategories) < 30:
+                        items = result.skillCategories.setdefault(key,[])
+                        if value.casefold() not in {x.casefold() for x in items} and len(items) < 100:
+                            items.append(value)
     flush()
     for page in pages:
         for match in re.finditer(r"https?://[^\s<>\"']{1,400}", page.text):

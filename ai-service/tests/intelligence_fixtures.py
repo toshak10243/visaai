@@ -145,3 +145,34 @@ def docx_fixture():
     output = io.BytesIO()
     document.save(output)
     return output.getvalue()
+
+
+def multicolumn_resume_fixture():
+    # Deliberately draw one skills column after the employment heading in PDF stream order.
+    segments = [
+        (180,780,'Nora Example'),(180,762,'Software Engineer'),
+        (40,744,'Exampletown, Region | nora@example.test | 9876543210'),
+        (40,720,'EDUCATION'),(40,700,'Example University 08 2019 - 06 2021'),(40,684,'MCA- CGPA - 8.10'),
+        (40,660,'SKILLS'),(55,644,'Python, React'),(55,628,'PostgreSQL, Docker'),
+        (40,590,'EXPERIENCE'),
+        (300,644,'Node.js, NestJS'),(300,628,'MongoDB, Kubernetes'),(300,612,'REACT, Python'),
+        (40,570,'Example Systems 12 2021 - Present'),(40,552,'Software Engineer Exampletown, Region'),
+        (55,534,'- Developed a scheduling tool handling 200 requests.'),(70,518,'Integrated audited release controls.'),
+        (40,490,'Company: Example Labs'),(40,472,'Role: Analyst'),(40,456,'01 2020 - 06 2021'),
+        (55,440,'- Built reporting workflows for 12 teams.'),
+        (40,414,'PROJECTS'),(40,396,'Example Scheduler'),(55,378,'- Preserved 200+ recorded test requests without inventing claims.'),
+        (40,350,'TECHNOLOGIES USED'),(55,332,'Backend: Node.js, Python'),(55,314,'Frontend: React, TypeScript'),
+    ]
+    commands=[]
+    for x,y,text in segments:
+        text=text.replace('\\','\\\\').replace('(','\\(').replace(')','\\)')
+        commands.append(f'BT /F1 11 Tf {x} {y} Td ({text}) Tj ET')
+    stream='\n'.join(commands)
+    objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+             '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+             '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',f'<< /Length {len(stream)} >>\nstream\n{stream}\nendstream']
+    output='%PDF-1.4\n';offsets=[]
+    for i,obj in enumerate(objects,1):
+        offsets.append(len(output.encode('ascii')));output+=f'{i} 0 obj\n{obj}\nendobj\n'
+    xref=len(output.encode('ascii'));output+='xref\n0 6\n0000000000 65535 f \n'+''.join(f'{o:010d} 00000 n \n' for o in offsets)+f'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n'
+    return output.encode('ascii')

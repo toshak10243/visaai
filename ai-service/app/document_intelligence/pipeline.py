@@ -311,22 +311,18 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
                     if reliable:
                         if len(text) > 50000:
                             raise ValueError("Page text limit")
-                        offset = 0
-                        sources = []
-                        for line in text.splitlines():
-                            sources.append(
-                                Source(
-                                    page=number,
-                                    span=(offset, offset + len(line)),
-                                    text=line[:2000],
-                                    method="pdf-text",
-                                )
-                            )
-                            offset += len(line) + 1
+                        from .pdf_layout import text_sources
+                        coordinate_page = page.get_textpage()
+                        try:
+                            sources = text_sources(coordinate_page, text, number, width, height)
+                        finally:
+                            coordinate_page.close()
                         pages.append(
                             Page(
                                 number=number,
                                 method="pdf-text",
+                                width=round(width), height=round(height),
+                                quality={"readingOrder":"coordinate-section-bands","rawOrderPreserved":True},
                                 text=text,
                                 lines=sources,
                                 durationMs=round(

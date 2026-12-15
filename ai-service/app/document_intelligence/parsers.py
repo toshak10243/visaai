@@ -374,7 +374,7 @@ def mrz_check(value):
 
 
 def structured(pages, selected, extra_tables=None):
-    raw = "\n".join(p.text for p in pages)
+    raw = "\n".join("\n".join(line.text for line in p.lines) if p.quality.get("readingOrder") == "coordinate-section-bands" else p.text for p in pages)
     # Only an explicit printed number-format declaration changes locale. Never
     # infer it from nationality, currency or student preferences.
     numeric_locale = 'decimal-comma' if re.search(r'(?im)^\s*number\s+format\s*:\s*decimal\s+comma\s+and\s+dot\s+grouping\s*$', raw) else None
@@ -809,6 +809,14 @@ def structured(pages, selected, extra_tables=None):
                 if len({value for value, _ in candidates}) == 1:
                     fields.remove(current)
                     add(key, candidates[0][0], candidates[0][1])
+        for line in header[2:]:
+            # Printed city/region pair before a contact separator; no geocoding or country inference.
+            match = re.match(r"^\s*([^\W\d_][\w .'-]{1,60},\s*[^\W\d_][\w .'-]{1,60})(?=\s*\||\s*$)", line.text)
+            location = next((f for f in fields if f.key == 'location'), None)
+            if match and ('|' in line.text or re.search(r'(?i)\b(?:location|address)\b',line.text)) and location is not None and location.original is None:
+                fields.remove(location)
+                add('location', match[1].strip(), line)
+                break
         for heading in [
             "Education",
             "Experience",
@@ -830,4 +838,7 @@ def structured(pages, selected, extra_tables=None):
                     match.group(1).strip(),
                     Source(text=match.group(0)[:2000], method="section-text"),
                 )
+    # Validation is evaluated against the final candidate set, after header recovery.
+    present = {f.key for f in fields if f.normalized is not None and str(f.normalized).strip()}
+    findings = [f for f in findings if not (f.ruleId == 'field.missing' and f.field in present)]
     return kind, evidence, fields, tables[:100], findings[:1000]

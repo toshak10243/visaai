@@ -38,6 +38,7 @@ export function IntelligenceExpertReview({
         action: decision,
         corrections: result.review.corrections,
         tableCorrections: result.review.tableCorrections || {},
+        resumeCorrections: result.review.resumeCorrections || {},
         note,
       })
       setResult((await api.get<OcrResult>(`/documents/${documentId}/extractions/${resultId}`)).data)
@@ -107,10 +108,24 @@ export function IntelligenceExpertReview({
               </table>
             </div>
           ))}
+          {result.data.resume && <section className="workspace-panel">
+            <h4>Student-reviewed structured resume</h4>
+            <p>These are saved review values. Compare them with the original before deciding; they are not independently verified.</p>
+            {(['education','employment'] as const).map(section=><div key={section}><h4>{section}</h4>
+              {(result.effective?.resume || result.data.resume)![section].map((record,index)=><div className="ocr-field" key={index}>
+                <strong>{'title' in record ? record.title : record.qualification}</strong><p>{record.organization}</p>
+                <p>{record.startMonth || record.startYear} to {'current' in record && record.current ? 'present' : record.endMonth || record.endYear}</p>
+                {'responsibilities' in record && <ul>{record.responsibilities.map((text,i)=><li key={i}>{text}</li>)}</ul>}
+                <details><summary>Immutable original source</summary><pre className="ocr-source-text">{record.source.text}</pre></details>
+              </div>)}
+            </div>)}
+            {(['skills','projects'] as const).map(section=><div key={section}><h4>{section}</h4><ul>{(result.effective?.resume || result.data.resume)![section].map((text,index)=><li key={index}>{text}</li>)}</ul></div>)}
+            <details><summary>Original machine resume and saved corrections</summary><pre className="ocr-source-text">{JSON.stringify({machine:result.data.resume,corrections:result.review.resumeCorrections || {}},null,2)}</pre></details>
+          </section>}
           <details>
             <summary>Extraction source text and findings</summary>
             <pre className="ocr-source-text">{result.data.rawText}</pre>
-            {result.data.findings.map((f, i) => (
+            {(result.effective || result.data).findings.map((f, i) => (
               <p key={i}>
                 {f.severity} · {f.message}
               </p>

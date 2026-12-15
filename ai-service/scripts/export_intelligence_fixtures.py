@@ -23,6 +23,9 @@ def add(name, kind, mime, data, expect):
     )
 
 
+from intelligence_fixtures import multicolumn_resume_fixture
+add('multicolumn-resume.pdf','resume','application/pdf',multicolumn_resume_fixture(),{'field':'location','value':'Exampletown, Region','method':'pdf-text','multicolumnResume':True})
+
 add('unlabelled-resume.pdf', 'resume', 'application/pdf', pdf_fixture(
     'Morgan Example\nSoftware Engineer\nEDUCATION\nExample University 08 2022 - 06 2024\nMCA- CGPA - 8.20\nExample College 07 2019 - 05 2022\nBCA- Percentage -72%\nSKILLS\nPython, React\nEXPERIENCE\nCompany: Example Systems\nRole: Developer\n12 2023 - Present\nPROJECTS\nSample scheduling application',
     links=['https://example.test/portfolio']),

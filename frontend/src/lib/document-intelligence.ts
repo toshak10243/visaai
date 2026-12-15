@@ -24,6 +24,7 @@ export type OcrFinding = {
   message: string
   expected: string | null
 }
+export type ResumeCorrections = Record<string, unknown>
 export type OcrResult = {
   id: string
   versionId: string
@@ -116,6 +117,8 @@ export type OcrResult = {
       awards: string[]
       languages: string[]
       professionalLinks?: string[]
+      skillCategories?: Record<string,string[]>
+      sectionSources?: Record<string,OcrSource[]>
       experienceMonths: number | null
       experienceAsOf: string
       experienceMethod: string
@@ -132,10 +135,13 @@ export type OcrResult = {
     crossDocumentComparisons: { field: string; otherVersionId: string; outcome: string }[]
     aiFallback: { enabled: false; status: string }
   }
+  effective?: OcrResult['data']
+  confirmedData?: OcrResult['data'] | null
   review: {
     documentClassification?: string | null
     corrections: Record<string, string | null>
     tableCorrections?: Record<string, string | null>
+    resumeCorrections?: ResumeCorrections
     note?: string
     action: string
   }

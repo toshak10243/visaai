@@ -55,6 +55,7 @@ class ResumeRecord(StrictModel):
     qualification: str | None = None
     specialization: str | None = None
     gradeText: str | None = None
+    location: str | None = None
     startMonth: str | None = None
     endMonth: str | None = None
     startYear: int | None = None
@@ -77,6 +78,8 @@ class Resume(StrictModel):
     awards: list[str] = Field(default_factory=list, max_length=40)
     languages: list[str] = Field(default_factory=list, max_length=40)
     professionalLinks: list[str] = Field(default_factory=list, max_length=20)
+    skillCategories: dict[str, list[str]] = Field(default_factory=dict, max_length=30)
+    sectionSources: dict[str, list[Source]] = Field(default_factory=dict, max_length=10)
     experienceMonths: int | None = None
     experienceAsOf: str
     experienceMethod: str = "union-of-explicit-month-intervals; inclusive printed end month; excludes current incomplete month"

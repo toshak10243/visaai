@@ -11,6 +11,7 @@
   Query,
   Res,
   ParseIntPipe,
+  ConflictException,
 } from '@nestjs/common';
 import {
   IsInt,
@@ -49,6 +50,7 @@ export class IntelligenceReviewDto {
   @IsInt() @Min(0) revision: number;
   @IsIn([
     'DRAFT',
+    'WITHDRAWN',
     'STUDENT_CONFIRMED',
     'REQUESTED',
     'HUMAN_REVIEWED',
@@ -71,6 +73,7 @@ export class IntelligenceReviewDto {
   documentClassification?: string;
   @IsObject() corrections: Record<string, string | null>;
   @IsOptional() @IsObject() tableCorrections?: Record<string, string | null>;
+  @IsOptional() @IsObject() resumeCorrections?: Record<string, unknown>;
   @IsOptional() @IsString() @MaxLength(3000) note?: string;
 }
 export class IntelligenceReconcileDto {
@@ -85,6 +88,13 @@ export class IntelligenceReconcileDto {
 @Controller('documents')
 export class DocumentIntelligenceController {
   constructor(private readonly intelligence: DocumentIntelligenceService) {}
+  @Get(':id/extractions/:result/confirmed')
+  @Header('Cache-Control', 'no-store')
+  async confirmed(@CurrentUser() user:User,@Param('id',ParseUUIDPipe) id:string,@Param('result',ParseUUIDPipe) result:string) {
+    const extraction=await this.intelligence.result(user,id,result);
+    if(!extraction.confirmedData) throw new ConflictException('Current confirmed extraction required');
+    return {resultId:extraction.id,versionId:extraction.versionId,reviewRevision:extraction.revision,data:extraction.confirmedData};
+  }
   @Get(':id/extractions/:result/page/:page')
   @Header('Cache-Control', 'no-store')
   async previewResultPage(

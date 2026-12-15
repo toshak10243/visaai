@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
 import { DocumentOriginal } from './DocumentOriginal'
+import { ResumeEditor } from './ResumeEditor'
 import { ExternalOcrReview } from './ExternalOcrReview'
 import type { OcrResult, OcrJob, OcrSource } from '@/lib/document-intelligence'
 
@@ -39,6 +40,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
     [jobs, setJobs] = useState<OcrJob[]>([]),
     [result, setResult] = useState<OcrResult | null>(null),
     [corrections, setCorrections] = useState<Record<string, string | null>>({}),
+    [resumeCorrections, setResumeCorrections] = useState<Record<string,unknown>>({}),
     [tableCorrections, setTableCorrections] = useState<Record<string, string | null>>({}),
     [historyPage, setHistoryPage] = useState(1),
     [error, setError] = useState(''),
@@ -69,6 +71,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
       setAlternativeSource(null)
       setCorrections(r.review.corrections || {})
       setTableCorrections(r.review.tableCorrections || {})
+      setResumeCorrections(r.review.resumeCorrections || {})
       setSelectedPage(1)
       setReviewHistory([])
     },
@@ -151,9 +154,11 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
       await action(`extractions/${result.id}/review`, {
         revision: result.revision,
         action: state,
+        ...(state === 'WITHDRAWN' ? {note:'Student withdrew a pending review request to correct extracted information.'} : {}),
         corrections,
         ...(documentClassification ? { documentClassification } : {}),
         tableCorrections,
+        resumeCorrections:Object.fromEntries(Object.entries(resumeCorrections).map(([key,value])=>[key,Array.isArray(value)?value.map(item=>String(item).trim()).filter(Boolean):value])),
       })
   }
   async function openProfile() {
@@ -218,6 +223,10 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
           verification is not performed. Optional external processing is separately controlled and
           requires permission.
         </p>
+        {result?.currentVersion && result.reviewStatus === 'REQUESTED' && <div className="workspace-panel">
+          <p>Expert review is pending. Withdraw your request to make corrections or reprocess. The previous request and readings remain in audit history; withdrawal is not expert approval.</p>
+          <button className="ws-button secondary" disabled={busy} onClick={()=>void review('WITHDRAWN')}>Withdraw pending review request</button>
+        </div>}
         {jobs.slice(0, 5).map((j) => (
           <div key={j.id} className="section-row">
             <p role="status">
@@ -284,7 +293,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
       ) : (
         <>
           <div className="ocr-review-grid">
-            <section className="workspace-panel ocr-original">
+            <section id="ocr-original" tabIndex={-1} aria-label="Original document preview" className="workspace-panel ocr-original">
               <h2>Original document</h2>
               {result.mime.includes('wordprocessingml') ? (
                 <p>
@@ -351,6 +360,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                 </aside>
               )}
             </section>
+            <div className="ocr-review-content">
             <section className="workspace-panel">
               <h2>Extracted information</h2>
               <div className="ws-field">
@@ -406,11 +416,12 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                 </details>
               )}
               {result.data.fields.map((f) => {
-                const compared = result.data.profileComparisons.find((c) => c.field === f.key)
+                const FieldControl = /summary|Text$/.test(f.key) || (f.normalized?.length || 0) > 160 ? 'textarea' : 'input'
+                const compared = (result.effective || result.data).profileComparisons.find((c) => c.field === f.key)
                 return (
                   <div className="ocr-field" key={f.key}>
                     <label htmlFor={`ocr-${f.key}`}>{f.label}</label>
-                    <input
+                    <FieldControl
                       id={`ocr-${f.key}`}
                       value={
                         Object.hasOwn(corrections, f.key)
@@ -425,7 +436,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                       }
                     />
                     <small>
-                      {f.origin === 'missing'
+                      {Object.hasOwn(corrections,f.key) && corrections[f.key] ? 'Student correction · original reading retained' : f.origin === 'missing'
                         ? 'Missing · review required'
                         : f.origin === 'calculated'
                           ? 'Calculated · check printed source'
@@ -442,6 +453,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                           : ''}
                       </p>
                     )}
+                    {f.key === 'phone' && compared?.outcome === 'NORMALIZED_MATCH' && <small>National format compared using the explicit international calling code in the profile. The printed number is preserved; this is not phone ownership verification.</small>}
                     {result.data.multiEngine?.fields
                       .filter((item) => item.field === f.key)
                       .map((item) => (
@@ -551,9 +563,9 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                 </button>
               </div>
             </section>
-          </div>
           <section className="workspace-panel">
             <h2>Validation and consistency findings</h2>
+            <p>Checks and profile comparisons use the last saved review. Save your draft to refresh them; original machine findings remain in extraction history.</p>
             {result.data.multiEngine && (
               <p role="status">
                 Additional local review:{' '}
@@ -635,11 +647,11 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
               </p>
             ))}
 
-            {result.data.findings.length === 0 ? (
+            {(result.effective || result.data).findings.length === 0 ? (
               <p>No configured rule findings. This does not establish authenticity.</p>
             ) : (
               <ul>
-                {result.data.findings.map((f, i) => (
+                {(result.effective || result.data).findings.map((f, i) => (
                   <li key={i}>
                     <strong>
                       {f.severity.replaceAll('_', ' ')} · {f.field || 'Document'}
@@ -661,100 +673,11 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
               </p>
             ))}
           </section>
-          {result.data.resume && (
-            <section className="workspace-panel">
-              <h2>Structured resume — review required</h2>
-              <p>
-                Records are extracted candidates. Confirm relationships against the original before
-                using them in your profile or a future interview.
-              </p>
-              <h3>Education</h3>
-              {result.data.resume.education.map((record, index) => (
-                <div className="ocr-field" key={index}>
-                  <strong>{record.qualification || 'Qualification not detected'}</strong>
-                  {record.gradeText && <p>Printed grade: {record.gradeText}</p>}
-                  <p>
-                    {record.organization || 'Institution not detected'} ·{' '}
-                    {record.startMonth ||
-                      (record.startYear
-                        ? `${record.startYear} (year only)`
-                        : 'Start not detected')}{' '}
-                    —{' '}
-                    {record.endMonth ||
-                      (record.endYear ? `${record.endYear} (year only)` : 'End not detected')}
-                  </p>
-                  <details>
-                    <summary>Source evidence</summary>
-                    <pre className="ocr-source-text">{record.source.text}</pre>
-                  </details>
-                </div>
-              ))}
-              <h3>Employment</h3>
-              {result.data.resume.employment.map((record, index) => (
-                <div className="ocr-field" key={index}>
-                  <strong>{record.title || 'Role not detected'}</strong>
-                  <p>
-                    {record.organization || 'Company not detected'} ·{' '}
-                    {record.startMonth ||
-                      (record.startYear
-                        ? `${record.startYear} (year only)`
-                        : 'Start not detected')}{' '}
-                    —{' '}
-                    {record.current
-                      ? 'Present'
-                      : record.endMonth ||
-                        (record.endYear ? `${record.endYear} (year only)` : 'End not detected')}
-                  </p>
-                  <ul>
-                    {record.responsibilities.map((text, i) => (
-                      <li key={i}>{text}</li>
-                    ))}
-                  </ul>
-                  <details>
-                    <summary>Source evidence</summary>
-                    <pre className="ocr-source-text">{record.source.text}</pre>
-                  </details>
-                </div>
-              ))}
-              <p>
-                Estimated non-overlapping month coverage:{' '}
-                {result.data.resume.experienceMonths == null
-                  ? 'Not established'
-                  : `${result.data.resume.experienceMonths} months`}{' '}
-                · as of {result.data.resume.experienceAsOf}
-              </p>
-              <small>{result.data.resume.experienceMethod}</small>
-              {(['skills', 'projects', 'certifications', 'awards', 'languages'] as const).map(
-                (section) => (
-                  <div key={section}>
-                    <h3>{section.charAt(0).toUpperCase() + section.slice(1)}</h3>
-                    <ul>
-                      {result.data.resume![section].map((text, i) => (
-                        <li key={i}>{text}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )
-              )}
-              {!!result.data.resume.professionalLinks?.length && (
-                <div>
-                  <h3>Printed professional links</h3>
-                  <ul>
-                    {result.data.resume.professionalLinks.map((link) => (
-                      <li key={link}>{link}</li>
-                    ))}
-                  </ul>
-                  <p>Extracted text only; ownership and link safety are not verified.</p>
-                </div>
-              )}
-              {result.data.resume.limitations.map((text, i) => (
-                <p key={i}>{text}</p>
-              ))}
-              <Link href="/profile" className="ws-text-button">
-                Review and edit profile records
-              </Link>
-            </section>
-          )}
+          {result.data.resume && <ResumeEditor
+            resume={result.effective?.resume || result.data.resume} patches={resumeCorrections}
+            onChange={setResumeCorrections} disabled={busy || !result.currentVersion}
+            onSave={()=>void review('DRAFT')} onConfirm={()=>void review('STUDENT_CONFIRMED')}
+            onSource={source=>{setSelectedSource(null);setAlternativeSource(source);if(source.page)setSelectedPage(source.page);if(window.matchMedia('(max-width:900px)').matches)document.getElementById('ocr-original')?.scrollIntoView({behavior:'smooth'})}} />}
           {result.data.tables.map((t, i) => (
             <section className="workspace-panel vault-table-wrap" key={i}>
               <h2>Extracted table {i + 1}</h2>
@@ -903,6 +826,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
               ))
             )}
           </section>
+          </div></div>
         </>
       )}
     </div>

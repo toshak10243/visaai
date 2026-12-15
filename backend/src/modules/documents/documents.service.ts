@@ -24,6 +24,7 @@ import { reserveUsage, releaseUsage, UsageReservation } from './usage-policy';
 import { extractionReport } from './document-rules';
 import { LegacyOcrMigration } from './legacy-ocr-migration';
 import { hasStructuredExtraction } from './extraction-usability';
+import { reviewedExtraction } from './ocr-reviewed';
 
 @Injectable()
 export class DocumentsService implements OnModuleInit, OnModuleDestroy {
@@ -200,6 +201,8 @@ export class DocumentsService implements OnModuleInit, OnModuleDestroy {
           stage:report.stage, reviewStatus:result.review_status, authenticityVerified:false,
           structuredDataAvailable:hasStructuredExtraction(data),
           ocr:data, studentReview:review,
+          effectiveOcr:reviewedExtraction(data,review),
+          confirmedOcr:['STUDENT_CONFIRMED','HUMAN_REVIEWED'].includes(result.review_status) ? reviewedExtraction(data,review) : null,
           notice:'Machine readings are preserved separately from student corrections. Partial extraction requires review; this report does not certify authenticity.',
         };
       }

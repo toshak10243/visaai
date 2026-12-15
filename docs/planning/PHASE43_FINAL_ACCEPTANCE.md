@@ -1,5 +1,7 @@
 # Phase 4.3 engineering delivery and owner acceptance report
 
+Latest follow-up: [resume layout, validation and structured review corrections](PHASE43_RESUME_REVIEW_FIX.md), 16 December 2026. Owner resume reprocessed locally after explicitly approved audited request withdrawal; final owner retest remains pending. This supersedes no production gate and does not authorize Phase 5.
+
 ## Owner-discovered report failure and corrective follow-up
 
 The first authorized resume test failed: the legacy preparation export read obsolete slots while actual v2 text was encrypted elsewhere; name-first resume classification also prevented nested parsing. Historical synthetic passes did not cover this exporter. See [confirmed causes, implementation, new regression evidence and retest workflow](PHASE43_REPORT_EXPORT_FIX.md). The same resume was reprocessed locally with history preserved. **Owner retest and final OCR acceptance remain pending.** No external processing or automatic profile import was performed.

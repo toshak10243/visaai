@@ -27,6 +27,8 @@ import { OcrAiCoordinator } from './ocr-ai-coordinator';
 import { geminiExtract } from './ocr-gemini';
 import sharp from 'sharp';
 import { hasStructuredExtraction } from './extraction-usability';
+import { resumeReview, reviewedExtraction } from './ocr-reviewed';
+import { parsePhoneNumberFromString } from 'libphonenumber-js/max';
 
 export function privateOcrOrigin(
   value = process.env.OCR_SERVICE_URL || 'http://127.0.0.1:8000',
@@ -55,6 +57,11 @@ export function normalizedCompare(a: unknown, b: unknown, dataType?: string) {
   if (a == null || a === '') return 'MISSING_IN_DOCUMENT';
   if (b == null || b === '') return 'MISSING_IN_PROFILE';
   if (String(a) === String(b)) return 'EXACT_MATCH';
+  if (dataType === 'phone') {
+    const reference = String(b).trim().startsWith('+') ? parsePhoneNumberFromString(String(b)) : undefined;
+    const candidate = String(a).trim().startsWith('+') ? parsePhoneNumberFromString(String(a)) : reference?.country ? parsePhoneNumberFromString(String(a),reference.country) : undefined;
+    return reference?.isValid() && candidate?.isValid() && reference.number === candidate.number ? 'NORMALIZED_MATCH' : 'MISMATCH';
+  }
   if (
     dataType === 'decimal' &&
     [a, b].every((v) => /^-?\d+(?:\.\d+)?$/.test(String(v)))
@@ -381,6 +388,14 @@ export class DocumentIntelligenceService {
         resultId: r.id,
         versionId: r.version_id,
       });
+      const data = this.open(r.payload, 'ocr:' + r.id, r.owner_id);
+      const reviewed = review ? this.open(review.payload, 'ocr-review:' + review.id, r.owner_id) : {corrections:{},action:'DRAFT'};
+      const effective = reviewedExtraction(data, reviewed);
+      effective.profileComparisons = (data.profileComparisons || []).map((comparison: any)=>{
+        const field = effective.fields.find((f: any)=>f.key===comparison.field);
+        return {...comparison,documentValue:field?.normalized ?? null,outcome:normalizedCompare(field?.normalized,comparison.profileValue,comparison.field==='phone'?'phone':field?.dataType)};
+      });
+      const currentVersion = doc.currentVersionId === r.version_id && doc.verificationReport?.intelligenceResultId === r.id;
       return {
         id: r.id,
         documentId: id,
@@ -392,10 +407,8 @@ export class DocumentIntelligenceService {
         createdAt: r.created_at,
         revision: r.review_revision,
         reviewStatus: r.review_status,
-        data: this.open(r.payload, 'ocr:' + r.id, r.owner_id),
-        review: review
-          ? this.open(review.payload, 'ocr-review:' + review.id, r.owner_id)
-          : { corrections: {}, action: 'DRAFT' },
+        data, review:reviewed, effective,
+        confirmedData: currentVersion && ['STUDENT_CONFIRMED','HUMAN_REVIEWED'].includes(r.review_status) ? effective : null,
       };
     });
   }
@@ -481,7 +494,7 @@ export class DocumentIntelligenceService {
       field: f.key,
       documentValue: f.normalized,
       profileValue: profile[f.key] ?? null,
-      outcome: normalizedCompare(f.normalized, profile[f.key], f.dataType),
+      outcome: normalizedCompare(f.normalized, profile[f.key], f.key === 'phone' ? 'phone' : f.dataType),
       sourceVersionId: doc.currentVersionId,
     }));
     const previous = await m.query(
@@ -726,6 +739,7 @@ export class DocumentIntelligenceService {
       corrections: Record<string, string | null>;
       note?: string;
       tableCorrections?: Record<string, string | null>;
+      resumeCorrections?: Record<string, unknown>;
       documentClassification?: string;
     },
   ) {
@@ -761,7 +775,7 @@ export class DocumentIntelligenceService {
       )
     )[0].owner_id;
     const owner = actor.id === ownerId;
-    const studentActions = ['DRAFT', 'STUDENT_CONFIRMED', 'REQUESTED'];
+    const studentActions = ['DRAFT', 'STUDENT_CONFIRMED', 'REQUESTED', 'WITHDRAWN'];
     if (
       owner
         ? !studentActions.includes(body.action)
@@ -770,10 +784,14 @@ export class DocumentIntelligenceService {
       throw new BadRequestException('Review action is not permitted');
     if (!owner && !body.note?.trim())
       throw new BadRequestException('Reviewer reason is required');
+    if (body.action === 'WITHDRAWN' && !body.note?.trim())
+      throw new BadRequestException('Withdrawal reason is required');
     body.corrections = {
       ...existing.review.corrections,
       ...body.corrections,
     };
+    const resumeCorrections = {...existing.review.resumeCorrections,...body.resumeCorrections};
+    resumeReview(existing.data.resume,resumeCorrections);
     const tableCorrections = {
       ...existing.review.tableCorrections,
       ...body.tableCorrections,
@@ -794,6 +812,7 @@ export class DocumentIntelligenceService {
       Buffer.byteLength(
         JSON.stringify({
           corrections: body.corrections,
+          resumeCorrections,
           tableCorrections,
           note: body.note,
         }),
@@ -872,10 +891,12 @@ export class DocumentIntelligenceService {
           'Historical extraction cannot change current review',
         );
       if (!owner) await assertConsultantAccess(m, actor, r.owner_id, true);
-      if (['REQUESTED', 'HUMAN_REVIEWED'].includes(r.review_status) && owner)
+      if (owner && (r.review_status === 'HUMAN_REVIEWED' || (r.review_status === 'REQUESTED' && body.action !== 'WITHDRAWN')))
         throw new ConflictException(
           'Wait for expert review before changing this result',
         );
+      if (body.action === 'WITHDRAWN' && (!owner || r.review_status !== 'REQUESTED'))
+        throw new ConflictException('Only the owner can withdraw a still-pending review request');
       const reviewId = randomUUID(),
         revision = r.review_revision + 1;
       await m.query(
@@ -889,6 +910,7 @@ export class DocumentIntelligenceService {
           this.seal(
             {
               corrections: body.corrections,
+              resumeCorrections,
               documentClassification,
               tableCorrections,
               action: body.action,
@@ -904,9 +926,12 @@ export class DocumentIntelligenceService {
       );
       await m.query(
         'UPDATE document_extraction_results SET review_revision=$2,review_status=$3 WHERE id=$1',
-        [r.id, revision, body.action],
+        // Withdrawal is an audit action returning the workflow to its existing draft state.
+        [r.id, revision, body.action === 'WITHDRAWN' ? 'DRAFT' : body.action],
       );
-      if (body.action === 'REQUESTED')
+      if (body.action === 'WITHDRAWN')
+        doc.verificationReport = {...doc.verificationReport,stage:'awaiting_confirmation'};
+      else if (body.action === 'REQUESTED')
         doc.verificationReport = {
           ...doc.verificationReport,
           stage: 'review_requested',
@@ -928,7 +953,7 @@ export class DocumentIntelligenceService {
           r.version_id,
           body.action === 'REQUESTED'
             ? 'NEEDS_REVIEW'
-            : body.action === 'DRAFT'
+            : ['DRAFT','WITHDRAWN'].includes(body.action)
               ? 'NOT_REVIEWED'
               : body.action,
         ],
@@ -961,7 +986,7 @@ export class DocumentIntelligenceService {
         'ocr.review.' + body.action.toLowerCase(),
         { resultId, revision },
       );
-      return { revision, reviewStatus: body.action };
+      return { revision, reviewStatus: body.action === 'WITHDRAWN' ? 'DRAFT' : body.action };
     });
   }
   async reconcile(actor: User, id: string, resultId: string, body: any) {

@@ -466,6 +466,53 @@ async function main() {
         updated.records.education[0].institution ===
           'SPECIMEN Document Institute',
     );
+    if(process.env.BROWSER_RESUME_REVIEW==='true') {
+      const previousReviewUrl=page.url();
+      await page.goto('http://localhost:3000/documents');
+      await page.locator('#vault-upload-type').selectOption('resume');
+      const fixtureCode='import sys;sys.path[:0]='+JSON.stringify([path.resolve('ai-service/tests'),path.resolve('ai-service/.packages')])+';from intelligence_fixtures import multicolumn_resume_fixture;sys.stdout.buffer.write(multicolumn_resume_fixture())';
+      const resumePdf=require('child_process').execFileSync('python',['-c',fixtureCode],{maxBuffer:1000000});
+      await page.locator('#vault-file-input').setInputFiles({name:'SPECIMEN-multicolumn.pdf',mimeType:'application/pdf',buffer:resumePdf});
+      const uploaded=page.waitForResponse(r=>r.url().endsWith('/documents/upload')&&r.request().method()==='POST'&&r.status()===201);
+      await page.getByRole('button',{name:'Upload / retry queued files',exact:true}).click();
+      const resumeDoc=await (await uploaded).json();
+      await page.goto('http://localhost:3000/documents/'+resumeDoc.id+'/review');
+      await page.getByText('Security scan passed',{exact:true}).waitFor({timeout:60000});
+      await page.getByRole('button',{name:'Extract information',exact:true}).click();
+      const role=page.getByLabel('Employment 1 role',{exact:true});
+      await role.waitFor({timeout:120000});
+      check('multi-column resume role excludes adjacent technical skills',await role.inputValue()==='Software Engineer');
+      check('unlabelled resume location visible',await page.locator('#ocr-location').inputValue()==='Exampletown, Region');
+      await role.fill('Senior Engineer');
+      await page.getByLabel('Employment 1 responsibilities',{exact:true}).fill('Reviewed synthetic releases\nDelivered 200 recorded test requests');
+      await page.locator('#resume-skills').fill('Python\nReact');
+      await page.locator('#resume-projects').fill('Example Scheduler: 200+ recorded test requests');
+      await page.getByRole('button',{name:'Save structured draft',exact:true}).click();
+      await page.waitForTimeout(800);await page.reload();await role.waitFor();
+      check('structured role and responsibilities persist as review corrections',await role.inputValue()==='Senior Engineer' && (await page.getByLabel('Employment 1 responsibilities',{exact:true}).inputValue()).includes('200 recorded'));
+      check('skills and project multiline corrections persist',(await page.locator('#resume-skills').inputValue())==='Python\nReact' && (await page.locator('#resume-projects').inputValue()).includes('200+'));
+      await role.scrollIntoViewIfNeeded();
+      const originalBox=await page.locator('#ocr-original').boundingBox();
+      check('desktop original remains sticky during long structured review',(await page.locator('#ocr-original').evaluate(el=>getComputedStyle(el).position==='sticky')) && originalBox.y>=0 && originalBox.y<800);
+      await page.screenshot({path:path.join(evidence,'resume-structured-desktop.png'),fullPage:false});
+      await page.setViewportSize({width:390,height:844});
+      check('resume mobile has no horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+      await page.getByRole('link',{name:'Back to original document',exact:true}).click();
+      await page.waitForTimeout(500);
+      const mobileOriginalBox=await page.locator('#ocr-original').boundingBox();
+      await page.screenshot({path:path.join(evidence,'resume-structured-mobile.png'),fullPage:false});
+      if(!(mobileOriginalBox.y>=-30 && mobileOriginalBox.y<844)) console.log('Synthetic mobile original position: '+JSON.stringify(mobileOriginalBox));
+      check('mobile original accessible from structured editor',(await page.getByRole('heading',{name:'Original document',exact:true,level:2}).isVisible()) && mobileOriginalBox.y>=-30 && mobileOriginalBox.y<844);
+      await page.setViewportSize({width:1440,height:1000});
+      await page.getByRole('button',{name:'Confirm structured information',exact:true}).click();await page.waitForTimeout(700);
+      const hist=await (await fetch('http://localhost:4000/api/v1/documents/'+resumeDoc.id+'/extractions',{headers})).json();
+      const confirmed=await fetch('http://localhost:4000/api/v1/documents/'+resumeDoc.id+'/extractions/'+hist[0].id+'/confirmed',{headers});
+      const confirmedBody=await confirmed.json();
+      check('confirmed contract releases corrected structured role only',confirmed.status===200 && confirmedBody.data.resume.employment[0].title==='Senior Engineer');
+      const exported=await (await fetch('http://localhost:4000/api/v1/documents/'+resumeDoc.id+'/report',{headers})).text();
+      check('preparation export retains corrected and original resume',exported.includes('Senior Engineer')&&exported.includes('Software Engineer')&&exported.includes('confirmedOcr'));
+      await page.goto(previousReviewUrl);
+    }
     await db.query(
       'INSERT INTO users(id,"firstName","lastName",email,phone,"passwordHash",role,provider,"isEmailVerified","isActive","notificationPreferences")VALUES($1,\'Synthetic\',\'Reviewer\',$2,\'+14165550124\',$3,\'consultant\',\'local\',true,true,$4)',
       [
@@ -573,7 +620,7 @@ async function main() {
       ],
     };
     await fs.writeFile(
-      path.resolve('docs/testing/results/'+(process.env.BROWSER_REPORT_FIX==='true'?'phase43-report-fix':process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
+      path.resolve('docs/testing/results/'+(process.env.BROWSER_RESUME_REVIEW==='true'?'phase43-resume-review':process.env.BROWSER_REPORT_FIX==='true'?'phase43-report-fix':process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
       JSON.stringify(report, null, 2),
     );
     await context.close();

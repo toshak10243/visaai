@@ -535,6 +535,40 @@ const { hashPassword } = require('../dist/auth/passwords'),
         assert.equal(extraction.data.pageCount, null);
         checks++;
       }
+      if (fixture.expect.multicolumnResume) {
+        assert.equal(extraction.data.resume.employment[0].title,'Software Engineer');
+        assert.equal(extraction.data.resume.employment.length,2);
+        assert.ok(!extraction.data.findings.some(f=>f.ruleId==='field.missing' && ['fullName','email','phone','location'].includes(f.field)));
+        const endpoint='/documents/'+document.id+'/extractions/'+extraction.id;
+        await call(endpoint+'/confirmed','GET',undefined,tokens[0],409);
+        await call(endpoint+'/review','POST',{revision:0,action:'DRAFT',corrections:{},resumeCorrections:{'employment.99.title':'Rejected'}},tokens[0],400);
+        await call(endpoint+'/review','POST',{revision:0,action:'DRAFT',corrections:{},resumeCorrections:{'employment.0.title':'Senior Engineer','employment.0.responsibilities':['Reviewed synthetic releases'],skills:['Python','React'],projects:['Example Scheduler: 200+ recorded test requests']}},tokens[0],201);
+        let revised=await (await call(endpoint,'GET',undefined,tokens[0])).json();
+        assert.equal(revised.data.resume.employment[0].title,'Software Engineer');
+        assert.equal(revised.effective.resume.employment[0].title,'Senior Engineer');
+        assert.equal(revised.confirmedData,null);
+        await call(endpoint+'/review','POST',{revision:revised.revision,action:'STUDENT_CONFIRMED',corrections:{}},tokens[0],201);
+        const confirmed=await (await call(endpoint+'/confirmed','GET',undefined,tokens[0])).json();
+        assert.equal(confirmed.data.resume.employment[0].title,'Senior Engineer');
+        const exportResponse=await call('/documents/'+document.id+'/report','GET',undefined,tokens[0]);
+        const downloaded=await exportResponse.text();
+        assert.ok(downloaded.includes('Senior Engineer') && downloaded.includes('confirmedOcr'));
+        await call(endpoint+'/confirmed','GET',undefined,tokens[1],404);
+        let beforeWithdraw=await (await call(endpoint,'GET',undefined,tokens[0])).json();
+        await call(endpoint+'/review','POST',{revision:beforeWithdraw.revision,action:'REQUESTED',corrections:{}},tokens[0],201);
+        await call(endpoint+'/review','POST',{revision:beforeWithdraw.revision+1,action:'DRAFT',corrections:{}},tokens[0],409);
+        await call(endpoint+'/review','POST',{revision:beforeWithdraw.revision+1,action:'WITHDRAWN',corrections:{},note:'Synthetic owner correction cycle'},tokens[0],201);
+        const withdrawn=await (await call(endpoint,'GET',undefined,tokens[0])).json();
+        assert.equal(withdrawn.reviewStatus,'DRAFT');
+        assert.equal(withdrawn.review.action,'WITHDRAWN');
+        assert.equal(withdrawn.effective.resume.employment[0].title,'Senior Engineer');
+        assert.equal(withdrawn.confirmedData,null);
+        await call(endpoint+'/confirmed','GET',undefined,tokens[0],409);
+        await call(endpoint+'/review','POST',{revision:withdrawn.revision,action:'WITHDRAWN',corrections:{},note:'Cannot withdraw twice'},tokens[0],409);
+        checks+=3;
+
+        checks+=8;
+      }
       if (fixture.expect.unlabelledResume) {
         assert.equal(extraction.data.detectedType, 'resume');
         assert.equal(extraction.data.resume.education.length, 2);
@@ -712,11 +746,11 @@ const { hashPassword } = require('../dist/auth/passwords'),
       foreignAccessDenied: true,
       identityReconciliationDenied: true,
       paidAiCalls: 0,
-      browser: 'Separate phase43-report-fix-browser.json synthetic evidence',
+      browser: 'Separate phase43-resume-review-browser.json synthetic evidence',
       productionReady: false,
     };
     require('fs').writeFileSync(
-      require('path').resolve('../docs/testing/results/phase43-report-fix-http.json'),
+      require('path').resolve('../docs/testing/results/phase43-resume-review-http.json'),
       JSON.stringify(report, null, 2),
     );
     console.log(checks + ' real hybrid OCR API checks passed.');
