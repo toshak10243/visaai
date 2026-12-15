@@ -535,6 +535,24 @@ const { hashPassword } = require('../dist/auth/passwords'),
         assert.equal(extraction.data.pageCount, null);
         checks++;
       }
+      if (fixture.expect.cbseAcademic) {
+        assert.equal(extraction.data.detectedType,'academic');checks++;
+        const table=extraction.data.tables.find(table=>table.tableType==='academic-subjects');
+        assert.equal(table.rows.length,3);checks++;
+        assert.equal(table.calculation.maximum,300);assert.equal(table.calculation.percentage,'80.67');checks+=2;
+        assert.ok(table.rows.every(row=>row.academicChecks.every(check=>check.outcome==='PASS')));checks++;
+        assert.ok(extraction.data.fields.some(field=>field.key==='motherName'&&field.normalized==='Ria Example'));checks++;
+        assert.equal(extraction.data.multiEngine?.reasons.includes('bilingual_academic_header_review'),true);checks++;
+        const endpoint='/documents/'+document.id+'/extractions/'+extraction.id;
+        await call(endpoint+'/review','POST',{revision:0,action:'DRAFT',corrections:{},tableCorrections:{'0:0:2':'062','0:0:4':'079','0:0:5':'SEVENTY NINE'}},tokens[0],201);
+        const updated=await (await call(endpoint,'GET',undefined,tokens[0])).json();
+        assert.equal(updated.effective.tables[0].calculation.obtained,243);assert.equal(updated.effective.tables[0].calculation.percentage,'81.00');checks+=2;
+        assert.equal(updated.data.tables[0].calculation.obtained,242);checks++;
+        const correctedReport=await (await call('/documents/'+document.id+'/report','GET',undefined,tokens[0])).text();
+        assert.ok(correctedReport.includes('81.00')&&correctedReport.includes('80.67'));checks++;
+        await call(endpoint+'/review','POST',{revision:1,action:'STUDENT_CONFIRMED',corrections:{}},tokens[0],201);
+        const confirmed=await(await call(endpoint+'/confirmed','GET',undefined,tokens[0])).json();assert.equal(confirmed.data.tables[0].calculation.obtained,243);checks++;
+      }
       if (fixture.expect.completeResume) {
         assert.deepEqual(extraction.data.resume.education.map(record=>record.location),['Lakeside, Country','Hilltown, Region']);checks++;
         assert.deepEqual(extraction.data.resume.employment[0].responsibilities,fixture.expect.responsibilities);checks++;
@@ -760,7 +778,7 @@ const { hashPassword } = require('../dist/auth/passwords'),
       productionReady: false,
     };
     require('fs').writeFileSync(
-      require('path').resolve('../docs/testing/results/phase43-resume-completeness-http.json'),
+      require('path').resolve('../docs/testing/results/phase43-academic-http.json'),
       JSON.stringify(report, null, 2),
     );
     console.log(checks + ' real hybrid OCR API checks passed.');

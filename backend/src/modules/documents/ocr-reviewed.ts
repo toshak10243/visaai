@@ -1,4 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
+import { recalculateAcademic } from './academic-reviewed';
 
 const recordFields = new Set(['organization','title','qualification','specialization','gradeText','location','startMonth','endMonth','startYear','endYear','current','responsibilities']);
 const lists = new Set(['skills','projects','certifications','awards','languages','professionalLinks']);
@@ -80,5 +81,5 @@ export function reviewedExtraction(data: any, review: any) {
     const [table,row,cell]=path.split(':').map(Number);
     if(effective.tables[table]?.rows[row]?.cells[cell] !== undefined) effective.tables[table].rows[row].cells[cell]=value;
   }
-  return effective;
+  return recalculateAcademic(effective);
 }

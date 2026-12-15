@@ -255,7 +255,7 @@ GROUPS = {
 }
 PATTERNS = {
     "passport": r"\bpassport\b|P<[A-Z<]{10}",
-    "academic": r"अंकतालिका|अंक पत्र|\bmarksheet\b|\bmark\s*sheet\b|\btranscript\b|\bdegree\b|statement of marks",
+    "academic": r"अंकतालिका|अंक पत्र|\bmarksheet\b|\bmark\s*sheet\b|\btranscript\b|\bdegree\b|statement of marks|marks statement|secondary school examination",
     "ielts": r"\bIELTS\b",
     "pte": r"\bPTE(?: Academic)?\b",
     "toefl": r"\bTOEFL\b",

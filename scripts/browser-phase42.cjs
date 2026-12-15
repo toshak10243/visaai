@@ -525,6 +525,40 @@ async function main() {
       check('preparation export retains corrected and original resume',exported.includes('Senior Engineer')&&exported.includes('Software Engineer')&&exported.includes('confirmedOcr'));
       await page.goto(previousReviewUrl);
     }
+    if(process.env.BROWSER_ACADEMIC==='true') {
+      const previousReviewUrl=page.url();
+      await page.goto('http://localhost:3000/documents');
+      await page.locator('#vault-upload-type').selectOption('marksheet_10');
+      const fixtureCode='import sys;sys.path[:0]='+JSON.stringify([path.resolve('ai-service/tests'),path.resolve('ai-service/.packages')])+';from intelligence_fixtures import cbse_image_fixture;sys.stdout.buffer.write(cbse_image_fixture())';
+      const image=require('child_process').execFileSync('python',['-c',fixtureCode],{maxBuffer:2000000});
+      await page.locator('#vault-file-input').setInputFiles({name:'SPECIMEN-bilingual-cbse.png',mimeType:'image/png',buffer:image});
+      const uploaded=page.waitForResponse(r=>r.url().endsWith('/documents/upload')&&r.request().method()==='POST'&&r.status()===201);
+      await page.getByRole('button',{name:'Upload / retry queued files',exact:true}).click();const doc=await(await uploaded).json();
+      await page.goto('http://localhost:3000/documents/'+doc.id+'/review');
+      await page.getByText('Security scan passed',{exact:true}).waitFor({timeout:60000});
+      await page.getByRole('button',{name:'Extract information',exact:true}).click();
+      await page.getByRole('heading',{name:'Academic subject table 1',exact:true}).waitFor({timeout:180000});
+      check('real synthetic image reconstructed into academic subject rows',await page.getByLabel('Table 1, row 1, Theory',{exact:true}).inputValue()==='061');
+      check('academic header fields and calculated percentage visible',await page.locator('#ocr-motherName').inputValue()==='Ria Example' && await page.locator('#ocr-percentage').inputValue()==='80.67');
+      await page.getByRole('button',{name:'Show source for subject row 1',exact:true}).click();
+      await page.screenshot({path:path.join(evidence,'academic-desktop.png'),fullPage:true});
+      await page.getByLabel('Table 1, row 1, Theory',{exact:true}).fill('062');
+      await page.getByLabel('Table 1, row 1, Total',{exact:true}).fill('079');
+      await page.getByLabel('Table 1, row 1, Marks in words',{exact:true}).fill('SEVENTY NINE');
+      const saved=page.waitForResponse(r=>r.url().endsWith('/review')&&r.request().method()==='POST'&&r.status()===201);
+      await page.getByRole('button',{name:'Save academic corrections',exact:true}).click();await saved;
+      await page.reload();await page.getByRole('heading',{name:'Academic subject table 1',exact:true}).waitFor();
+      check('saved academic correction recalculates without replacing machine values',await page.locator('#ocr-obtainedMarks').inputValue()==='243' && await page.locator('#ocr-percentage').inputValue()==='81.00');
+      await page.setViewportSize({width:390,height:844});
+      check('academic mobile review contains table scrolling within viewport',await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+      await page.screenshot({path:path.join(evidence,'academic-mobile.png'),fullPage:false});
+      await page.setViewportSize({width:1440,height:1000});
+      const confirmed=page.waitForResponse(r=>r.url().endsWith('/review')&&r.request().method()==='POST'&&r.status()===201);
+      await page.getByRole('button',{name:'Confirm academic information',exact:true}).click();await confirmed;
+      const report=await(await fetch('http://localhost:4000/api/v1/documents/'+doc.id+'/report',{headers})).text();
+      check('academic report retains original and corrected complete tables',report.includes('80.67')&&report.includes('81.00')&&report.includes('academic-subjects'));
+      await page.goto(previousReviewUrl);
+    }
     await db.query(
       'INSERT INTO users(id,"firstName","lastName",email,phone,"passwordHash",role,provider,"isEmailVerified","isActive","notificationPreferences")VALUES($1,\'Synthetic\',\'Reviewer\',$2,\'+14165550124\',$3,\'consultant\',\'local\',true,true,$4)',
       [
@@ -632,7 +666,7 @@ async function main() {
       ],
     };
     await fs.writeFile(
-      path.resolve('docs/testing/results/'+(process.env.BROWSER_SKILLS_STATUS==='true'?'phase43-skills-status':process.env.BROWSER_RESUME_REVIEW==='true'?'phase43-resume-review':process.env.BROWSER_REPORT_FIX==='true'?'phase43-report-fix':process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
+      path.resolve('docs/testing/results/'+(process.env.BROWSER_ACADEMIC==='true'?'phase43-academic':process.env.BROWSER_SKILLS_STATUS==='true'?'phase43-skills-status':process.env.BROWSER_RESUME_REVIEW==='true'?'phase43-resume-review':process.env.BROWSER_REPORT_FIX==='true'?'phase43-report-fix':process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
       JSON.stringify(report, null, 2),
     );
     await context.close();

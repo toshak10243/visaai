@@ -75,6 +75,9 @@ def enrich_tables(tables, pages):
                     "page": page, "spanInSourceRow": span, "sourceReference": "parent-row.source" if source else None,
                     "coordinatePrecision": "ROW_ONLY" if source.get("bbox") else "UNAVAILABLE",
                     "reviewRequired": True})
+                fragments=row.get('academicCellSources',{}).get(column) or row.get('academicCellSources',{}).get(str(column))
+                if fragments:
+                    row['cellEvidence'][-1].update({'fragments':fragments,'coordinatePrecision':'OCR_FRAGMENT','reviewRequired':True})
             row["semester"] = context
             row["uncertainColumns"] = []
             if len(cells) != len(signature):

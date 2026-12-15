@@ -32,12 +32,15 @@ def compare(primary, secondary):
                        "candidates": [{"engine": name, "original": item["original"], "normalized": item["normalized"], "source": item["source"], "reviewRequired": True,
                                        "validationFindings": [finding for finding in candidate_result['findings'] if finding.get('field') == field['key']]}
                                       for name, item, candidate_result in (("primary", field, primary), ("secondary-local", other, secondary))]})
-    tables = []
+    tables = [];rejected_tables=[]
     for index, table in enumerate(secondary["tables"][:50]):
+        if any(item.get('tableType')=='academic-subjects' for item in primary['tables']) and table.get('tableType')!='academic-subjects':
+            rejected_tables.append({'secondaryIndex':index,'reason':'NO_SUPPORTED_SUBJECT_ALIGNMENT','candidate':table})
+            continue
         matched = next((t for t in primary["tables"] if t.get("page") == table.get("page") and t.get("headers") == table.get("headers")), None)
         same = matched is not None and [r.get("cells") for r in matched.get("rows", [])] == [r.get("cells") for r in table.get("rows", [])]
         tables.append({"secondaryIndex": index, "outcome": "AGREEMENT" if same else "REVIEW_REQUIRED", "candidate": table})
-    return {"status": "COMPARED", "fields": fields, "tables": tables,
+    return {"status": "COMPARED", "fields": fields, "tables": tables, 'rejectedTableCandidates':rejected_tables,
             "secondaryEngines": secondary["engines"], "secondaryFindings": secondary['findings'], "secondaryType": secondary["detectedType"],
             "classificationConflict": primary["detectedType"] != secondary["detectedType"],
             "reviewRequired": True}
@@ -45,9 +48,12 @@ def compare(primary, secondary):
 
 def selective(data, selected, result, settings, *, transport=None):
     why = reasons(result)
-    hindi = selected.endswith('_hindi') or sum('\u0900' <= char <= '\u097f' for char in result['rawText']) >= 3
+    bilingual_academic = result['detectedType']=='academic' and 'CENTRAL BOARD OF SECONDARY EDUCATION' in result['rawText'].upper() and 'MARKS STATEMENT' in result['rawText'].upper()
+    hindi = selected.endswith('_hindi') or sum('\u0900' <= char <= '\u097f' for char in result['rawText']) >= 3 or bilingual_academic
     if hindi:
         why.append('devanagari_or_explicit_hindi')
+    if bilingual_academic:
+        why.append('bilingual_academic_header_review')
     if not settings.OCR_SECONDARY_ENABLED or settings.OCR_DEFAULT_ENGINE != "rapidocr":
         return result
     decision = {"status": "NOT_NEEDED", "reasons": why, "fields": [], "tables": []}

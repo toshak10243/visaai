@@ -77,6 +77,7 @@ def group_ocr_rows(lines):
                 if any(x["confidence"] is not None for x in items)
                 else None,
                 "method": items[0]["method"] + "-row-grouping",
+                "fragments": [{key:item.get(key) for key in ('text','bbox','confidence','method')} for item in items[:32]],
             }
         )
     return output
@@ -206,16 +207,15 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
                     return [y, h - 1 - x]
 
                 for line in lines:
-                    if line["bbox"]:
-                        line["bbox"] = [original(p) for p in line["bbox"]]
+                    for element in [line,*line.get('fragments',[])]:
+                        if element.get('bbox'):
+                            element['bbox'] = [original(p) for p in element['bbox']]
             from .preprocessing import map_point
 
             for line in lines:
-                if line.get("bbox"):
-                    line["bbox"] = [
-                        map_point(point, quality["preparedToOriginal"])
-                        for point in line["bbox"]
-                    ]
+                for element in [line,*line.get('fragments',[])]:
+                    if element.get('bbox'):
+                        element['bbox'] = [map_point(point, quality['preparedToOriginal']) for point in element['bbox']]
             quality["orientationRecoveryDegrees"] = rotation
             sources = []
             offset = 0
@@ -423,6 +423,9 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
                 pages.append(page_from_image(image, 1, 1))
         progress("VALIDATING", len(pages), len(pages))
         kind, evidence, fields, tables, findings = structured(pages, selected, tables)
+        if kind == 'academic':
+            from .academic import extract_academic
+            fields,tables,findings=extract_academic(pages,fields,tables,findings)
         from .parsers import page_classifications
         page_types=page_classifications(pages, selected)
         from .tables import enrich_tables
@@ -444,10 +447,14 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
                 for line in page.lines:
                     line.text = redact(line.text)
                     line.span = None
+                    for fragment in line.fragments:
+                        fragment.text = redact(fragment.text)
             for field in fields:
                 if field.source:
                     field.source.span = None
                     field.source.text = redact(field.source.text)
+                    for fragment in field.source.fragments:
+                        fragment.text = redact(fragment.text)
                 if field.original:
                     field.original = redact(field.original)
             tables = redact_tree(tables)

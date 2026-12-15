@@ -428,7 +428,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                       value={
                         Object.hasOwn(corrections, f.key)
                           ? (corrections[f.key] ?? '')
-                          : (f.normalized ?? f.original ?? '')
+                          : f.origin==='calculated' ? ((result.effective?.fields.find(field=>field.key===f.key) || f).normalized ?? '') : (f.normalized ?? f.original ?? '')
                       }
                       placeholder="Not detected"
                       maxLength={2000}
@@ -615,6 +615,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                 </div>
               </details>
             ))}
+            {!!result.data.multiEngine?.rejectedTableCandidates?.length && <p>Additional generic table readings were withheld from academic subject rows because their alignment was unsupported. Original candidate evidence remains in the private extraction result; compare the source document.</p>}
             <ExternalOcrReview
               key={result.id}
               documentId={documentId}
@@ -682,7 +683,12 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
             onSource={source=>{setSelectedSource(null);setAlternativeSource(source);if(source.page)setSelectedPage(source.page);if(window.matchMedia('(max-width:900px)').matches)document.getElementById('ocr-original')?.scrollIntoView({behavior:'smooth'})}} />}
           {result.data.tables.map((t, i) => (
             <section className="workspace-panel vault-table-wrap" key={i}>
-              <h2>Extracted table {i + 1}</h2>
+              <h2>{t.tableType==='academic-subjects'?'Academic subject table':'Extracted table'} {i + 1}</h2>
+              {t.calculation && <div className="ocr-source">
+                <h3>Calculated academic totals</h3>
+                <p>From the last saved review: obtained {(result.effective?.tables[i]?.calculation || t.calculation).obtained ?? 'Not established'}; supported maximum {(result.effective?.tables[i]?.calculation || t.calculation).maximum ?? 'Not established'}; percentage {(result.effective?.tables[i]?.calculation || t.calculation).percentage ?? 'Withheld: no supported calculation basis'}.</p>
+                <p>{t.calculation.scope} Printed marks, calculated totals and student corrections are separate. Save corrections to refresh calculations and findings; no default maximum is assumed.</p>
+              </div>}
               {t.semester && <p>Printed semester: {t.semester}</p>}
               {t.continuationOf && (
                 <p>Possible continuation of {t.continuationOf}; verify repeated headers.</p>
@@ -703,6 +709,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                     {t.headers.map((h, j) => (
                       <th key={j}>{h}</th>
                     ))}
+                    {t.tableType==='academic-subjects' && <th scope="col">Evidence and checks</th>}
                   </tr>
                 </thead>
                 <tbody>
@@ -732,10 +739,15 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                           )}
                         </td>
                       ))}
+                      {t.tableType==='academic-subjects' && <td>
+                        {r.source && <button className="ws-text-button" type="button" onClick={()=>{setSelectedSource(null);setAlternativeSource(r.source!);if(r.source?.page)setSelectedPage(r.source.page)}}>Show source for subject row {j+1}</button>}
+                        {(result.effective?.tables[i]?.rows[j]?.academicChecks || r.academicChecks || []).map(check=><p key={check.rule}>{check.rule}: {check.outcome.replaceAll('_',' ')}</p>)}
+                      </td>}
                     </tr>
                   ))}
                 </tbody>
               </table>
+              {t.tableType==='academic-subjects' && <div className="button-row"><button type="button" className="ws-button secondary" disabled={busy||!result.currentVersion} onClick={()=>void review('DRAFT')}>Save academic corrections</button><button type="button" className="ws-button" disabled={busy||!result.currentVersion} onClick={()=>void review('STUDENT_CONFIRMED')}>Confirm academic information</button><p>Verify each printed row and missing cell against the original. Student confirmation does not establish issuer authenticity.</p></div>}
             </section>
           ))}
           <section className="workspace-panel">

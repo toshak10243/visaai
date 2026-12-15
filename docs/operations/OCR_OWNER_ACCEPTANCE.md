@@ -182,6 +182,8 @@ The read-only audit fingerprints existing ledger rows. Counts remain four succes
 
 ## Owner-dependent gates
 
+Academic image retest: [academic correction report](../planning/PHASE43_ACADEMIC_ACCEPTANCE.md). The existing authorized marksheet has a fresh unconfirmed result; no re-upload is needed. Review each field and subject cell against the original, then inspect a fresh preparation download. Calculated sums are separate from printed values, and percentage requires a supported maximum basis. Student corrections do not certify issuer authenticity or create official eligibility rules.
+
 Resume review follow-up: [layout and structured corrections report](../planning/PHASE43_RESUME_REVIEW_FIX.md). The authorized sample is reprocessed and awaiting owner review. Open preparation, select the existing document, choose Review extracted details and download a fresh report. Save structured corrections separately; confirm only after comparing original evidence. A pending review can be withdrawn with reason and revision checks; prior events remain preserved. No unconfirmed extraction is an authoritative profile or future interview input.
 
 Authorized representative samples and independently prepared ground truth are still needed. Client-approved legal policies, exposed-key rotation, real-device/assistive-tech checks, Google OAuth, representative DB plans, full backup/restore/key custody, production infrastructure, S3/shared storage, automated scanner supervision and staged 10,000-user testing remain open. No official issuer authenticity, universal accuracy or production readiness is claimed. Phase 5 has not started.

@@ -44,6 +44,7 @@ export type OcrResult = {
     status: string
     fields: OcrField[]
     multiEngine?: {
+      rejectedTableCandidates?: {reason:string}[]
       status: string
       reasons?: string[]
       classificationConflict?: boolean
@@ -73,6 +74,8 @@ export type OcrResult = {
       quality: { messages?: string[] }
     }[]
     tables: {
+      tableType?: string
+      calculation?: {obtained:number|null;maximum:number|null;percentage:string|null;origin:string;scope:string;rowCount:number;maximumBasis:unknown;requiresReview:boolean}
       semester?: string | null
       continuationOf?: string
       mergedCells?: {
@@ -83,7 +86,7 @@ export type OcrResult = {
       }[]
       page: number | null
       headers: string[]
-      rows: { cells: string[]; uncertainColumns?: number[] }[]
+      rows: { cells: string[]; uncertainColumns?: number[];source?:OcrSource;academicChecks?:{rule:string;outcome:string}[] }[]
       method: string
       reviewRequired: boolean
     }[]

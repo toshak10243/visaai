@@ -181,6 +181,27 @@ def complete_resume_fixture():
     ]))
 
 
+def cbse_image_fixture():
+    """Entirely fictional bordered bilingual academic form with explicit maxima."""
+    image=Image.new('RGB',(2300,1700),'white');draw=ImageDraw.Draw(image)
+    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',34)
+    hindi=ImageFont.truetype('C:/Windows/Fonts/Nirmala.ttc',34)
+    for y,text in [(40,'SPECIMEN - NOT AN OFFICIAL DOCUMENT'),(100,'CENTRAL BOARD OF SECONDARY EDUCATION'),(160,'MARKS STATEMENT'),(220,'SECONDARY SCHOOL EXAMINATION, 2020'),(290,'Name of Mira Example'),(350,'Roll No. 1234567'),(410,"Mother's Name: Ria Example"),(470,"Father's / Guardian's Name: Ari Example"),(530,'Date of Birth: 02/10/2004 02ND OCTOBER TWO THOUSAND FOUR'),(590,'School 12345-Example School')]:
+        draw.text((70,y),text,fill='black',font=font)
+    draw.text((1650,160),'अंक विवरण',fill='black',font=hindi)
+    xs=[70,220,750,1000,1260,1440,1880,2090,2250]
+    for x in xs:draw.line((x,700,x,1120),fill='black',width=2)
+    for y in [700,810,910,1010,1120]:draw.line((70,y,2250,y),fill='black',width=2)
+    labels=['CODE','SUBJECT','THEORY','IA','TOTAL','IN WORDS','GRADE','MAXIMUM']
+    for i,text in enumerate(labels):draw.text((xs[i]+8,735),text,fill='black',font=font)
+    rows=[['101','ENGLISH','061','017','078','SEVENTY EIGHT','B2','100'],['041','MATHEMATICS','072','018','090','NINETY','A1','100'],['086','SCIENCE','055','019','074','SEVENTY FOUR','B1','100']]
+    for j,cells in enumerate(rows):
+        for i,value in enumerate(cells):draw.text((xs[i]+8,840+j*100),value,fill='black',font=font)
+    draw.text((70,1200),'Abbreviations: IA Internal Assessment',fill='black',font=font)
+    draw.text((70,1260),'Result: PASS',fill='black',font=font)
+    output=io.BytesIO();image.save(output,format='PNG');image.close();return output.getvalue()
+
+
 def multicolumn_resume_fixture():
     # Deliberately draw one skills column after the employment heading in PDF stream order.
     segments = [

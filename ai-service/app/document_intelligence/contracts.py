@@ -8,6 +8,13 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class TextFragment(StrictModel):
+    text: str = Field(max_length=2000)
+    bbox: list[list[float]] | None = None
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    method: str
+
+
 class Source(StrictModel):
     page: int | None = None
     span: tuple[int, int] | None = None
@@ -15,6 +22,7 @@ class Source(StrictModel):
     bbox: list[list[float]] | None = None
     confidence: float | None = Field(default=None, ge=0, le=1)
     method: str
+    fragments: list[TextFragment] = Field(default_factory=list, max_length=32)
 
 
 class ExtractedField(StrictModel):

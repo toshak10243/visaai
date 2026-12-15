@@ -1,0 +1,104 @@
+{
+  "timestamp": "2026-12-15T20:14:09.130Z",
+  "checks": 310,
+  "scope": "Actual loopback NestJS/PostgreSQL/ClamAV/private FastAPI spawned hybrid worker; safe SPECIMEN PDF",
+  "scenarioResults": [
+    {
+      "fixture": "SPECIMEN-bilingual-cbse.png",
+      "status": "passed",
+      "methods": [
+        "rapidocr"
+      ]
+    },
+    {
+      "fixture": "complete-resume.pdf",
+      "status": "passed",
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "fixture": "multicolumn-resume.pdf",
+      "status": "passed",
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "fixture": "unlabelled-resume.pdf",
+      "status": "passed",
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "fixture": "scanned-marksheet.png",
+      "status": "passed",
+      "methods": [
+        "rapidocr"
+      ]
+    },
+    {
+      "fixture": "passport.png",
+      "status": "passed",
+      "methods": [
+        "rapidocr"
+      ]
+    },
+    {
+      "fixture": "resume.docx",
+      "status": "passed",
+      "methods": [
+        "docx-text"
+      ]
+    },
+    {
+      "fixture": "bank.pdf",
+      "status": "passed",
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "fixture": "resume-nested.docx",
+      "status": "passed",
+      "methods": [
+        "docx-text"
+      ]
+    },
+    {
+      "fixture": "ielts.pdf",
+      "status": "passed",
+      "methods": [
+        "pdf-text"
+      ]
+    },
+    {
+      "fixture": "hybrid.pdf",
+      "status": "passed",
+      "methods": [
+        "pdf-text",
+        "rapidocr"
+      ]
+    },
+    {
+      "fixture": "embedded-scan.docx",
+      "status": "passed",
+      "methods": [
+        "docx-text",
+        "rapidocr"
+      ]
+    }
+  ],
+  "directExtraction": true,
+  "arithmetic": true,
+  "profileMismatch": true,
+  "encryptedPayload": true,
+  "immutableMachineValues": true,
+  "reviewConcurrency": true,
+  "foreignAccessDenied": true,
+  "identityReconciliationDenied": true,
+  "paidAiCalls": 0,
+  "browser": "Separate phase43-resume-review-browser.json synthetic evidence",
+  "productionReady": false
+}
