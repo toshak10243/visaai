@@ -43,7 +43,18 @@ export type OcrResult = {
     pageCount: number | null
     status: string
     fields: OcrField[]
+    understanding?: {
+      schemaVersion: string
+      classificationCandidates: {category:string;page:number;reviewRequired:boolean}[]
+      languageCandidates: string[]
+      sections: {title:string;source:OcrSource}[]
+      keyValues: {label:string;value:string;source:OcrSource;relationship:string}[]
+      entities: {type:string;original:string;normalized:string|null;source:OcrSource}[]
+      limitations: string[]
+    } | null
+    timings?: Record<string,number>
     multiEngine?: {
+      scope?: {kind:string;coverage?:string}
       rejectedTableCandidates?: {reason:string}[]
       status: string
       reasons?: string[]

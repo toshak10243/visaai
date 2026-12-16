@@ -25,6 +25,7 @@ def add(name, kind, mime, data, expect):
 
 from intelligence_fixtures import multicolumn_resume_fixture
 from intelligence_fixtures import cbse_image_fixture
+add('SPECIMEN-custody.pdf','passport','application/pdf',pdf_fixture('SPECIMEN EQUIPMENT CUSTODY\nCustodian: Mira Example\nAsset reference: DEMO-19'),{'field':'genericField1','value':'Mira Example','genericUnderstanding':True})
 add('SPECIMEN-bilingual-cbse.png','marksheet_10','image/png',cbse_image_fixture(),{'field':'obtainedMarks','value':'242','method':'rapidocr','cbseAcademic':True})
 from intelligence_fixtures import complete_resume_fixture, COMPLETENESS_SUMMARY, COMPLETENESS_RESPONSIBILITIES, COMPLETENESS_PROJECTS
 add('complete-resume.pdf','resume','application/pdf',complete_resume_fixture(),{'field':'summary','value':'\n'.join(COMPLETENESS_SUMMARY),'method':'pdf-text','completeResume':True,'responsibilities':[' '.join(COMPLETENESS_RESPONSIBILITIES[i:i+2]) for i in range(0,6,2)],'projectLines':[line.lstrip('- ') for line in COMPLETENESS_PROJECTS]})

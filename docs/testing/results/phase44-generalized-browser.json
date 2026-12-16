@@ -1,0 +1,57 @@
+{
+  "checks": [
+    "real UI login",
+    "upload and real clean scan",
+    "real extraction result visible",
+    "draft persists",
+    "review category persists without replacing machine classification",
+    "machine classification remains visible",
+    "no serious or critical automated accessibility violations",
+    "confirmation action executed",
+    "preparation exposes v2 Review extracted details",
+    "preparation download contains encrypted v2 extraction and saved correction",
+    "source action available",
+    "student can cancel a queued or running job",
+    "retry creates a new extraction while retaining history",
+    "selected extraction shows one progress status despite retained job history",
+    "tablet no viewport overflow",
+    "mobile no viewport overflow",
+    "keyboard focus visible in DOM",
+    "form controls have accessible labels",
+    "authorized PDF page image loaded",
+    "PDF image zoom control",
+    "synthetic profile record created through API",
+    "explicit profile reconciliation preserves record identity",
+    "real synthetic image reconstructed into academic subject rows",
+    "academic header fields and calculated percentage visible",
+    "saved academic correction recalculates without replacing machine values",
+    "academic mobile review contains table scrolling within viewport",
+    "academic report retains original and corrected complete tables",
+    "post-scan automatic local extraction requires no engine selection or manual start",
+    "unfamiliar document exposes editable printed fields despite incorrect upload hint",
+    "generic source evidence is accessible",
+    "generic draft persists without confirmation",
+    "generic review viewport 768",
+    "generic review viewport 390",
+    "generic preparation export includes immutable evidence and draft correction",
+    "assigned consultant can review protected PDF",
+    "student sees consultant decision",
+    "no uncaught page errors"
+  ],
+  "liveProviderStatus": "NOT_REQUESTED",
+  "completed": true,
+  "uncaughtPageErrors": [],
+  "authFailures": [
+    {
+      "path": "/api/v1/auth/refresh",
+      "status": 401
+    }
+  ],
+  "scope": "Real local student login/upload/ClamAV/OCR/draft/confirmation with synthetic data",
+  "screenshots": "Ignored .local-tools/browser-evidence only",
+  "limitations": [
+    "Viewport checks are not physical-device tests.",
+    "Provider failure is a labelled browser simulation. Physical mobile devices and full assistive-technology audit remain external verification gates.",
+    "Automated label/focus checks are not a full accessibility audit."
+  ]
+}

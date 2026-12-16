@@ -421,6 +421,7 @@ const { hashPassword } = require('../dist/auth/passwords'),
         fixture.name,
       );
       form.append('documentType', fixture.type);
+      if(fixture.expect.genericUnderstanding)form.append('autoExtract','true');
       const document = await (
         await call('/documents/upload', 'POST', form, tokens[0], 201)
       ).json();
@@ -440,7 +441,16 @@ const { hashPassword } = require('../dist/auth/passwords'),
       }
       assert.ok(secured);
       checks++;
-      const requested = await (
+      let automaticJob;
+      if(fixture.expect.genericUnderstanding) {
+        for(let i=0;i<60;i++) {
+          const found=await db.query('SELECT id FROM document_extraction_jobs WHERE "versionId"=$1',[document.versions[0].id]);
+          if(found.rows[0]) {automaticJob=found.rows[0];break;}
+          await new Promise(resolve=>setTimeout(resolve,500));
+        }
+        assert.ok(automaticJob,'Explicit post-scan request was not durably dispatched');checks++;
+      }
+      const requested = automaticJob || await (
         await call(
           '/documents/' + document.id + '/extract',
           'POST',
@@ -495,6 +505,19 @@ const { hashPassword } = require('../dist/auth/passwords'),
       assert.equal(exported.headers.get('cache-control'), 'no-store');
       await call('/documents/' + document.id + '/report', 'GET', undefined, tokens[1], 404);
       checks += 4;
+      if (fixture.expect.genericUnderstanding) {
+        assert.equal(extraction.data.detectedType,'UNKNOWN');
+        assert.equal(extraction.data.understanding.schemaVersion,'document-understanding-v1');
+        assert.equal(extraction.data.understanding.keyValues[0].source.text,'Custodian: Mira Example');
+        const route='/documents/'+document.id+'/extractions/'+extraction.id;
+        await call(route+'/review','POST',{revision:extraction.revision,action:'DRAFT',corrections:{genericField1:'Mira Example Corrected'}},tokens[0],201);
+        const changed=await (await call(route,'GET',undefined,tokens[0])).json();
+        assert.equal(changed.data.fields[0].normalized,'Mira Example');
+        assert.equal(changed.effective.fields[0].normalized,'Mira Example Corrected');
+        assert.equal(changed.confirmedData,null);
+        await call(route+'/confirmed','GET',undefined,tokens[0],409);
+        checks+=6;
+      }
       if (fixture.expect.field) {
         assert.equal(
           extraction.data.fields.find((f) => f.key === fixture.expect.field)
@@ -778,7 +801,7 @@ const { hashPassword } = require('../dist/auth/passwords'),
       productionReady: false,
     };
     require('fs').writeFileSync(
-      require('path').resolve('../docs/testing/results/phase43-academic-http.json'),
+      require('path').resolve('../docs/testing/results/phase44-generalized-http.json'),
       JSON.stringify(report, null, 2),
     );
     console.log(checks + ' real hybrid OCR API checks passed.');

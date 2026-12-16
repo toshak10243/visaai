@@ -1,5 +1,7 @@
 # Phase 4.3 engineering delivery and owner acceptance report
 
+Current continuation: [Phase 4.4 consolidated tracker](PHASE44_FINAL_ACCEPTANCE.md). Generic evidence-backed extraction, automatic clean-version local dispatch and further measurements are recorded there. This historical report and its failures remain preserved; no Phase 5 or production acceptance follows from the continuation.
+
 Latest academic-image correction: [classification, bilingual fields, spatial subject tables and calculation evidence](PHASE43_ACADEMIC_ACCEPTANCE.md). The same authorized marksheet was reprocessed locally with history preserved. Real owner acceptance and maximum-basis verification remain pending; do not equate successful text recognition with complete academic verification or production readiness.
 
 Latest minor follow-up: [complete skills, exact aliases and one selected processing status](PHASE43_SKILLS_STATUS_FIX.md). Owner verified major searchable-PDF resume checks. Scanned-image and real academic-document tests, final acceptance and previous production gates remain open.

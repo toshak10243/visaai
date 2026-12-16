@@ -94,6 +94,51 @@ class Resume(StrictModel):
     limitations: list[str] = Field(default_factory=list)
 
 
+class ClassificationCandidate(StrictModel):
+    category: str = Field(max_length=80)
+    page: int = Field(ge=1, le=50)
+    evidence: list[dict] = Field(max_length=8)
+    confidence: None = None
+    reviewRequired: Literal[True] = True
+
+
+class PrintedPair(StrictModel):
+    label: str = Field(max_length=64)
+    value: str = Field(max_length=2000)
+    source: Source
+    labelSource: Source | None = None
+    relationship: Literal['PRINTED_LABEL_VALUE', 'ADJACENT_LABEL_CANDIDATE']
+    reviewRequired: Literal[True] = True
+
+
+class PrintedSection(StrictModel):
+    title: str = Field(max_length=120)
+    source: Source
+    reviewRequired: Literal[True] = True
+
+
+class PrintedEntity(StrictModel):
+    type: Literal['email', 'date', 'currencyAmount']
+    original: str = Field(max_length=2000)
+    normalized: str | None = None
+    source: Source
+    spanInSource: tuple[int, int]
+    reviewRequired: Literal[True] = True
+
+
+class Understanding(StrictModel):
+    schemaVersion: Literal['document-understanding-v1']
+    classificationCandidates: list[ClassificationCandidate] = Field(max_length=550)
+    languageCandidates: list[Literal['hi', 'en-candidate']] = Field(max_length=2)
+    scriptCounts: dict[str, int]
+    sections: list[PrintedSection] = Field(max_length=120)
+    keyValues: list[PrintedPair] = Field(max_length=80)
+    entities: list[PrintedEntity] = Field(max_length=160)
+    limitations: list[str] = Field(max_length=10)
+    confidenceCalibration: Literal['NOT_CALIBRATED']
+    reviewRequired: Literal[True]
+
+
 class Result(StrictModel):
     schemaVersion: str = "ocr-v2"
     selectedType: str
@@ -108,6 +153,8 @@ class Result(StrictModel):
     fields: list[ExtractedField] = Field(max_length=160)
     tables: list[dict] = Field(max_length=100)
     resume: Resume | None = None
+    understanding: Understanding | None = None
+    timings: dict[str, float] = Field(default_factory=dict)
     findings: list[Finding] = Field(max_length=1000)
     engines: list[dict]
     durationMs: float

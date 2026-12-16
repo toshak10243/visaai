@@ -1,0 +1,606 @@
+{
+  "scope": "24 synthetic unfamiliar-form development documents; 8 title variants of one simple label-value layout x 3 formats",
+  "engine": "RapidOCR and native extraction; secondary disabled for isolated measurement",
+  "documents": 24,
+  "annotatedFields": 48,
+  "fieldMatches": 48,
+  "classificationMatches": 24,
+  "latencyMs": {
+    "median": 168.535,
+    "p95": 5236.53,
+    "max": 5713.04
+  },
+  "results": [
+    {
+      "case": 1,
+      "format": "PDF",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 114.49,
+        "parsingValidationMs": 10.22,
+        "secondaryOrchestrationMs": 0.02
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 480.8,
+      "cpuSeconds": 0.375,
+      "peakSampledRssBytes": 84066304
+    },
+    {
+      "case": 1,
+      "format": "DOCX",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 89.73,
+        "parsingValidationMs": 1.23,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 93.15,
+      "cpuSeconds": 0.094,
+      "peakSampledRssBytes": 95051776
+    },
+    {
+      "case": 1,
+      "format": "PNG",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 5706.16,
+        "parsingValidationMs": 2.34,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 287.53,
+          "recognitionMs": 5401.99,
+          "recognitionCalls": 1
+        }
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 5713.04,
+      "cpuSeconds": 9.344,
+      "peakSampledRssBytes": 644505600
+    },
+    {
+      "case": 2,
+      "format": "PDF",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 18.93,
+        "parsingValidationMs": 3.07,
+        "secondaryOrchestrationMs": 0.04
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 28.55,
+      "cpuSeconds": 0.047,
+      "peakSampledRssBytes": 191754240
+    },
+    {
+      "case": 2,
+      "format": "DOCX",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 100.85,
+        "parsingValidationMs": 1.84,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 105.23,
+      "cpuSeconds": 0.125,
+      "peakSampledRssBytes": 201060352
+    },
+    {
+      "case": 2,
+      "format": "PNG",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 3487.47,
+        "parsingValidationMs": 1.51,
+        "secondaryOrchestrationMs": 0.04
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 222.02,
+          "recognitionMs": 3256.74,
+          "recognitionCalls": 1
+        }
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 3491.47,
+      "cpuSeconds": 6.469,
+      "peakSampledRssBytes": 852807680
+    },
+    {
+      "case": 3,
+      "format": "PDF",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 8.91,
+        "parsingValidationMs": 1.31,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 13.37,
+      "cpuSeconds": 0.0,
+      "peakSampledRssBytes": 203862016
+    },
+    {
+      "case": 3,
+      "format": "DOCX",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 121.13,
+        "parsingValidationMs": 2.06,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 127.69,
+      "cpuSeconds": 0.156,
+      "peakSampledRssBytes": 207425536
+    },
+    {
+      "case": 3,
+      "format": "PNG",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 4530.6,
+        "parsingValidationMs": 2.11,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 236.19,
+          "recognitionMs": 4275.0,
+          "recognitionCalls": 1
+        }
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 4540.8,
+      "cpuSeconds": 8.641,
+      "peakSampledRssBytes": 856117248
+    },
+    {
+      "case": 4,
+      "format": "PDF",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 16.4,
+        "parsingValidationMs": 2.62,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 23.25,
+      "cpuSeconds": 0.031,
+      "peakSampledRssBytes": 210292736
+    },
+    {
+      "case": 4,
+      "format": "DOCX",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 170.79,
+        "parsingValidationMs": 3.78,
+        "secondaryOrchestrationMs": 0.07
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 179.02,
+      "cpuSeconds": 0.25,
+      "peakSampledRssBytes": 214859776
+    },
+    {
+      "case": 4,
+      "format": "PNG",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 5094.51,
+        "parsingValidationMs": 2.6,
+        "secondaryOrchestrationMs": 0.05
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 377.87,
+          "recognitionMs": 4692.9,
+          "recognitionCalls": 1
+        }
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 5102.55,
+      "cpuSeconds": 9.656,
+      "peakSampledRssBytes": 865107968
+    },
+    {
+      "case": 5,
+      "format": "PDF",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 18.62,
+        "parsingValidationMs": 1.14,
+        "secondaryOrchestrationMs": 0.04
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 23.46,
+      "cpuSeconds": 0.062,
+      "peakSampledRssBytes": 216322048
+    },
+    {
+      "case": 5,
+      "format": "DOCX",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 165.19,
+        "parsingValidationMs": 1.75,
+        "secondaryOrchestrationMs": 0.08
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 170.92,
+      "cpuSeconds": 0.281,
+      "peakSampledRssBytes": 221847552
+    },
+    {
+      "case": 5,
+      "format": "PNG",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 5228.7,
+        "parsingValidationMs": 1.68,
+        "secondaryOrchestrationMs": 0.04
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 361.52,
+          "recognitionMs": 4850.51,
+          "recognitionCalls": 1
+        }
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 5236.53,
+      "cpuSeconds": 9.844,
+      "peakSampledRssBytes": 872292352
+    },
+    {
+      "case": 6,
+      "format": "PDF",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 23.26,
+        "parsingValidationMs": 8.42,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 36.94,
+      "cpuSeconds": 0.031,
+      "peakSampledRssBytes": 225398784
+    },
+    {
+      "case": 6,
+      "format": "DOCX",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 163.46,
+        "parsingValidationMs": 0.77,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 166.15,
+      "cpuSeconds": 0.203,
+      "peakSampledRssBytes": 227315712
+    },
+    {
+      "case": 6,
+      "format": "PNG",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 4895.19,
+        "parsingValidationMs": 0.88,
+        "secondaryOrchestrationMs": 0.02
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 380.71,
+          "recognitionMs": 4491.71,
+          "recognitionCalls": 1
+        }
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 4899.25,
+      "cpuSeconds": 9.094,
+      "peakSampledRssBytes": 875479040
+    },
+    {
+      "case": 7,
+      "format": "PDF",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 10.76,
+        "parsingValidationMs": 0.72,
+        "secondaryOrchestrationMs": 0.02
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 13.97,
+      "cpuSeconds": 0.031,
+      "peakSampledRssBytes": 228417536
+    },
+    {
+      "case": 7,
+      "format": "DOCX",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 150.27,
+        "parsingValidationMs": 1.73,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 156.26,
+      "cpuSeconds": 0.219,
+      "peakSampledRssBytes": 233058304
+    },
+    {
+      "case": 7,
+      "format": "PNG",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 4704.92,
+        "parsingValidationMs": 2.6,
+        "secondaryOrchestrationMs": 0.04
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 289.77,
+          "recognitionMs": 4398.38,
+          "recognitionCalls": 1
+        }
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 4710.91,
+      "cpuSeconds": 8.641,
+      "peakSampledRssBytes": 884371456
+    },
+    {
+      "case": 8,
+      "format": "PDF",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 17.27,
+        "parsingValidationMs": 2.31,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 22.68,
+      "cpuSeconds": 0.062,
+      "peakSampledRssBytes": 236224512
+    },
+    {
+      "case": 8,
+      "format": "DOCX",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 170.25,
+        "parsingValidationMs": 3.37,
+        "secondaryOrchestrationMs": 0.05
+      },
+      "pageTimings": [
+        null
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 178.97,
+      "cpuSeconds": 0.203,
+      "peakSampledRssBytes": 239271936
+    },
+    {
+      "case": 8,
+      "format": "PNG",
+      "annotatedFields": 2,
+      "fieldMatches": 2,
+      "classificationCorrect": true,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "stageTimings": {
+        "localExtractionMs": 4972.91,
+        "parsingValidationMs": 5.68,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 321.51,
+          "recognitionMs": 4630.74,
+          "recognitionCalls": 1
+        }
+      ],
+      "externalRequests": 0,
+      "reviewRequired": true,
+      "status": "PARTIAL",
+      "durationMs": 4987.41,
+      "cpuSeconds": 9.234,
+      "peakSampledRssBytes": 888659968
+    }
+  ],
+  "limitations": [
+    "Development evidence, not independent held-out or real-world accuracy.",
+    "Eight different form titles share one simple field layout; these are not eight independent layout families or a diversity acceptance benchmark.",
+    "Only two annotated printed fields per document; not complete-field precision/recall, relationship or table evaluation.",
+    "One shared host; sampled RSS includes persistent model and excludes separate servers; no capacity claim.",
+    "Unknown classification is correct for these non-specialized forms. Wrong upload hint does not establish passport identity."
+  ]
+}

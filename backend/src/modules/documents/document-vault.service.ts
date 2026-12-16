@@ -22,6 +22,7 @@ export interface VaultUpload {
   expectedRevision?: number;
   associationKind?: string;
   associationId?: string;
+  autoExtract?: string;
 }
 export const DOCX_MIME =
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -358,7 +359,7 @@ export class DocumentVaultService {
           keyId = encrypted.subarray(9, 9 + encrypted[8]).toString();
         await this.storage.put(key, encrypted);
         await m.query(
-          `INSERT INTO document_file_versions(id,document_id,owner_id,version_number,upload_id,storage_key,storage_provider,original_name,mime,bytes,sha256,key_id,association_kind,association_id)VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+          `INSERT INTO document_file_versions(id,document_id,owner_id,version_number,upload_id,storage_key,storage_provider,original_name,mime,bytes,sha256,key_id,association_kind,association_id,processing_status)VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`,
           [
             versionId,
             doc.id,
@@ -374,6 +375,7 @@ export class DocumentVaultService {
             keyId,
             input.associationKind || null,
             input.associationId || null,
+            input.autoExtract === 'true' ? 'AUTO_REQUESTED' : 'NOT_REQUESTED',
           ],
         );
         doc.pendingVersionId = versionId;

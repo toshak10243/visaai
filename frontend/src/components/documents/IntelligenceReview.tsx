@@ -25,7 +25,7 @@ type History = {
 type Doc = {
   title: string
   currentVersionId: string | null
-  versions: { id: string; state: string; scan_result: string | null; mime: string }[]
+  versions: { id: string; state: string; scan_result: string | null; mime: string; processing_status?:string }[]
 }
 type Profile = {
   revision: number
@@ -112,6 +112,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
   }, [load, loadResult])
   const active =
     jobs.some((j) => ['pending', 'processing'].includes(j.status)) ||
+    Boolean(doc?.versions.some(version=>version.id===doc.currentVersionId && version.processing_status==='AUTO_REQUESTED')) ||
     Boolean(doc?.versions.some((version) => ['QUARANTINED', 'SCANNING'].includes(version.state)))
   const selectedJob = selectedProcessingJob(jobs, result)
   useEffect(() => {
@@ -194,6 +195,8 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
         </p>
       )}
       {message && <p role="status">{message}</p>}
+      {doc?.versions.some(version=>version.id===doc.currentVersionId && version.processing_status==='AUTO_REQUESTED') && <p role="status">Automatic local extraction is waiting for processing capacity.</p>}
+      {doc?.versions.some(version=>version.id===doc.currentVersionId && version.processing_status==='AUTO_BLOCKED') && <p className="workspace-alert">Automatic extraction could not start. Use Extract information to review the current processing, quota or review restriction and retry.</p>}
       <section className="workspace-panel">
         <div className="button-row">
           <span>
@@ -417,6 +420,17 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                   </ul>
                 </details>
               )}
+              {result.data.understanding && <details className="ws-card">
+                <summary>Document understanding and printed evidence</summary>
+                <p>These are unconfirmed candidates. Script detection does not prove language accuracy or document authenticity.</p>
+                <p>Language candidates: {result.data.understanding.languageCandidates.join(', ') || 'Undetermined'}</p>
+                <ul>{result.data.understanding.classificationCandidates.map((candidate,index)=><li key={index}>Page {candidate.page}: {candidate.category} — review required</li>)}</ul>
+                {result.data.understanding.keyValues.map((pair,index)=><div className="ocr-field" key={index}>
+                  <strong>{pair.label}</strong><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{pair.value}</p>
+                  <button className="ws-text-button" type="button" onClick={()=>{setSelectedSource(null);setAlternativeSource(pair.source);if(pair.source.page)setSelectedPage(pair.source.page)}}>Show printed evidence for {pair.label}</button>
+                </div>)}
+                <ul>{result.data.understanding.limitations.map((limitation,index)=><li key={index}>{limitation}</li>)}</ul>
+              </details>}
               {result.data.fields.map((f) => {
                 const FieldControl = /summary|Text$/.test(f.key) || (f.normalized?.length || 0) > 160 ? 'textarea' : 'input'
                 const compared = (result.effective || result.data).profileComparisons.find((c) => c.field === f.key)
@@ -581,6 +595,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                 the original if classifications differ.
               </p>
             )}
+            {result.data.multiEngine?.scope?.kind === 'HEADER_REGION' && <p className="workspace-alert">Local second opinion covered the header region only. {result.data.multiEngine.scope.coverage} Compare uncertain values with the original before confirming.</p>}
             {result.data.multiEngine?.tables.map((item) => (
               <details key={item.secondaryIndex}>
                 <summary>

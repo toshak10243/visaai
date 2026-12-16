@@ -50,6 +50,7 @@ export class VaultUploadDto {
   @IsIn(['education', 'language', 'experience'])
   associationKind?: string;
   @IsOptional() @IsUUID('4') associationId?: string;
+  @IsOptional() @IsIn(['true', 'false']) autoExtract?: string;
 }
 export class VaultQueryDto {
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(10000) page?: number;

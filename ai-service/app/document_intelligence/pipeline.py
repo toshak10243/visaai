@@ -87,11 +87,14 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
     from .multi_engine import selective
     started = time.perf_counter()
     result = analyze_local(data, selected, progress)
-    if time.perf_counter() - started > 120:
+    local_finished = time.perf_counter()
+    if local_finished - started > 120:
         result['multiEngine'] = {'status': 'TIME_LIMIT_REVIEW_REQUIRED', 'fields': [], 'tables': []}
         return result
     result = selective(data, selected, result, settings)
-    result['durationMs'] = round((time.perf_counter() - started) * 1000, 2)
+    finished = time.perf_counter()
+    result.setdefault('timings', {})['secondaryOrchestrationMs'] = round((finished - local_finished) * 1000, 2)
+    result['durationMs'] = round((finished - started) * 1000, 2)
     return result
 
 
@@ -136,7 +139,10 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
         total_pixels += image.width * image.height
         if total_pixels > max_total:
             raise ValueError("Total rendering limit")
+        preparation_started = time.perf_counter()
         prepared, quality = quality_and_prepare(image)
+        quality['timings'] = {'preprocessingMs': round((time.perf_counter() - preparation_started) * 1000, 2),
+                              'recognitionMs': 0, 'recognitionCalls': 0}
         total_pixels += max(
             0, prepared.width * prepared.height - image.width * image.height
         )
@@ -146,7 +152,14 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
         try:
             progress("EXTRACTING", number, total)
             t = time.perf_counter()
-            lines, metadata = recognize(prepared)
+            def measured_recognize(value):
+                recognition_started = time.perf_counter()
+                reading, engine_metadata = recognize(value)
+                quality['timings']['recognitionMs'] += round((time.perf_counter() - recognition_started) * 1000, 2)
+                quality['timings']['recognitionCalls'] += 1
+                return reading, engine_metadata
+
+            lines, metadata = measured_recognize(prepared)
             engines[metadata["name"]] = metadata
 
             def recognition_score(items):
@@ -162,7 +175,7 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
                 bounded()
                 candidate_image = photometric_candidate(prepared)
                 try:
-                    candidate_lines, _ = recognize(candidate_image)
+                    candidate_lines, _ = measured_recognize(candidate_image)
                 finally:
                     candidate_image.close()
                 candidate_score = recognition_score(candidate_lines)
@@ -185,7 +198,7 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
                     bounded()
                     rotated = prepared.transpose(operation)
                     try:
-                        candidates, _ = recognize(rotated)
+                        candidates, _ = measured_recognize(rotated)
                     finally:
                         rotated.close()
                     score = recognition_score(candidates)
@@ -422,6 +435,7 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
             with Image.open(io.BytesIO(data)) as image:
                 pages.append(page_from_image(image, 1, 1))
         progress("VALIDATING", len(pages), len(pages))
+        extraction_finished = time.perf_counter()
         kind, evidence, fields, tables, findings = structured(pages, selected, tables)
         if kind == 'academic':
             from .academic import extract_academic
@@ -429,8 +443,9 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
         from .parsers import page_classifications
         page_types=page_classifications(pages, selected)
         from .tables import enrich_tables
+        from .spatial_tables import reconstruct
 
-        tables = enrich_tables(tables, pages)
+        tables = enrich_tables(reconstruct(pages, tables), pages)
         text = "\n".join(p.text for p in pages)
         if len(text) > 250000:
             raise ValueError(
@@ -462,10 +477,13 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
             not text.strip()
             or kind == "UNKNOWN"
             or any(p.quality.get("status") == "LIMITED" for p in pages)
+            or any(table.get('rowLimitReached') or table.get('sourceLineLimitReached') for table in tables)
         )
+        if any(table.get('rowLimitReached') or table.get('sourceLineLimitReached') for table in tables):
+            limitations.append('Table candidate bounds reached; review complete page text for omitted rows or unsupported relationships.')
         if kind == "UNKNOWN":
             limitations.append(
-                "UNKNOWN classification; generic text only, no mandatory fields invented."
+                "UNKNOWN classification; evidence-backed generic candidates require review, not a specialized authenticity assessment."
             )
         resume = None
         if kind == 'resume':
@@ -485,6 +503,11 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
                     if link not in resume['professionalLinks'] and len(resume['professionalLinks']) < 20:
                         resume['professionalLinks'].append(link)
                 resume['limitations'].append('PDF URI annotations are untrusted document metadata, not verified professional identities; links were not opened.')
+        from .understanding import understand, generic_fields
+        understanding = understand(pages)
+        if kind == 'UNKNOWN' and not any(f.ruleId == 'document.mixed-bundle' for f in findings):
+            fields = generic_fields(understanding, fields)
+        language = 'mixed-hi-latin' if len(understanding['languageCandidates']) > 1 else 'hi' if 'hi' in understanding['languageCandidates'] else 'undetermined'
         return Result(
             selectedType=selected,
             detectedType=kind,
@@ -496,6 +519,10 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
             fields=fields,
             tables=tables,
             resume=resume,
+            understanding=understanding,
+            language=language,
+            timings={'localExtractionMs': round((extraction_finished - started) * 1000, 2),
+                     'parsingValidationMs': round((time.perf_counter() - extraction_finished) * 1000, 2)},
             findings=findings,
             engines=list(engines.values()),
             durationMs=round((time.perf_counter() - started) * 1000, 2),

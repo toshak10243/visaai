@@ -97,6 +97,7 @@ export default function DocumentsPage() {
     [chosenType, setChosenType] = useState('passport'),
     [uploads, setUploads] = useState<UploadItem[]>([]),
     [uploading, setUploading] = useState(false)
+  const [autoExtract, setAutoExtract] = useState(true)
   const [selected, setSelected] = useState<Doc | null>(null),
     [detailError, setDetailError] = useState(''),
     [detailLoading, setDetailLoading] = useState(false),
@@ -222,6 +223,7 @@ export default function DocumentsPage() {
           body.append('file', item.file)
           body.append('documentType', item.type)
           body.append('uploadId', item.id)
+          body.append('autoExtract', String(autoExtract))
           if (association) {
             const [kind, id] = association.split(':')
             body.append('associationKind', kind)
@@ -446,6 +448,10 @@ export default function DocumentsPage() {
             }}
           />
         </div>
+        <label className="ws-checkbox-row">
+          <input type="checkbox" checked={autoExtract} disabled={uploading} onChange={event=>setAutoExtract(event.target.checked)} />
+          Automatically extract information after the security scan. Local processing only; usage limits apply. You must review and confirm the results.
+        </label>
         {uploads.length > 0 && (
           <div className="ws-field">
             <label htmlFor="vault-association">Optional profile association for queued files</label>

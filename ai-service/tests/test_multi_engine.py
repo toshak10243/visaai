@@ -75,3 +75,13 @@ def test_unsupported_secondary_footer_table_is_not_promoted_as_subject_rows():
     assert compared['tables']==[]
     assert compared['rejectedTableCandidates'][0]['reason']=='NO_SUPPORTED_SUBJECT_ALIGNMENT'
     assert compared['rejectedTableCandidates'][0]['candidate']==second['tables'][0]
+
+
+def test_generic_positions_and_repeated_labels_do_not_establish_record_identity():
+    first=specimen();second=specimen()
+    def field(key,value):return {'key':key,'label':'Printed contact','normalized':value,'original':value,'source':None}
+    first['fields']=[field('genericField1','Example One'),field('genericField2','Example Two')]
+    second['fields']=[field('genericField1','Example Two'),field('genericField2','Example One')]
+    result=compare(first,second)
+    assert result['fields']==[]
+    assert len(result['unboundGenericCandidates'])==2

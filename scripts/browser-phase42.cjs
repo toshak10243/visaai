@@ -59,6 +59,12 @@ async function main() {
     }),
     page = await context.newPage();
   let token = '';
+  const authFailures=[];
+  page.on('response',response=>{
+    const url=new URL(response.url());
+    if(url.origin==='http://localhost:4000' && /^\/api\/v1\/auth\/(refresh|me|login|policies)$/.test(url.pathname) && response.status()>=400)
+      authFailures.push({path:url.pathname,status:response.status()});
+  });
   page.on('request', (request) => {
     if (request.url().startsWith('http://localhost:4000/api/v1/')) {
       const header = request.headers()['authorization'];
@@ -109,6 +115,7 @@ async function main() {
     )
       .png()
       .toBuffer();
+    await page.getByLabel(/^Automatically extract information/).uncheck();
     await page.locator('#vault-file-input').setInputFiles({
       name: 'SPECIMEN-browser.png',
       mimeType: 'image/png',
@@ -152,7 +159,7 @@ async function main() {
       const axePath=path.resolve('.local-tools/browser-test/node_modules/axe-core/axe.min.js');
       await page.addScriptTag({path:axePath});
       const audit=await page.evaluate(async()=>{const result=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return {violations:result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),incomplete:result.incomplete.length}});
-      await fs.writeFile(path.resolve('docs/testing/results/phase43-accessibility.json'),JSON.stringify({scope:'Synthetic document review desktop',...audit,limitations:['Automated subset, not a full manual accessibility or physical-device audit.']},null,2));
+      await fs.writeFile(path.resolve('docs/testing/results/'+(process.env.BROWSER_GENERALIZED==='true'?'phase44':'phase43')+'-accessibility.json'),JSON.stringify({scope:'Synthetic document review desktop',...audit,limitations:['Automated subset, not a full manual accessibility or physical-device audit.']},null,2));
       check('no serious or critical automated accessibility violations',!audit.violations.some(v=>['serious','critical'].includes(v.impact)));
     }
     await page
@@ -363,6 +370,7 @@ async function main() {
     const pdf = require('child_process').execFileSync('python', ['-c', code], {
       maxBuffer: 1000000,
     });
+    await page.getByLabel(/^Automatically extract information/).uncheck();
     await page.locator('#vault-file-input').setInputFiles({
       name: 'SPECIMEN-browser.pdf',
       mimeType: 'application/pdf',
@@ -480,7 +488,8 @@ async function main() {
       await page.locator('#vault-upload-type').selectOption('resume');
       const fixtureCode='import sys;sys.path[:0]='+JSON.stringify([path.resolve('ai-service/tests'),path.resolve('ai-service/.packages')])+';from intelligence_fixtures import multicolumn_resume_fixture;sys.stdout.buffer.write(multicolumn_resume_fixture())';
       const resumePdf=require('child_process').execFileSync('python',['-c',fixtureCode],{maxBuffer:1000000});
-      await page.locator('#vault-file-input').setInputFiles({name:'SPECIMEN-multicolumn.pdf',mimeType:'application/pdf',buffer:resumePdf});
+      await page.getByLabel(/^Automatically extract information/).uncheck();
+    await page.locator('#vault-file-input').setInputFiles({name:'SPECIMEN-multicolumn.pdf',mimeType:'application/pdf',buffer:resumePdf});
       const uploaded=page.waitForResponse(r=>r.url().endsWith('/documents/upload')&&r.request().method()==='POST'&&r.status()===201);
       await page.getByRole('button',{name:'Upload / retry queued files',exact:true}).click();
       const resumeDoc=await (await uploaded).json();
@@ -517,13 +526,16 @@ async function main() {
       check('mobile original accessible from structured editor',(await page.getByRole('heading',{name:'Original document',exact:true,level:2}).isVisible()) && mobileOriginalBox.y>=-30 && mobileOriginalBox.y<844);
       await page.setViewportSize({width:1440,height:1000});
       await page.getByRole('button',{name:'Confirm structured information',exact:true}).click();await page.waitForTimeout(700);
-      const hist=await (await fetch('http://localhost:4000/api/v1/documents/'+resumeDoc.id+'/extractions',{headers})).json();
-      const confirmed=await fetch('http://localhost:4000/api/v1/documents/'+resumeDoc.id+'/extractions/'+hist[0].id+'/confirmed',{headers});
+      const hist=await (await fetch('http://localhost:4000/api/v1/documents/'+resumeDoc.id+'/extractions',{headers:{...headers,Authorization:'Bearer '+token}})).json();
+      const confirmed=await fetch('http://localhost:4000/api/v1/documents/'+resumeDoc.id+'/extractions/'+hist[0].id+'/confirmed',{headers:{...headers,Authorization:'Bearer '+token}});
       const confirmedBody=await confirmed.json();
       check('confirmed contract releases corrected structured role only',confirmed.status===200 && confirmedBody.data.resume.employment[0].title==='Senior Engineer');
-      const exported=await (await fetch('http://localhost:4000/api/v1/documents/'+resumeDoc.id+'/report',{headers})).text();
+      const exported=await (await fetch('http://localhost:4000/api/v1/documents/'+resumeDoc.id+'/report',{headers:{...headers,Authorization:'Bearer '+token}})).text();
       check('preparation export retains corrected and original resume',exported.includes('Senior Engineer')&&exported.includes('Software Engineer')&&exported.includes('confirmedOcr'));
       await page.goto(previousReviewUrl);
+      // Settle protected-page bootstrap before another full navigation: aborting
+      // a rotating refresh can lose the winning HttpOnly cookie response.
+      await page.getByText('Security scan passed',{exact:true}).waitFor({timeout:60000});
     }
     if(process.env.BROWSER_ACADEMIC==='true') {
       const previousReviewUrl=page.url();
@@ -531,7 +543,8 @@ async function main() {
       await page.locator('#vault-upload-type').selectOption('marksheet_10');
       const fixtureCode='import sys;sys.path[:0]='+JSON.stringify([path.resolve('ai-service/tests'),path.resolve('ai-service/.packages')])+';from intelligence_fixtures import cbse_image_fixture;sys.stdout.buffer.write(cbse_image_fixture())';
       const image=require('child_process').execFileSync('python',['-c',fixtureCode],{maxBuffer:2000000});
-      await page.locator('#vault-file-input').setInputFiles({name:'SPECIMEN-bilingual-cbse.png',mimeType:'image/png',buffer:image});
+      await page.getByLabel(/^Automatically extract information/).uncheck();
+    await page.locator('#vault-file-input').setInputFiles({name:'SPECIMEN-bilingual-cbse.png',mimeType:'image/png',buffer:image});
       const uploaded=page.waitForResponse(r=>r.url().endsWith('/documents/upload')&&r.request().method()==='POST'&&r.status()===201);
       await page.getByRole('button',{name:'Upload / retry queued files',exact:true}).click();const doc=await(await uploaded).json();
       await page.goto('http://localhost:3000/documents/'+doc.id+'/review');
@@ -555,9 +568,46 @@ async function main() {
       await page.setViewportSize({width:1440,height:1000});
       const confirmed=page.waitForResponse(r=>r.url().endsWith('/review')&&r.request().method()==='POST'&&r.status()===201);
       await page.getByRole('button',{name:'Confirm academic information',exact:true}).click();await confirmed;
-      const report=await(await fetch('http://localhost:4000/api/v1/documents/'+doc.id+'/report',{headers})).text();
+      const report=await(await fetch('http://localhost:4000/api/v1/documents/'+doc.id+'/report',{headers:{...headers,Authorization:'Bearer '+token}})).text();
       check('academic report retains original and corrected complete tables',report.includes('80.67')&&report.includes('81.00')&&report.includes('academic-subjects'));
       await page.goto(previousReviewUrl);
+      // Settle protected-page bootstrap before another full navigation: aborting
+      // a rotating refresh can lose the winning HttpOnly cookie response.
+      await page.getByText('Security scan passed',{exact:true}).waitFor({timeout:60000});
+    }
+    if(process.env.BROWSER_GENERALIZED==='true') {
+      const previousReviewUrl=page.url();
+      await page.goto('http://localhost:3000/documents');
+      await page.locator('#vault-upload-type').selectOption('passport');
+      const code='import sys;sys.path[:0]='+JSON.stringify([path.resolve('ai-service/tests'),path.resolve('ai-service/.packages')])+';from intelligence_fixtures import pdf_fixture;sys.stdout.buffer.write(pdf_fixture("SPECIMEN EQUIPMENT CUSTODY\\nCustodian: Mira Example\\nAsset reference: DEMO-19"))';
+      const buffer=require('child_process').execFileSync('python',['-c',code],{maxBuffer:2000000});
+      await page.getByLabel(/^Automatically extract information/).check();
+    await page.locator('#vault-file-input').setInputFiles({name:'SPECIMEN-custody.pdf',mimeType:'application/pdf',buffer});
+      const uploaded=page.waitForResponse(r=>r.url().endsWith('/documents/upload')&&r.status()===201);
+      await page.getByRole('button',{name:'Upload / retry queued files',exact:true}).click();const document=await(await uploaded).json();
+      await page.goto('http://localhost:3000/documents/'+document.id+'/review');
+      await page.getByText('Security scan passed',{exact:true}).waitFor({timeout:60000});
+      await page.locator('#ocr-genericField1').waitFor({timeout:120000});
+      check('post-scan automatic local extraction requires no engine selection or manual start',true);
+      check('unfamiliar document exposes editable printed fields despite incorrect upload hint',await page.locator('#ocr-genericField1').inputValue()==='Mira Example');
+      await page.getByText('Document understanding and printed evidence',{exact:true}).click();
+      await page.getByRole('button',{name:'Show printed evidence for Custodian',exact:true}).click();
+      check('generic source evidence is accessible',await page.getByRole('heading',{name:'Selected source',exact:true}).count()===1);
+      await page.locator('#ocr-genericField1').fill('Mira Example Corrected');
+      const saved=page.waitForResponse(r=>r.url().endsWith('/review')&&r.request().method()==='POST'&&r.status()===201);
+      await page.getByRole('button',{name:'Save draft',exact:true}).click();await saved;
+      await page.reload();await page.locator('#ocr-genericField1').waitFor();
+      check('generic draft persists without confirmation',await page.locator('#ocr-genericField1').inputValue()==='Mira Example Corrected');
+      for(const width of [768,390]) {
+        await page.setViewportSize({width,height:900});
+        check('generic review viewport '+width,await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+      }
+      const report=await(await fetch('http://localhost:4000/api/v1/documents/'+document.id+'/report',{headers:{...headers,Authorization:'Bearer '+token}})).text();
+      check('generic preparation export includes immutable evidence and draft correction',report.includes('document-understanding-v1')&&report.includes('Mira Example Corrected')&&report.includes('Custodian: Mira Example'));
+      await page.setViewportSize({width:1440,height:1000});await page.goto(previousReviewUrl);
+      // Settle protected-page bootstrap before another full navigation: aborting
+      // a rotating refresh can lose the winning HttpOnly cookie response.
+      await page.getByText('Security scan passed',{exact:true}).waitFor({timeout:60000});
     }
     await db.query(
       'INSERT INTO users(id,"firstName","lastName",email,phone,"passwordHash",role,provider,"isEmailVerified","isActive","notificationPreferences")VALUES($1,\'Synthetic\',\'Reviewer\',$2,\'+14165550124\',$3,\'consultant\',\'local\',true,true,$4)',
@@ -656,6 +706,7 @@ async function main() {
       liveProviderStatus: providerBrowserStatus,
       completed,
       uncaughtPageErrors: errors,
+      authFailures,
       scope:
         'Real local student login/upload/ClamAV/OCR/draft/confirmation with synthetic data',
       screenshots: 'Ignored .local-tools/browser-evidence only',
@@ -666,7 +717,7 @@ async function main() {
       ],
     };
     await fs.writeFile(
-      path.resolve('docs/testing/results/'+(process.env.BROWSER_ACADEMIC==='true'?'phase43-academic':process.env.BROWSER_SKILLS_STATUS==='true'?'phase43-skills-status':process.env.BROWSER_RESUME_REVIEW==='true'?'phase43-resume-review':process.env.BROWSER_REPORT_FIX==='true'?'phase43-report-fix':process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
+      path.resolve('docs/testing/results/'+(process.env.BROWSER_GENERALIZED==='true'?'phase44-generalized':process.env.BROWSER_ACADEMIC==='true'?'phase43-academic':process.env.BROWSER_SKILLS_STATUS==='true'?'phase43-skills-status':process.env.BROWSER_RESUME_REVIEW==='true'?'phase43-resume-review':process.env.BROWSER_REPORT_FIX==='true'?'phase43-report-fix':process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
       JSON.stringify(report, null, 2),
     );
     await context.close();

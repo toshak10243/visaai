@@ -223,6 +223,25 @@ export class DocumentIntelligenceService {
       );
     return { doc, v };
   }
+  async dispatchAutoRequests() {
+    // Only explicit new-upload requests; historical uploads are never swept.
+    // enqueue repeats ownership, clean/current version, quota and review guards
+    // under its normal transaction. No external provider is dispatched here.
+    const requests = await this.db.query(
+      `SELECT v.id,v.document_id,v.owner_id FROM document_file_versions v JOIN documents d ON d."currentVersionId"=v.id AND d."userId"=v.owner_id JOIN users u ON u.id=v.owner_id WHERE v.processing_status='AUTO_REQUESTED' AND v.state='READY' AND v.scan_result='clean' AND v.deleted_at IS NULL AND v.purged_at IS NULL AND d."deletedAt" IS NULL AND u."isActive"=true AND u.role='student' ORDER BY v.created_at,v.id LIMIT 3`,
+    );
+    for (const request of requests) {
+      try {
+        await this.enqueue(request.owner_id, request.document_id, false, 'auto', request.id);
+        // Cached/idempotent results may not touch the version processing slot.
+        await this.db.query("UPDATE document_file_versions SET processing_status='QUEUED' WHERE id=$1 AND processing_status='AUTO_REQUESTED'",[request.id]);
+      } catch {
+        // Do not spin on quota/review/configuration failures or leak details.
+        // Existing manual extraction is the explicit retry after resolution.
+        await this.db.query("UPDATE document_file_versions SET processing_status='AUTO_BLOCKED' WHERE id=$1 AND processing_status='AUTO_REQUESTED'",[request.id]);
+      }
+    }
+  }
   async capabilities() {
     const key = process.env.OCR_SERVICE_KEY;
     if (!key)
@@ -240,6 +259,7 @@ export class DocumentIntelligenceService {
     id: string,
     reprocess = false,
     language = 'auto',
+    expectedVersion?: string,
   ) {
     if (process.env.OCR_ENABLED === 'false')
       throw new ServiceUnavailableException('Local OCR is disabled');
@@ -254,7 +274,7 @@ export class DocumentIntelligenceService {
         [owner],
       );
       if (!user) throw new NotFoundException('Student unavailable');
-      const { doc, v } = await this.eligible(m, owner, id, undefined, true);
+      const { doc, v } = await this.eligible(m, owner, id, expectedVersion, true);
       const active = await m.query(
         "SELECT id,status FROM document_extraction_jobs WHERE \"documentId\"=$1 AND status IN('pending','processing') LIMIT 1",
         [id],

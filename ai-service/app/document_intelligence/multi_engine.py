@@ -25,6 +25,10 @@ def compare(primary, secondary):
     secondary_fields = {f["key"]: f for f in secondary["fields"]}
     for field in primary["fields"]:
         other = secondary_fields.get(field["key"])
+        if field['key'].startswith('genericField'):
+            matches = [item for item in secondary['fields'] if item['key'].startswith('genericField') and item['label'].casefold() == field['label'].casefold()]
+            own = [item for item in primary['fields'] if item['key'].startswith('genericField') and item['label'].casefold() == field['label'].casefold()]
+            other = matches[0] if len(matches) == len(own) == 1 else None
         if not other or other["normalized"] is None:
             continue
         outcome = "AGREEMENT" if field["normalized"] == other["normalized"] else "CONFLICT" if field["normalized"] is not None else "ALTERNATIVE_ONLY"
@@ -41,6 +45,9 @@ def compare(primary, secondary):
         same = matched is not None and [r.get("cells") for r in matched.get("rows", [])] == [r.get("cells") for r in table.get("rows", [])]
         tables.append({"secondaryIndex": index, "outcome": "AGREEMENT" if same else "REVIEW_REQUIRED", "candidate": table})
     return {"status": "COMPARED", "fields": fields, "tables": tables, 'rejectedTableCandidates':rejected_tables,
+            'unboundGenericCandidates':[field for field in secondary['fields'] if field['key'].startswith('genericField')][:40],
+            'secondaryDurationMs':secondary.get('durationMs'), 'secondaryStageTimings':secondary.get('timings',{}),
+            'secondaryPageTimings':[page.get('quality',{}).get('timings') for page in secondary['pages']],
             "secondaryEngines": secondary["engines"], "secondaryFindings": secondary['findings'], "secondaryType": secondary["detectedType"],
             "classificationConflict": primary["detectedType"] != secondary["detectedType"],
             "reviewRequired": True}
@@ -72,10 +79,12 @@ def selective(data, selected, result, settings, *, transport=None):
         raise ValueError("Secondary service must use configured private loopback origin")
     import httpx
     try:
+        from .regions import secondary_input
+        request_data, scope = secondary_input(data, result, hindi)
         with httpx.Client(transport=transport, timeout=45, follow_redirects=False, trust_env=False) as client:
             with client.stream("POST", url.rstrip("/") + "/api/v1/documents/analyze",
                                headers={"X-Service-Key": settings.OCR_SERVICE_KEY},
-                               files={"file": ("document", data, "application/octet-stream")}, data={"selected_type": selected}) as response:
+                               files={"file": ("document", request_data, "application/octet-stream")}, data={"selected_type": selected}) as response:
                 if response.status_code != 200:
                     raise ValueError("Secondary unavailable")
                 size, secondary = 0, None
@@ -92,9 +101,11 @@ def selective(data, selected, result, settings, *, transport=None):
                     raise ValueError("Secondary incomplete")
         existing = {field['key'] for field in result['fields']}
         for field in secondary['fields']:
+            if field['key'].startswith('genericField'):
+                continue  # Generated positions are not cross-engine semantic identities.
             if field['key'] not in existing and len(result['fields']) < 160:
                 result['fields'].append({**field,'original':None,'normalized':None,'source':None,'origin':'missing','reviewRequired':True})
-        result["multiEngine"] = {**compare(result, secondary), "reasons": why}
+        result["multiEngine"] = {**compare(result, secondary), "reasons": why, 'scope':scope}
         if len(json.dumps(result, ensure_ascii=False)) > 2200000:
             result["multiEngine"] = {"status": "EVIDENCE_SIZE_LIMIT_REVIEW_REQUIRED", "reasons": why, "fields": [], "tables": []}
     except Exception:

@@ -74,6 +74,7 @@ export class ExtractionQueueService implements OnModuleInit, OnModuleDestroy {
       return;
     this.running = true;
     try {
+      await this.intelligence.dispatchAutoRequests?.();
       const token = randomUUID();
       const job = await this.jobs.manager.transaction(async (m) => {
         await m.query('SELECT pg_advisory_xact_lock(78421903)');
