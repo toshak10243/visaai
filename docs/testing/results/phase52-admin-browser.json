@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "checks": 17,
+  "syntheticAdministrator": true,
+  "maintenanceAccessibility": {
+    "violations": [],
+    "incomplete": 0
+  },
+  "sourceEditor": true,
+  "preview": true,
+  "weightsRead": true,
+  "publishedDataUnchanged": true,
+  "mobileCoverageTable": true,
+  "keyboardCoverageTable": true,
+  "accessibility": {
+    "violations": [],
+    "incomplete": 1
+  }
+}

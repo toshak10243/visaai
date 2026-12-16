@@ -10,6 +10,16 @@ describe('Public reviewed catalogue release', () => {
   const initial = JSON.parse(read('initial-official-programmes.json'));
   const expanded = JSON.parse(read('expanded-official-programmes.json'));
   const all = [...initial, ...expanded];
+  it('validates reviewed amendments against immutable prior public facts', () => {
+    const updates = JSON.parse(read('phase52-reviewed-updates.json'));
+    expect(updates.length).toBe(17);
+    for (const r of updates) {
+      expect(r.expectedFacts).toEqual(all.find((p) => p.slug === r.slug).facts);
+      expect(() => validateFacts(r.facts)).not.toThrow();
+      expect(r.facts.requirementsComplete).toBe(false);
+      expect(r.facts.verifiedOn).toBe('2026-12-16');
+    }
+  });
   it('round trips the complete expanded release through CSV without losing nested provenance', () => {
     expect(parseCatalogueCsv(read('expanded-official-programmes.csv'))).toEqual(
       expanded,

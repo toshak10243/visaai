@@ -4,6 +4,26 @@
   gap: 8px;
   font-size: 13px;
 }
+.discovery-maintenance {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.discovery-maintenance select {
+  min-width: 0;
+  max-width: 100%;
+}
+.discovery-maintenance fieldset {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.discovery-maintenance label:has(input[type='checkbox']) {
+  flex-direction: row;
+  align-items: flex-start;
+}
+.discovery-maintenance input[type='checkbox'] {
+  flex: 0 0 18px;
+}
 .discovery input:not([type='checkbox']),
 .discovery select,
 .discovery textarea {

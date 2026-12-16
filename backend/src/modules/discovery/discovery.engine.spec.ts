@@ -99,6 +99,91 @@ const run = (f = facts(), p = prefs(), s = student()) =>
     new Date('2026-12-16T12:00:00Z'),
   );
 describe('deterministic programme discovery', () => {
+  it.each(['admissionNotes', 'tuitionOptions', 'durationOptions'])(
+    'rejects null %s entries as a validation error',
+    (key) => {
+      const f = facts();
+      (f as any)[key] = [null];
+      try {
+        validateFacts(f);
+        throw Error('Expected validation rejection');
+      } catch (e) {
+        expect((e as any).getStatus?.()).toBe(400);
+      }
+    },
+  );
+  it.each([
+    'undergraduate',
+    'postgraduate',
+    'engineering',
+    'commerce',
+    'science',
+    'business',
+    'no-English',
+    'limited-budget',
+    'academic-gap',
+    'incomplete',
+  ])(
+    'preserves incomplete-rule warnings for synthetic %s profiles',
+    (scenario) => {
+      const f = facts(),
+        p = prefs(),
+        s = student();
+      f.requirementsComplete = false;
+      if (scenario === 'undergraduate') {
+        f.level = 'undergraduate';
+        p.level = 'undergraduate';
+        s.academics[0].qualification = 'School';
+      }
+      if (['engineering', 'commerce', 'science', 'business'].includes(scenario))
+        s.academics[0].subject = scenario;
+      if (scenario === 'no-English') s.english = [];
+      if (scenario === 'limited-budget') p.tuitionBudget = 1;
+      if (scenario === 'incomplete') s.academics = [];
+      if (scenario === 'academic-gap') s.academics[0].completed = false;
+      const result = run(f, p, s);
+      expect(result.category).not.toBe('strong');
+      expect(
+        result.checks.some(
+          (c) =>
+            c.status === 'unavailable' ||
+            c.status === 'manual' ||
+            c.status === 'missing',
+        ),
+      ).toBe(true);
+      if (scenario === 'limited-budget')
+        expect(result.budget.status).toBe('over');
+    },
+  );
+  it('uses exact intake fee and duration without a global fallback', () => {
+    const f = facts();
+    f.tuitionOptions = [
+      { intake: '2027-09', fee: { ...f.tuition!, amount: 24000 } },
+    ];
+    f.durationOptions = [{ intake: '2027-09', months: 16, source: url }];
+    expect(() => validateFacts(f)).not.toThrow();
+    expect(run(f).budget.status).toBe('within');
+    expect(run(f, { ...prefs(), intake: '2027-01' }).budget.status).toBe(
+      'unknown',
+    );
+    expect(run(f, { ...prefs(), intake: undefined }).budget.status).toBe(
+      'unknown',
+    );
+    expect(f.durationMonths).toBe(12);
+    f.tuitionOptions[0].intake = '2028-01';
+    expect(() => validateFacts(f)).toThrow();
+  });
+  it('does not automatically waive or approve alternative entry notes', () => {
+    const f = facts();
+    f.admissionNotes = [
+      {
+        kind: 'english_waiver',
+        label: 'Evidence review required',
+        source: url,
+      },
+    ];
+    expect(run(f).checks.some((c) => c.status === 'manual')).toBe(true);
+  });
   it('does not reuse a different academic-year price for the selected intake', () => {
     const f = facts();
     f.tuition!.academicYear = '2025/26';

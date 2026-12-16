@@ -82,6 +82,94 @@ async function main() {
       ).accessToken;
       assert.ok(tokens[i]);
     }
+    await call(0, "/discovery/management/maintenance", "GET", undefined, 403);
+    await call(2, "/discovery/management/maintenance/sync", "POST", {}, 201);
+    const maintenance = await call(
+      2,
+      "/discovery/management/maintenance",
+      "GET",
+      undefined,
+      200,
+    );
+    assert.equal(maintenance.config.enabled, false);
+    assert.ok(maintenance.counts.sources > 0);
+    assert.equal(maintenance.counts.approved, 0);
+    const syntheticSource = (
+      await db.query(
+        "INSERT INTO discovery_sources(url)VALUES($1)RETURNING id",
+        ["https://synthetic-" + slug + ".example.edu/course"],
+      )
+    ).rows[0].id;
+    try {
+      await call(
+        2,
+        "/discovery/management/sources/" + syntheticSource + "/permission",
+        "PUT",
+        { approved: true, note: "", intervalHours: 168 },
+        400,
+      );
+      await call(
+        0,
+        "/discovery/management/sources/" + syntheticSource + "/permission",
+        "PUT",
+        {
+          approved: true,
+          note: "Synthetic only; no HTTP enabled",
+          intervalHours: 168,
+        },
+        403,
+      );
+      await call(
+        2,
+        "/discovery/management/sources/" + syntheticSource + "/permission",
+        "PUT",
+        {
+          approved: true,
+          note: "Synthetic only; no HTTP enabled",
+          intervalHours: 168,
+        },
+        200,
+      );
+      await call(
+        2,
+        "/discovery/management/sources/" + syntheticSource + "/permission",
+        "PUT",
+        {
+          approved: false,
+          note: "Synthetic permission revoked after regression",
+          intervalHours: 168,
+        },
+        200,
+      );
+      const review = (
+        await db.query(
+          "INSERT INTO discovery_source_reviews(source_id,kind,evidence)VALUES($1,'content_changed','{\"synthetic\":true}')RETURNING id",
+          [syntheticSource],
+        )
+      ).rows[0].id;
+      await call(
+        2,
+        "/discovery/management/source-reviews/" + review + "/acknowledge",
+        "POST",
+        { note: "Synthetic observation only; facts unchanged" },
+        201,
+      );
+      await call(
+        2,
+        "/discovery/management/source-reviews/" + review + "/acknowledge",
+        "POST",
+        { note: "Duplicate acknowledgement rejected" },
+        409,
+      );
+    } finally {
+      await db.query(
+        "DELETE FROM discovery_source_reviews WHERE source_id=$1",
+        [syntheticSource],
+      );
+      await db.query("DELETE FROM discovery_sources WHERE id=$1", [
+        syntheticSource,
+      ]);
+    }
     const url = "https://catalogue.university.edu/course",
       day = new Date().toISOString().slice(0, 10);
     const facts = {
@@ -374,6 +462,85 @@ async function main() {
     await call(0, "/discovery/catalogue?country[]=GB", "GET", undefined, 400);
     await call(0, "/discovery/catalogue?page=-1", "GET", undefined, 400);
     await call(0, "/discovery/catalogue?country=DE", "GET", undefined, 400);
+    await call(
+      0,
+      "/discovery/catalogue?incomplete=english",
+      "GET",
+      undefined,
+      400,
+    );
+    const gaps = await call(2, "/discovery/management?incomplete=english");
+    assert.ok(gaps.items.every((p) => p.facts.english.length === 0));
+    await call(
+      2,
+      "/discovery/management?incomplete=invalid",
+      "GET",
+      undefined,
+      400,
+    );
+    const priorFacts = (
+      await db.query("SELECT facts FROM discovery_programmes WHERE id=$1", [
+        pid,
+      ])
+    ).rows[0].facts;
+    try {
+      const options = {
+        ...priorFacts,
+        tuitionOptions: [
+          { intake: "2027-09", fee: { ...priorFacts.tuition, amount: 18000 } },
+        ],
+        durationOptions: [{ intake: "2027-09", months: 16, source: url }],
+      };
+      await db.query("UPDATE discovery_programmes SET facts=$2 WHERE id=$1", [
+        pid,
+        JSON.stringify(options),
+      ]);
+      assert.ok(
+        !(
+          await call(
+            0,
+            "/discovery/catalogue?search=Synthetic&intake=2027-09&maxDuration=12",
+          )
+        ).items.some((p) => p.id === pid),
+      );
+      assert.ok(
+        (
+          await call(
+            0,
+            "/discovery/catalogue?search=Synthetic&intake=2027-09&maxDuration=16",
+          )
+        ).items.some((p) => p.id === pid),
+      );
+      assert.ok(
+        !(
+          await call(
+            0,
+            "/discovery/catalogue?search=Synthetic&intake=2027-09&maxTuition=13000&currency=GBP&feeBasis=annual",
+          )
+        ).items.some((p) => p.id === pid),
+      );
+      assert.ok(
+        (
+          await call(
+            0,
+            "/discovery/catalogue?search=Synthetic&intake=2027-09&maxTuition=18000&currency=GBP&feeBasis=annual",
+          )
+        ).items.some((p) => p.id === pid),
+      );
+      assert.ok(
+        !(
+          await call(
+            0,
+            "/discovery/catalogue?search=Synthetic&maxTuition=18000&currency=GBP&feeBasis=annual",
+          )
+        ).items.some((p) => p.id === pid),
+      );
+    } finally {
+      await db.query("UPDATE discovery_programmes SET facts=$2 WHERE id=$1", [
+        pid,
+        JSON.stringify(priorFacts),
+      ]);
+    }
     await call(0, "/profiles/me");
     const preference = {
       destinations: ["GB"],
@@ -581,7 +748,9 @@ async function main() {
       },
     };
     await fs.writeFile(
-      "docs/testing/results/phase51-http.json",
+      "docs/testing/results/" +
+        (process.env.DISCOVERY_EVIDENCE_PHASE || "phase51") +
+        "-http.json",
       JSON.stringify(evidence, null, 2) + "\n",
     );
     console.log(JSON.stringify(evidence));

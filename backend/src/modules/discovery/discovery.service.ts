@@ -233,6 +233,7 @@ export class DiscoveryService {
       'currency',
       'feeBasis',
       'sort',
+      ...(management ? ['incomplete'] : []),
     ];
     if (
       Object.entries(q).some(
@@ -250,6 +251,20 @@ export class DiscoveryService {
       args.push(v);
       return '$' + args.length;
     };
+    if (q.incomplete) {
+      const filters: Record<string, string> = {
+        academic: `NOT EXISTS(SELECT 1 FROM jsonb_array_elements(p.facts->'requirements') r WHERE r->>'label' NOT LIKE 'Programme is listed%')`,
+        english: `jsonb_array_length(p.facts->'english')=0`,
+        tuition: `COALESCE(p.facts->'tuition'->>'international','false')<>'true' AND NOT EXISTS(SELECT 1 FROM jsonb_array_elements(COALESCE(p.facts->'tuitionOptions','[]'::jsonb)) o WHERE o->'fee'->>'international'='true')`,
+        intake: `jsonb_array_length(p.facts->'intakes')=0`,
+        deadline: `NOT EXISTS(SELECT 1 FROM jsonb_array_elements(p.facts->'intakes') i WHERE i ? 'deadline')`,
+        rules: `COALESCE(p.facts->>'requirementsComplete','false')<>'true'`,
+        stale: `(p.facts->>'verifiedOn')::date + (p.facts->>'staleAfterDays')::int < CURRENT_DATE`,
+      };
+      if (!filters[q.incomplete])
+        throw new BadRequestException('Invalid completeness filter');
+      where.push('(' + filters[q.incomplete] + ')');
+    }
     if (q.country) {
       if (!Object.hasOwn(DESTINATIONS, q.country))
         throw new BadRequestException('Unsupported destination');
@@ -288,7 +303,9 @@ export class DiscoveryService {
       const n = Number(q.maxDuration);
       if (!Number.isFinite(n) || n <= 0 || n > 120)
         throw new BadRequestException('Invalid duration');
-      where.push(`(p.facts->>'durationMonths')::numeric<=${bind(n)}`);
+      where.push(
+        `(CASE WHEN jsonb_array_length(COALESCE(p.facts->'durationOptions','[]'::jsonb))>0 THEN (SELECT o->>'months' FROM jsonb_array_elements(p.facts->'durationOptions') o WHERE o->>'intake'=${bind(q.intake || '')} LIMIT 1) ELSE p.facts->>'durationMonths' END)::numeric<=${bind(n)}`,
+      );
     }
     if (q.maxTuition) {
       const n = Number(q.maxTuition);
@@ -303,12 +320,8 @@ export class DiscoveryService {
           'Fee filtering requires currency and period',
         );
       where.push(
-        `p.facts->'tuition'->>'international'='true' AND p.facts->'tuition'->>'currency'=${bind(q.currency)} AND p.facts->'tuition'->>'basis'=${bind(q.feeBasis)} AND (p.facts->'tuition'->>'amount')::numeric<=${bind(n)}`,
+        `EXISTS(SELECT 1 FROM (SELECT CASE WHEN jsonb_array_length(COALESCE(p.facts->'tuitionOptions','[]'::jsonb))>0 THEN (SELECT o->'fee' FROM jsonb_array_elements(p.facts->'tuitionOptions') o WHERE o->>'intake'=${bind(q.intake || '')} LIMIT 1) ELSE p.facts->'tuition' END AS fee) f WHERE f.fee->>'international'='true' AND f.fee->>'currency'=${bind(q.currency)} AND f.fee->>'basis'=${bind(q.feeBasis)} AND (f.fee->>'amount')::numeric<=${bind(n)} ${q.intake ? `AND f.fee->>'academicYear'=ANY(${bind(feeAcademicYears(q.intake))}::text[])` : ''})`,
       );
-      if (q.intake)
-        where.push(
-          `p.facts->'tuition'->>'academicYear'=ANY(${bind(feeAcademicYears(q.intake))}::text[])`,
-        );
     }
     const filter = where.join(' AND ');
     const [count] = await this.db.query(
@@ -960,7 +973,9 @@ export class DiscoveryService {
       const rows =
         await m.query(`SELECT u.country,p.state,count(DISTINCT u.id)::int AS institutions,count(*)::int AS programmes,
         count(*) FILTER(WHERE NOT (p.facts->>'requirementsComplete')::boolean)::int AS incomplete_requirements,
-        count(*) FILTER(WHERE p.facts->'tuition' IS NULL OR p.facts->'tuition'='null'::jsonb OR p.facts->'tuition'->>'international'<>'true')::int AS missing_international_tuition,
+        count(*) FILTER(WHERE COALESCE(p.facts->'tuition'->>'international','false')<>'true' AND NOT EXISTS(SELECT 1 FROM jsonb_array_elements(COALESCE(p.facts->'tuitionOptions','[]'::jsonb)) o WHERE o->'fee'->>'international'='true'))::int AS missing_international_tuition,
+        count(*) FILTER(WHERE NOT EXISTS(SELECT 1 FROM jsonb_array_elements(p.facts->'requirements') r WHERE r->>'label' NOT LIKE 'Programme is listed by the institution.%'))::int AS missing_academic_information,
+        count(*) FILTER(WHERE NOT EXISTS(SELECT 1 FROM jsonb_array_elements(p.facts->'intakes') i WHERE i->>'deadline' IS NOT NULL))::int AS missing_deadlines,
         count(*) FILTER(WHERE ((p.facts->>'verifiedOn')::date::timestamp AT TIME ZONE 'UTC') + (p.facts->>'staleAfterDays')::int * interval '1 day' < now())::int AS stale,
         count(*) FILTER(WHERE jsonb_array_length(p.facts->'english')=0)::int AS missing_english,
         count(*) FILTER(WHERE jsonb_array_length(p.facts->'intakes')=0)::int AS missing_intakes

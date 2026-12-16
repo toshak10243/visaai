@@ -31,6 +31,18 @@ import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { User } from '../users/entities/user.entity';
 import { DiscoveryService } from './discovery.service';
+import { DiscoveryMaintenance } from './discovery.maintenance';
+class MaintenanceConfig {
+  @IsBoolean() enabled: boolean;
+}
+class SourcePermission {
+  @IsBoolean() approved: boolean;
+  @IsString() @MaxLength(1000) note: string;
+  @IsInt() @Min(24) @Max(720) intervalHours: number;
+}
+class SourceReview {
+  @IsString() @MaxLength(1000) note: string;
+}
 class PreferencesBody {
   @IsObject() preferences: Record<string, unknown>;
   @IsInt() @Min(0) revision: number;
@@ -65,7 +77,46 @@ class WeightsBody {
 @Controller('discovery')
 @UseGuards(JwtAuthGuard)
 export class DiscoveryController {
-  constructor(private readonly service: DiscoveryService) {}
+  constructor(
+    private readonly service: DiscoveryService,
+    private readonly maintenance: DiscoveryMaintenance,
+  ) {}
+  @Get('management/maintenance')
+  @Header('Cache-Control', 'private, no-store')
+  maintenanceInventory(@CurrentUser() u: User) {
+    return this.maintenance.inventory(u);
+  }
+  @Post('management/maintenance/sync')
+  @Header('Cache-Control', 'private, no-store')
+  maintenanceSync(@CurrentUser() u: User) {
+    return this.maintenance.sync(u);
+  }
+  @Put('management/maintenance/configuration')
+  @Header('Cache-Control', 'private, no-store')
+  maintenanceConfiguration(
+    @CurrentUser() u: User,
+    @Body() b: MaintenanceConfig,
+  ) {
+    return this.maintenance.configuration(u, b.enabled);
+  }
+  @Put('management/sources/:id/permission')
+  @Header('Cache-Control', 'private, no-store')
+  sourcePermission(
+    @CurrentUser() u: User,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() b: SourcePermission,
+  ) {
+    return this.maintenance.approve(u, id, b.approved, b.note, b.intervalHours);
+  }
+  @Post('management/source-reviews/:id/acknowledge')
+  @Header('Cache-Control', 'private, no-store')
+  sourceAcknowledge(
+    @CurrentUser() u: User,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() b: SourceReview,
+  ) {
+    return this.maintenance.acknowledge(u, id, b.note);
+  }
   @Get('management/metrics')
   @Header('Cache-Control', 'private, no-store')
   metrics(@CurrentUser() u: User) {

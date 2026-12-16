@@ -82,6 +82,12 @@ export function evaluateProgramme(
   now = new Date(),
   weights = DEFAULT_WEIGHTS,
 ) {
+  if (f.durationOptions?.length)
+    f = {
+      ...f,
+      durationMonths: f.durationOptions.find((o) => o.intake === p.intake)
+        ?.months,
+    };
   const checks: Check[] = [],
     today = now.toISOString().slice(0, 10),
     month = today.slice(0, 7);
@@ -91,6 +97,13 @@ export function evaluateProgramme(
     reason: string,
     source?: string,
   ) => checks.push({ key, status, reason, source });
+  if (f.admissionNotes?.length)
+    add(
+      'alternative-policies',
+      'manual',
+      'Published alternative entry, waiver or conditional policies require evidence-backed consultant review; they are not automatically assumed met.',
+      f.admissionNotes[0].source,
+    );
   for (const r of f.requirements) {
     if (r.field === 'manual') {
       add(r.key, 'manual', r.label, r.source);
@@ -297,7 +310,9 @@ export function evaluateProgramme(
       'unavailable',
       'Application deadline is not modelled for the available intake.',
     );
-  const fee = f.tuition;
+  const fee = f.tuitionOptions?.length
+    ? f.tuitionOptions.find((o) => o.intake === p.intake)?.fee
+    : f.tuition;
   const feeYearCompatible =
     !p.intake ||
     (!!fee && feeAcademicYears(p.intake).includes(fee.academicYear));

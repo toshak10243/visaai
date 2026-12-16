@@ -37,6 +37,9 @@ export type Programme = {
     verifiedOn: string
     staleAfterDays: number
     requirementsComplete: boolean
+    tuitionOptions?: { intake: string; fee: NonNullable<Programme['facts']['tuition']> }[]
+    durationOptions?: { intake: string; months: number; source: string }[]
+    admissionNotes?: { kind: string; label: string; source: string }[]
     requirements: {
       key: string
       label: string
@@ -121,6 +124,8 @@ export const categories: Record<string, string> = {
   not_currently_matched: 'Not currently matched',
 }
 export function fee(p: Programme) {
+  if (p.facts.tuitionOptions?.length)
+    return 'Intake-specific tuition — select an intake and review details'
   const f = p.facts.tuition
   return f
     ? `${f.currency} ${f.amount.toLocaleString()} / ${f.basis} · ${f.academicYear}${f.international ? ' · international' : ' · audience needs verification'}`

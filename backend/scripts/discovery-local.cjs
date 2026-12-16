@@ -31,6 +31,12 @@ async function main() {
         'utf8',
       ),
     );
+    await c.query(
+      fs.readFileSync(
+        path.join(__dirname, 'migrations/20261216-discovery-maintenance.sql'),
+        'utf8',
+      ),
+    );
     if (process.argv.includes('--catalogue')) {
       const {
         validateFacts,

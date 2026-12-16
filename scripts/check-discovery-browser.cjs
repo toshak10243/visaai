@@ -110,10 +110,46 @@ async function main() {
       );
       checks += 2;
       await page
+        .getByText("Source freshness and admission-data maintenance", {
+          exact: true,
+        })
+        .click();
+      await page
+        .getByRole("button", { name: "Load source maintenance", exact: true })
+        .click();
+      await page
+        .getByText("Checks paused. Unapproved sources are never fetched.", {
+          exact: true,
+        })
+        .waitFor();
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Grant source permission", exact: true })
+          .isDisabled(),
+        true,
+      );
+      assert.equal(
+        await page
+          .getByLabel("I have reviewed this source", { exact: false })
+          .isChecked(),
+        false,
+      );
+      await page
+        .getByLabel("Prioritize catalogue gaps", { exact: true })
+        .selectOption("english");
+      await page.waitForTimeout(300);
+      await page
+        .getByLabel("Prioritize catalogue gaps", { exact: true })
+        .selectOption("");
+      checks += 4;
+      await page
         .getByRole("heading", { name: "Source coverage and outstanding data" })
         .locator("..")
         .screenshot({
-          path: ".local-tools/browser-evidence/phase51-admin-metrics.png",
+          path:
+            ".local-tools/browser-evidence/" +
+            (process.env.DISCOVERY_EVIDENCE_PHASE || "phase51") +
+            "-admin-metrics.png",
         });
       const editorRecord = page
         .locator("details")
@@ -200,10 +236,39 @@ async function main() {
       });
       assert.equal(adminAccessibility.violations.length, 0);
       checks++;
+      const maintenanceAccessibility = await page.evaluate(async () => {
+        const r = await window.axe.run(
+          document.querySelector(".discovery-maintenance"),
+          {
+            runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] },
+          },
+        );
+        return {
+          violations: r.violations.map((v) => ({ id: v.id, impact: v.impact })),
+          incomplete: r.incomplete.length,
+        };
+      });
+      assert.equal(maintenanceAccessibility.violations.length, 0);
+      await page
+        .getByRole("button", { name: "Load source maintenance", exact: true })
+        .focus();
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Load source maintenance", exact: true })
+          .evaluate((el) => el === document.activeElement),
+        true,
+      );
+      await page
+        .locator(".discovery-maintenance")
+        .screenshot({
+          path: ".local-tools/browser-evidence/phase52-maintenance-mobile.png",
+        });
+      checks += 2;
       const evidence = {
         completed: true,
         checks,
         syntheticAdministrator: true,
+        maintenanceAccessibility,
         sourceEditor: true,
         preview: true,
         weightsRead: true,
@@ -213,7 +278,9 @@ async function main() {
         accessibility: adminAccessibility,
       };
       await fs.writeFile(
-        "docs/testing/results/phase51-admin-browser.json",
+        "docs/testing/results/" +
+          (process.env.DISCOVERY_EVIDENCE_PHASE || "phase51") +
+          "-admin-browser.json",
         JSON.stringify(evidence, null, 2) + "\n",
       );
       console.log(JSON.stringify(evidence));
@@ -370,7 +437,9 @@ async function main() {
       accessibility,
     };
     await fs.writeFile(
-      "docs/testing/results/phase51-browser.json",
+      "docs/testing/results/" +
+        (process.env.DISCOVERY_EVIDENCE_PHASE || "phase51") +
+        "-browser.json",
       JSON.stringify(evidence, null, 2) + "\n",
     );
     await fs.mkdir(".local-tools/browser-evidence", { recursive: true });

@@ -14,6 +14,7 @@ import {
   feeCoversIntake,
 } from '@/lib/discovery'
 import './discovery.css'
+import MaintenancePanel from './MaintenancePanel'
 const initial: Preferences = { destinations: [], currency: 'INR', budgetBasis: 'annual' }
 type CatalogueMetrics = {
   destinations: {
@@ -26,6 +27,8 @@ type CatalogueMetrics = {
     stale: number
     missing_english: number
     missing_intakes: number
+    missing_academic_information: number
+    missing_deadlines: number
   }[]
   categories: { subject: string; level: string; state: string; programmes: number }[]
   imports: { id: string; format: string; record_count: number; created_at: string }[]
@@ -65,6 +68,18 @@ function Facts({ item }: { item: Programme }) {
         <dd>{f.durationMonths ? `${f.durationMonths} months` : 'Unavailable'}</dd>
         <dt>Tuition</dt>
         <dd>{fee(item)}</dd>
+        {f.tuitionOptions?.map((o) => (
+          <dd key={o.intake}>
+            {o.intake}: {o.fee.currency} {o.fee.amount.toLocaleString()} / {o.fee.basis} ·{' '}
+            {o.fee.academicYear} · {o.fee.international ? 'international' : 'audience needs review'}
+          </dd>
+        ))}
+        {!!f.durationOptions?.length && <dt>Intake-specific duration</dt>}
+        {f.durationOptions?.map((o) => (
+          <dd key={o.intake}>
+            {o.intake}: {o.months} months · intake-specific duration
+          </dd>
+        ))}
         <dt>Living cost</dt>
         <dd>
           {f.living
@@ -89,6 +104,12 @@ function Facts({ item }: { item: Programme }) {
         </dd>
       </dl>
       <h4>Published requirements</h4>
+      {f.admissionNotes?.map((n, i) => (
+        <p key={i}>
+          <strong>{n.kind.replaceAll('_', ' ')}</strong>: {n.label}{' '}
+          <OfficialLink url={n.source}>Source — manual review required</OfficialLink>
+        </p>
+      ))}
       {!f.requirementsComplete && (
         <p className="discovery-warning">
           Requirement modelling is incomplete. Official admissions review is required.
@@ -175,6 +196,7 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
     [loadingCatalogue, setLoadingCatalogue] = useState(true),
     [filtersReady, setFiltersReady] = useState(false),
     [filters, setFilters] = useState<Record<string, string>>({}),
+    [priorityGap, setPriorityGap] = useState(''),
     [detail, setDetail] = useState<Programme | null>(null),
     [importText, setImportText] = useState(''),
     [importFormat, setImportFormat] = useState<'json' | 'csv'>('json'),
@@ -209,6 +231,7 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
       api.get(tab === 'manage' && admin ? '/discovery/management' : '/discovery/catalogue', {
         params: {
           ...filters,
+          ...(tab === 'manage' && priorityGap ? { incomplete: priorityGap } : {}),
           page,
           country: country || undefined,
           search: search || undefined,
@@ -234,7 +257,7 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
     return () => {
       active = false
     }
-  }, [page, country, search, programmeId, filters, sort, tab, admin, filtersReady])
+  }, [page, country, search, programmeId, filters, sort, tab, admin, filtersReady, priorityGap])
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       try {
@@ -320,25 +343,31 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
         `${i.title} ${i.university} ${i.subject}`.toLowerCase().includes(search.toLowerCase()))
   )
   if (run || tab === 'saved')
-    items = items.filter(
-      (i) =>
+    items = items.filter((i) => {
+      const tuition = i.facts.tuitionOptions?.length
+        ? i.facts.tuitionOptions.find((o) => o.intake === filters.intake)?.fee
+        : i.facts.tuition
+      const duration = i.facts.durationOptions?.length
+        ? i.facts.durationOptions.find((o) => o.intake === filters.intake)?.months
+        : i.facts.durationMonths
+      return (
         (!filters.level || i.level === filters.level) &&
         (!filters.city || i.city.toLowerCase() === filters.city.toLowerCase()) &&
         (!filters.subject ||
           `${i.title} ${i.subject}`.toLowerCase().includes(filters.subject.toLowerCase())) &&
-        (!filters.maxDuration ||
-          (!!i.facts.durationMonths && i.facts.durationMonths <= Number(filters.maxDuration))) &&
+        (!filters.maxDuration || (!!duration && duration <= Number(filters.maxDuration))) &&
         (!filters.englishTest || i.facts.english.some((e) => e.test === filters.englishTest)) &&
         (!filters.intake || i.facts.intakes.some((n) => n.month === filters.intake)) &&
         (!filters.scholarship || !!i.facts.scholarships?.length) &&
         (!filters.maxTuition ||
-          (!!i.facts.tuition &&
-            i.facts.tuition.international &&
-            feeCoversIntake(i.facts.tuition.academicYear, filters.intake) &&
-            i.facts.tuition.currency === filters.currency &&
-            i.facts.tuition.basis === filters.feeBasis &&
-            i.facts.tuition.amount <= Number(filters.maxTuition)))
-    )
+          (!!tuition &&
+            tuition.international &&
+            feeCoversIntake(tuition.academicYear, filters.intake) &&
+            tuition.currency === filters.currency &&
+            tuition.basis === filters.feeBasis &&
+            tuition.amount <= Number(filters.maxTuition)))
+      )
+    })
   if (sort === 'tuition')
     items = [...items].sort((a, b) => {
       const x = a.facts.tuition,
@@ -1113,6 +1142,27 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
           {tab === 'manage' && admin && (
             <section className="workspace-panel">
               <h2>Verified catalogue management</h2>
+              <label>
+                Prioritize catalogue gaps
+                <select
+                  aria-label="Prioritize catalogue gaps"
+                  value={priorityGap}
+                  onChange={(e) => {
+                    setPriorityGap(e.target.value)
+                    setPage(1)
+                  }}
+                >
+                  <option value="">All records</option>
+                  <option value="academic">Missing academic detail</option>
+                  <option value="english">Missing English thresholds</option>
+                  <option value="tuition">Missing international tuition</option>
+                  <option value="intake">Missing dated intake</option>
+                  <option value="deadline">Missing dated deadline</option>
+                  <option value="rules">Incomplete admission rules</option>
+                  <option value="stale">Expired verification</option>
+                </select>
+              </label>
+              <MaintenancePanel />
               <button
                 className="ws-button secondary"
                 disabled={busy}
@@ -1158,6 +1208,8 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
                             'Stale',
                             'Missing English',
                             'Missing intakes',
+                            'Missing academic detail',
+                            'No dated deadline',
                           ].map((x) => (
                             <th key={x} scope="col">
                               {x}
@@ -1177,6 +1229,8 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
                             <td>{r.stale}</td>
                             <td>{r.missing_english}</td>
                             <td>{r.missing_intakes}</td>
+                            <td>{r.missing_academic_information}</td>
+                            <td>{r.missing_deadlines}</td>
                           </tr>
                         ))}
                       </tbody>

@@ -1,0 +1,35 @@
+{
+  "publishedProgrammes": 52,
+  "institutions": 22,
+  "byDestination": {
+    "CA": {
+      "institutions": 3,
+      "programmes": 8
+    },
+    "IE": {
+      "institutions": 5,
+      "programmes": 13
+    },
+    "AE": {
+      "institutions": 6,
+      "programmes": 17
+    },
+    "AU": {
+      "institutions": 5,
+      "programmes": 7
+    },
+    "GB": {
+      "institutions": 3,
+      "programmes": 7
+    }
+  },
+  "completeAdmissionRules": 0,
+  "internationalTuition": 15,
+  "englishThreshold": 29,
+  "datedIntakes": 29,
+  "datedDeadline": 4,
+  "admissionNotes": 10,
+  "intakeSpecificTuition": 2,
+  "readOnlyParity": 52,
+  "limitations": "Presence of a sourced fact is not complete rule coverage; existing acceptance and production gates remain open."
+}

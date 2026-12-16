@@ -6,7 +6,7 @@ export const DESTINATIONS = {
   AU: 'Australia',
   GB: 'United Kingdom',
 };
-export const RECOMMENDATION_ENGINE_VERSION = 'discovery-1.1.0';
+export const RECOMMENDATION_ENGINE_VERSION = 'discovery-1.2.0';
 export type Destination = keyof typeof DESTINATIONS;
 export type Check = {
   key: string;
@@ -46,6 +46,20 @@ export interface ProgrammeFacts {
   requirements: Requirement[];
   english: EnglishRequirement[];
   requirementsComplete: boolean;
+  admissionNotes?: {
+    kind:
+      | 'alternative_pathway'
+      | 'country_equivalence'
+      | 'english_waiver'
+      | 'conditional_admission';
+    label: string;
+    source: string;
+  }[];
+  tuitionOptions?: {
+    intake: string;
+    fee: NonNullable<ProgrammeFacts['tuition']>;
+  }[];
+  durationOptions?: { intake: string; months: number; source: string }[];
   tuition?: {
     amount: number;
     currency: string;
@@ -269,6 +283,9 @@ function validateFactsInner(input: unknown): ProgrammeFacts {
     'requirements',
     'english',
     'requirementsComplete',
+    'admissionNotes',
+    'tuitionOptions',
+    'durationOptions',
     'tuition',
     'living',
     'applicationFee',
@@ -325,6 +342,70 @@ function validateFactsInner(input: unknown): ProgrammeFacts {
       throw new BadRequestException('Each fact must reference a listed source');
   };
   source(p.programmeUrl);
+  if (p.admissionNotes !== undefined) {
+    if (!Array.isArray(p.admissionNotes) || p.admissionNotes.length > 20)
+      throw new BadRequestException('Invalid admission notes');
+    for (const n of p.admissionNotes) {
+      if (
+        !n ||
+        typeof n !== 'object' ||
+        ![
+          'alternative_pathway',
+          'country_equivalence',
+          'english_waiver',
+          'conditional_admission',
+        ].includes(n.kind) ||
+        !string(n.label, 1500)
+      )
+        throw new BadRequestException('Invalid admission note');
+      source(n.source);
+    }
+  }
+  if (p.tuitionOptions !== undefined) {
+    if (
+      !Array.isArray(p.tuitionOptions) ||
+      p.tuitionOptions.length > 24 ||
+      p.tuitionOptions.some((o) => !o || typeof o !== 'object') ||
+      new Set(p.tuitionOptions.map((o) => o.intake)).size !==
+        p.tuitionOptions.length
+    )
+      throw new BadRequestException('Invalid intake fees');
+    for (const o of p.tuitionOptions) {
+      if (
+        !/^\d{4}-(0[1-9]|1[0-2])$/.test(o.intake) ||
+        !Array.isArray(p.intakes) ||
+        !p.intakes.some((i) => i?.month === o.intake) ||
+        !o.fee ||
+        !['annual', 'programme', 'credit'].includes(o.fee.basis) ||
+        !string(o.fee.academicYear, 40) ||
+        typeof o.fee.international !== 'boolean'
+      )
+        throw new BadRequestException(
+          'Intake fees require explicit audience/year/period',
+        );
+    }
+  }
+  if (p.durationOptions !== undefined) {
+    if (
+      !Array.isArray(p.durationOptions) ||
+      p.durationOptions.length > 24 ||
+      p.durationOptions.some((o) => !o || typeof o !== 'object') ||
+      new Set(p.durationOptions.map((o) => o.intake)).size !==
+        p.durationOptions.length
+    )
+      throw new BadRequestException('Invalid intake durations');
+    for (const o of p.durationOptions) {
+      if (
+        !/^\d{4}-(0[1-9]|1[0-2])$/.test(o.intake) ||
+        !Array.isArray(p.intakes) ||
+        !p.intakes.some((i) => i?.month === o.intake) ||
+        !finite(o.months, 120) ||
+        !o.months
+      )
+        throw new BadRequestException('Invalid intake duration');
+      source(o.source);
+    }
+  }
   if (
     !Array.isArray(p.requirements) ||
     p.requirements.length > 30 ||
@@ -382,6 +463,7 @@ function validateFactsInner(input: unknown): ProgrammeFacts {
   });
   for (const f of [
     p.tuition,
+    ...(p.tuitionOptions || []).map((o) => o.fee),
     p.living,
     p.applicationFee,
     ...(p.mandatoryFees || []),

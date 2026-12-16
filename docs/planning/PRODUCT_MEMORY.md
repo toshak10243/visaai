@@ -6,6 +6,10 @@ Owner's first real resume acceptance failed at preparation report export. Do not
 
 Updated: 14 December 2026. This document records the user's intended product, not a declaration that every feature exists. Read module implementation notes and inspect code before reporting completion. Historical planning documents remain useful history; explicit decisions here supersede conflicting historical assumptions.
 
+## Phase 5.2 authority — 16 December 2026
+
+Owner authorized catalogue completion/data quality and reusable maintenance from 4078260, prioritizing the existing 52 programmes. Read [Phase 5.2 report](PHASE52_CATALOGUE_ACCEPTANCE.md). Current delivery amends 17 existing programmes and adds opt-in permission-gated source observations; actual coverage remains 22 institutions/52 programmes, not the 90-institution target. Full rules remain incomplete for every programme. Source observations/acknowledgements never publish facts or renew dates. Alternative policies stay evidence-backed manual review. Paid generation remains disabled, all earlier OCR/production gates stay open, and Phase 6 is not authorized.
+
 ## Product outcome
 
 AbroadOS is a commercial AI-powered study-abroad and student-support platform. Students move through profile setup, document extraction and human review, preliminary eligibility, independent university selection, applications, visa preparation, a realistic AI mock interview, and post-arrival academic/partner support. Student, consultant and admin workspaces have distinct permissions. Partners and specialist workflows extend this ecosystem.

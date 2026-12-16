@@ -1,0 +1,24 @@
+{
+  "syntheticOnly": true,
+  "checks": 91,
+  "completed": true,
+  "requestsMeasured": 83,
+  "publishedCatalogueSize": 52,
+  "latencyMs": {
+    "p50": 15.907000000000153,
+    "p95": 30.28020000000015
+  },
+  "query": {
+    "planningMs": 0.275,
+    "executionMs": 0.105,
+    "note": "Current small local catalogue; not representative production capacity or 10,000-user evidence."
+  },
+  "resourceSample": {
+    "backendPeakRssMiB": 180.68,
+    "backendCpuSeconds": 2.4531,
+    "elapsedSeconds": 5.858,
+    "samples": 58,
+    "logicalCpuCount": 8,
+    "note": "Single synthetic HTTP/DB run; backend includes ordinary background polling. No throughput, maximum capacity, representative-cardinality or 10,000-user claim."
+  }
+}
