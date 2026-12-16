@@ -95,7 +95,7 @@ describe('Authentication HTTP contract', () => {
       revokeAll:jest.fn(async()=>{sessions.clear()}),
       requestCode:jest.fn(async()=>({message:'If verification is needed, a code will be emailed.',cooldownSeconds:60})),
       verifyCode:jest.fn(async(_email:string,otp:string)=>{if(user.emailOtp!=='4321' || otp!=='654321')throw new (require('@nestjs/common').BadRequestException)('Invalid code');user.isEmailVerified=true;user.emailOtp=null;return user.id}),
-      enqueue:jest.fn(async(_uid:string,mail:{subject:string;text:string})=>{if(mail.subject==='Reset your AbroadOS password'){const raw=mail.text.match(/token=([a-f0-9]{64})/)?.[1];try{await email.sendPasswordResetLink(user.email,user.firstName,raw)}catch{/* Queueing is independent of transport */}}}),
+      enqueue:jest.fn(async(_uid:string,mail:{subject:string;text:string})=>{if(mail.subject==='Reset your DigiAbroad password'){const raw=mail.text.match(/token=([a-f0-9]{64})/)?.[1];try{await email.sendPasswordResetLink(user.email,user.firstName,raw)}catch{/* Queueing is independent of transport */}}}),
     }
     const fixture = await Test.createTestingModule({
       imports: [PassportModule.register({ session: false }), JwtModule.register({}), ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }])],

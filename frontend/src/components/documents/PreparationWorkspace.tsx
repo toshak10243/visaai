@@ -411,7 +411,7 @@ export default function DocumentsPage() {
                           const url = URL.createObjectURL(response.data);
                           const anchor = document.createElement('a');
                           anchor.href = url;
-                          anchor.download = `AbroadOS-report-${doc.id}.html`;
+                          anchor.download = `DigiAbroad-report-${doc.id}.html`;
                           anchor.click();
                           setTimeout(() => URL.revokeObjectURL(url), 1000);
                         })

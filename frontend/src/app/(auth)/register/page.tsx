@@ -176,7 +176,7 @@ export default function RegisterPage() {
           Student Onboarding
         </span>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">
-          Create your AbroadOS account
+          Create your DigiAbroad account
         </h1>
         <p className="mt-1 text-xs text-text-muted">
           Begin your 2.5-year study abroad journey with zero commission bias.

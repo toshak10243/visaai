@@ -1,4 +1,9 @@
-# AbroadOS — persistent product requirements and decisions
+# DigiAbroad — persistent product requirements and decisions
+
+## Official branding decision - 17 December 2026
+
+Public product: **DigiAbroad**. Official domain: **https://digiabroad.com/**. Use approved raster assets in `frontend/public/branding/digiabroad`, preserving aspect ratios, navy/blue and Plus Jakarta Sans. Artwork is raster, not original vector. White backing preserves the dark logo on navy surfaces. Internal database/auth/storage/env identifiers and historical evidence remain compatible. Legal approval, deferred gates and disabled paid generation remain unchanged. No Phase 7 authorization.
+
 
 ## 15 December 2026: owner resume export defect
 

@@ -1,9 +1,10 @@
+import { Logo } from '@/components/logo'
 import Link from 'next/link'
 export const DRAFT_POLICY_VERSION = '2026-12-14-draft1'
 const terms = [
   [
     'About this draft and the operator',
-    'These draft Terms describe the intended AbroadOS study-abroad platform. They are for development and review, and are not approved for public production registration. The legal operating entity, service address, authorized contact, applicable jurisdiction and dispute process have not yet been supplied. They must be approved and published before launch. Nothing here invents those details or limits mandatory consumer rights.',
+    'These draft Terms describe the intended DigiAbroad study-abroad platform. They are for development and review, and are not approved for public production registration. The legal operating entity, service address, authorized contact, applicable jurisdiction and dispute process have not yet been supplied. They must be approved and published before launch. Nothing here invents those details or limits mandatory consumer rights.',
   ],
   [
     'Account registration and eligibility',
@@ -11,7 +12,7 @@ const terms = [
   ],
   [
     'Preparation services and destinations',
-    'AbroadOS is intended to assist with profile preparation, documents, sourced programme comparison, applications and interview practice. Planned destinations are Canada, Ireland, UAE (including Dubai), Australia and the United Kingdom. A named destination does not mean every rule or programme is available. Official university, immigration and banking decisions remain with their respective authorities. Obtain current official requirements and qualified advice for your particular case.',
+    'DigiAbroad is intended to assist with profile preparation, documents, sourced programme comparison, applications and interview practice. Planned destinations are Canada, Ireland, UAE (including Dubai), Australia and the United Kingdom. A named destination does not mean every rule or programme is available. Official university, immigration and banking decisions remain with their respective authorities. Obtain current official requirements and qualified advice for your particular case.',
   ],
   [
     'Documents and truthful submissions',
@@ -43,7 +44,7 @@ const terms = [
   ],
   [
     'Privacy, security and retention',
-    'Read the separate draft Privacy Policy for categories of data, processing purposes, permissions, provider access, international transfers and rights. AbroadOS must apply access controls and appropriate security measures, but no online service can promise zero risk. Retention periods, lawful bases and incident contacts must be approved before production; deletion requests are reviewed against legitimate legal and record-retention obligations.',
+    'Read the separate draft Privacy Policy for categories of data, processing purposes, permissions, provider access, international transfers and rights. DigiAbroad must apply access controls and appropriate security measures, but no online service can promise zero risk. Retention periods, lawful bases and incident contacts must be approved before production; deletion requests are reviewed against legitimate legal and record-retention obligations.',
   ],
   [
     'Account security, suspension and deletion',
@@ -51,17 +52,17 @@ const terms = [
   ],
   [
     'Acceptable use and service content',
-    'Do not attack the platform, bypass authorization, harvest other users’ data, send spam or upload unlawful content. Use reports and preparation materials for their intended personal guidance purpose. Ownership and permitted use of uploaded student content and generated work need a finalized license clause; this draft does not transfer ownership of your documents to AbroadOS or authorize unrelated model training.',
+    'Do not attack the platform, bypass authorization, harvest other users’ data, send spam or upload unlawful content. Use reports and preparation materials for their intended personal guidance purpose. Ownership and permitted use of uploaded student content and generated work need a finalized license clause; this draft does not transfer ownership of your documents to DigiAbroad or authorize unrelated model training.',
   ],
   [
     'No outcome guarantee; changes and disputes',
-    'AbroadOS does not guarantee university admission, visa approval, employment, financial products or scholarships. No exclusion in these drafts is intended to remove non-excludable legal rights. Liability wording, governing law, dispute contacts and procedures require qualified legal approval. Material policy changes should identify new versions and obtain renewed acceptance when required. Draft acceptance is recorded for testing and does not establish production legal approval.',
+    'DigiAbroad does not guarantee university admission, visa approval, employment, financial products or scholarships. No exclusion in these drafts is intended to remove non-excludable legal rights. Liability wording, governing law, dispute contacts and procedures require qualified legal approval. Material policy changes should identify new versions and obtain renewed acceptance when required. Draft acceptance is recorded for testing and does not establish production legal approval.',
   ],
 ]
 const privacy = [
   [
     'Draft status, controller and contact',
-    'This draft Privacy Policy is tailored to the intended AbroadOS services and is pending client and qualified legal approval. The legal controller/operator, postal address, privacy contact and applicable jurisdictions have not been supplied. They must be published before production. No regulatory registration, certification or legal address is asserted here.',
+    'This draft Privacy Policy is tailored to the intended DigiAbroad services and is pending client and qualified legal approval. The legal controller/operator, postal address, privacy contact and applicable jurisdictions have not been supplied. They must be published before production. No regulatory registration, certification or legal address is asserted here.',
   ],
   [
     'Account and profile information',
@@ -131,7 +132,7 @@ export function LegalPolicy({ kind }: { kind: 'terms' | 'privacy' }) {
           aria-label="Public navigation"
         >
           <Link href="/" className="text-primary text-2xl font-semibold">
-            AbroadOS
+            <Logo size={32} />
           </Link>
           <div className="flex gap-5 text-sm">
             <Link href="/terms" aria-current={kind === 'terms' ? 'page' : undefined}>

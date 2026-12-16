@@ -17,7 +17,10 @@ describe('private document report', () => {
       reason: '<img src=x onerror=alert(1)>',
     });
     expect(html).not.toContain('<script>');
-    expect(html).not.toContain('<img');
+    expect(html).not.toContain('<img src=x');
+    expect(html.match(/<img /g)).toHaveLength(1);
+    expect(html).toContain('src="data:image/webp;base64,');
+    expect(html).toContain('DigiAbroad document preparation report');
     expect(html).toContain('&lt;script&gt;');
     expect(html).toContain('do not establish authenticity');
   });

@@ -4,16 +4,20 @@ import './globals.css';
 import { AuthProvider } from '@/components/providers/AuthProvider';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://digiabroad.com/'),
+  applicationName: 'DigiAbroad',
+  manifest: '/branding/digiabroad/web/site.webmanifest',
+  icons: { icon: [{ url: '/favicon.ico' }, { url: '/branding/digiabroad/web/favicon-32x32.png', sizes: '32x32', type: 'image/png' }], apple: '/apple-icon.png' },
   title: {
-    default: 'AbroadOS - AI-Powered Study Abroad Platform',
-    template: '%s | AbroadOS',
+    default: 'DigiAbroad - AI-Powered Study Abroad Platform',
+    template: '%s | DigiAbroad',
   },
   description:
     'Plan your study-abroad journey across Canada, Ireland, UAE, Australia and the UK with document review, financial planning, programme shortlisting and mock interview practice.',
   keywords: [
     'study abroad',
     'student visa',
-    'AbroadOS',
+    'DigiAbroad',
     'visa checklist',
     'interview preparation',
     'Canada study permit',
@@ -22,10 +26,10 @@ export const metadata: Metadata = {
     'UK study abroad',
     'Australia student visa',
   ],
-  authors: [{ name: 'AbroadOS' }],
-  creator: 'AbroadOS',
+  authors: [{ name: 'DigiAbroad' }],
+  creator: 'DigiAbroad',
   robots: { index: true, follow: true },
-  openGraph: { type: 'website', locale: 'en_IN', siteName: 'AbroadOS' },
+  openGraph: { type: 'website', locale: 'en_IN', siteName: 'DigiAbroad' },
 };
 
 export const viewport: Viewport = {

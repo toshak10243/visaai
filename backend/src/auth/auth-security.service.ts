@@ -264,8 +264,8 @@ export class AuthSecurityService implements OnModuleInit, OnModuleDestroy {
         user.id,
         {
           to: email.toLowerCase(),
-          subject: 'Your AbroadOS verification code',
-          text: `Your AbroadOS verification code is ${code}. It expires in ${Math.floor(seconds / 60)} minutes. Do not share this code. If you did not request it, ignore this email.`,
+          subject: 'Your DigiAbroad verification code',
+          text: `Your DigiAbroad verification code is ${code}. It expires in ${Math.floor(seconds / 60)} minutes. Do not share this code. If you did not request it, ignore this email.`,
         },
         tx,
         seconds,
@@ -334,7 +334,7 @@ export class AuthSecurityService implements OnModuleInit, OnModuleDestroy {
           user.id,
           {
             to: oldEmail,
-            subject: 'AbroadOS email address changed',
+            subject: 'DigiAbroad email address changed',
             text: 'Your account email address was changed. Contact support if you did not authorize this.',
           },
           tx,
@@ -645,8 +645,8 @@ export class AuthSecurityService implements OnModuleInit, OnModuleDestroy {
         actorId,
         {
           to: email.toLowerCase(),
-          subject: 'Your AbroadOS consultant invitation',
-          text: `An administrator invited you to AbroadOS. Complete your account here: ${url}. The invitation expires in 24 hours.`,
+          subject: 'Your DigiAbroad consultant invitation',
+          text: `An administrator invited you to DigiAbroad. Complete your account here: ${url}. The invitation expires in 24 hours.`,
         },
         tx,
         86400,

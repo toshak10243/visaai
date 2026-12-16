@@ -27,7 +27,7 @@ export class EmailService {
 
   async sendSecurityMessage(mail: { to: string; subject: string; text: string }) {
     const escape = (value: string) => value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]!));
-    await this.transporter.sendMail({ from: { name: this.config.get('MAIL_FROM_NAME') || 'AbroadOS', address: this.config.get('MAIL_FROM_EMAIL') || this.config.getOrThrow('MAIL_USER') }, to: mail.to, subject: mail.subject, text: mail.text, html: this.baseTemplate('<h1>AbroadOS account security</h1><p>'+escape(mail.text).replace(/\n/g,'<br>')+'</p>') });
+    await this.transporter.sendMail({ from: { name: this.config.get('MAIL_FROM_NAME') || 'DigiAbroad', address: this.config.get('MAIL_FROM_EMAIL') || this.config.getOrThrow('MAIL_USER') }, to: mail.to, subject: mail.subject, text: mail.text, html: this.baseTemplate('<h1>DigiAbroad account security</h1><p>'+escape(mail.text).replace(/\n/g,'<br>')+'</p>') });
   }
 
   // ─── OTP Verification ──────────────────────────────────────────────────────
@@ -36,7 +36,7 @@ export class EmailService {
     const html = this.otpTemplate(firstName, otp)
     await this.send({
       to:      email,
-      subject: `${otp} is your AbroadOS verification code`,
+      subject: `${otp} is your DigiAbroad verification code`,
       html,
     })
   }
@@ -53,7 +53,7 @@ export class EmailService {
     const html        = this.passwordResetTemplate(firstName, resetLink)
     await this.send({
       to:      email,
-      subject: 'Reset your AbroadOS password',
+      subject: 'Reset your DigiAbroad password',
       html,
     })
   }
@@ -64,7 +64,7 @@ export class EmailService {
     const html = this.usernameTemplate(firstName, username)
     await this.send({
       to:      email,
-      subject: 'Your AbroadOS username',
+      subject: 'Your DigiAbroad username',
       html,
     })
   }
@@ -72,7 +72,7 @@ export class EmailService {
   // ─── Internal send ──────────────────────────────────────────────────────────
 
   private async send(opts: { to: string; subject: string; html: string }): Promise<void> {
-    const fromName  = this.config.get<string>('MAIL_FROM_NAME', 'AbroadOS')
+    const fromName  = this.config.get<string>('MAIL_FROM_NAME', 'DigiAbroad')
     const fromEmail = this.config.get<string>('MAIL_FROM_EMAIL') ||
       this.config.get<string>('EMAIL_FROM') || this.config.get<string>('MAIL_USER')
 
@@ -98,7 +98,7 @@ export class EmailService {
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>AbroadOS</title>
+<title>DigiAbroad</title>
 <style>
   body { margin:0; padding:0; background-color:#F1F5F9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   table { border-collapse: collapse; }
@@ -106,14 +106,14 @@ export class EmailService {
   .header-table { width:100%; background-color:#1B3A6B; }
   .header-td { padding: 32px 40px; }
   .brand-logo { color:#FFFFFF; font-size:24px; font-weight:800; letter-spacing:-0.5px; margin:0; }
-  .brand-logo span { color:#C9A84C; font-weight:800; }
+  .brand-logo span { color:#2563EB; font-weight:800; }
   .brand-sub { color:#93C5FD; font-size:11px; text-transform:uppercase; letter-spacing:1.5px; font-weight:600; margin-top:4px; display:block; }
   .content-td { padding: 40px; color:#1E293B; }
   .title { font-size:22px; font-weight:700; color:#0F2744; margin:0 0 12px; letter-spacing:-0.3px; }
   .greeting { font-size:15px; font-weight:600; color:#334155; margin:0 0 16px; }
   .desc { font-size:15px; color:#475569; line-height:1.65; margin:0 0 24px; }
   .otp-wrapper { text-align:center; margin: 30px 0; }
-  .otp-card { display:inline-block; background-color:#F8FAFC; border: 2px dashed #C9A84C; border-radius:12px; padding: 18px 36px; }
+  .otp-card { display:inline-block; background-color:#F8FAFC; border: 2px dashed #2563EB; border-radius:12px; padding: 18px 36px; }
   .otp-digit { font-size:40px; font-weight:800; color:#1B3A6B; letter-spacing:14px; font-family: monospace, Courier, sans-serif; margin-left: 14px; }
   .otp-expiry { font-size:12px; color:#64748B; font-weight:500; margin-top:10px; }
   .info-box { background-color:#F8FAFC; border-left: 4px solid #1B3A6B; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 24px 0; }
@@ -129,7 +129,7 @@ export class EmailService {
     <!-- Header -->
     <tr class="header-table">
       <td class="header-td">
-        <h1 class="brand-logo">Abroad<span>OS</span></h1>
+        <a href="https://digiabroad.com/" style="display:inline-block;background:#fff;padding:12px;border-radius:8px"><img src="https://digiabroad.com/branding/digiabroad/logos/horizontal-with-domain.png" width="220" alt="DigiAbroad" style="display:block;width:220px;height:auto;border:0" /></a>
         <span class="brand-sub">AI Study Abroad Operating System</span>
       </td>
     </tr>
@@ -143,9 +143,9 @@ export class EmailService {
     <tr>
       <td class="footer-td">
         <p class="footer-p">
-          <strong>AbroadOS</strong> &middot; DigiInk Solutions LLP<br/>
+          <a href="https://digiabroad.com/">DigiAbroad &middot; digiabroad.com</a><br/>
           Secure 2.5-Year Global Study &amp; Visa Operating System<br/>
-          Canada &middot; Germany &middot; Ireland &middot; Official Student Services
+          Canada &middot; Ireland &middot; UAE (Dubai) &middot; Australia &middot; UK
         </p>
       </td>
     </tr>
@@ -160,7 +160,7 @@ export class EmailService {
       <h2 class="title">Verify Your Email Address</h2>
       <p class="greeting">Hello ${firstName || 'Student'},</p>
       <p class="desc">
-        Welcome to <strong>AbroadOS</strong>. To activate your student account and safeguard your study abroad profile, please enter the following 4-digit verification code:
+        Welcome to <strong>DigiAbroad</strong>. To activate your student account and safeguard your study abroad profile, please enter the following 4-digit verification code:
       </p>
 
       <div class="otp-wrapper">
@@ -171,7 +171,7 @@ export class EmailService {
       </div>
 
       <div class="info-box">
-        <p><strong>Security Notice:</strong> Do not share this verification code with anyone. AbroadOS advisors and consular officers will never request your OTP.</p>
+        <p><strong>Security Notice:</strong> Do not share this verification code with anyone. DigiAbroad advisors and consular officers will never request your OTP.</p>
       </div>
 
       <p class="desc" style="font-size:13px; color:#64748B; margin-bottom:8px;">
@@ -179,7 +179,7 @@ export class EmailService {
       </p>
       
       <div>
-        <span class="destinations-badge">Supported Destinations: Canada &middot; Germany &middot; Ireland</span>
+        <span class="destinations-badge">Destinations: Canada &middot; Ireland &middot; UAE (Dubai) &middot; Australia &middot; UK</span>
       </div>
     `)
   }
@@ -189,7 +189,7 @@ export class EmailService {
       <h2 class="title">Reset Your Password</h2>
       <p class="greeting">Hello ${firstName || 'Student'},</p>
       <p class="desc">
-        We received a request to reset the password for your AbroadOS account. Click the button below to securely set a new password:
+        We received a request to reset the password for your DigiAbroad account. Click the button below to securely set a new password:
       </p>
 
       <div style="text-align:center; margin: 30px 0;">
@@ -205,9 +205,9 @@ export class EmailService {
 
   private usernameTemplate(firstName: string, username: string): string {
     return this.baseTemplate(`
-      <h2 class="title">Your AbroadOS Student ID</h2>
+      <h2 class="title">Your DigiAbroad Student ID</h2>
       <p class="greeting">Hello ${firstName || 'Student'},</p>
-      <p class="desc">Here is the username associated with your AbroadOS account:</p>
+      <p class="desc">Here is the username associated with your DigiAbroad account:</p>
       <div class="otp-wrapper">
         <div class="otp-card" style="padding:14px 28px;">
           <div style="font-size:20px; font-weight:700; color:#1B3A6B;">${username}</div>

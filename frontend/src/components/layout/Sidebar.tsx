@@ -1,5 +1,7 @@
 'use client'
 import Link from 'next/link'
+import Image from 'next/image'
+import { LogoIcon } from '@/components/logo'
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import { useAuthStore } from '@/store/auth.store'
@@ -152,11 +154,9 @@ export function Sidebar() {
       </a>
       <aside className="workspace-sidebar" aria-label="Workspace sidebar">
         <Link className="sidebar-brand" href="/dashboard">
-          <span>A</span>
+          <LogoIcon size={34} />
           <div>
-            <strong>
-              Abroad<span>OS</span>
-            </strong>
+            <strong><Image unoptimized src="/branding/digiabroad/logos/wordmark.png" alt="DigiAbroad" width="785" height="156" style={{width:145,height:"auto"}} /></strong>
             <small>{staff ? 'REVIEW WORKSPACE' : 'STUDENT WORKSPACE'}</small>
           </div>
         </Link>

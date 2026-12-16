@@ -493,7 +493,7 @@ export default function InterviewPage() {
                 <summary>Optional microphone dictation</summary>
                 <p>
                   Browser support varies. Your browser may send audio to its speech-recognition
-                  provider. AbroadOS does not record or store audio here. Review the transcript
+                  provider. DigiAbroad does not record or store audio here. Review the transcript
                   before submitting.
                 </p>
                 <label className="my-2 block">

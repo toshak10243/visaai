@@ -122,7 +122,7 @@ export default function PlansPage() {
         order_id: order.orderId,
         amount: order.amount,
         currency: order.currency,
-        name: 'AbroadOS',
+        name: 'DigiAbroad',
         description: plans.find((p) => p.id === plan)!.name,
         handler: (response) => {
           void verify(response)
@@ -205,7 +205,7 @@ export default function PlansPage() {
       <header className="workspace-title">
         <div>
           <p className="ws-eyebrow">PLANS AND PAYMENTS</p>
-          <h1>Your AbroadOS plan</h1>
+          <h1>Your DigiAbroad plan</h1>
           <p>
             Launch destinations: Canada, Ireland, Dubai (UAE), Australia and the UK. Availability
             depends on verified country rules. Programme data and external services depend on

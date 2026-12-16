@@ -92,7 +92,7 @@ export default function LoginPage() {
           Student Portal
         </span>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">
-          Sign in to AbroadOS
+          Sign in to DigiAbroad
         </h1>
         <p className="mt-1 text-xs text-text-muted">
           Access your document audits, university matches, and mock visa sessions.
@@ -265,7 +265,7 @@ export default function LoginPage() {
         <p className="mt-1 text-center text-xs text-text-muted">
           Don&apos;t have an account yet?{' '}
           <Link href="/register" className="font-semibold text-primary hover:underline">
-            Create an AbroadOS account
+            Create an DigiAbroad account
           </Link>
         </p>
       </form>

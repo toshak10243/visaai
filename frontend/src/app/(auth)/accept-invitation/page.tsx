@@ -18,7 +18,7 @@ function Invitation() {
       <div>
         <h1 className="text-2xl font-semibold">Your account is ready</h1>
         <Link href="/login" className="text-primary underline">
-          Sign in to AbroadOS
+          Sign in to DigiAbroad
         </Link>
       </div>
     )

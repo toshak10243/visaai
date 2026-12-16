@@ -66,7 +66,7 @@ export class DocumentsController {
     response
       .set({
         'Content-Type': 'text/html; charset=utf-8',
-        'Content-Disposition': `attachment; filename="AbroadOS-report-${id}.html"`,
+        'Content-Disposition': `attachment; filename="DigiAbroad-report-${id}.html"`,
         'Cache-Control': 'no-store',
         'X-Content-Type-Options': 'nosniff',
         'Content-Security-Policy':

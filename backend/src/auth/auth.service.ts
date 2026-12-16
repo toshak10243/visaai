@@ -184,7 +184,7 @@ export class AuthService {
     if (!await this.usersService.changePassword(user.id, credentials.passwordHash, hash)) throw new UnauthorizedException('Account changed. Please sign in again.')
     await this.security.revokeAll(user.id, 'password_changed')
     await this.security.event(user.id, 'password_changed')
-    await this.security.enqueue(user.id, {to:user.email,subject:'AbroadOS password changed',text:'Your password was changed and sessions were revoked. Contact support if you did not authorize this.'})
+    await this.security.enqueue(user.id, {to:user.email,subject:'DigiAbroad password changed',text:'Your password was changed and sessions were revoked. Contact support if you did not authorize this.'})
     return { message: 'Password changed. Please sign in again.' }
   }
 
@@ -232,7 +232,7 @@ export class AuthService {
       await this.usersService.savePasswordResetToken(user.id, tokenDigest(token), expiry)
       const url = new URL('/reset-password', this.config.get<string>('FRONTEND_URL') || 'http://localhost:3000')
       url.searchParams.set('token', token)
-      await this.security.enqueue(user.id, {to:user.email,subject:'Reset your AbroadOS password',text:`Use this link to reset your password: ${url}. It expires in 15 minutes. If you did not request this, ignore this email.`})
+      await this.security.enqueue(user.id, {to:user.email,subject:'Reset your DigiAbroad password',text:`Use this link to reset your password: ${url}. It expires in 15 minutes. If you did not request this, ignore this email.`})
 
     }
     return { message: RECOVERY_MESSAGE }
@@ -249,7 +249,7 @@ export class AuthService {
 
     await this.security.revokeAll(user.id, 'password_reset')
     await this.security.event(user.id, 'password_reset')
-    await this.security.enqueue(user.id,{to:user.email,subject:'AbroadOS password reset completed',text:'Your password was reset and existing sessions were revoked. Contact support if you did not request this.'})
+    await this.security.enqueue(user.id,{to:user.email,subject:'DigiAbroad password reset completed',text:'Your password was reset and existing sessions were revoked. Contact support if you did not request this.'})
     return { message: 'Password updated successfully' }
   }
 

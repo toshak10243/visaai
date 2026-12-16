@@ -101,7 +101,7 @@ export class BusinessEmailService implements OnModuleInit, OnModuleDestroy {
     try {
       const result = await transport.sendMail({
         from: {
-          name: this.config.get<string>('MAIL_FROM_NAME', 'AbroadOS'),
+          name: this.config.get<string>('MAIL_FROM_NAME', 'DigiAbroad'),
           address:
             this.config.get<string>('MAIL_FROM_EMAIL') ||
             this.config.get<string>('MAIL_USER')!,
@@ -112,7 +112,7 @@ export class BusinessEmailService implements OnModuleInit, OnModuleDestroy {
           job.body +
           '\n\nOpen your secure workspace: ' +
           link.href +
-          '\n\nManage business email preferences in account settings.',
+          '\n\nManage business email preferences in account settings.\nDigiAbroad - https://digiabroad.com/',
         messageId: '<' + job.id + '@notifications.abroados.local>',
       });
       if (!result.accepted?.length || result.rejected?.length)

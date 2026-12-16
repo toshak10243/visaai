@@ -1,4 +1,4 @@
-/* AbroadOS enterprise system. Global tokens live in globals.css @theme;
+/* DigiAbroad enterprise system. Global tokens live in globals.css @theme;
    these adapters bring existing module classes onto the same component rules. */
 :root {
   --ui-space-1: 4px;
