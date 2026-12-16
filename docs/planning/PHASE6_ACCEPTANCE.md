@@ -1,6 +1,8 @@
 # Phase 6 — Visa eligibility and financial assessment
 
-16 December 2026. Implementation follows Phase 5 closure commit `5dd4363`. **Functional implementation delivered for owner review; final acceptance pending.** Phase 7 has not started. This report does not close deferred OCR/catalogue work or production gates.
+16 December 2026. Implementation follows Phase 5 closure commit `5dd4363`; delivered in `1faeea0`. **Functional development implemented — country-rule expansion, financial evidence admissibility, FX integration and final acceptance deferred.** Owner accepted the functional implementation for continued development only, not final immigration-rule accuracy, professional acceptance or production readiness. Phase 7 waits for the owner's next master prompt. This report does not close deferred OCR/catalogue work or production gates.
+
+Closure follow-up: [consolidated research/integration backlog](../visa/RESEARCH_INTEGRATION_BACKLOG.md). This documentation update changes no rules, calculations, encrypted data, evidence or historical test results; recorded source dates are not renewed.
 
 ## Architecture and delivered workflow
 
@@ -69,4 +71,4 @@ Latency is a tiny local regression sample, not representative query plans, CPU/R
 
 No payment/lending/GIC purchase, external application submission, Phase 7 functionality or paid AI call was added. No official issuer authenticity, universal eligibility, guaranteed visa/admission or production readiness is asserted. This is a reviewable functional delivery with explicit source/pathway/integration limitations, not final Phase 6 acceptance.
 
-Git delivery: the tested implementation is committed after report review; the final delivery message identifies the resulting commit. Historical acceptance reports and usage ledgers remain unchanged.
+Git delivery: functional implementation `1faeea0`; this subsequent documentation-only owner closure records deferred acceptance without rerunning or relabelling historical verification. Usage ledgers and earlier-phase acceptance reports remain unchanged.

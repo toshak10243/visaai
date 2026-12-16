@@ -1,5 +1,11 @@
 # AbroadOS development status
 
+## 16 December 2026 — Phase 6 functional development closure
+
+**Functional development implemented — country-rule expansion, financial evidence admissibility, FX integration and final acceptance deferred.** Owner accepted `1faeea0` for continued development only, not final immigration accuracy, professional acceptance or production readiness. The [consolidated backlog](../visa/RESEARCH_INTEGRATION_BACKLOG.md) tracks remaining country requirements/exceptions/families, financial admissibility/holding periods/sponsors/loans, approved dated FX, source monitoring, specialist review and owner functional/visual acceptance.
+
+Preserve all five sourced rule bundles and incomplete-data warnings, encrypted assessments/history, financial arithmetic, document evidence and consultant authorization. Declared funds are not visa-accepted funding. Deferred Phase 4 OCR, Phase 5 catalogue and previous production gates remain open. Paid AI generation stays disabled. **Phase 7 must wait for the owner's next master prompt.** This documentation-only closure supersedes the workstream status below; historical verification evidence is unchanged.
+
 ## 16 December 2026 — Phase 6 functional delivery for owner review
 
 Implemented `/visa-preparation`: saved eight-section student plans, country-specific sourced requirement evaluation, exact-decimal financial planning, distinct declared/document-supported/acceptable-funding treatment, sponsors/loans/GIC planning, current clean confirmed-evidence links, encrypted immutable history, private reports, assigned-consultant remarks and admin draft/review/publication. Five source bundles are deliberately incomplete; no universal eligibility or accepted funding is fabricated. No approved FX source or automatic immigration-source change monitor is connected. All deferred Phase 4 OCR, Phase 5 catalogue and production gates remain open. Paid external generation stays disabled. Phase 7 requires explicit owner acceptance/authorization.

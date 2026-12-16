@@ -1,6 +1,6 @@
 # AbroadOS project roadmap
 
-Updated 16 December 2026 after the owner's Phase 6 authorization and functional delivery from `5dd4363`. This roadmap records workstream status and authorization, not production readiness. Earlier blueprint phase schemes and reports remain historical evidence; the current 15-phase sequence follows the owner's latest development plan.
+Updated 16 December 2026 after the owner's Phase 6 functional development closure from `1faeea0`. This roadmap records workstream status and authorization, not production readiness. Earlier blueprint phase schemes and reports remain historical evidence; the current 15-phase sequence follows the owner's latest development plan.
 
 | Phase | Scope | Current status / authorization |
 | --- | --- | --- |
@@ -9,8 +9,8 @@ Updated 16 December 2026 after the owner's Phase 6 authorization and functional 
 | 3 | Document Management & Secure Storage | Core and live local ClamAV accepted for continued development; operational gates remain open. |
 | 4 | Real OCR & AI Document Verification | Implemented functionality preserved; diverse real-document, Hindi, independent accuracy and final OCR acceptance remain deferred. |
 | **5** | **AI University Recommendation & Course Discovery** | **Functional development implemented — catalogue expansion and final acceptance deferred.** No further catalogue development cycle authorized. |
-| **6** | **Visa Eligibility & Financial Assessment** | **Functional implementation delivered for owner review; final acceptance pending.** Five sourced but incomplete country bundles, deterministic planning, encrypted drafts/history, secure evidence and professional/admin workflows. Exact pathways, FX and evidence admissibility limitations remain explicit; see [acceptance report](PHASE6_ACCEPTANCE.md). |
-| 7 | SOP & LOR Management | **On hold until explicit owner Phase 6 acceptance and authorization.** Existing features, if any, require phase-specific review. |
+| **6** | **Visa Eligibility & Financial Assessment** | **Functional development implemented — country-rule expansion, financial evidence admissibility, FX integration and final acceptance deferred.** Five existing sourced bundles and incomplete-coverage warnings preserved. See [backlog](../visa/RESEARCH_INTEGRATION_BACKLOG.md) and [acceptance report](PHASE6_ACCEPTANCE.md). |
+| 7 | SOP & LOR Management | **Awaiting the owner's next Phase 7 master prompt. Do not start automatically.** Existing features, if any, require phase-specific review. |
 | 8 | Real-Time AI Interview | Future phase; existing features, if any, require phase-specific review. |
 | 9 | Consultant & Expert Management | Future phase; existing features, if any, require phase-specific review. |
 | 10 | Payments & Subscription Plans | Future phase; existing integration work is not live payment acceptance. |
@@ -19,6 +19,10 @@ Updated 16 December 2026 after the owner's Phase 6 authorization and functional 
 | 13 | Accommodation & International SIM | Future phase; approved partners and phase-specific requirements needed. |
 | 14 | Academic & Career Support | Future phase; commercial session/service limits remain to be finalized. |
 | 15 | Admin Analytics, Security & Production Deployment | Future phase; production approval and infrastructure verification outstanding. |
+
+## Phase 6 research, integration and acceptance track
+
+The owner accepted `1faeea0` for continued development, without final immigration-rule accuracy, professional acceptance or production readiness. Maintain the [consolidated Phase 6 backlog](../visa/RESEARCH_INTEGRATION_BACKLOG.md): country/pathway expansion, exceptions/families, evidence admissibility/continuous holdings, sponsor/loan conditions, approved dated FX, source-change monitoring, specialist review and owner functional/visual acceptance. No runtime/data changes are part of this closure. Preserve declared-versus-accepted funding distinctions, encryption/history, clean evidence and assigned-consultant authorization. All earlier OCR/catalogue/production gates remain open. Paid generation stays disabled; Phase 7 waits for its master prompt.
 
 ## Phase 5 research and acceptance track
 
