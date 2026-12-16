@@ -32,6 +32,13 @@ async function main(){
      await page.setViewportSize({width,height:1000});await page.waitForTimeout(40);
      const measurement=await page.evaluate(()=>({pageOverflow:document.documentElement.scrollWidth>innerWidth+2,contentOverflow:(()=>{const e=document.querySelector('.workspace-content');return !!e&&e.scrollWidth>e.clientWidth+2})(),font:getComputedStyle(document.body).fontFamily}));
      results.push({role,route,width,...measurement});
+     if(route.startsWith('/universities/') && [1440,390].includes(width)) {
+       const actions=page.locator('.programme-detail-actions');await actions.scrollIntoViewIfNeeded();
+       const spacing=await actions.evaluate(e=>({gap:parseFloat(getComputedStyle(e).gap),margin:parseFloat(getComputedStyle(e).marginTop),direction:getComputedStyle(e).flexDirection}));
+       assert(spacing.gap>=12&&spacing.margin>=24);if(width===390)assert.equal(spacing.direction,'column');
+       assert.equal(await page.locator('.programme-official-links').count(),1);
+       await page.screenshot({path:'.local-tools/browser-evidence/digiabroad-'+phase+'/'+role+'-programme-spacing-'+width+'.png'});
+     }
      if([1440,390].includes(width)&&['/dashboard','/profile','/documents','/universities','/visa-preparation','/admin/accounts','/reviews'].includes(route))await page.screenshot({path:'.local-tools/browser-evidence/digiabroad-'+phase+'/'+role+'-'+route.replaceAll('/','_')+'-'+width+'.png',fullPage:false});
     }
     if(!baseline&&['/dashboard','/profile','/documents','/universities','/visa-preparation','/admin/accounts','/reviews','/settings/security'].includes(route)){

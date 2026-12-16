@@ -167,8 +167,10 @@ function Facts({ item }: { item: Programme }) {
           </li>
         ))}
       </ul>
-      <OfficialLink url={f.programmeUrl}>Official programme</OfficialLink> ·{' '}
-      <OfficialLink url={f.applyUrl}>Official application instructions</OfficialLink>
+      <div className="programme-official-links">
+        <OfficialLink url={f.programmeUrl}>Official programme</OfficialLink>
+        <OfficialLink url={f.applyUrl}>Official application instructions</OfficialLink>
+      </div>
     </div>
   )
 }
@@ -418,11 +420,12 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
         relevant institutions and authorities. Catalogue coverage is limited.
       </p>
       {detail ? (
-        <section className="workspace-panel">
+        <section className="workspace-panel programme-detail-panel">
           <p>
             {detail.university} · {destinations[detail.country]} · {detail.city}
           </p>
           <Facts item={detail} />
+          <div className="programme-detail-actions">
           {student && (
             <button
               className="ws-button"
@@ -432,9 +435,8 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
               {saved.some((s) => s.id === detail.id) ? 'Remove from shortlist' : 'Save programme'}
             </button>
           )}
-          <p>
-            <Link href="/universities">Back to discovery</Link>
-          </p>
+          <Link className="ws-button secondary" href="/universities">Back to discovery</Link>
+          </div>
         </section>
       ) : (
         <>
