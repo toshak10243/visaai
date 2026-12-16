@@ -1,0 +1,13 @@
+{
+  "completed": true,
+  "checks": 20,
+  "syntheticOnly": true,
+  "desktopTabletMobile": true,
+  "keyboardFocus": true,
+  "externalNavigation": false,
+  "consoleErrors": 0,
+  "accessibility": {
+    "violations": [],
+    "incomplete": 0
+  }
+}

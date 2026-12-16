@@ -69,7 +69,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
       items: [
         link('/financial', 'Financial readiness', 'money'),
         link('/eligibility', 'Programme eligibility', 'check'),
-        link('/universities', 'University shortlist', 'school'),
+        link('/universities', 'University discovery', 'school'),
         link('/applications', 'Applications & offers', 'document'),
         link('/interviews', 'Mock interview', 'mic'),
         link('/sop-lor', 'SOP & LOR', 'document'),

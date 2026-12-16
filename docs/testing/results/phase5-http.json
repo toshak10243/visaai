@@ -1,0 +1,23 @@
+{
+  "syntheticOnly": true,
+  "checks": 59,
+  "completed": true,
+  "requestsMeasured": 51,
+  "latencyMs": {
+    "p50": 10.606600000000071,
+    "p95": 33.91120000000001
+  },
+  "query": {
+    "planningMs": 3.295,
+    "executionMs": 0.062,
+    "note": "Tiny local catalogue only; not representative capacity or 10,000-user evidence."
+  },
+  "resourceSample": {
+    "backendPeakRssMiB": 178.41,
+    "backendCpuSeconds": 1.4219,
+    "elapsedSeconds": 3.529,
+    "samples": 35,
+    "logicalCpuCount": 8,
+    "note": "Single synthetic HTTP/DB run; backend includes ordinary background polling. No throughput, maximum capacity, representative-cardinality or 10,000-user claim."
+  }
+}

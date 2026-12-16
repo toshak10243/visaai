@@ -79,3 +79,8 @@ Added a private-manifest benchmark runner using the real local OCR function and 
 Benchmarking identified a multi-line-label parser gap. Anchored explicit labels, following-line values and conservative value validation now cover that case and reject parent-name/next-label false matches. The six-case tuning fixture set improved from 15/18 to 18/18 matched fields; two invalid files were rejected. These synthetic results are not production accuracy evidence.
 
 Expanded the real upload/OCR integration test to cover consultant correction, student resubmission, consultant acceptance, student feedback/dashboard and audit history (26 checks). Browser host remained unavailable, so visual/mobile/PDF-preview acceptance is explicitly pending. See OCR_BENCHMARK_AND_DEMO.md and OCR_PROVIDER_COST_EVALUATION.md for setup, sample handover, pricing sources and limits.
+
+
+## 16 December 2026 ? Phase 5 authorized
+
+Current workstream is university discovery/recommendations. See [current Phase 5 report](PHASE5_ACCEPTANCE.md). Earlier phase order/status notes are historical. Final Phase 4 real-document/independent accuracy, Hindi, performance and production gates remain deferred and open. No Phase 6 authorization.

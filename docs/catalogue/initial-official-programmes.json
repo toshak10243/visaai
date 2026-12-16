@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "southampton-programme-msc-computer-science",
+    "university": {
+      "slug": "southampton",
+      "name": "University of Southampton",
+      "country": "GB",
+      "website": "https://www.southampton.ac.uk"
+    },
+    "campus": {
+      "name": "Highfield",
+      "city": "Southampton"
+    },
+    "facts": {
+      "title": "Computer Science MSc",
+      "level": "postgraduate",
+      "subject": "Computer Science",
+      "durationMonths": 12,
+      "programmeUrl": "https://www.southampton.ac.uk/courses/computer-science-masters-msc",
+      "applyUrl": "https://www.southampton.ac.uk/courses/computer-science-masters-msc",
+      "verifiedOn": "2026-12-16",
+      "staleAfterDays": 30,
+      "requirements": [
+        {
+          "key": "academic-equivalence",
+          "label": "UK upper-second-class standard in a listed computing discipline; country equivalence requires review.",
+          "field": "manual",
+          "source": "https://www.southampton.ac.uk/courses/computer-science-masters-msc"
+        },
+        {
+          "key": "modules",
+          "label": "Prior programming, advanced mathematics and data structures/algorithms modules require review.",
+          "field": "manual",
+          "source": "https://www.southampton.ac.uk/courses/computer-science-masters-msc"
+        }
+      ],
+      "english": [
+        {
+          "test": "IELTS",
+          "overall": 6.5,
+          "sections": {
+            "reading": 6,
+            "writing": 6,
+            "listening": 6,
+            "speaking": 6
+          },
+          "source": "https://www.southampton.ac.uk/courses/computer-science-masters-msc"
+        }
+      ],
+      "requirementsComplete": false,
+      "intakes": [
+        {
+          "month": "2027-09",
+          "source": "https://www.southampton.ac.uk/courses/computer-science-masters-msc"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.southampton.ac.uk/courses/computer-science-masters-msc",
+          "note": "Official programme information. Remaining admission conditions must be checked before applying.",
+          "retrievedOn": "2026-12-16"
+        }
+      ],
+      "tuition": {
+        "amount": 36800,
+        "currency": "GBP",
+        "basis": "annual",
+        "academicYear": "2027 entry",
+        "international": true,
+        "source": "https://www.southampton.ac.uk/courses/computer-science-masters-msc"
+      }
+    }
+  },
+  {
+    "slug": "trinity-dublin-programme-intelligent-systems",
+    "university": {
+      "slug": "trinity-dublin",
+      "name": "Trinity College Dublin",
+      "country": "IE",
+      "website": "https://www.tcd.ie"
+    },
+    "campus": {
+      "name": "Trinity College Dublin",
+      "city": "Dublin"
+    },
+    "facts": {
+      "title": "Computer Science — Intelligent Systems MSc",
+      "level": "postgraduate",
+      "subject": "Artificial Intelligence",
+      "durationMonths": 12,
+      "programmeUrl": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/",
+      "applyUrl": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/",
+      "verifiedOn": "2026-12-16",
+      "staleAfterDays": 30,
+      "requirements": [
+        {
+          "key": "academic-equivalence",
+          "label": "Upper-second-class honours or better in computing/related study; international equivalence requires review.",
+          "field": "manual",
+          "source": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/"
+        },
+        {
+          "key": "programming",
+          "label": "Programming competence and possible admission programming test.",
+          "field": "manual",
+          "source": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/"
+        }
+      ],
+      "english": [
+        {
+          "test": "IELTS",
+          "overall": 6.5,
+          "source": "https://www.tcd.ie/scss/courses/postgraduate/computer-science/application-requirements/"
+        }
+      ],
+      "requirementsComplete": false,
+      "intakes": [
+        {
+          "month": "2027-09",
+          "deadline": "2027-06-30",
+          "source": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/",
+          "note": "Official programme information. Remaining admission conditions must be checked before applying.",
+          "retrievedOn": "2026-12-16"
+        },
+        {
+          "url": "https://www.tcd.ie/scss/courses/postgraduate/computer-science/application-requirements/",
+          "note": "School admissions minimum; English section minima and other tests still require verification.",
+          "retrievedOn": "2026-12-16"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "unsw-programme-master-information-technology",
+    "university": {
+      "slug": "unsw",
+      "name": "UNSW Sydney",
+      "country": "AU",
+      "website": "https://www.unsw.edu.au"
+    },
+    "campus": {
+      "name": "UNSW Sydney",
+      "city": "Sydney"
+    },
+    "facts": {
+      "title": "Master of Information Technology",
+      "level": "postgraduate",
+      "subject": "Information Technology",
+      "durationMonths": 24,
+      "programmeUrl": "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology",
+      "applyUrl": "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology",
+      "verifiedOn": "2026-12-16",
+      "staleAfterDays": 30,
+      "requirements": [
+        {
+          "key": "degree-equivalence",
+          "label": "Bachelor equivalence and university-assessed average; cognate/pathway entry requires review.",
+          "field": "manual",
+          "source": "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology"
+        },
+        {
+          "key": "grade-equivalence",
+          "label": "Standard entry uses a 65% university-equivalent average; no direct overseas percentage conversion.",
+          "field": "manual",
+          "source": "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology"
+        }
+      ],
+      "english": [],
+      "requirementsComplete": false,
+      "intakes": [],
+      "sources": [
+        {
+          "url": "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology",
+          "note": "Official programme information. Remaining admission conditions must be checked before applying.",
+          "retrievedOn": "2026-12-16"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "wollongong-dubai-programme-digital-transformation",
+    "university": {
+      "slug": "wollongong-dubai",
+      "name": "University of Wollongong in Dubai",
+      "country": "AE",
+      "website": "https://www.uowdubai.ac.ae"
+    },
+    "campus": {
+      "name": "University of Wollongong in Dubai",
+      "city": "Dubai"
+    },
+    "facts": {
+      "title": "Master of Digital Transformation",
+      "level": "postgraduate",
+      "subject": "Information Technology",
+      "durationMonths": 18,
+      "programmeUrl": "https://www.uowdubai.ac.ae/degrees/masters/information-technology/master-digital-transformation",
+      "applyUrl": "https://www.uowdubai.ac.ae/degrees/masters/information-technology/master-digital-transformation",
+      "verifiedOn": "2026-12-16",
+      "staleAfterDays": 30,
+      "requirements": [
+        {
+          "key": "qualification",
+          "label": "Recognised bachelor and relevant background or reviewed alternative pathway; attestation requirements apply.",
+          "field": "manual",
+          "source": "https://www.uowdubai.ac.ae/degrees/masters/information-technology/master-digital-transformation"
+        },
+        {
+          "key": "english-source-conflict",
+          "label": "Official page has inconsistent English minima in separate sections. Admissions must confirm the applicable standard.",
+          "field": "manual",
+          "source": "https://www.uowdubai.ac.ae/degrees/masters/information-technology/master-digital-transformation"
+        }
+      ],
+      "english": [],
+      "requirementsComplete": false,
+      "intakes": [],
+      "sources": [
+        {
+          "url": "https://www.uowdubai.ac.ae/degrees/masters/information-technology/master-digital-transformation",
+          "note": "Official programme information. Remaining admission conditions must be checked before applying.",
+          "retrievedOn": "2026-12-16"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ubc-programme-master-data-science",
+    "university": {
+      "slug": "ubc",
+      "name": "The University of British Columbia",
+      "country": "CA",
+      "website": "https://www.ubc.ca"
+    },
+    "campus": {
+      "name": "Vancouver",
+      "city": "Vancouver"
+    },
+    "facts": {
+      "title": "Master of Data Science",
+      "level": "postgraduate",
+      "subject": "Data Science",
+      "durationMonths": 10,
+      "programmeUrl": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-data-science",
+      "applyUrl": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-data-science",
+      "verifiedOn": "2026-12-16",
+      "staleAfterDays": 30,
+      "requirements": [
+        {
+          "key": "qualification-equivalence",
+          "label": "Four-year bachelor equivalence and UBC B+ standard; country-specific equivalence requires review.",
+          "field": "manual",
+          "source": "https://masterdatascience.ubc.ca/admissions"
+        },
+        {
+          "key": "prerequisites",
+          "label": "Programming, probability/statistics and calculus or linear algebra coursework requires evidence review.",
+          "field": "manual",
+          "source": "https://masterdatascience.ubc.ca/admissions"
+        }
+      ],
+      "english": [],
+      "requirementsComplete": false,
+      "intakes": [
+        {
+          "month": "2027-09",
+          "deadline": "2027-01-31",
+          "source": "https://masterdatascience.ubc.ca/admissions"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-data-science",
+          "note": "Official programme information. Remaining admission conditions must be checked before applying.",
+          "retrievedOn": "2026-12-16"
+        },
+        {
+          "url": "https://masterdatascience.ubc.ca/admissions",
+          "note": "Official admissions prerequisites and 2027 application deadline.",
+          "retrievedOn": "2026-12-16"
+        }
+      ]
+    }
+  }
+]

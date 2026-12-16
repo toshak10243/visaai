@@ -1,3 +1,4 @@
+import { DiscoveryModule } from './modules/discovery/discovery.module'
 import { ReadinessModule } from './modules/financial/readiness.module'
 import { InterviewModule } from './modules/interviews/interview.module'
 import { ConsultantModule } from './modules/consultants/consultant.module'
@@ -35,6 +36,7 @@ import { EligibilityModule } from './modules/eligibility/eligibility.module'
     ]),
 
     DatabaseModule,
+    DiscoveryModule,
     ReadinessModule,
     InterviewModule,
     AuthModule,

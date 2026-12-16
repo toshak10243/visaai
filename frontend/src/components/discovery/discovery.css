@@ -1,0 +1,197 @@
+.discovery label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+.discovery input:not([type='checkbox']),
+.discovery select,
+.discovery textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  padding: 10px 12px;
+  background: white;
+  color: var(--color-text);
+  font: inherit;
+}
+.discovery textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+.discovery input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+.discovery-checks,
+.discovery-tabs,
+.discovery-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.discovery-checks label,
+.discovery-actions label,
+.discovery form > label:has(input[type='checkbox']) {
+  flex-direction: row;
+  align-items: center;
+}
+.discovery fieldset {
+  border: 0;
+  padding: 18px 0;
+}
+.discovery legend {
+  font-weight: 600;
+}
+.discovery-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 18px 0;
+}
+.discovery-wide {
+  grid-column: 1/-1;
+}
+.discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.discovery-grid article {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.discovery-grid h2 {
+  line-height: 1.5;
+}
+.discovery details > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 12px 0;
+  font-weight: 600;
+}
+.discovery-detail {
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.discovery-detail dl {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) 2fr;
+  gap: 12px;
+}
+.discovery-detail dt {
+  font-weight: 600;
+}
+.discovery-detail ul {
+  padding-left: 20px;
+}
+.discovery h4 {
+  font-weight: 650;
+  margin: 16px 0 8px;
+}
+.discovery-warning {
+  border-left: 3px solid var(--color-accent);
+  background: #fff9ed;
+  padding: 14px;
+  line-height: 1.7;
+}
+.discovery-disclaimer {
+  line-height: 1.8;
+  color: var(--color-text-muted);
+  max-width: 900px;
+}
+.discovery-badge {
+  font-weight: 650;
+  color: var(--color-primary);
+  padding: 10px;
+  background: var(--color-bg-muted);
+}
+.discovery-filters {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 16px;
+}
+.discovery-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 24px 0;
+}
+.discovery-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.discovery-stats strong {
+  font-size: 30px;
+}
+.discovery-stats meter {
+  width: 100%;
+}
+.discovery-comparison {
+  overflow-x: auto;
+}
+.discovery-comparison table {
+  border-collapse: collapse;
+  min-width: 700px;
+  text-align: left;
+}
+.discovery-comparison th,
+.discovery-comparison td {
+  padding: 16px;
+  min-width: 180px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.discovery a:not(.ws-button) {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.discovery p {
+  line-height: 1.7;
+}
+.discovery form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (max-width: 1000px) {
+  .discovery-form,
+  .discovery-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .discovery-grid,
+  .discovery-form,
+  .discovery-filters {
+    grid-template-columns: 1fr;
+  }
+  .discovery-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .discovery .workspace-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .discovery-tabs {
+    gap: 8px;
+  }
+  .discovery-tabs button {
+    flex: 1;
+  }
+  .discovery-detail dl {
+    grid-template-columns: 1fr;
+  }
+  .discovery-detail dd {
+    margin-bottom: 12px;
+  }
+}
