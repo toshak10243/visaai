@@ -127,7 +127,7 @@ export default function DocumentChecklistPage() {
       {/* Header Banner */}
       <div className="bg-white border border-[#E5E7EB] rounded-md p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C9A84C]">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-info">
             Document preparation checklist
           </span>
           <h1 className="text-xl font-bold text-[#111827] mt-1">

@@ -43,19 +43,19 @@ export default function RootLayout({
       <head>
         <link
           rel="preload"
-          href="/fonts/instrument-sans/InstrumentSans.woff2"
+          href="/fonts/plus-jakarta-sans/PlusJakartaSans-Variable.ttf"
           as="font"
-          type="font/woff2"
+          type="font/ttf"
           crossOrigin="anonymous"
         />
       </head>
-      <body className="bg-[#F8F9FB] text-[#111827] antialiased">
+      <body className="bg-bg-base text-text-primary antialiased">
         <AuthProvider>{children}</AuthProvider>
         <Toaster
           position="top-right"
           toastOptions={{
             style: {
-              fontFamily: 'Instrument Sans, system-ui, sans-serif',
+              fontFamily: 'var(--font-sans)',
               fontSize: '0.875rem',
             },
           }}

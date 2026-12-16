@@ -632,7 +632,7 @@ export default function DocumentsPage() {
             </p>
           </div>
         ) : (
-          <div className="vault-table-wrap">
+          <div className="vault-table-wrap" role="region" aria-label="Your document list" tabIndex={0}>
             <table className="vault-table">
               <caption className="sr-only">Your private document library</caption>
               <thead>

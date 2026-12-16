@@ -1,0 +1,42 @@
+{
+  "checks": [
+    "real UI login",
+    "upload and real clean scan",
+    "real extraction result visible",
+    "draft persists",
+    "confirmation action executed",
+    "preparation exposes v2 Review extracted details",
+    "preparation download contains encrypted v2 extraction and saved correction",
+    "source action available",
+    "student can cancel a queued or running job",
+    "retry creates a new extraction while retaining history",
+    "selected extraction shows one progress status despite retained job history",
+    "tablet no viewport overflow",
+    "mobile no viewport overflow",
+    "keyboard focus visible in DOM",
+    "form controls have accessible labels",
+    "authorized PDF page image loaded",
+    "PDF image zoom control",
+    "synthetic profile record created through API",
+    "explicit profile reconciliation preserves record identity",
+    "assigned consultant can review protected PDF",
+    "student sees consultant decision",
+    "no uncaught page errors"
+  ],
+  "liveProviderStatus": "NOT_REQUESTED",
+  "completed": true,
+  "uncaughtPageErrors": [],
+  "authFailures": [
+    {
+      "path": "/api/v1/auth/refresh",
+      "status": 401
+    }
+  ],
+  "scope": "Real local student login/upload/ClamAV/OCR/draft/confirmation with synthetic data",
+  "screenshots": "Ignored .local-tools/browser-evidence only",
+  "limitations": [
+    "Viewport checks are not physical-device tests.",
+    "Provider failure is a labelled browser simulation. Physical mobile devices and full assistive-technology audit remain external verification gates.",
+    "Automated label/focus checks are not a full accessibility audit."
+  ]
+}

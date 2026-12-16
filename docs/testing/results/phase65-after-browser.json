@@ -1,0 +1,164 @@
+{
+  "phase": "after",
+  "syntheticOnly": true,
+  "viewports": [
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "routeRolePairs": 60,
+  "checks": 480,
+  "overflow": [],
+  "errors": [],
+  "serverFailures": [],
+  "accessibility": [
+    {
+      "role": "student",
+      "route": "/dashboard",
+      "violations": [],
+      "incomplete": 1
+    },
+    {
+      "role": "student",
+      "route": "/profile",
+      "violations": [],
+      "incomplete": 1
+    },
+    {
+      "role": "student",
+      "route": "/documents",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "student",
+      "route": "/universities",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "student",
+      "route": "/visa-preparation",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "student",
+      "route": "/settings/security",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "admin",
+      "route": "/dashboard",
+      "violations": [],
+      "incomplete": 1
+    },
+    {
+      "role": "admin",
+      "route": "/admin/accounts",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "admin",
+      "route": "/reviews",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "admin",
+      "route": "/universities",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "admin",
+      "route": "/visa-preparation",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "admin",
+      "route": "/settings/security",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "consultant",
+      "route": "/dashboard",
+      "violations": [],
+      "incomplete": 1
+    },
+    {
+      "role": "consultant",
+      "route": "/reviews",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "consultant",
+      "route": "/universities",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "consultant",
+      "route": "/visa-preparation",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "consultant",
+      "route": "/settings/security",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "guest",
+      "route": "/login",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "guest",
+      "route": "/register",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "guest",
+      "route": "/verify-email",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "guest",
+      "route": "/forgot-password",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "role": "guest",
+      "route": "/reset-password",
+      "violations": [],
+      "incomplete": 0
+    }
+  ],
+  "externalGeneration": false,
+  "interactions": [
+    "Sidebar collapse state",
+    "Compact sidebar width",
+    "All student modules reachable in drawer",
+    "Drawer Escape restores focus",
+    "Mobile account access",
+    "Account Escape restores focus",
+    "Mobile filter drawer opens and closes",
+    "Self-hosted reference font loaded"
+  ]
+}

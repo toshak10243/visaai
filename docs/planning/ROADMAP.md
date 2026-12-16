@@ -1,6 +1,6 @@
 # AbroadOS project roadmap
 
-Updated 16 December 2026 after the owner's Phase 6 functional development closure from `1faeea0`. This roadmap records workstream status and authorization, not production readiness. Earlier blueprint phase schemes and reports remain historical evidence; the current 15-phase sequence follows the owner's latest development plan.
+Updated 17 December 2026 during Phase 6.5 UI delivery, preserving the owner's Phase 6 functional development closure from `1faeea0`. This roadmap records workstream status and authorization, not production readiness. Earlier blueprint phase schemes and reports remain historical evidence; the current 15-phase sequence follows the owner's latest development plan.
 
 | Phase | Scope | Current status / authorization |
 | --- | --- | --- |
@@ -21,6 +21,8 @@ Updated 16 December 2026 after the owner's Phase 6 functional development closur
 | 15 | Admin Analytics, Security & Production Deployment | Future phase; production approval and infrastructure verification outstanding. |
 
 ## Phase 6 research, integration and acceptance track
+
+Current intervening workstream: **Phase 6.5 global UI redesign delivered for owner visual review**, from `696b228`. Follow the [design system](../design/DESIGN_SYSTEM.md), [component guidelines](../design/UI_COMPONENT_GUIDELINES.md) and [UI evidence](PHASE65_UI_ACCEPTANCE.md). This does not change Phase 6 functional closure or close earlier gates. Owner visual approval and the later complete Phase 1–6 functional/integration testing cycle remain distinct. Phase 7 still waits for its master prompt.
 
 The owner accepted `1faeea0` for continued development, without final immigration-rule accuracy, professional acceptance or production readiness. Maintain the [consolidated Phase 6 backlog](../visa/RESEARCH_INTEGRATION_BACKLOG.md): country/pathway expansion, exceptions/families, evidence admissibility/continuous holdings, sponsor/loan conditions, approved dated FX, source-change monitoring, specialist review and owner functional/visual acceptance. No runtime/data changes are part of this closure. Preserve declared-versus-accepted funding distinctions, encryption/history, clean evidence and assigned-consultant authorization. All earlier OCR/catalogue/production gates remain open. Paid generation stays disabled; Phase 7 waits for its master prompt.
 

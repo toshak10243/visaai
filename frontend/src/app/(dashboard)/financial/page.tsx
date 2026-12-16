@@ -97,7 +97,7 @@ export default function FinancialPage() {
     }
   }
   return (
-    <div className="workspace-page">
+    <div className="workspace-page financial-page">
       <header className="workspace-title">
         <div>
           <p className="ws-eyebrow">FUNDING PREPARATION</p>

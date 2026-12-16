@@ -1,0 +1,15 @@
+{
+  "completed": true,
+  "checks": 20,
+  "syntheticOnly": true,
+  "desktopTabletMobile": true,
+  "autosaveResume": true,
+  "privateReport": true,
+  "keyboardFocus": true,
+  "consoleErrors": 0,
+  "accessibility": {
+    "violations": [],
+    "incomplete": 0
+  },
+  "externalNavigation": false
+}

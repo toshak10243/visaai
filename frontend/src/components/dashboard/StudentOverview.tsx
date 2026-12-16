@@ -17,6 +17,8 @@ import { destinationLabel } from '@/lib/workspace-navigation'
 import { PLAN_NAMES } from '@/lib/student-profile'
 import { reviewLabels } from '@/lib/document-review'
 import { cn } from '@/lib/utils'
+import { Button, CardHeading } from '@/components/ui'
+import { PlanningOverview } from './PlanningOverview'
 import './dashboard.css'
 
 const tools = [
@@ -78,20 +80,7 @@ function PanelTitle({
   href?: string
   action?: string
 }) {
-  return (
-    <div className="db-panel-heading">
-      <div>
-        <h2>{title}</h2>
-        {caption && <p>{caption}</p>}
-      </div>
-      {href && (
-        <Link href={href}>
-          {action}
-          <ArrowRightIcon aria-hidden="true" />
-        </Link>
-      )}
-    </div>
-  )
+  return <CardHeading title={title} description={caption} href={href} action={action}/>
 }
 
 export function StudentOverview({
@@ -155,7 +144,7 @@ export function StudentOverview({
           <p>A clearer path to your next chapter. Let’s keep your study plans moving.</p>
         </div>
         <div className="db-header-actions">
-          <button
+          <Button variant="secondary"
             className="db-refresh"
             onClick={onRefresh}
             disabled={refreshing}
@@ -163,7 +152,7 @@ export function StudentOverview({
           >
             <ArrowPathIcon aria-hidden="true" />
             {refreshing ? 'Refreshing…' : 'Refresh'}
-          </button>
+          </Button>
           <Link className="ws-button" href="/documents">
             <DocumentTextIcon aria-hidden="true" />
             Upload documents
@@ -216,7 +205,7 @@ export function StudentOverview({
             icon: Squares2X2Icon,
           },
         ].map(({ label, value, note, href, icon: Icon }) => (
-          <Link className="db-stat" href={href} key={label}>
+          <Link className="db-stat" href={href} key={label} data-tone={label==='Action required'&&reviews?.needsAction?'warning':'neutral'}>
             <div>
               <span>{label}</span>
               <Icon aria-hidden="true" />
@@ -230,6 +219,7 @@ export function StudentOverview({
         ))}
       </section>
 
+      <PlanningOverview />
       <div className="db-main-grid">
         <div className="db-main-column">
           <section className="db-card db-progress-card">
@@ -241,7 +231,7 @@ export function StudentOverview({
             />
             <div className="db-progress-content">
               <div className="db-ring-block">
-                <div className="db-ring">
+                {completion>0 ? <div className="db-ring">
                   <svg viewBox="0 0 160 160" aria-hidden="true">
                     <circle className="db-ring-track" cx="80" cy="80" r="66" />
                     <circle
@@ -257,7 +247,7 @@ export function StudentOverview({
                     <strong>{completion}%</strong>
                     <span>Profile complete</span>
                   </div>
-                </div>
+                </div> : <div className="db-profile-start"><AcademicCapIcon aria-hidden="true"/><strong>Build your profile</strong><p>Add your study plans, academics and preferences to get started.</p></div>}
                 <Link href={profileHref}>
                   Continue your profile <ArrowRightIcon aria-hidden="true" />
                 </Link>
@@ -304,7 +294,7 @@ export function StudentOverview({
               caption="Current status of your uploaded documents."
               href="/documents"
             />
-            <div className="db-review-bars">
+            {stats.uploadedDocuments>0&&<div className="db-review-bars">
               {reviewRows.map((row) => (
                 <div className="db-review-row" key={row.tone}>
                   <span>
@@ -320,7 +310,7 @@ export function StudentOverview({
                   <strong>{row.count}</strong>
                 </div>
               ))}
-            </div>
+            </div>}
             {!stats.uploadedDocuments && (
               <div className="db-inline-empty">
                 <p>Your review chart will fill as you upload documents.</p>

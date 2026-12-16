@@ -717,7 +717,7 @@ async function main() {
       ],
     };
     await fs.writeFile(
-      path.resolve('docs/testing/results/'+(process.env.BROWSER_GENERALIZED==='true'?'phase44-generalized':process.env.BROWSER_ACADEMIC==='true'?'phase43-academic':process.env.BROWSER_SKILLS_STATUS==='true'?'phase43-skills-status':process.env.BROWSER_RESUME_REVIEW==='true'?'phase43-resume-review':process.env.BROWSER_REPORT_FIX==='true'?'phase43-report-fix':process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
+      path.resolve('docs/testing/results/'+(process.env.BROWSER_EVIDENCE_PHASE==='phase65'?'phase65-ocr':process.env.BROWSER_GENERALIZED==='true'?'phase44-generalized':process.env.BROWSER_ACADEMIC==='true'?'phase43-academic':process.env.BROWSER_SKILLS_STATUS==='true'?'phase43-skills-status':process.env.BROWSER_RESUME_REVIEW==='true'?'phase43-resume-review':process.env.BROWSER_REPORT_FIX==='true'?'phase43-report-fix':process.env.BROWSER_EVIDENCE_PHASE==='phase43'?'phase43':'phase42')+'-browser.json'),
       JSON.stringify(report, null, 2),
     );
     await context.close();

@@ -1,0 +1,15 @@
+{
+  "phase": "before",
+  "syntheticOnly": true,
+  "viewports": [
+    1440,
+    390
+  ],
+  "routeRolePairs": 23,
+  "checks": 46,
+  "overflow": [],
+  "errors": [],
+  "serverFailures": [],
+  "accessibility": [],
+  "externalGeneration": false
+}

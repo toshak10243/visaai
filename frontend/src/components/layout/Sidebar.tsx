@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { useEffect } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import { useAuthStore } from '@/store/auth.store'
 import { PLAN_NAMES } from '@/lib/student-profile'
@@ -18,47 +18,106 @@ export function NavigationIcon({ item }: { item: WorkspaceLink }) {
   )
 }
 export function WorkspaceMenu() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
   const role = useAuthStore((s) => s.user?.role),
     pathname = usePathname(),
     current = currentWorkspaceLink(pathname, role)
   return (
-    <details className="mobile-workspace-menu">
-      <summary>
-        Workspace menu <span aria-hidden="true">⌄</span>
-      </summary>
-      <nav aria-label="All workspace pages">
-        {workspaceGroups(role).map((g) => (
-          <div key={g.label}>
-            <p>{g.label}</p>
-            {g.items.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={current?.href === item.href ? 'page' : undefined}
-                onClick={(e) => e.currentTarget.closest('details')?.removeAttribute('open')}
-              >
-                {item.label}
-              </Link>
-            ))}
+    <div className="workspace-menu">
+      <button
+        ref={trigger}
+        type="button"
+        className="workspace-menu-trigger"
+        aria-haspopup="dialog"
+        aria-controls="workspace-navigation-drawer"
+        onClick={() => dialog.current?.showModal()}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
+        </svg>
+        <span>Workspace menu</span>
+      </button>
+      <dialog
+        ref={dialog}
+        id="workspace-navigation-drawer"
+        className="workspace-drawer"
+        aria-labelledby="workspace-drawer-title"
+        onClose={() => trigger.current?.focus()}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current?.close()
+        }}
+      >
+        <div className="workspace-drawer-heading">
+          <div>
+            <h2 id="workspace-drawer-title">Your workspace</h2>
+            <p>All your preparation tools</p>
           </div>
-        ))}
-      </nav>
-    </details>
+          <button
+            type="button"
+            className="ui-button"
+            data-variant="ghost"
+            onClick={() => dialog.current?.close()}
+            aria-label="Close workspace menu"
+          >
+            Close
+          </button>
+        </div>
+        <nav aria-label="All workspace pages">
+          {workspaceGroups(role).map((g) => (
+            <div key={g.label}>
+              <p>{g.label}</p>
+              {g.items.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={current?.href === item.href ? 'page' : undefined}
+                  onClick={() => dialog.current?.close()}
+                >
+                  <NavigationIcon item={item} />
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          ))}
+        </nav>
+      </dialog>
+    </div>
   )
 }
+const subscribeSidebar = (callback: () => void) => {
+  window.addEventListener('storage', callback)
+  window.addEventListener('abroados-sidebar-change', callback)
+  return () => {
+    window.removeEventListener('storage', callback)
+    window.removeEventListener('abroados-sidebar-change', callback)
+  }
+}
+const readSidebar = () => {
+  try {
+    return localStorage.getItem('abroados-sidebar') === 'compact'
+  } catch {
+    return document.documentElement.dataset.sidebar === 'compact'
+  }
+}
 export function Sidebar() {
+  const compact = useSyncExternalStore(subscribeSidebar, readSidebar, () => false)
   useEffect(() => {
-    try {
-      document.documentElement.dataset.sidebar =
-        localStorage.getItem('abroados-sidebar') || 'expanded'
-    } catch {}
-  }, [])
+    document.documentElement.dataset.sidebar = compact ? 'compact' : 'expanded'
+  }, [compact])
   const toggleSidebar = () => {
     const next = document.documentElement.dataset.sidebar === 'compact' ? 'expanded' : 'compact'
     document.documentElement.dataset.sidebar = next
     try {
       localStorage.setItem('abroados-sidebar', next)
     } catch {}
+    window.dispatchEvent(new Event('abroados-sidebar-change'))
   }
   const pathname = usePathname(),
     user = useAuthStore((s) => s.user),
@@ -78,6 +137,7 @@ export function Sidebar() {
       key={item.href}
       href={item.href}
       title={item.label}
+      aria-label={item.label}
       className={cn('workspace-nav-link', current?.href === item.href && 'is-current')}
       aria-current={current?.href === item.href ? 'page' : undefined}
     >
@@ -105,8 +165,9 @@ export function Sidebar() {
           type="button"
           onClick={toggleSidebar}
           aria-label="Toggle sidebar compact mode"
+          aria-expanded={!compact}
         >
-          Toggle sidebar
+          {compact ? 'Expand' : 'Collapse sidebar'}
         </button>
         <div className="sidebar-navigation">
           {groups.map((group) => (

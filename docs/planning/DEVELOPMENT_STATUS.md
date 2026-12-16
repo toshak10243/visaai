@@ -1,5 +1,11 @@
 # AbroadOS development status
 
+## 16–17 December 2026 — Phase 6.5 UI delivery for owner review
+
+Global Plus Jakarta Sans typography (verified Rapid Desk source and self-hosted SIL OFL), existing navy/action-blue theme, white sidebar/header, mobile dialog navigation, accessible account/notification controls, shared button/card/status/form/table styles, dashboard planning summaries from existing user-owned APIs, mobile discovery filters and responsive financial/evidence layouts implemented. Security/business contracts, calculations, source records and confirmation controls preserved. See [UI report](PHASE65_UI_ACCEPTANCE.md), [design system](../design/DESIGN_SYSTEM.md) and [component guidelines](../design/UI_COMPONENT_GUIDELINES.md).
+
+Owner visual approval remains pending. Recorded scoped browser/regression checks do not close the later full Phase 1–6 integration cycle or previous OCR/catalogue/immigration/security/infrastructure/production gates. Paid external generation stays disabled. Phase 7 has not started.
+
 ## 16 December 2026 — Phase 6 functional development closure
 
 **Functional development implemented — country-rule expansion, financial evidence admissibility, FX integration and final acceptance deferred.** Owner accepted `1faeea0` for continued development only, not final immigration accuracy, professional acceptance or production readiness. The [consolidated backlog](../visa/RESEARCH_INTEGRATION_BACKLOG.md) tracks remaining country requirements/exceptions/families, financial admissibility/holding periods/sponsors/loans, approved dated FX, source monitoring, specialist review and owner functional/visual acceptance.

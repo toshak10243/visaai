@@ -29,7 +29,7 @@ export function LogoIcon({ size = 36 }: { size?: number }) {
 
 export function Logo({ size = 36, hideText = false, textColor = 'dark', className = '' }: LogoProps) {
   const titleColor = textColor === 'white' ? '#ffffff' : '#111827'
-  const osColor = '#C9A84C'
+  const osColor = textColor === 'white' ? '#BFDBFE' : '#2563EB'
 
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
@@ -37,7 +37,7 @@ export function Logo({ size = 36, hideText = false, textColor = 'dark', classNam
       {!hideText && (
         <span
           style={{
-            fontFamily: 'Instrument Sans, system-ui, -apple-system, sans-serif',
+            fontFamily: 'var(--font-sans)',
             fontSize: size * 0.58,
             fontWeight: 800,
             letterSpacing: '-0.4px',

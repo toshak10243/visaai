@@ -1,3 +1,7 @@
+## AbroadOS design continuity
+
+Phase 6.5 owner instructions supersede historical Instrument Sans/gold UI preferences. Read `../docs/design/DESIGN_SYSTEM.md` and `../docs/design/UI_COMPONENT_GUIDELINES.md` before UI work. Use verified self-hosted Plus Jakarta Sans, existing navy/blue tokens, white/cool-grey surfaces and shared accessible components. Preserve routes, data, security/business behaviour and paid-generation restrictions. No competing themes, invented data or automatic Phase 7 start. Synthetic local browser checks are authorized; owner visual approval remains separate.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

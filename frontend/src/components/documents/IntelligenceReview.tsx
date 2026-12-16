@@ -606,7 +606,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                   Compare against the original. Cells are not automatically merged into your
                   confirmed table.
                 </p>
-                <div className="review-table-wrap">
+                <div className="review-table-wrap" role="region" aria-label="Alternative extracted table" tabIndex={0}>
                   <table className="review-table">
                     <thead>
                       <tr>
@@ -697,7 +697,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
             onSave={()=>void review('DRAFT')} onConfirm={()=>void review('STUDENT_CONFIRMED')}
             onSource={source=>{setSelectedSource(null);setAlternativeSource(source);if(source.page)setSelectedPage(source.page);if(window.matchMedia('(max-width:900px)').matches)document.getElementById('ocr-original')?.scrollIntoView({behavior:'smooth'})}} />}
           {result.data.tables.map((t, i) => (
-            <section className="workspace-panel vault-table-wrap" key={i}>
+            <section className="workspace-panel vault-table-wrap" key={i} aria-label={`Extracted table ${i+1}`} tabIndex={0}>
               <h2>{t.tableType==='academic-subjects'?'Academic subject table':'Extracted table'} {i + 1}</h2>
               {t.calculation && <div className="ocr-source">
                 <h3>Calculated academic totals</h3>

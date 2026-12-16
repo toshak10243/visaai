@@ -2,7 +2,7 @@
 import { Logo } from '@/components/logo'
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex h-dvh overflow-hidden">
+    <div className="auth-shell flex h-dvh overflow-hidden">
       <aside className="bg-primary hidden flex-col justify-between p-12 text-white lg:flex lg:w-[38%] xl:w-[35%]">
         <Logo size={44} textColor="white" />
         <div>
@@ -17,13 +17,13 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           </p>
           <ol className="mt-8 space-y-4 text-sm">
             <li className="flex gap-3">
-              <span className="text-accent">01</span> Build your study profile
+              <span className="text-info-border">01</span> Build your study profile
             </li>
             <li className="flex gap-3">
-              <span className="text-accent">02</span> Prepare documents and funding
+              <span className="text-info-border">02</span> Prepare documents and funding
             </li>
             <li className="flex gap-3">
-              <span className="text-accent">03</span> Explore programmes and practise
+              <span className="text-info-border">03</span> Explore programmes and practise
             </li>
           </ol>
         </div>
@@ -34,7 +34,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       </aside>
       <div className="bg-bg-base min-w-0 flex-1 overflow-y-auto">
         <div className="flex min-h-full flex-col items-center justify-center px-6 py-10 sm:px-10">
-          <div className="w-full max-w-lg">
+          <div className="auth-form-panel w-full max-w-lg">
             <div className="mb-8 flex justify-center lg:hidden">
               <Logo size={36} />
             </div>

@@ -15,6 +15,7 @@ import {
 } from '@/lib/discovery'
 import './discovery.css'
 import MaintenancePanel from './MaintenancePanel'
+import { ResponsiveFilters } from '@/components/ui/ResponsiveFilters'
 const initial: Preferences = { destinations: [], currency: 'INR', budgetBasis: 'annual' }
 type CatalogueMetrics = {
   destinations: {
@@ -678,7 +679,7 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
           )}
           {['discover', 'saved'].includes(tab) && (
             <>
-              <section className="workspace-panel discovery-filters">
+              <ResponsiveFilters>
                 <label>
                   Search programmes
                   <input
@@ -733,7 +734,7 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
                     <option value="deadline">Deadline</option>
                   </select>
                 </label>
-              </section>
+              </ResponsiveFilters>
               <details className="workspace-panel">
                 <summary>More filters</summary>
                 <div className="discovery-form">
@@ -843,6 +844,7 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
                 <section
                   className="workspace-panel discovery-comparison"
                   aria-label="Programme comparison"
+                  tabIndex={0}
                 >
                   <table>
                     <caption>

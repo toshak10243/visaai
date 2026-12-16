@@ -88,13 +88,13 @@ export default function LoginPage() {
     <div className="flex w-full flex-col gap-6">
       {/* Title Header */}
       <div>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#C9A84C]">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-info">
           Student Portal
         </span>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#111827]">
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">
           Sign in to AbroadOS
         </h1>
-        <p className="mt-1 text-xs text-[#6B7280]">
+        <p className="mt-1 text-xs text-text-muted">
           Access your document audits, university matches, and mock visa sessions.
         </p>
       </div>
@@ -115,7 +115,7 @@ export default function LoginPage() {
         <div>
           <label
             htmlFor="login-email"
-            className="mb-1.5 block text-xs font-semibold text-[#374151]"
+            className="mb-1.5 block text-xs font-semibold text-text-secondary"
           >
             Email Address
           </label>
@@ -127,17 +127,17 @@ export default function LoginPage() {
             aria-describedby={errors.email ? 'login-email-error' : undefined}
             type="email"
             placeholder="name@example.com"
-            className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-[#111827] outline-none transition-all placeholder:text-[#9CA3AF] ${
+            className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-text-primary outline-none transition-all placeholder:text-text-muted ${
               errors.email
                 ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]'
-                : 'border-[#D1D5DB] focus:border-[#1B3A6B] focus:ring-1 focus:ring-[#1B3A6B]'
+                : 'border-border-strong focus:border-[#1B3A6B] focus:ring-1 focus:ring-[#1B3A6B]'
             }`}
           />
           {errors.email && (
             <p
               id="login-email-error"
               role="alert"
-              className="mt-1 text-xs font-medium text-[#DC2626]"
+              className="mt-1 text-xs font-medium text-error"
             >
               {errors.email.message}
             </p>
@@ -147,12 +147,12 @@ export default function LoginPage() {
         {/* Password */}
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="login-password" className="block text-xs font-semibold text-[#374151]">
+            <label htmlFor="login-password" className="block text-xs font-semibold text-text-secondary">
               Password
             </label>
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-[#1B3A6B] hover:underline"
+              className="text-xs font-medium text-primary hover:underline"
             >
               Forgot password?
             </Link>
@@ -166,17 +166,19 @@ export default function LoginPage() {
               aria-describedby={errors.password ? 'login-password-error' : undefined}
               type={showPw ? 'text' : 'password'}
               placeholder="Enter your password"
-              className={`w-full rounded-md border bg-white px-3.5 py-2.5 pr-10 text-sm text-[#111827] outline-none transition-all placeholder:text-[#9CA3AF] ${
+              className={`w-full rounded-md border bg-white px-3.5 py-2.5 pr-10 text-sm text-text-primary outline-none transition-all placeholder:text-text-muted ${
                 errors.password
                   ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]'
-                  : 'border-[#D1D5DB] focus:border-[#1B3A6B] focus:ring-1 focus:ring-[#1B3A6B]'
+                  : 'border-border-strong focus:border-[#1B3A6B] focus:ring-1 focus:ring-[#1B3A6B]'
               }`}
             />
             <button
               type="button"
               onClick={() => setShowPw((v) => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-[#4B5563]"
-              tabIndex={-1}
+              aria-label={showPw ? "Hide password" : "Show password"}
+              aria-pressed={showPw}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-[#4B5563]"
+              tabIndex={0}
             >
               {showPw ? (
                 <svg
@@ -218,7 +220,7 @@ export default function LoginPage() {
             <p
               id="login-password-error"
               role="alert"
-              className="mt-1 text-xs font-medium text-[#DC2626]"
+              className="mt-1 text-xs font-medium text-error"
             >
               {errors.password.message}
             </p>
@@ -229,7 +231,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-2 flex w-full items-center justify-center gap-2 rounded-md bg-[#1B3A6B] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#152D54] disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-2 flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? (
             <>
@@ -260,9 +262,9 @@ export default function LoginPage() {
           Remember me for up to 30 days on this device
         </label>
         {/* New Account Link */}
-        <p className="mt-1 text-center text-xs text-[#6B7280]">
+        <p className="mt-1 text-center text-xs text-text-muted">
           Don&apos;t have an account yet?{' '}
-          <Link href="/register" className="font-semibold text-[#1B3A6B] hover:underline">
+          <Link href="/register" className="font-semibold text-primary hover:underline">
             Create an AbroadOS account
           </Link>
         </p>
@@ -271,14 +273,14 @@ export default function LoginPage() {
       {/* Divider */}
       <div className="flex items-center gap-3">
         <div className="h-px flex-1 bg-[#E5E7EB]" />
-        <span className="text-xs font-medium uppercase tracking-wider text-[#9CA3AF]">or</span>
+        <span className="text-xs font-medium uppercase tracking-wider text-text-muted">or</span>
         <div className="h-px flex-1 bg-[#E5E7EB]" />
       </div>
 
       {/* Google Sign In */}
       <a
         href={`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/auth/google`}
-        className="shadow-xs flex w-full items-center justify-center gap-3 rounded-md border border-[#D1D5DB] bg-white px-4 py-2.5 text-xs font-semibold text-[#374151] transition-colors hover:bg-[#F8F9FB]"
+        className="shadow-xs flex w-full items-center justify-center gap-3 rounded-md border border-border-strong bg-white px-4 py-2.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-bg-base"
       >
         <svg width="16" height="16" viewBox="0 0 48 48">
           <path

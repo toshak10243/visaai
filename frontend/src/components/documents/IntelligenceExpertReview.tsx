@@ -79,7 +79,7 @@ export function IntelligenceExpertReview({
             </tbody>
           </table>
           {result.data.tables.map((t, i) => (
-            <div className="vault-table-wrap" key={i}>
+            <div className="vault-table-wrap" key={i} role="region" aria-label={`Extracted table ${i+1}`} tabIndex={0}>
               <h4>
                 Table {i + 1} ? {t.page ? `page ${t.page}` : 'DOCX'}
               </h4>
