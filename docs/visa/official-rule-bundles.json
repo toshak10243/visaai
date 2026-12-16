@@ -1,0 +1,612 @@
+[
+  {
+    "country": "CA",
+    "category": "Study permit",
+    "verifiedOn": "2026-12-16",
+    "effectiveFrom": "2026-12-16",
+    "reviewAfter": "2027-01-15",
+    "effectiveDateBasis": "Observation validity starts on the review date; this is not an asserted legislative change date or historical applicability.",
+    "applicants": "Adult primary applicant planning; nationality, residence, family and exception conditions require review.",
+    "programmes": "Institution-sponsored postsecondary study; course/sponsor eligibility must be separately established.",
+    "coverageComplete": false,
+    "limitations": [
+      "Selected published requirements only; not all applicant-specific requirements or exceptions.",
+      "Authority decisions, genuine access and issuer authenticity are not certified.",
+      "Dependants, minors, residence exemptions, alternative funding routes and local visa-office conditions require professional review."
+    ],
+    "sources": [
+      {
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+        "note": "Official authority page reviewed 2026-12-16; only the explicitly recorded facts are modelled. Dynamic/inaccessible details and exceptions remain manual."
+      },
+      {
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html",
+        "note": "Official authority page reviewed 2026-12-16; only the explicitly recorded facts are modelled. Dynamic/inaccessible details and exceptions remain manual."
+      }
+    ],
+    "rules": [
+      {
+        "key": "admission",
+        "label": "DLI and letter of acceptance",
+        "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+        "requiredEvidence": [
+          "admission"
+        ],
+        "description": "Verify the institution DLI status and current letter of acceptance; catalogue presence is not DLI confirmation.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "admission",
+          "value": true
+        }
+      },
+      {
+        "key": "passport",
+        "label": "Passport and identity",
+        "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+        "requiredEvidence": [
+          "passport"
+        ],
+        "description": "Verify required valid travel and identity evidence.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "passportValid",
+          "value": true
+        }
+      },
+      {
+        "key": "pal",
+        "label": "PAL / TAL applicability",
+        "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html",
+        "requiredEvidence": [
+          "pal"
+        ],
+        "description": "Most applicants need attestation; public-DLI degree-granting master/doctoral and other exemptions require exact verification.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "pal",
+          "value": true
+        },
+        "exceptions": {
+          "op": "eq",
+          "field": "palExemption",
+          "value": true
+        }
+      },
+      {
+        "key": "caq",
+        "label": "Quebec acceptance",
+        "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html",
+        "requiredEvidence": [
+          "caq"
+        ],
+        "description": "Quebec acceptance and province-specific financial requirements need a separate review.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "caq",
+          "value": true
+        },
+        "condition": {
+          "op": "eq",
+          "field": "quebec",
+          "value": true
+        }
+      },
+      {
+        "key": "financial",
+        "label": "Available financial support",
+        "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+        "requiredEvidence": [
+          "financial"
+        ],
+        "description": "First-year tuition, living and return transport; show a longer-duration funding plan. GIC is an option, not universally mandatory.",
+        "manual": true
+      },
+      {
+        "key": "medical",
+        "label": "Medical / biometrics / local instructions",
+        "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+        "requiredEvidence": [],
+        "description": "Check applicant-specific medical, biometrics and local visa-office instructions.",
+        "manual": true
+      }
+    ],
+    "finance": {
+      "currency": "CAD",
+      "strategy": "canada",
+      "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+      "living": [
+        "23448",
+        "29192",
+        "35888",
+        "43572",
+        "49419",
+        "55736",
+        "62054"
+      ],
+      "extraPerson": "6318"
+    }
+  },
+  {
+    "country": "IE",
+    "category": "Long-stay study / student permission",
+    "verifiedOn": "2026-12-16",
+    "effectiveFrom": "2026-12-16",
+    "reviewAfter": "2027-01-15",
+    "effectiveDateBasis": "Observation validity starts on the review date; this is not an asserted legislative change date or historical applicability.",
+    "applicants": "Adult primary applicant planning; nationality, residence, family and exception conditions require review.",
+    "programmes": "Institution-sponsored postsecondary study; course/sponsor eligibility must be separately established.",
+    "coverageComplete": false,
+    "limitations": [
+      "Selected published requirements only; not all applicant-specific requirements or exceptions.",
+      "Authority decisions, genuine access and issuer authenticity are not certified.",
+      "Dependants, minors, residence exemptions, alternative funding routes and local visa-office conditions require professional review."
+    ],
+    "sources": [
+      {
+        "url": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-options/a-fee-paying-private-primary-or-secondary-school/information-on-student-finances/",
+        "note": "Official authority page reviewed 2026-12-16; only the explicitly recorded facts are modelled. Dynamic/inaccessible details and exceptions remain manual."
+      },
+      {
+        "url": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/how-to-apply-for-long-term-study-visa/",
+        "note": "Official authority page reviewed 2026-12-16; only the explicitly recorded facts are modelled. Dynamic/inaccessible details and exceptions remain manual."
+      }
+    ],
+    "rules": [
+      {
+        "key": "visa-pathway",
+        "label": "Nationality and permission pathway",
+        "source": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/how-to-apply-for-long-term-study-visa/",
+        "requiredEvidence": [],
+        "description": "Visa-required and visa-exempt pathways differ; establish nationality, residence and registration obligations.",
+        "manual": true
+      },
+      {
+        "key": "admission",
+        "label": "Eligible full-time course and acceptance",
+        "source": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/how-to-apply-for-long-term-study-visa/",
+        "requiredEvidence": [
+          "admission"
+        ],
+        "description": "Verify the approved course/provider and acceptance conditions.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "admission",
+          "value": true
+        }
+      },
+      {
+        "key": "fees",
+        "label": "Tuition payment evidence",
+        "source": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/how-to-apply-for-long-term-study-visa/",
+        "requiredEvidence": [
+          "tuition_receipt"
+        ],
+        "description": "Check fees paid and applicable local-office instructions; do not assume every offer establishes payment.",
+        "manual": true
+      },
+      {
+        "key": "insurance",
+        "label": "Private medical insurance",
+        "source": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/how-to-apply-for-long-term-study-visa/",
+        "requiredEvidence": [
+          "insurance"
+        ],
+        "description": "Provide required insurance evidence.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "insurance",
+          "value": true
+        }
+      },
+      {
+        "key": "english",
+        "label": "Academic / language / education history",
+        "source": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/how-to-apply-for-long-term-study-visa/",
+        "requiredEvidence": [
+          "academic",
+          "english"
+        ],
+        "description": "Review ability to follow the course, English evidence and education gaps; no automatic gap-based adverse decision.",
+        "manual": true
+      },
+      {
+        "key": "financial",
+        "label": "Finances and sponsor evidence",
+        "source": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-options/a-fee-paying-private-primary-or-secondary-school/information-on-student-finances/",
+        "requiredEvidence": [
+          "financial"
+        ],
+        "description": "Review six-month statements, funds access/source and sponsor support. Subsequent years need a financing plan.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "admission",
+          "value": true
+        }
+      },
+      {
+        "key": "passport",
+        "label": "Passport and prior visa history",
+        "source": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/how-to-apply-for-long-term-study-visa/",
+        "requiredEvidence": [
+          "passport"
+        ],
+        "description": "Review travel-document validity and required prior refusal disclosures.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "passportValid",
+          "value": true
+        }
+      }
+    ],
+    "finance": {
+      "currency": "EUR",
+      "strategy": "ireland",
+      "source": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-options/a-fee-paying-private-primary-or-secondary-school/information-on-student-finances/",
+      "annual": "10000",
+      "monthly": "833",
+      "shortCap": "6665"
+    }
+  },
+  {
+    "country": "AE",
+    "category": "Dubai institution-sponsored student residence",
+    "verifiedOn": "2026-12-16",
+    "effectiveFrom": "2026-12-16",
+    "reviewAfter": "2027-01-15",
+    "effectiveDateBasis": "Observation validity starts on the review date; this is not an asserted legislative change date or historical applicability.",
+    "applicants": "Adult primary applicant planning; nationality, residence, family and exception conditions require review.",
+    "programmes": "Institution-sponsored postsecondary study; course/sponsor eligibility must be separately established.",
+    "coverageComplete": false,
+    "limitations": [
+      "Selected published requirements only; not all applicant-specific requirements or exceptions.",
+      "Authority decisions, genuine access and issuer authenticity are not certified.",
+      "Dependants, minors, residence exemptions, alternative funding routes and local visa-office conditions require professional review."
+    ],
+    "sources": [
+      {
+        "url": "https://alsaada.gdrfad.gov.ae/en/services/f52024e0-b812-11ed-5210-4cd98f768936",
+        "note": "Official authority page reviewed 2026-12-16; only the explicitly recorded facts are modelled. Dynamic/inaccessible details and exceptions remain manual."
+      }
+    ],
+    "rules": [
+      {
+        "key": "admission",
+        "label": "Accredited institution admission",
+        "source": "https://alsaada.gdrfad.gov.ae/en/services/f52024e0-b812-11ed-5210-4cd98f768936",
+        "requiredEvidence": [
+          "admission"
+        ],
+        "description": "Verify the actual institution and approved host/guarantor route.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "admission",
+          "value": true
+        }
+      },
+      {
+        "key": "sponsor",
+        "label": "Institution host / guarantor",
+        "source": "https://alsaada.gdrfad.gov.ae/en/services/f52024e0-b812-11ed-5210-4cd98f768936",
+        "requiredEvidence": [
+          "sponsorship"
+        ],
+        "description": "This recorded route uses the educational institution as host/guarantor; other routes need separate rules.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "sponsorship",
+          "value": true
+        }
+      },
+      {
+        "key": "passport",
+        "label": "Passport and photograph",
+        "source": "https://alsaada.gdrfad.gov.ae/en/services/f52024e0-b812-11ed-5210-4cd98f768936",
+        "requiredEvidence": [
+          "passport",
+          "photo"
+        ],
+        "description": "Provide passport copy and appropriate photograph; validity and document specifics require authority review.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "passportValid",
+          "value": true
+        }
+      },
+      {
+        "key": "medical",
+        "label": "Medical fitness applicability",
+        "source": "https://alsaada.gdrfad.gov.ae/en/services/f52024e0-b812-11ed-5210-4cd98f768936",
+        "requiredEvidence": [
+          "medical"
+        ],
+        "description": "Establish age/category and applicable medical fitness requirements; no unsupported blanket exemption.",
+        "manual": true,
+        "condition": {
+          "op": "eq",
+          "field": "medicalRequired",
+          "value": true
+        }
+      },
+      {
+        "key": "insurance",
+        "label": "Health insurance",
+        "source": "https://alsaada.gdrfad.gov.ae/en/services/f52024e0-b812-11ed-5210-4cd98f768936",
+        "requiredEvidence": [
+          "insurance"
+        ],
+        "description": "Review required health cover.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "insurance",
+          "value": true
+        }
+      },
+      {
+        "key": "id",
+        "label": "Emirates ID / residence procedure",
+        "source": "https://alsaada.gdrfad.gov.ae/en/services/f52024e0-b812-11ed-5210-4cd98f768936",
+        "requiredEvidence": [
+          "emirates_id"
+        ],
+        "description": "Review ID receipt, residence procedure and current authority/institution charges.",
+        "manual": true
+      }
+    ],
+    "finance": {
+      "currency": "AED",
+      "strategy": "manual",
+      "source": "https://alsaada.gdrfad.gov.ae/en/services/f52024e0-b812-11ed-5210-4cd98f768936"
+    }
+  },
+  {
+    "country": "AU",
+    "category": "Student visa Subclass 500",
+    "verifiedOn": "2026-12-16",
+    "effectiveFrom": "2026-12-16",
+    "reviewAfter": "2027-01-15",
+    "effectiveDateBasis": "Observation validity starts on the review date; this is not an asserted legislative change date or historical applicability.",
+    "applicants": "Adult primary applicant planning; nationality, residence, family and exception conditions require review.",
+    "programmes": "Institution-sponsored postsecondary study; course/sponsor eligibility must be separately established.",
+    "coverageComplete": false,
+    "limitations": [
+      "Selected published requirements only; not all applicant-specific requirements or exceptions.",
+      "Authority decisions, genuine access and issuer authenticity are not certified.",
+      "Dependants, minors, residence exemptions, alternative funding routes and local visa-office conditions require professional review."
+    ],
+    "sources": [
+      {
+        "url": "https://www.legislation.gov.au/F2019L01366/latest/text",
+        "note": "Official authority page reviewed 2026-12-16; only the explicitly recorded facts are modelled. Dynamic/inaccessible details and exceptions remain manual."
+      },
+      {
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+        "note": "Official authority page reviewed 2026-12-16; only the explicitly recorded facts are modelled. Dynamic/inaccessible details and exceptions remain manual."
+      }
+    ],
+    "rules": [
+      {
+        "key": "coe",
+        "label": "CoE and registered course",
+        "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+        "requiredEvidence": [
+          "admission"
+        ],
+        "description": "Verify CoE, course registration and applicable exceptions.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "coe",
+          "value": true
+        }
+      },
+      {
+        "key": "gs",
+        "label": "Genuine Student preparation",
+        "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+        "requiredEvidence": [
+          "study_statement"
+        ],
+        "description": "Review evidence-backed GS responses; no credibility decision from nationality or gaps.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "gs",
+          "value": true
+        }
+      },
+      {
+        "key": "oshc",
+        "label": "OSHC coverage",
+        "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+        "requiredEvidence": [
+          "insurance"
+        ],
+        "description": "Review required cover period and any evidenced exemption.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "insurance",
+          "value": true
+        }
+      },
+      {
+        "key": "english",
+        "label": "English evidence / exemption",
+        "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+        "requiredEvidence": [
+          "english"
+        ],
+        "description": "Apply current approved-test, section, validity and exact exemption rules.",
+        "manual": true
+      },
+      {
+        "key": "financial",
+        "label": "Financial capacity pathway",
+        "source": "https://www.legislation.gov.au/F2019L01366/latest/text",
+        "requiredEvidence": [
+          "financial"
+        ],
+        "description": "Selected deposit/loan/scholarship route requires genuine access and first-period course/living/travel costs. Income and family alternatives need review.",
+        "manual": true
+      },
+      {
+        "key": "health",
+        "label": "Health, character and application conditions",
+        "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+        "requiredEvidence": [],
+        "description": "Check health, character, onshore and family rules against current official instructions.",
+        "manual": true
+      }
+    ],
+    "finance": {
+      "currency": "AUD",
+      "strategy": "australia",
+      "source": "https://www.legislation.gov.au/F2019L01366/latest/text",
+      "annual": "29710"
+    }
+  },
+  {
+    "country": "GB",
+    "category": "Student visa",
+    "verifiedOn": "2026-12-16",
+    "effectiveFrom": "2026-12-16",
+    "reviewAfter": "2027-01-15",
+    "effectiveDateBasis": "Observation validity starts on the review date; this is not an asserted legislative change date or historical applicability.",
+    "applicants": "Adult primary applicant planning; nationality, residence, family and exception conditions require review.",
+    "programmes": "Institution-sponsored postsecondary study; course/sponsor eligibility must be separately established.",
+    "coverageComplete": false,
+    "limitations": [
+      "Selected published requirements only; not all applicant-specific requirements or exceptions.",
+      "Authority decisions, genuine access and issuer authenticity are not certified.",
+      "Dependants, minors, residence exemptions, alternative funding routes and local visa-office conditions require professional review."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gov.uk/student-visa/money",
+        "note": "Official authority page reviewed 2026-12-16; only the explicitly recorded facts are modelled. Dynamic/inaccessible details and exceptions remain manual."
+      },
+      {
+        "url": "https://www.gov.uk/student-visa/documents-you-must-provide",
+        "note": "Official authority page reviewed 2026-12-16; only the explicitly recorded facts are modelled. Dynamic/inaccessible details and exceptions remain manual."
+      },
+      {
+        "url": "https://www.gov.uk/healthcare-immigration-application/how-much-pay",
+        "note": "Official authority page reviewed 2026-12-16; only the explicitly recorded facts are modelled. Dynamic/inaccessible details and exceptions remain manual."
+      }
+    ],
+    "rules": [
+      {
+        "key": "cas",
+        "label": "CAS and licensed sponsor",
+        "source": "https://www.gov.uk/student-visa/documents-you-must-provide",
+        "requiredEvidence": [
+          "admission"
+        ],
+        "description": "Verify CAS and sponsor/course eligibility.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "cas",
+          "value": true
+        }
+      },
+      {
+        "key": "passport",
+        "label": "Valid travel document",
+        "source": "https://www.gov.uk/student-visa/documents-you-must-provide",
+        "requiredEvidence": [
+          "passport"
+        ],
+        "description": "Provide current valid passport or travel documentation.",
+        "manual": true,
+        "test": {
+          "op": "eq",
+          "field": "passportValid",
+          "value": true
+        }
+      },
+      {
+        "key": "financial",
+        "label": "Financial evidence",
+        "source": "https://www.gov.uk/student-visa/money",
+        "requiredEvidence": [
+          "financial"
+        ],
+        "description": "CAS tuition and location-based maintenance; cash normally needs 28 consecutive days ending within 31 days of application.",
+        "manual": true,
+        "exceptions": {
+          "op": "eq",
+          "field": "uk12Months",
+          "value": true
+        }
+      },
+      {
+        "key": "english",
+        "label": "English requirement",
+        "source": "https://www.gov.uk/student-visa/documents-you-must-provide",
+        "requiredEvidence": [
+          "english"
+        ],
+        "description": "Verify sponsor/test evidence and any applicable exemption.",
+        "manual": true
+      },
+      {
+        "key": "atas",
+        "label": "ATAS applicability",
+        "source": "https://www.gov.uk/student-visa/documents-you-must-provide",
+        "requiredEvidence": [
+          "atas"
+        ],
+        "description": "Establish course/nationality applicability and required certificate.",
+        "manual": true,
+        "condition": {
+          "op": "eq",
+          "field": "atasRequired",
+          "value": true
+        }
+      },
+      {
+        "key": "tb",
+        "label": "Tuberculosis test applicability",
+        "source": "https://www.gov.uk/student-visa/documents-you-must-provide",
+        "requiredEvidence": [
+          "medical"
+        ],
+        "description": "Establish residence/travel and age applicability; provide required test.",
+        "manual": true,
+        "condition": {
+          "op": "eq",
+          "field": "tbRequired",
+          "value": true
+        }
+      },
+      {
+        "key": "charges",
+        "label": "Visa fee and health surcharge",
+        "source": "https://www.gov.uk/student-visa/documents-you-must-provide",
+        "requiredEvidence": [],
+        "description": "Application page currently lists GBP 558; student IHS currently GBP 776/year, with visa-length/partial-year rules. Verify exact payable amount; do not infer visa duration from course length.",
+        "manual": true
+      }
+    ],
+    "finance": {
+      "currency": "GBP",
+      "strategy": "uk",
+      "source": "https://www.gov.uk/student-visa/money",
+      "london": "1570",
+      "outsideLondon": "1203"
+    }
+  }
+]

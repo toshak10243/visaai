@@ -1,22 +1,23 @@
-import { DiscoveryModule } from './modules/discovery/discovery.module'
-import { ReadinessModule } from './modules/financial/readiness.module'
-import { InterviewModule } from './modules/interviews/interview.module'
-import { ConsultantModule } from './modules/consultants/consultant.module'
-import { NotificationModule } from './modules/notifications/notification.module'
-import { ProgrammeApplicationModule } from './modules/programme-applications/programme-application.module'
-import { ShortlistModule } from './modules/shortlisting/shortlist.module'
-import { Module } from '@nestjs/common'
-import { ConfigModule } from '@nestjs/config'
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
-import { APP_GUARD } from '@nestjs/core'
-import { DatabaseModule } from './database/database.module'
-import { AuthModule } from './auth/auth.module'
-import { UsersModule } from './modules/users/users.module'
-import { ProfilesModule } from './modules/profiles/profiles.module'
-import { ChecklistModule } from './modules/checklist/checklist.module'
-import { DocumentsModule } from './modules/documents/documents.module'
-import { PaymentsModule } from './modules/payments/payments.module'
-import { EligibilityModule } from './modules/eligibility/eligibility.module'
+import { DiscoveryModule } from './modules/discovery/discovery.module';
+import { VisaModule } from './modules/visa/visa.module';
+import { ReadinessModule } from './modules/financial/readiness.module';
+import { InterviewModule } from './modules/interviews/interview.module';
+import { ConsultantModule } from './modules/consultants/consultant.module';
+import { NotificationModule } from './modules/notifications/notification.module';
+import { ProgrammeApplicationModule } from './modules/programme-applications/programme-application.module';
+import { ShortlistModule } from './modules/shortlisting/shortlist.module';
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { APP_GUARD } from '@nestjs/core';
+import { DatabaseModule } from './database/database.module';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './modules/users/users.module';
+import { ProfilesModule } from './modules/profiles/profiles.module';
+import { ChecklistModule } from './modules/checklist/checklist.module';
+import { DocumentsModule } from './modules/documents/documents.module';
+import { PaymentsModule } from './modules/payments/payments.module';
+import { EligibilityModule } from './modules/eligibility/eligibility.module';
 
 @Module({
   imports: [
@@ -37,6 +38,7 @@ import { EligibilityModule } from './modules/eligibility/eligibility.module'
 
     DatabaseModule,
     DiscoveryModule,
+    VisaModule,
     ReadinessModule,
     InterviewModule,
     AuthModule,
@@ -48,7 +50,8 @@ import { EligibilityModule } from './modules/eligibility/eligibility.module'
     EligibilityModule,
     ShortlistModule,
     ProgrammeApplicationModule,
-    ConsultantModule, NotificationModule,
+    ConsultantModule,
+    NotificationModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

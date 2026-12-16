@@ -1,0 +1,18 @@
+{
+  "syntheticOnly": true,
+  "checks": 49,
+  "completed": true,
+  "requestsMeasured": 42,
+  "latencyMs": {
+    "p50": 6.50630000000001,
+    "p95": 15.267900000000054
+  },
+  "countries": 5,
+  "encryptedDrafts": true,
+  "crossUserIsolation": true,
+  "assignedConsultant": true,
+  "immutableHistory": true,
+  "sourceChangesRequirePublication": true,
+  "externalRequests": 0,
+  "note": "Small local regression workload; not representative production cardinality or 10000-user evidence."
+}

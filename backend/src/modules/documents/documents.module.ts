@@ -50,6 +50,6 @@ import { DocumentReviewGuard } from './document-review.guard';
     DocumentReviewGuard,
     ExtractionQueueService,
   ],
-  exports: [DocumentsService],
+  exports: [DocumentsService, DocumentIntelligenceService],
 })
 export class DocumentsModule {}

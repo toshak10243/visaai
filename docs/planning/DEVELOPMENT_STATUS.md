@@ -1,5 +1,11 @@
 # AbroadOS development status
 
+## 16 December 2026 — Phase 6 functional delivery for owner review
+
+Implemented `/visa-preparation`: saved eight-section student plans, country-specific sourced requirement evaluation, exact-decimal financial planning, distinct declared/document-supported/acceptable-funding treatment, sponsors/loans/GIC planning, current clean confirmed-evidence links, encrypted immutable history, private reports, assigned-consultant remarks and admin draft/review/publication. Five source bundles are deliberately incomplete; no universal eligibility or accepted funding is fabricated. No approved FX source or automatic immigration-source change monitor is connected. All deferred Phase 4 OCR, Phase 5 catalogue and production gates remain open. Paid external generation stays disabled. Phase 7 requires explicit owner acceptance/authorization.
+
+See [Phase 6 evidence and limitations](PHASE6_ACCEPTANCE.md) and [operations](../visa/README.md). This entry supersedes the historical Phase 6 hold below, without changing Phase 5 research deferral or old verification records.
+
 ## 16 December 2026 — Phase 5 development closure
 
 **Functional development implemented — catalogue expansion and final acceptance deferred.** Owner directed closure from `79a5cb5`; no further catalogue development cycle. Preserve 22 sourced institutions / 52 programmes and conservative incomplete-data behaviour. Remaining catalogue coverage/data verification is tracked in the [research backlog](../catalogue/RESEARCH_BACKLOG.md), separately from software delivery. See the [current 15-phase roadmap](ROADMAP.md) for authorization and preserved OCR/production gates. Paid generation remains disabled. Phase 6 waits for the owner's detailed master prompt; it has not started. This decision does not grant full Phase 5 acceptance or production readiness. Entries below retain historical implementation/test evidence.

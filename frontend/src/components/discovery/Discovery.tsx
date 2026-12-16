@@ -1001,6 +1001,12 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
                     </details>
                     {student && (
                       <div className="discovery-actions">
+                        <Link
+                          className="ws-button secondary"
+                          href={`/visa-preparation?programmeId=${item.id}`}
+                        >
+                          Prepare visa assessment
+                        </Link>
                         <button
                           className="ws-button secondary"
                           disabled={busy}

@@ -1,6 +1,6 @@
 # AbroadOS project roadmap
 
-Updated 16 December 2026 after the owner's Phase 5 development closure from `79a5cb5`. This roadmap records workstream status and authorization, not production readiness. Earlier blueprint phase schemes and reports remain historical evidence; the current 15-phase sequence follows the owner's latest development plan.
+Updated 16 December 2026 after the owner's Phase 6 authorization and functional delivery from `5dd4363`. This roadmap records workstream status and authorization, not production readiness. Earlier blueprint phase schemes and reports remain historical evidence; the current 15-phase sequence follows the owner's latest development plan.
 
 | Phase | Scope | Current status / authorization |
 | --- | --- | --- |
@@ -9,8 +9,8 @@ Updated 16 December 2026 after the owner's Phase 5 development closure from `79a
 | 3 | Document Management & Secure Storage | Core and live local ClamAV accepted for continued development; operational gates remain open. |
 | 4 | Real OCR & AI Document Verification | Implemented functionality preserved; diverse real-document, Hindi, independent accuracy and final OCR acceptance remain deferred. |
 | **5** | **AI University Recommendation & Course Discovery** | **Functional development implemented — catalogue expansion and final acceptance deferred.** No further catalogue development cycle authorized. |
-| 6 | Visa Eligibility & Financial Assessment | **Awaiting the owner's detailed Phase 6 master prompt. Do not start automatically.** Existing historical eligibility features are not evidence of Phase 6 acceptance. |
-| 7 | SOP & LOR Management | Future phase; existing features, if any, require phase-specific review. |
+| **6** | **Visa Eligibility & Financial Assessment** | **Functional implementation delivered for owner review; final acceptance pending.** Five sourced but incomplete country bundles, deterministic planning, encrypted drafts/history, secure evidence and professional/admin workflows. Exact pathways, FX and evidence admissibility limitations remain explicit; see [acceptance report](PHASE6_ACCEPTANCE.md). |
+| 7 | SOP & LOR Management | **On hold until explicit owner Phase 6 acceptance and authorization.** Existing features, if any, require phase-specific review. |
 | 8 | Real-Time AI Interview | Future phase; existing features, if any, require phase-specific review. |
 | 9 | Consultant & Expert Management | Future phase; existing features, if any, require phase-specific review. |
 | 10 | Payments & Subscription Plans | Future phase; existing integration work is not live payment acceptance. |

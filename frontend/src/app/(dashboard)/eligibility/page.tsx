@@ -80,6 +80,7 @@ export default function EligibilityPage() {
         <div>
           <p className="ws-eyebrow">PRELIMINARY ASSESSMENT</p>
           <h1>Programme requirements check</h1>
+          <Link href="/visa-preparation">Open destination visa preparation</Link>
           <p>
             Compare your saved profile with a specific verified programme rule. This is not a visa
             prediction or an admission decision.

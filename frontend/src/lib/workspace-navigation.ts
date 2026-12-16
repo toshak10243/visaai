@@ -31,6 +31,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
             'profile'
           ),
           link('/eligibility/rules', 'Programme management', 'school'),
+          link('/visa-preparation', 'Visa preparation reviews', 'money'),
         ],
       },
       ...(role === 'admin'
@@ -68,6 +69,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
       label: 'Study planning',
       items: [
         link('/financial', 'Financial readiness', 'money'),
+        link('/visa-preparation', 'Visa & financial assessment', 'check'),
         link('/eligibility', 'Programme eligibility', 'check'),
         link('/universities', 'University discovery', 'school'),
         link('/applications', 'Applications & offers', 'document'),

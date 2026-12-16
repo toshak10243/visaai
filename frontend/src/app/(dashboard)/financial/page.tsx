@@ -102,6 +102,7 @@ export default function FinancialPage() {
         <div>
           <p className="ws-eyebrow">FUNDING PREPARATION</p>
           <h1>Financial readiness</h1>
+          <Link href="/visa-preparation">Open visa & financial assessment</Link>
           <p>
             Understand your costs and funding gap. Use the country comparison for a supported
             funding route, and the personal budget for your own planning. Funding evidence still
