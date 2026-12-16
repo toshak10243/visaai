@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'DigiAbroad' }],
   creator: 'DigiAbroad',
   robots: { index: true, follow: true },
-  openGraph: { type: 'website', locale: 'en_IN', siteName: 'DigiAbroad' },
+  openGraph: { type: 'website', locale: 'en_IN', siteName: 'DigiAbroad', title: 'DigiAbroad - Study Abroad Preparation', images: [{ url: '/branding/digiabroad/logos/horizontal-with-domain.png', width: 1170, height: 308, alt: 'DigiAbroad - digiabroad.com' }] },
 };
 
 export const viewport: Viewport = {

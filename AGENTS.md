@@ -1,4 +1,9 @@
-# AbroadOS project continuity
+# DigiAbroad project continuity
+
+## Permanent product identity - 17 December 2026
+
+The public product is **DigiAbroad**, official domain **https://digiabroad.com/**. Follow the approved raster brand kit and `docs/design/DESIGN_SYSTEM.md` (relative links may vary by document). Preserve Plus Jakarta Sans, navy #1B3A6B, action blue #2563EB and the existing enterprise light UI. Historical AbroadOS names and internal database/auth/encryption/env/storage/OAuth identifiers remain compatible, not blindly renamed. All deferred research and production gates remain open; paid external AI remains disabled. Phase 7 waits for its owner master prompt.
+
 
 Latest presentation authority: Phase 6.5 global redesign is owner-authorized from `696b228`. Read `docs/design/DESIGN_SYSTEM.md` and `docs/design/UI_COMPONENT_GUIDELINES.md`; verified Plus Jakarta Sans and navy/blue enterprise light styling supersede historical Instrument Sans/gold presentation requirements only. Preserve functionality/data and all deferred acceptance/production gates. Synthetic local browser verification is authorized; owner visual approval and full later integration acceptance are distinct. Phase 7 still requires the next owner master prompt.
 

@@ -2,7 +2,7 @@
 
 ## Official branding decision - 17 December 2026
 
-Public product: **DigiAbroad**. Official domain: **https://digiabroad.com/**. Use approved raster assets in `frontend/public/branding/digiabroad`, preserving aspect ratios, navy/blue and Plus Jakarta Sans. Artwork is raster, not original vector. White backing preserves the dark logo on navy surfaces. Internal database/auth/storage/env identifiers and historical evidence remain compatible. Legal approval, deferred gates and disabled paid generation remain unchanged. No Phase 7 authorization.
+Public product: **DigiAbroad**. Official domain: **https://digiabroad.com/**. Use approved raster assets in `frontend/public/branding/digiabroad`, preserving aspect ratios, navy/blue and Plus Jakarta Sans. Artwork is raster, not original vector. White backing preserves the dark logo on navy surfaces. Internal database/auth/storage/env identifiers and historical evidence remain compatible. Legal approval, deferred gates and disabled paid generation remain unchanged. No Phase 7 authorization. Permanent identity is also recorded in AGENTS, component guidelines, roadmap and development status; production/provider follow-up is tracked in [domain checklist](../design/DIGIABROAD_DOMAIN_CHECKLIST.md).
 
 
 ## 15 December 2026: owner resume export defect

@@ -58,7 +58,8 @@ export function WorkspaceMenu() {
       >
         <div className="workspace-drawer-heading">
           <div>
-            <h2 id="workspace-drawer-title">Your workspace</h2>
+            <LogoIcon size={28} />
+            <h2 id="workspace-drawer-title">DigiAbroad workspace</h2>
             <p>All your preparation tools</p>
           </div>
           <button

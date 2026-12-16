@@ -27,3 +27,11 @@ Initial regression attempts exposed stale email-subject fixture and a report tes
 ## Open checks
 
 Owner visual approval; remote email image availability/inbox rendering; deployed official-domain TLS/DNS/SEO; Apple/Android device and PWA installation verification remain pending. No production-readiness or universal acceptance claim. Phase 7 remains on hold.
+
+## Complete integration follow-up - 17 December 2026
+
+Continued forward from tested rebrand 524e3cc (based on 2f07dc1); no rollback of existing implementation. All 36 kit entries safely extracted into ignored local storage, image formats inspected, README treated as reference. No brand-board image is used as a logo. Added compact mobile-drawer mark, branded drawer heading, shared lockup in loading states, official-domain auth footer and explicit Open Graph logo image. Auth OTP/reset inherit the shared layout; planned services inherit the branded role shell.
+
+Permanent identity added to root/frontend AGENTS, component guidelines, roadmap and development status, with PRODUCT_MEMORY/design system cross-references. Production DNS, Google OAuth credentials/callbacks, email infrastructure and existing localhost flow are unchanged. Future operator work is documented in ../design/DIGIABROAD_DOMAIN_CHECKLIST.md. Historical acceptance reports and all deferred research/security/production gates remain unchanged. No Phase 7 or paid generation.
+
+Final frontend build/TypeScript, lint and 72 workspace checks passed. Live HTML Open Graph, manifest/favicon/Apple asset paths verified. Final synthetic role/mobile regression recorded in the current DigiAbroad browser evidence; the dialog-name expectation was updated to the branded heading. Desktop login/dashboard and mobile dashboard were visually inspected locally. Native stack remains running with clean ClamAV and external generation disabled. Backend business logic was unchanged in this follow-up; the previous 416-test pass is historical evidence, not a newly rerun result. Owner visual approval and real device/deployed-domain/email checks remain open.

@@ -1,5 +1,10 @@
 # Component guidelines
 
+## Permanent product identity - 17 December 2026
+
+The public product is **DigiAbroad**, official domain **https://digiabroad.com/**. Follow the approved raster brand kit and `docs/design/DESIGN_SYSTEM.md` (relative links may vary by document). Preserve Plus Jakarta Sans, navy #1B3A6B, action blue #2563EB and the existing enterprise light UI. Historical AbroadOS names and internal database/auth/encryption/env/storage/OAuth identifiers remain compatible, not blindly renamed. All deferred research and production gates remain open; paid external AI remains disabled. Phase 7 waits for its owner master prompt.
+
+
 Use [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) as the presentation source of truth. These rules apply to existing and future student, admin, consultant and public screens; they grant no authority to add future module behaviour.
 
 ## Shared components

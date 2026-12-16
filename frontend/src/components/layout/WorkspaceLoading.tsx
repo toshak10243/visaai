@@ -1,3 +1,4 @@
+import { Logo } from '@/components/logo';
 export function WorkspaceLoading() {
   return (
     <div
@@ -5,6 +6,7 @@ export function WorkspaceLoading() {
       role="status"
       aria-label="Loading workspace"
     >
+      <Logo size={28} />
       <span className="sr-only">Loading your workspace…</span>
       <div aria-hidden="true">
         <div className="skeleton-line short" />

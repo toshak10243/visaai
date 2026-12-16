@@ -28,7 +28,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           </ol>
         </div>
         <p className="text-xs leading-6 text-white/60">
-          Preparation support for your study journey. Admission and visa decisions remain with the
+          DigiAbroad - digiabroad.com - Preparation support for your study journey. Admission and visa decisions remain with the
           relevant institutions and authorities.
         </p>
       </aside>

@@ -74,3 +74,7 @@ Preserve existing lightweight SVG/CSS charts; AbroadOS has no installed chart fr
 ## Prohibited patterns and future work
 
 No dark theme, glassmorphism, glowing borders, random gradients/pastels, oversized pill actions, unnecessary animation, decorative operational illustrations, fake metrics or new one-off font/colour systems. Future Phases 7–15 must use this design system. Preserve all security/business rules, explicit OCR confirmation, historical data, conservative catalogue/visa outcomes and paid-AI restrictions. Owner visual review precedes the separately planned complete Phase 1–6 functional/integration acceptance cycle.
+
+## Complete brand integration follow-up
+
+Mobile navigation carries the compact mark, loading uses the shared lockup, and planned-service pages inherit the branded role shell. All auth routes (including OTP/reset) inherit the shared branded auth layout. Root metadata includes the approved lockup as Open Graph artwork. See [provider/domain checklist](DIGIABROAD_DOMAIN_CHECKLIST.md); provider branding and DNS changes need separate operator authorization.
