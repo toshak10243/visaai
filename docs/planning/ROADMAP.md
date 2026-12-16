@@ -1,0 +1,47 @@
+# AbroadOS project roadmap
+
+Updated 16 December 2026 after the owner's Phase 5 development closure from `79a5cb5`. This roadmap records workstream status and authorization, not production readiness. Earlier blueprint phase schemes and reports remain historical evidence; the current 15-phase sequence follows the owner's latest development plan.
+
+| Phase | Scope | Current status / authorization |
+| --- | --- | --- |
+| 1 | Authentication & User Management | Core implemented; previous acceptance and production gates remain open. |
+| 2 | Student Onboarding & Profile | Core conditionally accepted; previous gates remain open. |
+| 3 | Document Management & Secure Storage | Core and live local ClamAV accepted for continued development; operational gates remain open. |
+| 4 | Real OCR & AI Document Verification | Implemented functionality preserved; diverse real-document, Hindi, independent accuracy and final OCR acceptance remain deferred. |
+| **5** | **AI University Recommendation & Course Discovery** | **Functional development implemented — catalogue expansion and final acceptance deferred.** No further catalogue development cycle authorized. |
+| 6 | Visa Eligibility & Financial Assessment | **Awaiting the owner's detailed Phase 6 master prompt. Do not start automatically.** Existing historical eligibility features are not evidence of Phase 6 acceptance. |
+| 7 | SOP & LOR Management | Future phase; existing features, if any, require phase-specific review. |
+| 8 | Real-Time AI Interview | Future phase; existing features, if any, require phase-specific review. |
+| 9 | Consultant & Expert Management | Future phase; existing features, if any, require phase-specific review. |
+| 10 | Payments & Subscription Plans | Future phase; existing integration work is not live payment acceptance. |
+| 11 | University & Visa Application Tracking | Future phase; existing tracking is not proof of external submissions. |
+| 12 | Education Loan, GIC & Fee Payments | Future phase; approved providers and phase-specific requirements needed. |
+| 13 | Accommodation & International SIM | Future phase; approved partners and phase-specific requirements needed. |
+| 14 | Academic & Career Support | Future phase; commercial session/service limits remain to be finalized. |
+| 15 | Admin Analytics, Security & Production Deployment | Future phase; production approval and infrastructure verification outstanding. |
+
+## Phase 5 research and acceptance track
+
+Preserve the recommendation engine, preferences, catalogue search/filters, private shortlist/notes, comparison/history, admin catalogue, JSON/CSV draft imports and source-change review workflow. No application behaviour, dataset records or security controls change as part of this closure.
+
+Current sourced catalogue: **22 institutions / 52 programmes** across Canada, Ireland, UAE (Dubai), Australia and UK. Targets CA20/IE10/AE10/AU20/GB30 total 90; **68 institutions remain deferred research**. International tuition is modelled for 15 programmes, at least one English threshold for 29, dated intakes for 29 and dated deadlines for four. Complete admission-rule coverage remains unestablished for all 52. These presence counts are not full acceptance.
+
+Use the [consolidated research backlog](../catalogue/RESEARCH_BACKLOG.md) and [existing catalogue maintenance workflow](../catalogue/README.md) for remaining institutions/programmes, admission and equivalence conditions, tuition, English alternatives, intakes/deadlines, scholarships, living costs and ongoing official-source verification. Missing facts stay unknown/manual; incomplete-data warnings and conservative classifications remain active. No fabricated universities, conversions, admission probabilities or partnerships. Final catalogue and recommendation acceptance is deferred separately from functional development closure.
+
+## Preserved acceptance and production gates
+
+This closure does not mark any earlier pending gate complete:
+
+- Deferred Phase 4 real-document acceptance across academic/financial/scanned categories, representative Hindi and mobile-camera calibration, independent held-out accuracy and official issuer-authenticity integrations where applicable.
+- Remaining browser visual, responsive, keyboard, accessibility and owner-journey acceptance outside specifically documented module tests; successful scoped synthetic checks do not close the entire product gate.
+- Owner-assisted interactive Google OAuth/linking final verification.
+- Exposed credential rotation and controlled document-key migration where required.
+- Representative database query plans, cardinality, locks and resource measurements.
+- Production infrastructure, proxy trust, pool budgets and distributed rate limiting.
+- Approved private shared/S3 storage, multi-replica validation, host controls and large-inventory/large-file operational verification.
+- Staged realistic load testing up to 10,000 concurrent users, backup/restore, recovery, monitoring, malware-update/restart and deployment operations beyond recorded local evidence.
+- Client/legal approval of policies, retention and external-processing requirements; production registration restrictions remain.
+
+Preserve encryption compatibility, original document evidence/history, clean security-approved version gates and explicit student confirmation/reconciliation. Local development remains native without Docker. Paid external AI generation stays disabled; historical usage/approval ledgers are unchanged. No full Phase 5 acceptance or production-readiness declaration.
+
+Evidence: [Phase 5](PHASE5_ACCEPTANCE.md), [5.1](PHASE51_CATALOGUE_ACCEPTANCE.md), [5.2](PHASE52_CATALOGUE_ACCEPTANCE.md), [Phase 4.4](PHASE44_FINAL_ACCEPTANCE.md), [Phase 3 gates](PHASE3_ACCEPTANCE.md). Earlier reports are not rewritten as newly passing tests.

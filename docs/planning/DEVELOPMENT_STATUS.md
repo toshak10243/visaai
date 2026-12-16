@@ -1,5 +1,9 @@
 # AbroadOS development status
 
+## 16 December 2026 — Phase 5 development closure
+
+**Functional development implemented — catalogue expansion and final acceptance deferred.** Owner directed closure from `79a5cb5`; no further catalogue development cycle. Preserve 22 sourced institutions / 52 programmes and conservative incomplete-data behaviour. Remaining catalogue coverage/data verification is tracked in the [research backlog](../catalogue/RESEARCH_BACKLOG.md), separately from software delivery. See the [current 15-phase roadmap](ROADMAP.md) for authorization and preserved OCR/production gates. Paid generation remains disabled. Phase 6 waits for the owner's detailed master prompt; it has not started. This decision does not grant full Phase 5 acceptance or production readiness. Entries below retain historical implementation/test evidence.
+
 ## 8 December 2026: profile/onboarding, dashboard and account settings
 
 Implemented in the current working tree:

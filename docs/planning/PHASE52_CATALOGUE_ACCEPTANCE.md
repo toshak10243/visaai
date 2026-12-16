@@ -1,5 +1,9 @@
 # Phase 5.2 — catalogue data quality and maintenance
 
+## Owner decision — 16 December 2026
+
+**Functional development implemented — catalogue expansion and final acceptance deferred.** From `79a5cb5`, the owner directed closure of catalogue software development without another development cycle. The remaining work below is retained as deferred [catalogue research/acceptance](../catalogue/RESEARCH_BACKLOG.md); historical partial-delivery evidence is unchanged. Preserve all 22 institutions / 52 programmes and incomplete-data warnings. All Phase 4/production gates remain open; paid generation disabled. No full Phase 5 acceptance, production readiness or automatic Phase 6 start. Await the owner's Phase 6 master prompt. [Current roadmap](ROADMAP.md).
+
 16 December 2026. Continues `4078260`. **Partial delivery; catalogue completion and final acceptance remain open.** Phase 6 is not authorized. Deferred Phase 4 acceptance and all prior production gates remain open.
 
 ## Actual source coverage

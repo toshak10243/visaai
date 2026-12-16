@@ -1,5 +1,9 @@
 # Phase 5 — university discovery and recommendation acceptance
 
+## Owner-directed development closure — 16 December 2026
+
+**Functional development implemented — catalogue expansion and final acceptance deferred.** Owner closed this development workstream from `79a5cb5`, preserving the current 22 sourced institutions / 52 programmes. Remaining catalogue data is an ongoing [research and acceptance backlog](../catalogue/RESEARCH_BACKLOG.md), not a new catalogue development cycle. This supersedes the earlier development-continuation status below, without granting full acceptance or production readiness. Deferred Phase 4 and all previous production gates stay open. Paid generation stays disabled. Phase 6 requires the owner's next detailed master prompt. See [roadmap](ROADMAP.md).
+
 Date: 16 December 2026. Baseline: `86feb28`. **Local functional delivery; owner acceptance pending. Not production-ready. Phase 6 is not authorized.**
 
 Authority: the owner's detailed Phase 5 university recommendation prompt explicitly supersedes the earlier Phase 5 hold. Phase 4 functionality/history are preserved; its final real-document, independent accuracy, Hindi, performance and operational acceptance is deferred, not passed. This work does not reopen an unrelated OCR development cycle or approve external generation.
