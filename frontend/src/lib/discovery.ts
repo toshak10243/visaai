@@ -126,3 +126,16 @@ export function fee(p: Programme) {
     ? `${f.currency} ${f.amount.toLocaleString()} / ${f.basis} · ${f.academicYear}${f.international ? ' · international' : ' · audience needs verification'}`
     : 'Tuition unavailable'
 }
+export function feeCoversIntake(year: string, intake?: string) {
+  if (!intake) return true
+  const y = Number(intake.slice(0, 4))
+  return [
+    String(y),
+    ...[y].flatMap((s) => [
+      `${s}/${s + 1}`,
+      `${s}/${String(s + 1).slice(-2)}`,
+      `${s}–${s + 1}`,
+      `${s}-${s + 1}`,
+    ]),
+  ].includes(year)
+}

@@ -4,9 +4,40 @@ import Link from 'next/link'
 import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
 import { useAuthStore } from '@/store/auth.store'
-import { Programme, Preferences, Run, destinations, categories, fee } from '@/lib/discovery'
+import {
+  Programme,
+  Preferences,
+  Run,
+  destinations,
+  categories,
+  fee,
+  feeCoversIntake,
+} from '@/lib/discovery'
 import './discovery.css'
 const initial: Preferences = { destinations: [], currency: 'INR', budgetBasis: 'annual' }
+type CatalogueMetrics = {
+  destinations: {
+    country: string
+    state: string
+    institutions: number
+    programmes: number
+    incomplete_requirements: number
+    missing_international_tuition: number
+    stale: number
+    missing_english: number
+    missing_intakes: number
+  }[]
+  categories: { subject: string; level: string; state: string; programmes: number }[]
+  imports: { id: string; format: string; record_count: number; created_at: string }[]
+  verification: {
+    programmes: number
+    with_sources: number
+    complete_requirements: number
+    oldest_verification: string
+    newest_verification: string
+  }
+  note: string
+}
 function OfficialLink({ url, children }: { url?: string; children: React.ReactNode }) {
   return url && /^https:\/\//.test(url) ? (
     <a href={url} target="_blank" rel="noopener noreferrer">
@@ -146,6 +177,8 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
     [filters, setFilters] = useState<Record<string, string>>({}),
     [detail, setDetail] = useState<Programme | null>(null),
     [importText, setImportText] = useState(''),
+    [importFormat, setImportFormat] = useState<'json' | 'csv'>('json'),
+    [metrics, setMetrics] = useState<CatalogueMetrics | null>(null),
     [weightsText, setWeightsText] = useState(
       '{"academic":30,"relevance":25,"budget":20,"english":10,"destination":10,"timing":5}'
     ),
@@ -300,6 +333,8 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
         (!filters.scholarship || !!i.facts.scholarships?.length) &&
         (!filters.maxTuition ||
           (!!i.facts.tuition &&
+            i.facts.tuition.international &&
+            feeCoversIntake(i.facts.tuition.academicYear, filters.intake) &&
             i.facts.tuition.currency === filters.currency &&
             i.facts.tuition.basis === filters.feeBasis &&
             i.facts.tuition.amount <= Number(filters.maxTuition)))
@@ -1078,6 +1113,103 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
           {tab === 'manage' && admin && (
             <section className="workspace-panel">
               <h2>Verified catalogue management</h2>
+              <button
+                className="ws-button secondary"
+                disabled={busy}
+                onClick={() =>
+                  action(async () =>
+                    setMetrics((await api.get('/discovery/management/metrics')).data)
+                  )
+                }
+              >
+                Refresh coverage & import history
+              </button>
+              {metrics && (
+                <div className="discovery-detail discovery-metrics" aria-live="polite">
+                  <h3>Source coverage and outstanding data</h3>
+                  <p>
+                    {metrics.verification.programmes} programmes ·{' '}
+                    {metrics.verification.with_sources} with sources ·{' '}
+                    {metrics.verification.complete_requirements} with complete requirements
+                  </p>
+                  <p>
+                    Verification range: {metrics.verification.oldest_verification} to{' '}
+                    {metrics.verification.newest_verification}
+                  </p>
+                  <div
+                    className="discovery-metrics-scroll"
+                    tabIndex={0}
+                    role="region"
+                    aria-label="Catalogue coverage table"
+                  >
+                    <table>
+                      <caption>
+                        Destination completeness, including drafts and archived records separately
+                      </caption>
+                      <thead>
+                        <tr>
+                          {[
+                            'Destination',
+                            'State',
+                            'Institutions',
+                            'Programmes',
+                            'Incomplete rules',
+                            'Missing international fees',
+                            'Stale',
+                            'Missing English',
+                            'Missing intakes',
+                          ].map((x) => (
+                            <th key={x} scope="col">
+                              {x}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {metrics.destinations.map((r) => (
+                          <tr key={r.country + r.state}>
+                            <th scope="row">{destinations[r.country] || r.country}</th>
+                            <td>{r.state}</td>
+                            <td>{r.institutions}</td>
+                            <td>{r.programmes}</td>
+                            <td>{r.incomplete_requirements}</td>
+                            <td>{r.missing_international_tuition}</td>
+                            <td>{r.stale}</td>
+                            <td>{r.missing_english}</td>
+                            <td>{r.missing_intakes}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <details>
+                    <summary>Programme categories and levels</summary>
+                    <ul>
+                      {metrics.categories.map((r) => (
+                        <li key={r.subject + r.level + r.state}>
+                          {r.subject} · {r.level} · {r.state}: {r.programmes}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                  <details>
+                    <summary>Recent successful import batches</summary>
+                    {metrics.imports.length ? (
+                      <ul>
+                        {metrics.imports.map((r) => (
+                          <li key={r.id}>
+                            {new Date(r.created_at).toLocaleString()} · {r.format} ·{' '}
+                            {r.record_count} records · {r.id}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>No import batches recorded.</p>
+                    )}
+                  </details>
+                  <p>{metrics.note}</p>
+                </div>
+              )}
               <div className="discovery-actions">
                 <button
                   className="ws-button secondary"
@@ -1145,10 +1277,23 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
                 </button>
               </details>
               <p>
-                Import structured JSON using the documented schema. Imports become drafts;
-                publication requires checking every official source. Existing revisions must be
-                supplied to update safely. No URLs are fetched by this interface.
+                Import structured JSON or lossless CSV (one record_json column). Imports become
+                drafts; publication requires checking every official source. Existing revisions must
+                be supplied to update safely. No URLs are fetched by this interface.
               </p>
+              <label>
+                Import format
+                <select
+                  value={importFormat}
+                  onChange={(e) => {
+                    setImportFormat(e.target.value as 'json' | 'csv')
+                    setPreview(null)
+                  }}
+                >
+                  <option value="json">JSON records</option>
+                  <option value="csv">CSV — record_json column</option>
+                </select>
+              </label>
               <label>
                 Catalogue JSON
                 <textarea
@@ -1169,9 +1314,14 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
                     action(async () =>
                       setPreview(
                         (
-                          await api.post('/discovery/management/preview', {
-                            records: JSON.parse(importText),
-                          })
+                          await api.post(
+                            importFormat === 'csv'
+                              ? '/discovery/management/csv'
+                              : '/discovery/management/preview',
+                            importFormat === 'csv'
+                              ? { csv: importText, previewOnly: true }
+                              : { records: JSON.parse(importText) }
+                          )
                         ).data
                       )
                     )
@@ -1184,9 +1334,14 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
                   className="ws-button"
                   onClick={() =>
                     action(async () => {
-                      const r = await api.post('/discovery/management/import', {
-                        records: JSON.parse(importText),
-                      })
+                      const r = await api.post(
+                        importFormat === 'csv'
+                          ? '/discovery/management/csv'
+                          : '/discovery/management/import',
+                        importFormat === 'csv'
+                          ? { csv: importText, previewOnly: false }
+                          : { records: JSON.parse(importText) }
+                      )
                       setNotice(`${r.data.ids.length} drafts imported. Review before publishing.`)
                       setCatalogue((await api.get('/discovery/management')).data.items)
                     })
@@ -1232,6 +1387,7 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
                       action(async () => {
                         const r = await api.get(`/discovery/management/${p.id}/edit`)
                         setImportText(JSON.stringify([r.data], null, 2))
+                        setImportFormat('json')
                         setPreview(null)
                         setNotice(
                           'Current revision loaded in the catalogue JSON editor. Changes import as a new draft.'

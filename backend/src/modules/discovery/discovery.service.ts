@@ -8,6 +8,7 @@ import {
 import { DataSource, EntityManager } from 'typeorm';
 import { isUUID } from 'class-validator';
 import { createHash } from 'crypto';
+import { parseCatalogueCsv } from './discovery.csv';
 import { User } from '../users/entities/user.entity';
 import {
   DESTINATIONS,
@@ -16,6 +17,7 @@ import {
   validateFacts,
   validatePreferences,
   safeLink,
+  feeAcademicYears,
   subjectTerms,
   ProgrammeFacts,
 } from './discovery.model';
@@ -301,8 +303,12 @@ export class DiscoveryService {
           'Fee filtering requires currency and period',
         );
       where.push(
-        `p.facts->'tuition'->>'currency'=${bind(q.currency)} AND p.facts->'tuition'->>'basis'=${bind(q.feeBasis)} AND (p.facts->'tuition'->>'amount')::numeric<=${bind(n)}`,
+        `p.facts->'tuition'->>'international'='true' AND p.facts->'tuition'->>'currency'=${bind(q.currency)} AND p.facts->'tuition'->>'basis'=${bind(q.feeBasis)} AND (p.facts->'tuition'->>'amount')::numeric<=${bind(n)}`,
       );
+      if (q.intake)
+        where.push(
+          `p.facts->'tuition'->>'academicYear'=ANY(${bind(feeAcademicYears(q.intake))}::text[])`,
+        );
     }
     const filter = where.join(' AND ');
     const [count] = await this.db.query(
@@ -410,6 +416,15 @@ export class DiscoveryService {
       }));
       results.sort(
         (a, b) =>
+          ['strong', 'potential', 'ambitious', 'not_currently_matched'].indexOf(
+            a.assessment.category,
+          ) -
+            [
+              'strong',
+              'potential',
+              'ambitious',
+              'not_currently_matched',
+            ].indexOf(b.assessment.category) ||
           (b.assessment.score ?? -1) - (a.assessment.score ?? -1) ||
           a.id.localeCompare(b.id),
       );
@@ -597,10 +612,21 @@ export class DiscoveryService {
     this.admin(user);
     if (!Array.isArray(input) || !input.length || input.length > 100)
       throw new BadRequestException('Import 1–100 JSON records');
+    const seen = new Set<string>();
     return Promise.all(
       input.map(async (row, index) => {
         try {
           const parsed = this.parseImport(row);
+          const identity = [
+            parsed.university.slug,
+            parsed.campus.name,
+            parsed.facts.title.trim().replace(/\s+/g, ' ').toLowerCase(),
+            parsed.facts.level,
+          ].join('|');
+          if (seen.has(parsed.slug) || seen.has(identity))
+            throw new BadRequestException('Duplicate batch record');
+          seen.add(parsed.slug);
+          seen.add(identity);
           const [exists] = await this.db.query(
             'SELECT id,revision FROM discovery_programmes WHERE slug=$1',
             [parsed.slug],
@@ -650,20 +676,42 @@ export class DiscoveryService {
       typeof r.university.name !== 'string' ||
       !r.university.name.trim() ||
       r.university.name.length > 200 ||
+      Object.keys(r.university).some(
+        (k) => !['slug', 'name', 'country', 'website', 'type'].includes(k),
+      ) ||
+      (r.university.type !== undefined &&
+        (typeof r.university.type !== 'string' ||
+          !r.university.type.trim() ||
+          r.university.type.length > 40)) ||
       !Object.hasOwn(DESTINATIONS, r.university.country) ||
       typeof r.campus?.name !== 'string' ||
       !r.campus.name.trim() ||
       r.campus.name.length > 200 ||
       typeof r.campus.city !== 'string' ||
       !r.campus.city.trim() ||
-      r.campus.city.length > 150
+      r.campus.city.length > 150 ||
+      Object.keys(r.campus).some(
+        (k) => !['name', 'city', 'region'].includes(k),
+      ) ||
+      (r.campus.region !== undefined &&
+        (typeof r.campus.region !== 'string' ||
+          r.campus.region.length > 150)) ||
+      (r.revision !== undefined &&
+        (!Number.isInteger(r.revision) || r.revision < 1))
     )
       throw new BadRequestException('Invalid university/campus');
     safeLink(r.university.website);
     validateFacts(r.facts);
     return r;
   }
-  async import(user: User, records: unknown) {
+  async importCsv(user: User, csv: string, previewOnly: boolean) {
+    this.admin(user);
+    const records = parseCatalogueCsv(csv);
+    return previewOnly
+      ? this.preview(user, records)
+      : this.import(user, records, 'csv');
+  }
+  async import(user: User, records: unknown, format: 'json' | 'csv' = 'json') {
     this.admin(user);
     if (!Array.isArray(records) || records.length < 1 || records.length > 100)
       throw new BadRequestException('Import 1–100 records');
@@ -676,6 +724,32 @@ export class DiscoveryService {
       );
     if (new Set(parsed.map((r) => r.slug)).size !== parsed.length)
       throw new BadRequestException('Duplicate slugs in import');
+    const identities = parsed.map((r) =>
+      [
+        r.university.slug,
+        r.campus.name.trim().toLowerCase(),
+        r.facts.title.trim().replace(/\s+/g, ' ').toLowerCase(),
+        r.facts.level,
+      ].join('|'),
+    );
+    if (new Set(identities).size !== identities.length)
+      throw new BadRequestException('Duplicate programme identities in import');
+    const shared = new Map<string, string>();
+    for (const r of parsed) {
+      for (const [key, value] of [
+        ['university:' + r.university.slug, JSON.stringify(r.university)],
+        [
+          'campus:' + r.university.slug + ':' + r.campus.name,
+          JSON.stringify(r.campus),
+        ],
+      ]) {
+        if (shared.has(key) && shared.get(key) !== value)
+          throw new BadRequestException(
+            'Conflicting shared institution/campus metadata in batch',
+          );
+        shared.set(key, value);
+      }
+    }
     return this.db.transaction(async (m) => {
       const ids: string[] = [];
       for (const r of parsed) {
@@ -689,6 +763,20 @@ export class DiscoveryService {
           'SELECT id,revision FROM discovery_programmes WHERE slug=$1 FOR UPDATE',
           [r.slug],
         );
+        const [sameProgramme] = await m.query(
+          `SELECT p.id FROM discovery_programmes p JOIN discovery_campuses c ON c.id=p.campus_id JOIN discovery_universities u ON u.id=c.university_id WHERE u.slug=$1 AND c.name=$2 AND lower(regexp_replace(trim(p.title),'\\s+',' ','g'))=lower(regexp_replace(trim($3::text),'\\s+',' ','g')) AND p.level=$4 AND p.slug<>$5 LIMIT 1`,
+          [
+            r.university.slug,
+            r.campus.name,
+            r.facts.title,
+            r.facts.level,
+            r.slug,
+          ],
+        );
+        if (sameProgramme)
+          throw new ConflictException(
+            'Programme already exists under another slug; edit its current revision',
+          );
         if (old && r.revision !== old.revision)
           throw new ConflictException(
             'Existing record needs its current revision to update',
@@ -774,7 +862,18 @@ export class DiscoveryService {
         });
         ids.push(p.id);
       }
+      const [batch] = await m.query(
+        'INSERT INTO discovery_imports(actor_id,format,record_count,digest,programme_ids)VALUES($1,$2,$3,$4,$5) RETURNING id',
+        [
+          user.id,
+          format,
+          parsed.length,
+          createHash('sha256').update(JSON.stringify(parsed)).digest('hex'),
+          JSON.stringify(ids),
+        ],
+      );
       return {
+        batchId: batch.id,
         ids,
         state: 'draft',
         message: 'Review official sources and publish each verified record.',
@@ -853,6 +952,37 @@ export class DiscoveryService {
       'SELECT revision,weights FROM discovery_configuration WHERE id=1',
     );
     return row;
+  }
+  async metrics(user: User) {
+    this.admin(user);
+    // One consistent MVCC snapshot, bounded response; no student records or token data.
+    return this.db.transaction('REPEATABLE READ', async (m) => {
+      const rows =
+        await m.query(`SELECT u.country,p.state,count(DISTINCT u.id)::int AS institutions,count(*)::int AS programmes,
+        count(*) FILTER(WHERE NOT (p.facts->>'requirementsComplete')::boolean)::int AS incomplete_requirements,
+        count(*) FILTER(WHERE p.facts->'tuition' IS NULL OR p.facts->'tuition'='null'::jsonb OR p.facts->'tuition'->>'international'<>'true')::int AS missing_international_tuition,
+        count(*) FILTER(WHERE ((p.facts->>'verifiedOn')::date::timestamp AT TIME ZONE 'UTC') + (p.facts->>'staleAfterDays')::int * interval '1 day' < now())::int AS stale,
+        count(*) FILTER(WHERE jsonb_array_length(p.facts->'english')=0)::int AS missing_english,
+        count(*) FILTER(WHERE jsonb_array_length(p.facts->'intakes')=0)::int AS missing_intakes
+        FROM discovery_programmes p JOIN discovery_campuses c ON c.id=p.campus_id JOIN discovery_universities u ON u.id=c.university_id GROUP BY u.country,p.state ORDER BY u.country,p.state`);
+      const categories = await m.query(
+        'SELECT subject,level,state,count(*)::int AS programmes FROM discovery_programmes GROUP BY subject,level,state ORDER BY subject,level,state',
+      );
+      const imports = await m.query(
+        'SELECT id,format,record_count,digest,created_at FROM discovery_imports ORDER BY created_at DESC,id LIMIT 30',
+      );
+      const [verification] =
+        await m.query(`SELECT count(*)::int AS programmes,count(*) FILTER(WHERE (facts->>'requirementsComplete')::boolean)::int AS complete_requirements,
+        count(*) FILTER(WHERE jsonb_array_length(facts->'sources')>0)::int AS with_sources,
+        min(facts->>'verifiedOn') AS oldest_verification,max(facts->>'verifiedOn') AS newest_verification FROM discovery_programmes`);
+      return {
+        destinations: rows,
+        categories,
+        imports,
+        verification,
+        note: 'Programme-source coverage does not establish complete admission rules. Missing values remain unknown. Import history contains successful atomic batches; rejected requests make no catalogue changes.',
+      };
+    });
   }
   async editTemplate(user: User, id: string) {
     this.admin(user);

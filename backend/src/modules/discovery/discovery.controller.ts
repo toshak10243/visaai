@@ -38,6 +38,10 @@ class PreferencesBody {
 class ImportBody {
   @IsArray() @ArrayMinSize(1) @ArrayMaxSize(100) records: unknown[];
 }
+class CsvBody {
+  @IsString() @MaxLength(1_000_000) csv: string;
+  @IsBoolean() previewOnly: boolean;
+}
 class StateBody {
   @IsInt() @Min(1) revision: number;
   @IsIn(['published', 'archived']) state: 'published' | 'archived';
@@ -62,6 +66,17 @@ class WeightsBody {
 @UseGuards(JwtAuthGuard)
 export class DiscoveryController {
   constructor(private readonly service: DiscoveryService) {}
+  @Get('management/metrics')
+  @Header('Cache-Control', 'private, no-store')
+  metrics(@CurrentUser() u: User) {
+    return this.service.metrics(u);
+  }
+  @Post('management/csv') @Header('Cache-Control', 'private, no-store') csv(
+    @CurrentUser() u: User,
+    @Body() b: CsvBody,
+  ) {
+    return this.service.importCsv(u, b.csv, b.previewOnly);
+  }
   @Get('management/:id/edit')
   @Header('Cache-Control', 'private, no-store')
   edit(@CurrentUser() u: User, @Param('id', ParseUUIDPipe) id: string) {

@@ -25,6 +25,12 @@ async function main() {
         'utf8',
       ),
     );
+    await c.query(
+      fs.readFileSync(
+        path.join(__dirname, 'migrations/20261216-discovery-expansion.sql'),
+        'utf8',
+      ),
+    );
     if (process.argv.includes('--catalogue')) {
       const {
         validateFacts,
@@ -39,7 +45,20 @@ async function main() {
           'utf8',
         ),
       );
+      if (process.argv.includes('--expanded'))
+        records.push(
+          ...JSON.parse(
+            fs.readFileSync(
+              path.join(
+                __dirname,
+                '../../docs/catalogue/expanded-official-programmes.json',
+              ),
+              'utf8',
+            ),
+          ),
+        );
       let added = 0;
+      const installedIds = [];
       // Repository-curated public data installation is a DB-operator action, not a forged admin login.
       await c.query('BEGIN');
       try {
@@ -49,12 +68,39 @@ async function main() {
         for (const r of records) {
           validateFacts(r.facts);
           safeLink(r.university.website);
+          await c.query(
+            'SELECT pg_advisory_xact_lock(hashtextextended($1,0))',
+            ['catalogue-university:' + r.university.slug],
+          );
+          await c.query(
+            'SELECT pg_advisory_xact_lock(hashtextextended($1,0))',
+            ['catalogue:' + r.slug],
+          );
           const old = (
-            await c.query('SELECT id FROM discovery_programmes WHERE slug=$1', [
-              r.slug,
-            ])
+            await c.query(
+              'SELECT id,revision,facts,campus_id,state FROM discovery_programmes WHERE slug=$1 FOR UPDATE',
+              [r.slug],
+            )
           ).rows[0];
-          if (old) continue;
+          // An operator may refresh only untouched repository-owned revision 1.
+          // Staff edits, published subsequent revisions and archived records are never overwritten.
+          if (
+            old &&
+            (!process.argv.includes('--refresh-reviewed') ||
+              old.revision !== 1 ||
+              old.state !== 'published')
+          )
+            continue;
+          if (
+            old &&
+            !(
+              await c.query(
+                `SELECT 1 FROM audit_logs WHERE action='catalogue.repository_install' AND "resourceId"=$1 LIMIT 1`,
+                [old.id],
+              )
+            ).rowCount
+          )
+            continue;
           const u = (
             await c.query(
               `INSERT INTO discovery_universities(slug,name,country,website)VALUES($1,$2,$3,$4)ON CONFLICT(slug)DO UPDATE SET slug=excluded.slug RETURNING id`,
@@ -72,6 +118,35 @@ async function main() {
               [u.id, r.campus.name, r.campus.city],
             )
           ).rows[0];
+          if (old) {
+            if (
+              old.campus_id === campus.id &&
+              require('util').isDeepStrictEqual(old.facts, r.facts)
+            )
+              continue;
+            await c.query(
+              'UPDATE discovery_programmes SET campus_id=$2,facts=$3,revision=revision+1,updated_at=now() WHERE id=$1',
+              [old.id, campus.id, JSON.stringify(r.facts)],
+            );
+            await c.query(
+              "INSERT INTO discovery_revisions(programme_id,revision,facts,state)VALUES($1,2,$2,'published')",
+              [old.id, JSON.stringify(r.facts)],
+            );
+            await c.query(
+              `INSERT INTO audit_logs(action,"resourceType","resourceId",details)VALUES('catalogue.repository_source_correction','programme_discovery',$1,$2)`,
+              [
+                old.id,
+                JSON.stringify({
+                  source: 'Reviewed official public source correction',
+                  revision: 2,
+                  verifiedOn: r.facts.verifiedOn,
+                }),
+              ],
+            );
+            installedIds.push(old.id);
+            added++;
+            continue;
+          }
           const p = (
             await c.query(
               `INSERT INTO discovery_programmes(slug,campus_id,title,level,subject,facts,state)VALUES($1,$2,$3,$4,$5,$6,'published')RETURNING id`,
@@ -100,7 +175,20 @@ async function main() {
             ],
           );
           added++;
+          installedIds.push(p.id);
         }
+        if (added)
+          await c.query(
+            "INSERT INTO discovery_imports(format,record_count,digest,programme_ids)VALUES('repository',$1,$2,$3)",
+            [
+              added,
+              require('crypto')
+                .createHash('sha256')
+                .update(JSON.stringify(records))
+                .digest('hex'),
+              JSON.stringify(installedIds),
+            ],
+          );
         await c.query('COMMIT');
       } catch (e) {
         await c.query('ROLLBACK');

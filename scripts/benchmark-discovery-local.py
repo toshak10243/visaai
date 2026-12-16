@@ -23,12 +23,14 @@ def main():
     while child.poll() is None:
         rss.append(backend.memory_info().rss)
         time.sleep(.1)
-    output, _ = child.communicate()
+    output, errors = child.communicate()
     if child.returncode:
+        # The child deliberately emits only its sanitized assertion message, never tokens/body.
+        print(errors.decode('utf-8', errors='replace')[-500:],file=sys.stderr)
         raise RuntimeError('Synthetic check failed; no resource result recorded')
     elapsed = time.perf_counter() - started
     cpu = sum(backend.cpu_times()[:2]) - before
-    path = ROOT / 'docs/testing/results/phase5-http.json'
+    path = ROOT / 'docs/testing/results/phase51-http.json'
     evidence = json.loads(path.read_text())
     evidence['resourceSample'] = {'backendPeakRssMiB': round(max(rss)/1024**2,2), 'backendCpuSeconds': round(cpu,4), 'elapsedSeconds': round(elapsed,3), 'samples': len(rss), 'logicalCpuCount': psutil.cpu_count(), 'note': 'Single synthetic HTTP/DB run; backend includes ordinary background polling. No throughput, maximum capacity, representative-cardinality or 10,000-user claim.'}
     path.write_text(json.dumps(evidence,indent=2)+'\n')

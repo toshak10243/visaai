@@ -56,9 +56,21 @@ async function main() {
     await page.goto("http://localhost:3000/login");
     await page.locator("#login-email").fill(email);
     await page.locator("#login-password").fill(password);
-    await page
-      .getByRole("button", { name: "Sign In to Dashboard", exact: true })
-      .click();
+    const [loginResponse] = await Promise.all([
+      page.waitForResponse(
+        (r) =>
+          r.url().endsWith("/api/v1/auth/login") &&
+          r.request().method() === "POST",
+      ),
+      page
+        .getByRole("button", { name: "Sign In to Dashboard", exact: true })
+        .click(),
+    ]);
+    assert.equal(
+      loginResponse.status(),
+      200,
+      "Synthetic login must succeed; pace checks within existing auth throttling",
+    );
     await page.waitForURL("**/dashboard");
     await page
       .locator(role === "admin" ? ".workspace-title" : ".db-page")
@@ -80,6 +92,29 @@ async function main() {
         })
         .waitFor();
       checks++;
+      await page
+        .getByRole("button", {
+          name: "Refresh coverage & import history",
+          exact: true,
+        })
+        .click();
+      await page
+        .getByRole("heading", { name: "Source coverage and outstanding data" })
+        .waitFor();
+      assert.ok(
+        await page
+          .getByRole("table", {
+            name: "Destination completeness, including drafts and archived records separately",
+          })
+          .isVisible(),
+      );
+      checks += 2;
+      await page
+        .getByRole("heading", { name: "Source coverage and outstanding data" })
+        .locator("..")
+        .screenshot({
+          path: ".local-tools/browser-evidence/phase51-admin-metrics.png",
+        });
       const editorRecord = page
         .locator("details")
         .filter({
@@ -129,6 +164,42 @@ async function main() {
         100,
       );
       checks++;
+      const tableRegion = page.getByRole("region", {
+        name: "Catalogue coverage table",
+        exact: true,
+      });
+      await tableRegion.focus();
+      assert.equal(
+        await tableRegion.evaluate((el) => el === document.activeElement),
+        true,
+      );
+      checks++;
+      await page.setViewportSize({ width: 390, height: 844 });
+      assert.equal(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth + 2,
+        ),
+        true,
+        "Mobile page must not overflow with the admin table",
+      );
+      checks++;
+      await page.addScriptTag({
+        path: ".local-tools/browser-test/node_modules/axe-core/axe.min.js",
+      });
+      const adminAccessibility = await page.evaluate(async () => {
+        const r = await window.axe.run(
+          document.querySelector(".discovery-metrics"),
+          {
+            runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] },
+          },
+        );
+        return {
+          violations: r.violations.map((v) => ({ id: v.id, impact: v.impact })),
+          incomplete: r.incomplete.length,
+        };
+      });
+      assert.equal(adminAccessibility.violations.length, 0);
+      checks++;
       const evidence = {
         completed: true,
         checks,
@@ -137,9 +208,12 @@ async function main() {
         preview: true,
         weightsRead: true,
         publishedDataUnchanged: true,
+        mobileCoverageTable: true,
+        keyboardCoverageTable: true,
+        accessibility: adminAccessibility,
       };
       await fs.writeFile(
-        "docs/testing/results/phase5-admin-browser.json",
+        "docs/testing/results/phase51-admin-browser.json",
         JSON.stringify(evidence, null, 2) + "\n",
       );
       console.log(JSON.stringify(evidence));
@@ -296,7 +370,7 @@ async function main() {
       accessibility,
     };
     await fs.writeFile(
-      "docs/testing/results/phase5-browser.json",
+      "docs/testing/results/phase51-browser.json",
       JSON.stringify(evidence, null, 2) + "\n",
     );
     await fs.mkdir(".local-tools/browser-evidence", { recursive: true });

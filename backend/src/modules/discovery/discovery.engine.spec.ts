@@ -99,6 +99,30 @@ const run = (f = facts(), p = prefs(), s = student()) =>
     new Date('2026-12-16T12:00:00Z'),
   );
 describe('deterministic programme discovery', () => {
+  it('does not reuse a different academic-year price for the selected intake', () => {
+    const f = facts();
+    f.tuition!.academicYear = '2025/26';
+    expect(run(f, { ...prefs(), intake: '2027-09' }).budget.status).toBe(
+      'unknown',
+    );
+    expect(
+      run(f, { ...prefs(), intake: '2027-09' }).totalCost.amount,
+    ).toBeNull();
+  });
+  it('uses the labelled academic start year without extending its price to an unverified intake year', () => {
+    const f = facts();
+    f.tuition!.academicYear = '2027/28';
+    expect(run(f, { ...prefs(), intake: '2027-09' }).budget.status).toBe(
+      'within',
+    );
+    expect(run(f, { ...prefs(), intake: '2028-01' }).budget.status).toBe(
+      'unknown',
+    );
+    f.tuition!.academicYear = 'contact admissions';
+    expect(run(f, { ...prefs(), intake: '2028-01' }).budget.status).toBe(
+      'unknown',
+    );
+  });
   it('counts non-overlapping full completed months only', () =>
     expect(
       completedWorkMonths(

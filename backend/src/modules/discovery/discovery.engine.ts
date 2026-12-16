@@ -5,6 +5,7 @@ import {
   Check,
   normal,
   subjectTerms,
+  feeAcademicYears,
 } from './discovery.model';
 export interface Academic {
   qualification?: string;
@@ -297,12 +298,16 @@ export function evaluateProgramme(
       'Application deadline is not modelled for the available intake.',
     );
   const fee = f.tuition;
+  const feeYearCompatible =
+    !p.intake ||
+    (!!fee && feeAcademicYears(p.intake).includes(fee.academicYear));
   let budget: 'within' | 'over' | 'unknown' = 'unknown';
   let difference: number | null = null;
   if (
     p.tuitionBudget !== undefined &&
     fee &&
     fee.international &&
+    feeYearCompatible &&
     fee.currency === p.currency &&
     fee.basis === p.budgetBasis
   ) {
@@ -311,11 +316,12 @@ export function evaluateProgramme(
   }
   const budgetNote =
     budget === 'unknown'
-      ? 'Tuition budget cannot be compared: amount, international audience, currency or period is unavailable/incompatible. No exchange rate assumed.'
+      ? 'Tuition budget cannot be compared: amount, international audience, currency, academic year or period is unavailable/incompatible. No exchange rate assumed.'
       : `${fee!.currency} ${Math.abs(difference!)} ${budget === 'within' ? 'within' : 'above'} your ${p.budgetBasis} tuition budget.`;
   const living = f.living;
   const compatibleTotal = !!(
     fee?.international &&
+    feeYearCompatible &&
     living &&
     fee.currency === living.currency &&
     fee.basis === living.basis &&

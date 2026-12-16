@@ -6,7 +6,7 @@ export const DESTINATIONS = {
   AU: 'Australia',
   GB: 'United Kingdom',
 };
-export const RECOMMENDATION_ENGINE_VERSION = 'discovery-1.0.0';
+export const RECOMMENDATION_ENGINE_VERSION = 'discovery-1.1.0';
 export type Destination = keyof typeof DESTINATIONS;
 export type Check = {
   key: string;
@@ -126,12 +126,32 @@ export const TAXONOMY: Record<string, string[]> = {
   ],
   engineering: ['engineering', 'mechanical', 'electrical', 'civil'],
   health: ['health', 'nursing', 'medicine', 'public health'],
+  bioscience: [
+    'biology',
+    'biotechnology',
+    'biomedical science',
+    'life science',
+  ],
+  hospitality: ['hospitality', 'tourism', 'hotel management'],
 };
 export const normal = (s: unknown) =>
   String(s ?? '')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
+export function feeAcademicYears(intake: string): string[] {
+  const y = Number(intake.slice(0, 4));
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(intake)) return [];
+  // A terminal academic-year label alone does not establish an intake price.
+  // Do not extend 2027/28 prices to a 2028 intake without explicit source modelling.
+  const spans = [y].flatMap((start) => [
+    `${start}/${start + 1}`,
+    `${start}/${String(start + 1).slice(-2)}`,
+    `${start}–${start + 1}`,
+    `${start}-${start + 1}`,
+  ]);
+  return [String(y), ...spans];
+}
 export function subjectTerms(s: string) {
   const n = normal(s);
   return [

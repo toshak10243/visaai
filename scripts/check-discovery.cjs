@@ -121,7 +121,10 @@ async function main() {
         international: true,
         source: url,
       },
-      intakes: [{ month: "2027-09", deadline: "2027-06-01", source: url }],
+      intakes: [
+        { month: "2027-09", deadline: "2027-06-01", source: url },
+        { month: "2028-09", source: url },
+      ],
       sources: [
         {
           url,
@@ -158,6 +161,39 @@ async function main() {
       201,
     );
     assert.equal(preview[0].valid, true);
+    const csv =
+      'record_json\r\n"' + JSON.stringify(record).replace(/"/g, '""') + '"\r\n';
+    const csvPreview = await call(
+      2,
+      "/discovery/management/csv",
+      "POST",
+      { csv, previewOnly: true },
+      201,
+    );
+    assert.equal(csvPreview[0].valid, true);
+    await call(
+      0,
+      "/discovery/management/csv",
+      "POST",
+      { csv, previewOnly: true },
+      403,
+    );
+    await call(0, "/discovery/management/metrics", "GET", undefined, 403);
+    await call(
+      2,
+      "/discovery/management/csv",
+      "POST",
+      { csv: 'record_json\n"broken', previewOnly: false },
+      400,
+    );
+    const double = await call(
+      2,
+      "/discovery/management/preview",
+      "POST",
+      { records: [record, record] },
+      201,
+    );
+    assert.equal(double[1].valid, false);
     const invalid = await call(
       2,
       "/discovery/management/preview",
@@ -170,8 +206,24 @@ async function main() {
       201,
     );
     assert.equal(invalid[0].valid, false);
-    await call(0,"/discovery/catalogue?university=invalid","GET",undefined,400);
-    await call(2,"/discovery/management/import","POST",{records:[{...record,university:{...record.university,name:123}}]},400);
+    await call(
+      0,
+      "/discovery/catalogue?university=invalid",
+      "GET",
+      undefined,
+      400,
+    );
+    await call(
+      2,
+      "/discovery/management/import",
+      "POST",
+      {
+        records: [
+          { ...record, university: { ...record.university, name: 123 } },
+        ],
+      },
+      400,
+    );
     const imported = await call(
         2,
         "/discovery/management/import",
@@ -180,6 +232,68 @@ async function main() {
         201,
       ),
       pid = imported.ids[0];
+    assert.ok(imported.batchId);
+    const metrics = await call(2, "/discovery/management/metrics");
+    assert.ok(
+      metrics.imports.some(
+        (b) => b.id === imported.batchId && b.record_count === 1,
+      ),
+    );
+    assert.ok(
+      metrics.destinations.some(
+        (r) => r.country === "GB" && r.state === "draft",
+      ),
+    );
+    await call(
+      2,
+      "/discovery/management/import",
+      "POST",
+      {
+        records: [
+          {
+            ...record,
+            slug: "aaa-" + slug,
+            facts: { ...facts, title: "Synthetic transaction rollback MSc" },
+          },
+          record,
+        ],
+      },
+      409,
+    );
+    assert.equal(
+      (
+        await db.query(
+          "SELECT count(*)::int AS n FROM discovery_programmes WHERE slug=$1",
+          ["aaa-" + slug],
+        )
+      ).rows[0].n,
+      0,
+    );
+    await call(
+      2,
+      "/discovery/management/import",
+      "POST",
+      { records: [{ ...record, slug: slug + "-alias" }] },
+      409,
+    );
+    const cleanPreview = await call(
+      2,
+      "/discovery/management/csv",
+      "POST",
+      {
+        csv:
+          'record_json\n"' +
+          JSON.stringify({
+            ...record,
+            slug: slug + "-csv",
+            facts: { ...facts, title: "Synthetic CSV MSc" },
+          }).replace(/"/g, '""') +
+          '"',
+        previewOnly: true,
+      },
+      201,
+    );
+    assert.equal(cleanPreview[0].valid, true);
     await call(0, "/discovery/programmes/" + pid, "GET", undefined, 404);
     await call(
       2,
@@ -225,11 +339,25 @@ async function main() {
     );
     assert.ok(catalogue.items.some((p) => p.id === pid));
     assert.ok(catalogue.items.length <= 12);
+    const firstPage = await call(0, "/discovery/catalogue?page=1");
+    const secondPage = await call(0, "/discovery/catalogue?page=2");
+    assert.equal(firstPage.items.length, 12);
+    assert.equal(secondPage.items.length, 12);
+    assert.ok(
+      secondPage.items.every(
+        (p) => !firstPage.items.some((q) => q.id === p.id),
+      ),
+    );
     const fees = await call(
       0,
       "/discovery/catalogue?country=GB&maxTuition=13000&currency=GBP&feeBasis=annual",
     );
     assert.ok(fees.items.some((p) => p.id === pid));
+    const wrongFeeYear = await call(
+      0,
+      "/discovery/catalogue?search=Synthetic&intake=2028-09&maxTuition=13000&currency=GBP&feeBasis=annual",
+    );
+    assert.equal(wrongFeeYear.items.length, 0);
     await call(
       0,
       "/discovery/catalogue?maxTuition=13000",
@@ -239,7 +367,7 @@ async function main() {
     );
     const englishFiltered = await call(
       0,
-      "/discovery/catalogue?englishTest=IELTS&maxDuration=12",
+      "/discovery/catalogue?search=Synthetic&englishTest=IELTS&maxDuration=12",
     );
     assert.ok(englishFiltered.items.some((p) => p.id === pid));
     await call(0, "/discovery/catalogue?search=%20%20");
@@ -295,6 +423,15 @@ async function main() {
       call(0, "/discovery/recommendations", "POST", undefined, 201),
     ]);
     assert.equal(runs[0].id, runs[1].id);
+    const ranks = runs[0].results.map((r) =>
+      ["strong", "potential", "ambitious", "not_currently_matched"].indexOf(
+        r.assessment.category,
+      ),
+    );
+    assert.deepEqual(
+      ranks,
+      [...ranks].sort((a, b) => a - b),
+    );
     assert.notEqual(runs[0].id, incomplete.id);
     assert.equal(
       runs[0].results.find((p) => p.id === pid).assessment.category,
@@ -371,6 +508,25 @@ async function main() {
     );
     const histories = await call(2, `/discovery/management/${pid}/revisions`);
     assert.equal(histories.length, 3);
+    // Exercise actual CSV mutation without creating an additional fixture programme.
+    const edit = await call(2, `/discovery/management/${pid}/edit`);
+    const csvMutation = await call(
+      2,
+      "/discovery/management/csv",
+      "POST",
+      {
+        csv: 'record_json\n"' + JSON.stringify(edit).replace(/"/g, '""') + '"',
+        previewOnly: false,
+      },
+      201,
+    );
+    assert.equal(csvMutation.ids[0], pid);
+    const batchHistory = await call(2, "/discovery/management/metrics");
+    assert.ok(
+      batchHistory.imports.some(
+        (b) => b.id === csvMutation.batchId && b.format === "csv",
+      ),
+    );
     const historical = await call(
       0,
       "/discovery/recommendations/" + runs[0].id,
@@ -386,7 +542,7 @@ async function main() {
       2,
       `/discovery/management/${pid}/state`,
       "POST",
-      { revision: 3, state: "archived", sourcesVerified: false },
+      { revision: 4, state: "archived", sourcesVerified: false },
       201,
     );
     await call(0, "/discovery/programmes/" + pid, "GET", undefined, 404);
@@ -402,12 +558,18 @@ async function main() {
       `EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) SELECT id FROM discovery_programmes WHERE state='published' AND search_vector @@ plainto_tsquery('simple','computing') LIMIT 12`,
     );
     const plan = plans.rows[0]["QUERY PLAN"][0];
+    const cardinality = (
+      await db.query(
+        "SELECT count(*)::int AS programmes FROM discovery_programmes WHERE state='published'",
+      )
+    ).rows[0];
     timings.sort((a, b) => a - b);
     const evidence = {
       syntheticOnly: true,
       checks,
       completed: true,
       requestsMeasured: timings.length,
+      publishedCatalogueSize: cardinality.programmes,
       latencyMs: {
         p50: timings[Math.floor(timings.length * 0.5)],
         p95: timings[Math.floor(timings.length * 0.95)],
@@ -415,11 +577,11 @@ async function main() {
       query: {
         planningMs: plan["Planning Time"],
         executionMs: plan["Execution Time"],
-        note: "Tiny local catalogue only; not representative capacity or 10,000-user evidence.",
+        note: "Current small local catalogue; not representative production capacity or 10,000-user evidence.",
       },
     };
     await fs.writeFile(
-      "docs/testing/results/phase5-http.json",
+      "docs/testing/results/phase51-http.json",
       JSON.stringify(evidence, null, 2) + "\n",
     );
     console.log(JSON.stringify(evidence));

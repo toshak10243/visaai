@@ -1,0 +1,15 @@
+{
+  "completed": true,
+  "checks": 11,
+  "syntheticAdministrator": true,
+  "sourceEditor": true,
+  "preview": true,
+  "weightsRead": true,
+  "publishedDataUnchanged": true,
+  "mobileCoverageTable": true,
+  "keyboardCoverageTable": true,
+  "accessibility": {
+    "violations": [],
+    "incomplete": 1
+  }
+}

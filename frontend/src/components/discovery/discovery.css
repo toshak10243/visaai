@@ -136,6 +136,63 @@
 .discovery-comparison {
   overflow-x: auto;
 }
+.discovery-metrics {
+  margin: 20px 0;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: white;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.discovery-metrics h3 {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--color-primary);
+}
+.discovery-metrics-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.discovery-metrics-scroll:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+.discovery-metrics table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 980px;
+  font-size: 13px;
+}
+.discovery-metrics caption {
+  text-align: left;
+  padding-bottom: 14px;
+  line-height: 1.6;
+}
+.discovery-metrics th,
+.discovery-metrics td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+  line-height: 1.5;
+  text-align: right;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.discovery-metrics thead {
+  background: #f5f7fb;
+}
+.discovery-metrics th:first-child,
+.discovery-metrics td:nth-child(2) {
+  text-align: left;
+  min-width: 120px;
+}
+.discovery-metrics summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+}
 .discovery-comparison table {
   border-collapse: collapse;
   min-width: 700px;
