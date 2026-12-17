@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { DocumentPendencySummary } from '@/components/support/DocumentPendencySummary'
 import {
   ArrowRightIcon,
   ArrowPathIcon,
@@ -220,6 +221,7 @@ export function StudentOverview({
       </section>
 
       <PlanningOverview />
+      <DocumentPendencySummary/>
       <div className="db-main-grid">
         <div className="db-main-column">
           <section className="db-card db-progress-card">

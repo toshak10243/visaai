@@ -354,6 +354,15 @@ export class DiscoveryService {
       throw new NotFoundException('Programme unavailable');
     return row;
   }
+  // Read-only live preparation assessment; never mutates profile or historical runs.
+  async currentAssessment(user: User, id: string) {
+    this.student(user);
+    const row=await this.detail(user,id);
+    const [pref]=await this.db.query('SELECT preferences FROM discovery_preferences WHERE user_id=$1',[user.id]);
+    const [config]=await this.db.query('SELECT weights FROM discovery_configuration WHERE id=1');
+    return {programme:row,assessment:pref?evaluateProgramme(row.facts,row.country,row.city,validatePreferences(pref.preferences),await this.evidence(this.db.manager,user),new Date(),config?.weights||DEFAULT_WEIGHTS):null,
+      notice:pref?'Current saved profile and confirmed evidence only. Immigration assessment remains separate.':'Save study preferences to evaluate programme requirements.'};
+  }
   async generate(user: User) {
     this.student(user);
     return this.db.transaction('READ COMMITTED', async (m) => {

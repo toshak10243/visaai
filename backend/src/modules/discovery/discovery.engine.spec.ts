@@ -246,6 +246,13 @@ describe('deterministic programme discovery', () => {
     expect(r.mandatory).toBe('met');
     expect(r.disclaimer).toContain('not an admission probability');
   });
+  it('evaluates a programme-specific 50 percent threshold without creating a country rule',()=>{
+    const f=facts();f.requirements.find(r=>r.key==='grade')!.minimum=50;
+    const s=student();s.academics[0].score=40;
+    expect(run(f,prefs(),s).checks.find(c=>c.key==='grade')?.status).toBe('unmet');
+    s.academics[0].score=74;
+    expect(run(f,prefs(),s).checks.find(c=>c.key==='grade')?.status).toBe('met');
+  });
   it('never hides a mandatory grade gap', () => {
     const s = student();
     s.academics[0].score = 60;

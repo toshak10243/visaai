@@ -1,0 +1,11 @@
+{
+  "checks": 6,
+  "widths": [
+    320,
+    390,
+    768
+  ],
+  "syntheticOnly": true,
+  "smtpRequests": 0,
+  "externalNetworkRequests": 0
+}

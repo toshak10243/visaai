@@ -35,6 +35,6 @@ import { EmailModule } from '../modules/email/email.module'
     },
   ],
   controllers: [AuthController, AuthAdministrationController],
-  exports: [AuthService],
+  exports: [AuthService, AuthSecurityService],
 })
 export class AuthModule {}

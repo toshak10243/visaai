@@ -33,6 +33,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
           link('/universities', role === 'admin' ? 'University catalogue' : 'Programme discovery', 'school'),
           link('/eligibility/rules', 'Admission requirements', 'check'),
           link('/visa-preparation', 'Visa preparation reviews', 'money'),
+          link('/support', 'Document requests & callbacks', 'bell'),
         ],
       },
       ...(role === 'admin'

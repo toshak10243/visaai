@@ -223,7 +223,7 @@ const opts = {
     await sec.invite(admin, 'consultant@example.test');
     await sec.deliver();
     const invitation = mails
-      .find((m) => m.subject === 'Your AbroadOS consultant invitation')
+      .find((m) => m.subject === 'Your DigiAbroad consultant invitation')
       .text.match(/token=([a-f0-9]{64})/)[1];
     await sec.acceptInvitation(invitation, 'Consultant', '', hash);
     await rejects(() =>
@@ -291,7 +291,7 @@ const opts = {
     await auth.forgotPassword('other@example.test');
     await sec.deliver();
     const reset = mails
-      .find((m) => m.subject === 'Reset your AbroadOS password')
+      .find((m) => m.subject === 'Reset your DigiAbroad password')
       .text.match(/token=([a-f0-9]{64})/)[1];
     await auth.resetPassword(
       reset,
@@ -383,7 +383,7 @@ const opts = {
     await auth.forgotPassword('other@example.test');
     await sec.deliver();
     const latestReset = mails
-      .filter((m) => m.subject === 'Reset your AbroadOS password')
+      .filter((m) => m.subject === 'Reset your DigiAbroad password')
       .at(-1)
       .text.match(/token=([a-f0-9]{64})/)[1];
     const resets = await Promise.allSettled([

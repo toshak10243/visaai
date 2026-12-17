@@ -1,3 +1,4 @@
+import { workflowStatus } from './planning-status';
 import {
   BadRequestException,
   HttpException,
@@ -686,13 +687,15 @@ export class DocumentVaultService {
       documentType: string;
       state: string;
       pending: string;
+      id: string; scan_result: string; processing_status: string; review_status: string;
     }> = await this.db.query(
-      `SELECT d."documentType",c.state,p.state AS pending FROM documents d LEFT JOIN document_file_versions c ON c.id=d."currentVersionId" LEFT JOIN document_file_versions p ON p.id=d."pendingVersionId" WHERE d."userId"=$1 AND d."deletedAt" IS NULL AND(d."currentVersionId" IS NOT NULL OR d."pendingVersionId" IS NOT NULL OR d."s3Key" IS NOT NULL)`,
+      `SELECT d.id,d."documentType",c.state,c.scan_result,c.processing_status,c.review_status,p.state AS pending FROM documents d LEFT JOIN document_file_versions c ON c.id=d."currentVersionId" LEFT JOIN document_file_versions p ON p.id=d."pendingVersionId" WHERE d."userId"=$1 AND d."deletedAt" IS NULL AND(d."currentVersionId" IS NOT NULL OR d."pendingVersionId" IS NOT NULL OR d."s3Key" IS NOT NULL)`,
       [owner],
     );
     const code =
       (
         {
+          CA: 'CA', IE: 'IE', AE: 'AE', AU: 'AU', GB: 'GB',
           Canada: 'CA',
           Ireland: 'IE',
           UAE: 'AE',
@@ -744,6 +747,7 @@ export class DocumentVaultService {
           effectiveDate: rule.effective_date,
           ruleVersion: rule.rule_version,
           disposition,
+          workflowStatus: disposition === 'not_applicable' ? 'not_applicable' : matches.length ? workflowStatus(matches.find(d=>d.state==='READY') || matches[0]) : 'missing',
           status:
             disposition === 'not_applicable'
               ? 'not_applicable'

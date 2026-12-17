@@ -1,3 +1,4 @@
+import { WorkflowModule } from './modules/workflow/workflow.module';
 import { DiscoveryModule } from './modules/discovery/discovery.module';
 import { VisaModule } from './modules/visa/visa.module';
 import { ReadinessModule } from './modules/financial/readiness.module';
@@ -52,6 +53,7 @@ import { EligibilityModule } from './modules/eligibility/eligibility.module';
     ProgrammeApplicationModule,
     ConsultantModule,
     NotificationModule,
+    WorkflowModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

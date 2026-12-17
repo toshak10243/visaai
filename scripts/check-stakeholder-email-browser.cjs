@@ -1,0 +1,12 @@
+﻿// Responsive synthetic email rendering only; SMTP and external navigation are never used.
+const {chromium}=require('../.local-tools/browser-test/node_modules/playwright'),{EmailService}=require('../backend/dist/modules/email/email.service'),{ConfigService}=require('../backend/node_modules/@nestjs/config'),assert=require('assert/strict'),fs=require('fs/promises'),path=require('path');
+(async()=>{
+ const service=Object.create(EmailService.prototype);service.config=new ConfigService({FRONTEND_URL:'http://localhost:3000'});
+ const text='Hi Synthetic Student,\n\nPending document: Passport\nPlease provide a readable specimen document for review.\n\nUpload pending document: http://localhost:3000/document-upload#'+'a'.repeat(64)+'\nLink expires: 2026-12-19T12:00:00Z. Sign in to the intended student account before uploading.\nSupport: digiinksolutions2505@gmail.com (24/7).';
+ const html=service.baseTemplate(service.documentRequestTemplate(text));
+ const browser=await chromium.launch({headless:true,executablePath:path.join(process.env.LOCALAPPDATA,'ms-playwright/chromium-1255/chrome-win64/chrome.exe')});let checks=0;
+ try{const context=await browser.newContext(),page=await context.newPage();await context.route('**/*',async route=>{if(route.request().url()==='https://digiabroad.com/branding/digiabroad/logos/horizontal-with-domain.png')await route.fulfill({contentType:'image/png',body:await fs.readFile('frontend/public/branding/digiabroad/logos/horizontal-with-domain.png')});else await route.abort()});await page.setContent(html);await fs.mkdir('.local-tools/browser-evidence/stakeholder',{recursive:true});
+ for(const width of [320,390,768]){await page.setViewportSize({width,height:1100});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));const button=page.getByRole('link',{name:'Upload pending document',exact:true});assert((await button.boundingBox()).height>=44);await page.screenshot({path:'.local-tools/browser-evidence/stakeholder/email-'+width+'.png',fullPage:true});checks+=2;}
+ await fs.writeFile('docs/testing/results/stakeholder-email-browser.json',JSON.stringify({checks,widths:[320,390,768],syntheticOnly:true,smtpRequests:0,externalNetworkRequests:0},null,2)+'\n');console.log(JSON.stringify({checks,smtpRequests:0}));
+ }finally{await browser.close()}
+})().catch(e=>{console.error('Synthetic email rendering failed:',e.message);process.exitCode=1});

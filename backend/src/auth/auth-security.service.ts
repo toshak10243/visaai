@@ -203,10 +203,12 @@ export class AuthSecurityService implements OnModuleInit, OnModuleDestroy {
     lifetime = 900,
     challengeId: string | null = null,
   ) {
+    const id = randomUUID();
     await tx.query(
       `INSERT INTO auth_mail_jobs(id,user_id,payload,expires_at,challenge_id) VALUES($1,$2,$3,now()+$4*interval '1 second',$5)`,
-      [randomUUID(), userId, this.seal(mail), lifetime, challengeId],
+      [id, userId, this.seal(mail), lifetime, challengeId],
     );
+    return id;
   }
   async requestCode(
     email: string,
@@ -722,6 +724,10 @@ export class AuthSecurityService implements OnModuleInit, OnModuleDestroy {
         ),
       );
       for (const job of jobs) {
+        if (job.document_request_id) {
+          const [request] = await this.db.query(`SELECT r.id FROM document_requests r JOIN users u ON u.id=r.owner_id WHERE r.id=$1 AND r.status='pending' AND r.token_hash=$2 AND r.expires_at>now() AND r.consumed_at IS NULL AND u."isActive"=true AND u."isEmailVerified"=true AND COALESCE(u."notificationPreferences"->>'email','true')<>'false' AND NOT EXISTS(SELECT 1 FROM documents d JOIN document_file_versions v ON v.id=d."currentVersionId" WHERE r.evidence_expired=false AND d."userId"=r.owner_id AND d."documentType"=r.document_type AND d."deletedAt" IS NULL AND v.state='READY' AND v.scan_result='clean' AND(r.required_condition='clean' OR v.review_status IN('STUDENT_CONFIRMED','HUMAN_REVIEWED')))`, [job.document_request_id, job.document_request_token_hash]);
+          if (!request) { await this.db.query("UPDATE auth_mail_jobs SET status='expired',payload=NULL,leased_until=NULL WHERE id=$1", [job.id]); continue; }
+        }
         if (new Date(job.expires_at).getTime() <= Date.now()) {
           await this.db.query(
             "UPDATE auth_mail_jobs SET status='expired',payload=NULL,leased_until=NULL WHERE id=$1",
@@ -731,6 +737,10 @@ export class AuthSecurityService implements OnModuleInit, OnModuleDestroy {
         }
         try {
           const mail = this.open(job.payload);
+          if (job.document_request_id && process.env.LOCAL_OCR_ACCEPTANCE === 'true' && /@example\.test$/i.test(mail.to)) {
+            await this.db.query("UPDATE auth_mail_jobs SET status='expired',payload=NULL,leased_until=NULL WHERE id=$1",[job.id]);
+            continue;
+          }
           await this.email.sendSecurityMessage(mail);
           await this.db.query(
             "UPDATE auth_mail_jobs SET status='sent',sent_at=now(),payload=NULL,leased_until=NULL WHERE id=$1",

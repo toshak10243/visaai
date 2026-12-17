@@ -1,3 +1,4 @@
+import { ExpertSupport } from '@/components/support/ExpertSupport'
 import type { Metadata } from 'next'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { Header } from '@/components/layout/Header'
@@ -31,6 +32,6 @@ export default function DashboardLayout({
           </div>
         </main>
       </div>
-    </div></StudentProfileProvider></RequireAuth>
+    <ExpertSupport/></div></StudentProfileProvider></RequireAuth>
   )
 }

@@ -1,5 +1,10 @@
 # DigiAbroad development status
 
+## Stakeholder workflow enhancement - 17 December 2026
+
+Owner authorized cross-module checklist/OCR/eligibility workflow improvements before Phase 7. Approved public expert support: WhatsApp **+91 90241 54995**, email **digiinksolutions2505@gmail.com**, hours **24/7** (callback preference is not a confirmed appointment). Reuse existing phases; no consultant marketplace, paid WhatsApp API, automatic profile import or new visa guarantee. Private upload links require the intended authenticated student, expire, store only hashes outside the encrypted mail outbox and cannot bypass existing quarantine/scanning/encryption. Keep scheduled real email disabled in local development; explicit request emails respect preferences. See [stakeholder acceptance](STAKEHOLDER_UPDATE_ACCEPTANCE.md). All earlier research/security/production gates remain open; paid external AI stays disabled and Phase 7 is not started.
+
+
 ## Permanent product identity - 17 December 2026
 
 The public product is **DigiAbroad**, official domain **https://digiabroad.com/**. Follow the approved raster brand kit and `docs/design/DESIGN_SYSTEM.md` (relative links may vary by document). Preserve Plus Jakarta Sans, navy #1B3A6B, action blue #2563EB and the existing enterprise light UI. Historical AbroadOS names and internal database/auth/encryption/env/storage/OAuth identifiers remain compatible, not blindly renamed. All deferred research and production gates remain open; paid external AI remains disabled. Phase 7 waits for its owner master prompt.

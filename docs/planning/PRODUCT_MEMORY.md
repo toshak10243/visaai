@@ -1,5 +1,10 @@
 # DigiAbroad — persistent product requirements and decisions
 
+## Stakeholder workflow enhancement - 17 December 2026
+
+Owner authorized cross-module checklist/OCR/eligibility workflow improvements before Phase 7. Approved public expert support: WhatsApp **+91 90241 54995**, email **digiinksolutions2505@gmail.com**, hours **24/7** (callback preference is not a confirmed appointment). Reuse existing phases; no consultant marketplace, paid WhatsApp API, automatic profile import or new visa guarantee. Private upload links require the intended authenticated student, expire, store only hashes outside the encrypted mail outbox and cannot bypass existing quarantine/scanning/encryption. Keep scheduled real email disabled in local development; explicit request emails respect preferences. See [stakeholder acceptance](STAKEHOLDER_UPDATE_ACCEPTANCE.md). All earlier research/security/production gates remain open; paid external AI stays disabled and Phase 7 is not started.
+
+
 ## Remembered login policy - 17 December 2026
 
 Owner requires 30-day login persistence. Login defaults to remember-me, with explicit opt-out preserving the nonpersistent short session. Google and verified-email session issuance default to remembered sessions. Remembered devices use AUTH_REMEMBER_SECONDS (30-day fixed absolute cap) and separate AUTH_REMEMBER_IDLE_SECONDS (30 days), rather than inheriting the standard 24-hour idle policy. Rotation never extends the absolute cap. HttpOnly refresh cookies and in-memory access tokens remain; logout/revocation/password-change/suspension retain immediate enforcement. Existing expired/revoked sessions are not revived or bulk extended; fresh login is required for the new policy. Browsers clearing/blocking cookies and private browsing cannot provide persistence guarantees.

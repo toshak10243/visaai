@@ -27,7 +27,18 @@ export class EmailService {
 
   async sendSecurityMessage(mail: { to: string; subject: string; text: string }) {
     const escape = (value: string) => value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]!));
-    await this.transporter.sendMail({ from: { name: this.config.get('MAIL_FROM_NAME') || 'DigiAbroad', address: this.config.get('MAIL_FROM_EMAIL') || this.config.getOrThrow('MAIL_USER') }, to: mail.to, subject: mail.subject, text: mail.text, html: this.baseTemplate('<h1>DigiAbroad account security</h1><p>'+escape(mail.text).replace(/\n/g,'<br>')+'</p>') });
+    await this.transporter.sendMail({ from: { name: this.config.get('MAIL_FROM_NAME') || 'DigiAbroad', address: this.config.get('MAIL_FROM_EMAIL') || this.config.getOrThrow('MAIL_USER') }, to: mail.to, subject: mail.subject, text: mail.text, html: this.baseTemplate(mail.subject === 'DigiAbroad: Complete your pending documents' ? this.documentRequestTemplate(mail.text) : '<h1>DigiAbroad account security</h1><p>'+escape(mail.text).replace(/\n/g,'<br>')+'</p>') });
+  }
+
+  private documentRequestTemplate(text: string) {
+    const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+    const raw=text.match(/Upload pending document: (https?:\/\/[^\s]+)/)?.[1];
+    const origin=new URL(this.config.get<string>('FRONTEND_URL','http://localhost:3000'));
+    let button='';
+    if(raw){const link=new URL(raw);if(link.origin===origin.origin&&link.pathname==='/document-upload')button='<p><a class="btn" style="display:inline-block;box-sizing:border-box;max-width:100%;min-height:44px;background:#1B3A6B;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:700" href="'+escape(link.href)+'">Upload pending document</a></p>';}
+    const label=text.match(/Pending document: ([^\n]+)/)?.[1] || 'Requested document';
+    const copy=button?text.replace(/Upload pending document: https?:\/\/[^\s]+/,'Use the secure upload button below.').replace(/Pending document: [^\n]+/,''):text;
+    return '<h1 class="title">Action required: Complete your study abroad documents</h1><ul style="padding:0;list-style:none"><li style="background:#F1F5F9;border:1px solid #E2E8F0;border-radius:8px;padding:14px;margin:16px 0"><strong>'+escape(label)+'</strong> - Pending</li></ul><p class="desc" style="overflow-wrap:anywhere">'+escape(copy).replace(/\n/g,'<br>')+'</p>'+button+'<p class="desc">Private student link. Do not forward it or send document contents by email.</p>';
   }
 
   // ─── OTP Verification ──────────────────────────────────────────────────────
@@ -103,6 +114,7 @@ export class EmailService {
   body { margin:0; padding:0; background-color:#F1F5F9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   table { border-collapse: collapse; }
   .email-container { max-width:600px; margin:36px auto; background-color:#FFFFFF; border-radius:12px; overflow:hidden; border: 1px solid #E2E8F0; box-shadow: 0 4px 12px rgba(15, 39, 68, 0.06); }
+  @media(max-width:480px) { .header-td,.content-td { padding:24px 20px !important; } .header-td img { max-width:100% !important; height:auto !important; } }
   .header-table { width:100%; background-color:#1B3A6B; }
   .header-td { padding: 32px 40px; }
   .brand-logo { color:#FFFFFF; font-size:24px; font-weight:800; letter-spacing:-0.5px; margin:0; }

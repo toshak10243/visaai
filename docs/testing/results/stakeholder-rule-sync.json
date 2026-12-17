@@ -1,0 +1,7 @@
+{
+  "checks": 10,
+  "realPostgreSQL": true,
+  "syntheticOwner": true,
+  "ruleInputFixture": true,
+  "realEmailSent": false
+}

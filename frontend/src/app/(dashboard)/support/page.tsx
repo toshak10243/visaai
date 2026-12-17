@@ -1,2 +1,2 @@
-import { PlannedModule } from '@/components/layout/PlannedModule'
-export default function Page() { return <PlannedModule module='support'/> }
+﻿import { SupportWorkspace } from '@/components/support/SupportWorkspace'
+export default function Page(){return <SupportWorkspace/>}
