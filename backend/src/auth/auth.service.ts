@@ -93,7 +93,7 @@ export class AuthService {
     const upgraded=await upgradeLegacyPassword(dto.password,user.passwordHash)
     if(upgraded){if(!await this.usersService.upgradePasswordHash(user.id,user.passwordHash,upgraded))throw new UnauthorizedException('Credentials changed. Sign in again.');user.passwordHash=upgraded}
     await this.security.event(user.id, 'login_succeeded')
-    return this.issueTokens(user, undefined, undefined, dto.rememberMe || false, device)
+    return this.issueTokens(user, undefined, undefined, dto.rememberMe ?? true, device)
   }
 
   async beginGoogleLink(user:User, currentPassword:string, sessionId:string) {
@@ -200,7 +200,7 @@ export class AuthService {
 
   // ── Internal ────────────────────────────────────────────────
 
-  private async issueTokens(user: User, previousDigest?: string, sessionId: string = randomUUID(), remember = false, device = 'Unknown browser'): Promise<AuthTokens> {
+  private async issueTokens(user: User, previousDigest?: string, sessionId: string = randomUUID(), remember = true, device = 'Unknown browser'): Promise<AuthTokens> {
     const existing = previousDigest ? await this.security.activeSession(user.id, sessionId) : undefined
     if (previousDigest && !existing) throw new UnauthorizedException('Session expired')
     const lifetime = existing ? Math.max(1, Math.floor((new Date(existing.expires_at).getTime()-Date.now())/1000)) : this.security.setting(remember ? 'AUTH_REMEMBER_SECONDS' : 'AUTH_SESSION_SECONDS', remember ? 2592000 : 86400)

@@ -320,6 +320,14 @@ describe('Authentication HTTP contract', () => {
     expect(normal.headers['set-cookie'][0]).not.toContain('Expires=')
     const remembered=await login();expect(remembered.headers['set-cookie'][0]).toContain('Expires=')
   })
+  it('defaults omitted remember preference to a persistent 30-day cookie',async()=>{
+    const result=await request(app.getHttpServer()).post('/api/v1/auth/login').send({email:user.email,password}).expect(200)
+    const cookie=result.headers['set-cookie'][0]
+    expect(cookie).toContain('HttpOnly');expect(cookie).toContain('Expires=')
+    const expiry=new Date(cookie.match(/Expires=([^;]+)/)![1]).getTime()
+    expect(expiry-Date.now()).toBeGreaterThan(29*86400000)
+    expect(expiry-Date.now()).toBeLessThanOrEqual(30*86400000)
+  })
   it('lists sessions without token hashes and revokes only owned sessions',async()=>{
     const current=await login(),foreign=randomUUID();sessions.set(foreign,{id:foreign,user_id:randomUUID()});
     const list=await request(app.getHttpServer()).get('/api/v1/auth/sessions').auth(current.body.accessToken,{type:'bearer'}).expect(200)

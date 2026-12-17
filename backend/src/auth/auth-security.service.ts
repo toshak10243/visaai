@@ -101,6 +101,7 @@ export class AuthSecurityService implements OnModuleInit, OnModuleDestroy {
       'AUTH_SESSION_SECONDS',
       'AUTH_REMEMBER_SECONDS',
       'AUTH_IDLE_SECONDS',
+      'AUTH_REMEMBER_IDLE_SECONDS',
       'AUTH_OTP_SECONDS',
       'AUTH_OTP_COOLDOWN_SECONDS',
       'AUTH_OTP_MAX_ATTEMPTS',
@@ -355,6 +356,9 @@ export class AuthSecurityService implements OnModuleInit, OnModuleDestroy {
       );
     return result;
   }
+  private idleSeconds(remember: boolean) {
+    return this.setting(remember ? 'AUTH_REMEMBER_IDLE_SECONDS' : 'AUTH_IDLE_SECONDS', remember ? 2592000 : 86400);
+  }
   async createSession(
     userId: string,
     id: string,
@@ -367,7 +371,7 @@ export class AuthSecurityService implements OnModuleInit, OnModuleDestroy {
         remember ? 'AUTH_REMEMBER_SECONDS' : 'AUTH_SESSION_SECONDS',
         remember ? 2592000 : 86400,
       ),
-      idle = Math.min(seconds, this.setting('AUTH_IDLE_SECONDS', 86400));
+      idle = Math.min(seconds, this.idleSeconds(remember));
     return this.db.transaction(async (tx) => {
       const [user] = await tx.query(
         'SELECT "isActive","passwordHash" FROM users WHERE id=$1 FOR UPDATE',
@@ -393,7 +397,7 @@ export class AuthSecurityService implements OnModuleInit, OnModuleDestroy {
     if (row && Date.now() - new Date(row.last_activity_at).getTime() > 60000)
       await this.db.query(
         `UPDATE auth_sessions SET last_activity_at=now(),idle_expires_at=LEAST(expires_at,now()+$3*interval '1 second') WHERE id=$1 AND user_id=$2 AND revoked_at IS NULL AND idle_expires_at>now()`,
-        [id, userId, this.setting('AUTH_IDLE_SECONDS', 86400)],
+        [id, userId, this.idleSeconds(row.remember_me)],
       );
     return row as DeviceSession | undefined;
   }
@@ -439,7 +443,7 @@ export class AuthSecurityService implements OnModuleInit, OnModuleDestroy {
       }
       const [updated] = await tx.query(
         `WITH changed AS (UPDATE auth_sessions SET previous_hash=token_hash,token_hash=$2,rotated_at=now(),last_activity_at=now(),idle_expires_at=LEAST(expires_at,now()+$3*interval '1 second') WHERE id=$1 RETURNING *) SELECT * FROM changed`,
-        [id, next, this.setting('AUTH_IDLE_SECONDS', 86400)],
+        [id, next, this.idleSeconds(row.remember_me)],
       );
       return { state: 'ok', session: updated as DeviceSession };
     });

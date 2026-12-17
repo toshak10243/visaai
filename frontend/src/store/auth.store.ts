@@ -34,7 +34,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ user: session.user, isInitialized: true, initializationError: null })
   },
 
-  login: async (email, password, rememberMe = false) => {
+  login: async (email, password, rememberMe = true) => {
     set({ isLoading: true })
     try {
       if (initialization) await initialization

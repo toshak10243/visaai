@@ -1,5 +1,9 @@
 # DigiAbroad — persistent product requirements and decisions
 
+## Remembered login policy - 17 December 2026
+
+Owner requires 30-day login persistence. Login defaults to remember-me, with explicit opt-out preserving the nonpersistent short session. Google and verified-email session issuance default to remembered sessions. Remembered devices use AUTH_REMEMBER_SECONDS (30-day fixed absolute cap) and separate AUTH_REMEMBER_IDLE_SECONDS (30 days), rather than inheriting the standard 24-hour idle policy. Rotation never extends the absolute cap. HttpOnly refresh cookies and in-memory access tokens remain; logout/revocation/password-change/suspension retain immediate enforcement. Existing expired/revoked sessions are not revived or bulk extended; fresh login is required for the new policy. Browsers clearing/blocking cookies and private browsing cannot provide persistence guarantees.
+
 ## Official branding decision - 17 December 2026
 
 Public product: **DigiAbroad**. Official domain: **https://digiabroad.com/**. Use approved raster assets in `frontend/public/branding/digiabroad`, preserving aspect ratios, navy/blue and Plus Jakarta Sans. Artwork is raster, not original vector. White backing preserves the dark logo on navy surfaces. Internal database/auth/storage/env identifiers and historical evidence remain compatible. Legal approval, deferred gates and disabled paid generation remain unchanged. No Phase 7 authorization. Permanent identity is also recorded in AGENTS, component guidelines, roadmap and development status; production/provider follow-up is tracked in [domain checklist](../design/DIGIABROAD_DOMAIN_CHECKLIST.md).
