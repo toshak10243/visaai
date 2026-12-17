@@ -1,0 +1,7 @@
+{
+  "checks": 15,
+  "isolatedPostgres": true,
+  "offlineTransport": true,
+  "externalRequests": 0,
+  "programmeFactsUnchanged": true
+}

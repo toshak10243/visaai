@@ -25,6 +25,7 @@ type History = {
 type Doc = {
   title: string
   currentVersionId: string | null
+  pendingVersionId?: string | null
   versions: { id: string; state: string; scan_result: string | null; mime: string; processing_status?:string }[]
 }
 type Profile = {
@@ -115,6 +116,10 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
     Boolean(doc?.versions.some(version=>version.id===doc.currentVersionId && version.processing_status==='AUTO_REQUESTED')) ||
     Boolean(doc?.versions.some((version) => ['QUARANTINED', 'SCANNING'].includes(version.state)))
   const selectedJob = selectedProcessingJob(jobs, result)
+  const failedSecurityVersion = doc?.versions.find(version =>
+    version.state === 'SCAN_FAILED' &&
+    version.id === (doc.pendingVersionId || doc.currentVersionId || doc.versions[0]?.id)
+  )
   useEffect(() => {
     if (!active) return
     let disposed = false
@@ -195,6 +200,11 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
         </p>
       )}
       {message && <p role="status">{message}</p>}
+      {failedSecurityVersion && <section className="workspace-panel" aria-label="Security scan recovery">
+        <h2>Security scan could not complete</h2>
+        <p>The document remains inaccessible. Retry the security scan when the scanning service is available; OCR and preview remain blocked until a clean result.</p>
+        <button className="ws-button secondary" disabled={busy} onClick={() => void action(`versions/${failedSecurityVersion.id}/retry`)}>Retry security scan</button>
+      </section>}
       {doc?.versions.some(version=>version.id===doc.currentVersionId && version.processing_status==='AUTO_REQUESTED') && <p role="status">Automatic local extraction is waiting for processing capacity.</p>}
       {doc?.versions.some(version=>version.id===doc.currentVersionId && version.processing_status==='AUTO_BLOCKED') && <p className="workspace-alert">Automatic extraction could not start. Use Extract information to review the current processing, quota or review restriction and retry.</p>}
       <section className="workspace-panel">
@@ -775,10 +785,11 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
               Choose profile record
             </button>
             {profile && (
-              <div className="form-grid">
-                <label>
+              <div className="ws-form-grid">
+                <label className="ws-field" htmlFor="reconcile-section">
                   Section
                   <select
+                    id="reconcile-section"
                     value={section}
                     onChange={(e) => {
                       setSection(e.target.value)
@@ -790,9 +801,9 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                     <option value="experience">Experience</option>
                   </select>
                 </label>
-                <label>
+                <label className="ws-field" htmlFor="reconcile-record">
                   Existing record
-                  <select value={recordId} onChange={(e) => setRecordId(e.target.value)}>
+                  <select id="reconcile-record" value={recordId} onChange={(e) => setRecordId(e.target.value)}>
                     <option value="">Choose record</option>
                     {(profile.records[section] || []).map((r) => (
                       <option key={r.id} value={r.id}>
@@ -801,9 +812,9 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                     ))}
                   </select>
                 </label>
-                <label>
+                <label className="ws-field" htmlFor="reconcile-field">
                   Confirmed document field
-                  <select value={fieldKey} onChange={(e) => setFieldKey(e.target.value)}>
+                  <select id="reconcile-field" value={fieldKey} onChange={(e) => setFieldKey(e.target.value)}>
                     <option value="">Choose field</option>
                     {result.data.fields
                       .filter((f) => (corrections[f.key] ?? f.normalized) != null)

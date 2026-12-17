@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-17T10:49:06.368Z",
+  "checks": 34,
+  "scope": "Isolated PostgreSQL/encrypted storage, actual loopback ClamD and private Python parser; no mocks or bypass",
+  "cleanPdf": "QUARANTINED -> SCANNING -> READY",
+  "eicar": "Direct adapter rejected standard harmless fixture with HTTP 400",
+  "unavailable": "Three attempts, bounded backoff, inaccessible pending version; previous clean version preserved",
+  "recovery": "Explicit authorized retry released after real clean scan",
+  "invalidReplacement": "Real structural rejection preserved previous version",
+  "browser": "Deferred",
+  "productionReady": false
+}

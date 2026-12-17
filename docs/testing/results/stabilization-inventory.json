@@ -1,0 +1,1165 @@
+{
+  "sourceOnly": true,
+  "runtimeAcceptance": false,
+  "routes": [
+    {
+      "route": "/accept-invitation",
+      "source": "frontend/src/app/(auth)/accept-invitation/page.tsx"
+    },
+    {
+      "route": "/auth/callback",
+      "source": "frontend/src/app/(auth)/auth/callback/page.tsx"
+    },
+    {
+      "route": "/forgot-password",
+      "source": "frontend/src/app/(auth)/forgot-password/page.tsx"
+    },
+    {
+      "route": "/login",
+      "source": "frontend/src/app/(auth)/login/page.tsx"
+    },
+    {
+      "route": "/register",
+      "source": "frontend/src/app/(auth)/register/page.tsx"
+    },
+    {
+      "route": "/reset-password",
+      "source": "frontend/src/app/(auth)/reset-password/page.tsx"
+    },
+    {
+      "route": "/verify-email",
+      "source": "frontend/src/app/(auth)/verify-email/page.tsx"
+    },
+    {
+      "route": "/academic-support",
+      "source": "frontend/src/app/(dashboard)/academic-support/page.tsx"
+    },
+    {
+      "route": "/accommodation",
+      "source": "frontend/src/app/(dashboard)/accommodation/page.tsx"
+    },
+    {
+      "route": "/admin/accounts",
+      "source": "frontend/src/app/(dashboard)/admin/accounts/page.tsx"
+    },
+    {
+      "route": "/applications",
+      "source": "frontend/src/app/(dashboard)/applications/page.tsx"
+    },
+    {
+      "route": "/career-support",
+      "source": "frontend/src/app/(dashboard)/career-support/page.tsx"
+    },
+    {
+      "route": "/checklist",
+      "source": "frontend/src/app/(dashboard)/checklist/page.tsx"
+    },
+    {
+      "route": "/checklist/preparation",
+      "source": "frontend/src/app/(dashboard)/checklist/preparation/page.tsx"
+    },
+    {
+      "route": "/consultants",
+      "source": "frontend/src/app/(dashboard)/consultants/page.tsx"
+    },
+    {
+      "route": "/dashboard",
+      "source": "frontend/src/app/(dashboard)/dashboard/page.tsx"
+    },
+    {
+      "route": "/documents/[id]/review",
+      "source": "frontend/src/app/(dashboard)/documents/[id]/review/page.tsx"
+    },
+    {
+      "route": "/documents",
+      "source": "frontend/src/app/(dashboard)/documents/page.tsx"
+    },
+    {
+      "route": "/documents/policies",
+      "source": "frontend/src/app/(dashboard)/documents/policies/page.tsx"
+    },
+    {
+      "route": "/documents/preparation",
+      "source": "frontend/src/app/(dashboard)/documents/preparation/page.tsx"
+    },
+    {
+      "route": "/education-loan",
+      "source": "frontend/src/app/(dashboard)/education-loan/page.tsx"
+    },
+    {
+      "route": "/eligibility",
+      "source": "frontend/src/app/(dashboard)/eligibility/page.tsx"
+    },
+    {
+      "route": "/eligibility/rules",
+      "source": "frontend/src/app/(dashboard)/eligibility/rules/page.tsx"
+    },
+    {
+      "route": "/experts",
+      "source": "frontend/src/app/(dashboard)/experts/page.tsx"
+    },
+    {
+      "route": "/financial",
+      "source": "frontend/src/app/(dashboard)/financial/page.tsx"
+    },
+    {
+      "route": "/gic",
+      "source": "frontend/src/app/(dashboard)/gic/page.tsx"
+    },
+    {
+      "route": "/international-sim",
+      "source": "frontend/src/app/(dashboard)/international-sim/page.tsx"
+    },
+    {
+      "route": "/interviews",
+      "source": "frontend/src/app/(dashboard)/interviews/page.tsx"
+    },
+    {
+      "route": "/notifications",
+      "source": "frontend/src/app/(dashboard)/notifications/page.tsx"
+    },
+    {
+      "route": "/onboarding",
+      "source": "frontend/src/app/(dashboard)/onboarding/page.tsx"
+    },
+    {
+      "route": "/plans",
+      "source": "frontend/src/app/(dashboard)/plans/page.tsx"
+    },
+    {
+      "route": "/profile",
+      "source": "frontend/src/app/(dashboard)/profile/page.tsx"
+    },
+    {
+      "route": "/reviews",
+      "source": "frontend/src/app/(dashboard)/reviews/page.tsx"
+    },
+    {
+      "route": "/settings",
+      "source": "frontend/src/app/(dashboard)/settings/page.tsx"
+    },
+    {
+      "route": "/settings/security",
+      "source": "frontend/src/app/(dashboard)/settings/security/page.tsx"
+    },
+    {
+      "route": "/sop-lor",
+      "source": "frontend/src/app/(dashboard)/sop-lor/page.tsx"
+    },
+    {
+      "route": "/support",
+      "source": "frontend/src/app/(dashboard)/support/page.tsx"
+    },
+    {
+      "route": "/universities/[id]",
+      "source": "frontend/src/app/(dashboard)/universities/[id]/page.tsx"
+    },
+    {
+      "route": "/universities/legacy",
+      "source": "frontend/src/app/(dashboard)/universities/legacy/page.tsx"
+    },
+    {
+      "route": "/universities",
+      "source": "frontend/src/app/(dashboard)/universities/page.tsx"
+    },
+    {
+      "route": "/university-fees",
+      "source": "frontend/src/app/(dashboard)/university-fees/page.tsx"
+    },
+    {
+      "route": "/visa-preparation",
+      "source": "frontend/src/app/(dashboard)/visa-preparation/page.tsx"
+    },
+    {
+      "route": "/privacy",
+      "source": "frontend/src/app/(legal)/privacy/page.tsx"
+    },
+    {
+      "route": "/terms",
+      "source": "frontend/src/app/(legal)/terms/page.tsx"
+    },
+    {
+      "route": "/document-upload",
+      "source": "frontend/src/app/document-upload/page.tsx"
+    },
+    {
+      "route": "/",
+      "source": "frontend/src/app/page.tsx"
+    }
+  ],
+  "controllers": [
+    {
+      "source": "backend/src/app.controller.ts",
+      "controllers": [
+        ""
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "source": "backend/src/auth/auth-administration.controller.ts",
+      "controllers": [
+        "auth"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": "policies"
+        },
+        {
+          "method": "GET",
+          "path": "sessions"
+        },
+        {
+          "method": "DELETE",
+          "path": "sessions/:id"
+        },
+        {
+          "method": "POST",
+          "path": "logout-all"
+        },
+        {
+          "method": "GET",
+          "path": "history"
+        },
+        {
+          "method": "GET",
+          "path": "account-controls"
+        },
+        {
+          "method": "POST",
+          "path": "consent"
+        },
+        {
+          "method": "POST",
+          "path": "deletion-request"
+        },
+        {
+          "method": "POST",
+          "path": "email-change/request"
+        },
+        {
+          "method": "POST",
+          "path": "email-change/verify"
+        },
+        {
+          "method": "GET",
+          "path": "admin/users"
+        },
+        {
+          "method": "POST",
+          "path": "admin/users/:id"
+        },
+        {
+          "method": "GET",
+          "path": "admin/events"
+        },
+        {
+          "method": "POST",
+          "path": "admin/invitations"
+        },
+        {
+          "method": "POST",
+          "path": "invitations/accept"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/auth/auth.controller.ts",
+      "controllers": [
+        "auth"
+      ],
+      "actions": [
+        {
+          "method": "POST",
+          "path": "register"
+        },
+        {
+          "method": "POST",
+          "path": "login"
+        },
+        {
+          "method": "POST",
+          "path": "send-otp"
+        },
+        {
+          "method": "POST",
+          "path": "verify-otp"
+        },
+        {
+          "method": "POST",
+          "path": "forgot-password"
+        },
+        {
+          "method": "POST",
+          "path": "forgot-username"
+        },
+        {
+          "method": "POST",
+          "path": "reset-password"
+        },
+        {
+          "method": "POST",
+          "path": "refresh"
+        },
+        {
+          "method": "POST",
+          "path": "logout"
+        },
+        {
+          "method": "POST",
+          "path": "google/link"
+        },
+        {
+          "method": "GET",
+          "path": "google"
+        },
+        {
+          "method": "GET",
+          "path": "google/callback"
+        },
+        {
+          "method": "GET",
+          "path": "me"
+        },
+        {
+          "method": "GET",
+          "path": "settings"
+        },
+        {
+          "method": "PATCH",
+          "path": "settings"
+        },
+        {
+          "method": "POST",
+          "path": "change-password"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/checklist/checklist.controller.ts",
+      "controllers": [
+        "checklist"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": ""
+        },
+        {
+          "method": "PATCH",
+          "path": ":id/status"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/consultants/consultant.controller.ts",
+      "controllers": [
+        "consultants",
+        "my-consultant"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": "directory"
+        },
+        {
+          "method": "GET",
+          "path": "assignments"
+        },
+        {
+          "method": "POST",
+          "path": "assignments"
+        },
+        {
+          "method": "GET",
+          "path": "assignments/:id"
+        },
+        {
+          "method": "GET",
+          "path": "assignments/:id/history"
+        },
+        {
+          "method": "GET",
+          "path": "students/:id"
+        },
+        {
+          "method": "GET",
+          "path": "applications/:id"
+        },
+        {
+          "method": "GET",
+          "path": "applications/:id/events"
+        },
+        {
+          "method": "PATCH",
+          "path": "applications/:id/status"
+        },
+        {
+          "method": "POST",
+          "path": "applications/:id/tasks"
+        },
+        {
+          "method": "PATCH",
+          "path": "applications/:id/tasks/:taskId"
+        },
+        {
+          "method": "POST",
+          "path": "applications/:id/communications"
+        },
+        {
+          "method": "POST",
+          "path": "applications/:id/offer"
+        },
+        {
+          "method": "GET",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/discovery/discovery.controller.ts",
+      "controllers": [
+        "discovery"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": "management/maintenance"
+        },
+        {
+          "method": "POST",
+          "path": "management/maintenance/sync"
+        },
+        {
+          "method": "PUT",
+          "path": "management/maintenance/configuration"
+        },
+        {
+          "method": "PUT",
+          "path": "management/sources/:id/permission"
+        },
+        {
+          "method": "POST",
+          "path": "management/source-reviews/:id/acknowledge"
+        },
+        {
+          "method": "GET",
+          "path": "management/metrics"
+        },
+        {
+          "method": "POST",
+          "path": "management/csv"
+        },
+        {
+          "method": "GET",
+          "path": "management/:id/edit"
+        },
+        {
+          "method": "GET",
+          "path": "management/configuration"
+        },
+        {
+          "method": "GET",
+          "path": "catalogue"
+        },
+        {
+          "method": "GET",
+          "path": "programmes/:id"
+        },
+        {
+          "method": "GET",
+          "path": "preferences"
+        },
+        {
+          "method": "PUT",
+          "path": "preferences"
+        },
+        {
+          "method": "POST",
+          "path": "recommendations"
+        },
+        {
+          "method": "GET",
+          "path": "recommendations"
+        },
+        {
+          "method": "GET",
+          "path": "recommendations/:id"
+        },
+        {
+          "method": "GET",
+          "path": "saved"
+        },
+        {
+          "method": "POST",
+          "path": "saved"
+        },
+        {
+          "method": "DELETE",
+          "path": "saved/:id"
+        },
+        {
+          "method": "POST",
+          "path": "compare"
+        },
+        {
+          "method": "GET",
+          "path": "management"
+        },
+        {
+          "method": "POST",
+          "path": "management/preview"
+        },
+        {
+          "method": "POST",
+          "path": "management/import"
+        },
+        {
+          "method": "POST",
+          "path": "management/:id/state"
+        },
+        {
+          "method": "GET",
+          "path": "management/:id/revisions"
+        },
+        {
+          "method": "PUT",
+          "path": "management/weights"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/documents/document-intelligence.controller.ts",
+      "controllers": [
+        "documents"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": ":id/extractions/:result/confirmed"
+        },
+        {
+          "method": "GET",
+          "path": ":id/extractions/:result/page/:page"
+        },
+        {
+          "method": "GET",
+          "path": ":id/versions/:version/page/:page"
+        },
+        {
+          "method": "POST",
+          "path": ":id/extract-with-language"
+        },
+        {
+          "method": "GET",
+          "path": ":id/ai-status"
+        },
+        {
+          "method": "POST",
+          "path": ":id/ai-consent"
+        },
+        {
+          "method": "POST",
+          "path": ":id/ai-consent/revoke"
+        },
+        {
+          "method": "GET",
+          "path": ":id/extractions/:result/ai-suggestions"
+        },
+        {
+          "method": "POST",
+          "path": ":id/extractions/:result/ai-suggestions"
+        },
+        {
+          "method": "GET",
+          "path": "processing-capabilities"
+        },
+        {
+          "method": "GET",
+          "path": ":id/processing"
+        },
+        {
+          "method": "GET",
+          "path": ":id/extractions"
+        },
+        {
+          "method": "POST",
+          "path": ":id/reprocess"
+        },
+        {
+          "method": "POST",
+          "path": ":id/processing/:job/cancel"
+        },
+        {
+          "method": "GET",
+          "path": ":id/extractions/:result"
+        },
+        {
+          "method": "GET",
+          "path": ":id/extractions/:result/reviews"
+        },
+        {
+          "method": "POST",
+          "path": ":id/extractions/:result/review"
+        },
+        {
+          "method": "POST",
+          "path": ":id/extractions/:result/reconcile"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/documents/document-review.controller.ts",
+      "controllers": [
+        "document-reviews"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": ""
+        },
+        {
+          "method": "GET",
+          "path": ":id"
+        },
+        {
+          "method": "GET",
+          "path": ":id/file"
+        },
+        {
+          "method": "POST",
+          "path": ":id/decision"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/documents/document-vault.controller.ts",
+      "controllers": [
+        "documents"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": "library"
+        },
+        {
+          "method": "GET",
+          "path": "vault-summary"
+        },
+        {
+          "method": "GET",
+          "path": "types"
+        },
+        {
+          "method": "GET",
+          "path": "planning-checklist"
+        },
+        {
+          "method": "POST",
+          "path": "planning-checklist/:type"
+        },
+        {
+          "method": "GET",
+          "path": "profile-associations"
+        },
+        {
+          "method": "GET",
+          "path": ":id/versions"
+        },
+        {
+          "method": "GET",
+          "path": ":id/versions/:version/preview"
+        },
+        {
+          "method": "GET",
+          "path": ":id/details"
+        },
+        {
+          "method": "POST",
+          "path": ":id/replace"
+        },
+        {
+          "method": "GET",
+          "path": ":id/versions/:version/file"
+        },
+        {
+          "method": "POST",
+          "path": ":id/versions/:version/retry"
+        },
+        {
+          "method": "DELETE",
+          "path": ":id/vault"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/documents/documents.controller.ts",
+      "controllers": [
+        "documents"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": "extraction-jobs"
+        },
+        {
+          "method": "POST",
+          "path": ":id/extract"
+        },
+        {
+          "method": "GET",
+          "path": "my-docs"
+        },
+        {
+          "method": "GET",
+          "path": ":id/report"
+        },
+        {
+          "method": "GET",
+          "path": ":id/file"
+        },
+        {
+          "method": "POST",
+          "path": "upload"
+        },
+        {
+          "method": "POST",
+          "path": ":id/verify"
+        },
+        {
+          "method": "POST",
+          "path": ":id/confirm"
+        },
+        {
+          "method": "GET",
+          "path": ":id/history"
+        },
+        {
+          "method": "DELETE",
+          "path": ":id"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/documents/usage.controller.ts",
+      "controllers": [
+        "document-usage"
+      ],
+      "actions": [
+        {
+          "method": "POST",
+          "path": "policies"
+        },
+        {
+          "method": "GET",
+          "path": "policies"
+        },
+        {
+          "method": "GET",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/eligibility/eligibility.controller.ts",
+      "controllers": [
+        "eligibility"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": "rules"
+        },
+        {
+          "method": "GET",
+          "path": "rule-management"
+        },
+        {
+          "method": "POST",
+          "path": "rules"
+        },
+        {
+          "method": "POST",
+          "path": "rules/:id/publish"
+        },
+        {
+          "method": "POST",
+          "path": "rules/:id/retire"
+        },
+        {
+          "method": "POST",
+          "path": "assessments"
+        },
+        {
+          "method": "GET",
+          "path": "assessments"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/notifications/notification.controller.ts",
+      "controllers": [
+        "notifications"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": "email-history"
+        },
+        {
+          "method": "GET",
+          "path": ""
+        },
+        {
+          "method": "PATCH",
+          "path": "read-all"
+        },
+        {
+          "method": "PATCH",
+          "path": ":id/read"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/payments/payments.controller.ts",
+      "controllers": [
+        "payments"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": "my-plan"
+        },
+        {
+          "method": "POST",
+          "path": "upgrade-plan"
+        },
+        {
+          "method": "POST",
+          "path": "orders"
+        },
+        {
+          "method": "POST",
+          "path": "verify"
+        },
+        {
+          "method": "POST",
+          "path": "orders/:id/reconcile"
+        },
+        {
+          "method": "POST",
+          "path": "webhook"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/profiles/portfolio.controller.ts",
+      "controllers": [
+        "profiles/portfolio"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": ""
+        },
+        {
+          "method": "PUT",
+          "path": ":section"
+        },
+        {
+          "method": "POST",
+          "path": "complete"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/profiles/profiles.controller.ts",
+      "controllers": [
+        "profiles"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": "me"
+        },
+        {
+          "method": "GET",
+          "path": "dashboard"
+        },
+        {
+          "method": "PUT",
+          "path": "me"
+        },
+        {
+          "method": "POST",
+          "path": "complete"
+        },
+        {
+          "method": "POST",
+          "path": "avatar"
+        },
+        {
+          "method": "GET",
+          "path": "avatar"
+        },
+        {
+          "method": "DELETE",
+          "path": "avatar"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/programme-applications/programme-application.controller.ts",
+      "controllers": [
+        "programme-applications"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": ""
+        },
+        {
+          "method": "POST",
+          "path": ""
+        },
+        {
+          "method": "GET",
+          "path": ":id"
+        },
+        {
+          "method": "GET",
+          "path": ":id/events"
+        },
+        {
+          "method": "PATCH",
+          "path": ":id/status"
+        },
+        {
+          "method": "POST",
+          "path": ":id/tasks"
+        },
+        {
+          "method": "PATCH",
+          "path": ":id/tasks/:taskId"
+        },
+        {
+          "method": "POST",
+          "path": ":id/communications"
+        },
+        {
+          "method": "POST",
+          "path": ":id/offer"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/shortlisting/shortlist.controller.ts",
+      "controllers": [
+        "shortlisting"
+      ],
+      "actions": [
+        {
+          "method": "GET",
+          "path": "catalogue"
+        },
+        {
+          "method": "GET",
+          "path": "saved"
+        },
+        {
+          "method": "POST",
+          "path": "saved"
+        },
+        {
+          "method": "DELETE",
+          "path": "saved/:id"
+        },
+        {
+          "method": "POST",
+          "path": "compare"
+        }
+      ]
+    },
+    {
+      "source": "backend/src/modules/workflow/workflow.controller.ts",
+      "controllers": [
+        "document-workflow"
+      ],
+      "actions": [
+        {
+          "method": "POST",
+          "path": "context"
+        },
+        {
+          "method": "GET",
+          "path": "contacts"
+        },
+        {
+          "method": "GET",
+          "path": "requests"
+        },
+        {
+          "method": "POST",
+          "path": "requests"
+        },
+        {
+          "method": "POST",
+          "path": "requests/:id/remind"
+        },
+        {
+          "method": "POST",
+          "path": "requests/:id/revoke"
+        },
+        {
+          "method": "POST",
+          "path": "links/inspect"
+        },
+        {
+          "method": "POST",
+          "path": "links/upload"
+        },
+        {
+          "method": "GET",
+          "path": "history/:id"
+        },
+        {
+          "method": "POST",
+          "path": "callbacks"
+        },
+        {
+          "method": "GET",
+          "path": "callbacks"
+        },
+        {
+          "method": "POST",
+          "path": "callbacks/:id/status"
+        }
+      ]
+    }
+  ],
+  "backendModules": [
+    "backend/src/app.module.ts",
+    "backend/src/auth/auth.module.ts",
+    "backend/src/database/database.module.ts",
+    "backend/src/modules/checklist/checklist.module.ts",
+    "backend/src/modules/consultants/consultant.module.ts",
+    "backend/src/modules/discovery/discovery.module.ts",
+    "backend/src/modules/documents/documents.module.ts",
+    "backend/src/modules/eligibility/eligibility.module.ts",
+    "backend/src/modules/email/email.module.ts",
+    "backend/src/modules/financial/readiness.module.ts",
+    "backend/src/modules/interviews/interview.module.ts",
+    "backend/src/modules/notifications/notification.module.ts",
+    "backend/src/modules/payments/payments.module.ts",
+    "backend/src/modules/profiles/profiles.module.ts",
+    "backend/src/modules/programme-applications/programme-application.module.ts",
+    "backend/src/modules/shortlisting/shortlist.module.ts",
+    "backend/src/modules/users/users.module.ts",
+    "backend/src/modules/visa/visa.module.ts",
+    "backend/src/modules/workflow/workflow.module.ts"
+  ],
+  "backendSuites": [
+    "backend/src/app.controller.spec.ts",
+    "backend/src/auth/auth.integration.spec.ts",
+    "backend/src/auth/browser-session.spec.ts",
+    "backend/src/auth/dto/register.dto.spec.ts",
+    "backend/src/auth/guards/google-failure.filter.spec.ts",
+    "backend/src/auth/passwords.spec.ts",
+    "backend/src/auth/remembered-session.spec.ts",
+    "backend/src/database/pool-policy.spec.ts",
+    "backend/src/modules/consultants/consultant-access.spec.ts",
+    "backend/src/modules/discovery/discovery.catalogue.spec.ts",
+    "backend/src/modules/discovery/discovery.csv.spec.ts",
+    "backend/src/modules/discovery/discovery.engine.spec.ts",
+    "backend/src/modules/discovery/discovery.maintenance.spec.ts",
+    "backend/src/modules/discovery/discovery.source.spec.ts",
+    "backend/src/modules/documents/academic-reviewed.spec.ts",
+    "backend/src/modules/documents/auto-extraction.spec.ts",
+    "backend/src/modules/documents/clamav-freshness.spec.ts",
+    "backend/src/modules/documents/document-export.spec.ts",
+    "backend/src/modules/documents/document-intelligence.spec.ts",
+    "backend/src/modules/documents/document-report.spec.ts",
+    "backend/src/modules/documents/document-review.guard.spec.ts",
+    "backend/src/modules/documents/document-rules.spec.ts",
+    "backend/src/modules/documents/document-vault.spec.ts",
+    "backend/src/modules/documents/evidence-checks.spec.ts",
+    "backend/src/modules/documents/ocr-ai-budget.spec.ts",
+    "backend/src/modules/documents/ocr-ai-coordinator.spec.ts",
+    "backend/src/modules/documents/ocr-gemini.spec.ts",
+    "backend/src/modules/documents/ocr-origin.spec.ts",
+    "backend/src/modules/documents/ocr-reviewed.spec.ts",
+    "backend/src/modules/documents/private-file-security.spec.ts",
+    "backend/src/modules/eligibility/eligibility.engine.spec.ts",
+    "backend/src/modules/financial/country.engine.spec.ts",
+    "backend/src/modules/financial/readiness.engine.spec.ts",
+    "backend/src/modules/interviews/interview.engine.spec.ts",
+    "backend/src/modules/payments/razorpay.spec.ts",
+    "backend/src/modules/profiles/portfolio-schema.spec.ts",
+    "backend/src/modules/profiles/profile-completion.spec.ts",
+    "backend/src/modules/programme-applications/programme-application.service.spec.ts",
+    "backend/src/modules/shortlisting/shortlist.service.spec.ts",
+    "backend/src/modules/visa/visa.engine.spec.ts",
+    "backend/src/modules/visa/visa.evidence.spec.ts",
+    "backend/src/modules/workflow/workflow-email.spec.ts",
+    "backend/src/modules/workflow/workflow.spec.ts"
+  ],
+  "pythonSuites": [
+    "ai-service/tests/test_academic.py",
+    "ai-service/tests/test_benchmark_ocr.py",
+    "ai-service/tests/test_document_intelligence.py",
+    "ai-service/tests/test_document_ocr.py",
+    "ai-service/tests/test_gemini_readiness.py",
+    "ai-service/tests/test_interview.py",
+    "ai-service/tests/test_multi_engine.py",
+    "ai-service/tests/test_ocr_cost.py",
+    "ai-service/tests/test_ocr_hardening.py",
+    "ai-service/tests/test_owner_acceptance_gate.py",
+    "ai-service/tests/test_phase42_parsers.py",
+    "ai-service/tests/test_phase43_intelligence.py",
+    "ai-service/tests/test_preview_pages.py",
+    "ai-service/tests/test_regions.py",
+    "ai-service/tests/test_resume_layout.py",
+    "ai-service/tests/test_spatial_tables.py",
+    "ai-service/tests/test_understanding.py",
+    "ai-service/tests/test_vault_inspection.py"
+  ],
+  "migrations": [
+    "20261208-profile-settings.sql",
+    "20261209-consultant-review.sql",
+    "20261210-consultants-notifications.sql",
+    "20261210-country-financial-rules.sql",
+    "20261210-document-controls.sql",
+    "20261210-eligibility.sql",
+    "20261210-email-razorpay.sql",
+    "20261210-extraction-queue.sql",
+    "20261210-financial-readiness.sql",
+    "20261210-programme-applications.sql",
+    "20261210-shortlisting.sql",
+    "20261211-interview-sessions.sql",
+    "20261214-auth-followup.sql",
+    "20261214-auth-security.sql",
+    "20261214-document-intelligence.sql",
+    "20261214-document-legacy-keys.sql",
+    "20261214-document-vault-followup.sql",
+    "20261214-document-vault.sql",
+    "20261214-profile-precision.sql",
+    "20261214-student-portfolio.sql",
+    "20261215-ocr-approval-scope.sql",
+    "20261215-ocr-hardening-indexes.sql",
+    "20261215-ocr-hardening.sql",
+    "20261215-ocr-language.sql",
+    "20261215-ocr-live.sql",
+    "20261215-ocr-provider-reconciliation.sql",
+    "20261216-discovery-expansion.sql",
+    "20261216-discovery-maintenance.sql",
+    "20261216-discovery.sql",
+    "20261216-ocr-auto-dispatch-index.sql",
+    "20261216-visa-preparation.sql",
+    "20261217-stakeholder-workflow.sql"
+  ]
+}

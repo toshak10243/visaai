@@ -1,5 +1,9 @@
 # DigiAbroad — persistent product requirements and decisions
 
+## Phase 6.5 stabilization authority ? 17 December 2026
+
+Owner authorized full existing Phase 1?6 QA, integration, responsive/accessibility, security/concurrency and feasible local operational fixes from `9377bf6`, not another redesign or Phase 7. See [stabilization acceptance](PHASE65_STABILIZATION_ACCEPTANCE.md) and [owner checklist](../testing/OWNER_ACCEPTANCE_CHECKLIST.md). Preserve all prior real-document OCR, catalogue/immigration research, professional/FX, OAuth/inbox/manual/device/legal and production gates. Synthetic local browser checks are authorized; no real external messages, paid AI, automatic OCR profile imports or new transactions. Actual owner acceptance stays pending. Current code fixes delayed session-response races, reconciliation layout/labels, avatar/decorative semantics, explicit failed-scan recovery, synthetic SMTP safety and native HTTP-readiness waiting; compatible dependency patches do not authorize forced major upgrades.
+
 ## Stakeholder workflow enhancement - 17 December 2026
 
 Owner authorized cross-module checklist/OCR/eligibility workflow improvements before Phase 7. Approved public expert support: WhatsApp **+91 90241 54995**, email **digiinksolutions2505@gmail.com**, hours **24/7** (callback preference is not a confirmed appointment). Reuse existing phases; no consultant marketplace, paid WhatsApp API, automatic profile import or new visa guarantee. Private upload links require the intended authenticated student, expire, store only hashes outside the encrypted mail outbox and cannot bypass existing quarantine/scanning/encryption. Keep scheduled real email disabled in local development; explicit request emails respect preferences. See [stakeholder acceptance](STAKEHOLDER_UPDATE_ACCEPTANCE.md). All earlier research/security/production gates remain open; paid external AI stays disabled and Phase 7 is not started.

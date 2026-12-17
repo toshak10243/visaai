@@ -78,11 +78,17 @@ api.interceptors.response.use(
       return Promise.reject(error)
     }
     original._retry = true
+    // A slow response can belong to a token that another request already renewed.
+    // Reuse the current access credential before rotating the shared cookie again.
+    if (accessToken && original.headers?.Authorization !== `Bearer ${accessToken}`) {
+      return api(original)
+    }
+    const generation = sessionGeneration
     try {
       await refreshSession()
     } catch (refreshError) {
       // Network/server failures are recoverable; do not silently discard a session.
-      if (axios.isAxiosError(refreshError) && refreshError.response?.status === 401) {
+      if (generation === sessionGeneration && axios.isAxiosError(refreshError) && refreshError.response?.status === 401) {
         setAccessToken(null)
         if (typeof window !== 'undefined') window.dispatchEvent(new Event('abroados:session-expired'))
       }

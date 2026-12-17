@@ -50,6 +50,33 @@ export function ExpertSupport() {
     dialog = useRef<HTMLDialogElement>(null),
     trigger = useRef<HTMLButtonElement>(null)
   const [contacts, setContacts] = useState<SupportContacts | null>(null)
+  const [bottom, setBottom] = useState<number | null>(24)
+  useEffect(() => {
+    let frame = 0
+    const position = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const button = trigger.current
+        if (!button || dialog.current?.open) return
+        const bounds = button.getBoundingClientRect()
+        const controls = Array.from(document.querySelectorAll('.workspace-content button, .workspace-content a, .workspace-content input, .workspace-content select, .workspace-content textarea, .mobile-shortcuts'))
+          .map(element => element.getBoundingClientRect())
+          .filter(rect => rect.width > 0 && rect.height > 0)
+        const safe = [24, 88, 152].find(offset => {
+          const top = window.innerHeight - offset - bounds.height
+          return !controls.some(rect => rect.left < bounds.right + 8 && rect.right > bounds.left - 8 && rect.top < top + bounds.height + 8 && rect.bottom > top - 8)
+        })
+        setBottom(safe ?? null)
+      })
+    }
+    const observer = new ResizeObserver(position)
+    const content = document.querySelector('.workspace-container')
+    if (content) observer.observe(content)
+    document.addEventListener('scroll', position, true)
+    window.addEventListener('resize', position)
+    position()
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); document.removeEventListener('scroll', position, true); window.removeEventListener('resize', position) }
+  }, [pathname, user?.role])
   useEffect(() => {
     if (user?.role === 'student')
       void api
@@ -68,6 +95,7 @@ export function ExpertSupport() {
         ref={trigger}
         type="button"
         className="expert-support-trigger"
+        style={{ bottom: bottom ?? 24, visibility: bottom === null ? 'hidden' : undefined }}
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
       >

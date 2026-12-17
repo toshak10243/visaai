@@ -1,0 +1,15 @@
+{
+  "completed": true,
+  "checks": 11,
+  "syntheticOnly": true,
+  "adminDraft": true,
+  "publicationConsentGuard": true,
+  "keyboardFocus": true,
+  "desktopTabletMobile": true,
+  "accessibility": {
+    "violations": [],
+    "incomplete": 0
+  },
+  "consoleErrors": 0,
+  "externalRequests": 0
+}

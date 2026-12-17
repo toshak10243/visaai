@@ -1,0 +1,123 @@
+{
+  "syntheticRowsPerTable": 50000,
+  "syntheticOwners": 10000,
+  "results": [
+    {
+      "label": "owner-history",
+      "planningMs": 0.5,
+      "executionMs": 0.119,
+      "plan": {
+        "node": "Limit",
+        "rows": 5,
+        "loops": 1,
+        "sharedHitBlocks": 0,
+        "localHitBlocks": 4,
+        "children": [
+          {
+            "node": "Sort",
+            "rows": 5,
+            "loops": 1,
+            "sharedHitBlocks": 0,
+            "localHitBlocks": 4,
+            "children": [
+              {
+                "node": "Bitmap Heap Scan",
+                "rows": 5,
+                "loops": 1,
+                "sharedHitBlocks": 0,
+                "localHitBlocks": 4,
+                "children": [
+                  {
+                    "node": "Bitmap Index Scan",
+                    "rows": 5,
+                    "loops": 1,
+                    "sharedHitBlocks": 0,
+                    "localHitBlocks": 0,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "owner-jobs",
+      "planningMs": 0.34,
+      "executionMs": 0.268,
+      "plan": {
+        "node": "Limit",
+        "rows": 5,
+        "loops": 1,
+        "sharedHitBlocks": 0,
+        "localHitBlocks": 5,
+        "children": [
+          {
+            "node": "Sort",
+            "rows": 5,
+            "loops": 1,
+            "sharedHitBlocks": 0,
+            "localHitBlocks": 5,
+            "children": [
+              {
+                "node": "Bitmap Heap Scan",
+                "rows": 5,
+                "loops": 1,
+                "sharedHitBlocks": 0,
+                "localHitBlocks": 5,
+                "children": [
+                  {
+                    "node": "Bitmap Index Scan",
+                    "rows": 5,
+                    "loops": 1,
+                    "sharedHitBlocks": 0,
+                    "localHitBlocks": 0,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "ready-queue",
+      "planningMs": 0.137,
+      "executionMs": 0.062,
+      "plan": {
+        "node": "Limit",
+        "rows": 1,
+        "loops": 1,
+        "sharedHitBlocks": 0,
+        "localHitBlocks": 2,
+        "children": [
+          {
+            "node": "LockRows",
+            "rows": 1,
+            "loops": 1,
+            "sharedHitBlocks": 0,
+            "localHitBlocks": 2,
+            "children": [
+              {
+                "node": "Index Scan",
+                "rows": 1,
+                "loops": 1,
+                "sharedHitBlocks": 0,
+                "localHitBlocks": 1,
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "sourceRecordsChanged": false,
+  "limitations": [
+    "Temporary synthetic distributions and copied query shapes, not representative production data or cluster capacity.",
+    "No 10,000-concurrent-user load or multi-host lock/recovery proof.",
+    "Actual source-database query plans remain a separate owner/staging acceptance gate."
+  ]
+}

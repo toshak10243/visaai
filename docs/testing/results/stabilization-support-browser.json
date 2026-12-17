@@ -1,0 +1,27 @@
+{
+  "checks": 13,
+  "passed": [
+    "support trigger does not overlap visible primary controls",
+    "neutral approved WhatsApp link",
+    "support dialog keyboard focus restoration",
+    "approved support contacts",
+    "callback explicit consent and receipt",
+    "support viewport 390",
+    "support viewport 768",
+    "support viewport 1440",
+    "private request created in browser",
+    "fragment token removed from address bar",
+    "scoped upload submission and safe receipt",
+    "private upload mobile containment",
+    "staff callback workspace and student-only widget"
+  ],
+  "pageErrors": [],
+  "accessibility": [
+    {
+      "violations": [],
+      "incomplete": 0
+    }
+  ],
+  "syntheticOnly": true,
+  "externalNavigation": false
+}

@@ -1,0 +1,8 @@
+{
+  "syntheticOnly": true,
+  "persistentBrowserRestart": true,
+  "httpOnlyCookie": true,
+  "defaultRemembered": true,
+  "rememberedIdleBeyondOneDay": true,
+  "externalProviderCalls": false
+}

@@ -102,4 +102,49 @@ describe('Browser session behaviour', () => {
     await expect(pending).rejects.toThrow('Session changed')
     expect(getAccessToken()).toBe('explicit-login')
   })
+
+  it('does not expire a newer login when an older refresh is rejected', async () => {
+    setAccessToken('old-access')
+    let rejectRefresh!: () => void
+    let started!: () => void
+    const waiting = new Promise<void>(resolve => { started = resolve })
+    const gate = new Promise<void>(resolve => { rejectRefresh = resolve })
+    api.defaults.adapter = async config => {
+      if (config.url === '/auth/refresh') { started(); await gate }
+      throw failure(401, config)
+    }
+    const request = api.get('/profiles/me')
+    await waiting
+    useAuthStore.getState().acceptSession({ accessToken: 'new-login', user: account as never })
+    rejectRefresh()
+    await expect(request).rejects.toBeDefined()
+    expect(getAccessToken()).toBe('new-login')
+    expect(events).not.toHaveBeenCalled()
+  })
+
+  it('retries a delayed stale-token 401 with the current token without rotating again', async () => {
+    setAccessToken('expired')
+    let release!: () => void
+    let started!: () => void
+    const waiting = new Promise<void>(resolve => { started = resolve })
+    const gate = new Promise<void>(resolve => { release = resolve })
+    let refreshes = 0
+    api.defaults.adapter = async config => {
+      if (config.url === '/auth/refresh') {
+        refreshes++
+        return { data: { accessToken: 'current', user: account }, status: 200, statusText: 'OK', headers: {}, config }
+      }
+      if (config.url === '/slow' && config.headers.Authorization === 'Bearer expired') {
+        started(); await gate; throw failure(401, config)
+      }
+      if (config.headers.Authorization !== 'Bearer current') throw failure(401, config)
+      return { data: { ok: true }, status: 200, statusText: 'OK', headers: {}, config }
+    }
+    const slow = api.get('/slow')
+    await waiting
+    await api.get('/fast')
+    release()
+    expect((await slow).data.ok).toBe(true)
+    expect(refreshes).toBe(1)
+  })
 })

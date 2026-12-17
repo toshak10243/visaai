@@ -1,0 +1,97 @@
+{
+  "syntheticOnly": true,
+  "concurrency": 3,
+  "requests": 44,
+  "operations": [
+    {
+      "route": "/profiles/dashboard",
+      "samples": 6,
+      "p50Ms": 18.170100000000275,
+      "p95Ms": 333.43489999999997,
+      "maxMs": 333.43489999999997
+    },
+    {
+      "route": "/profiles/portfolio",
+      "samples": 6,
+      "p50Ms": 29.445999999999913,
+      "p95Ms": 101.53929999999991,
+      "maxMs": 101.53929999999991
+    },
+    {
+      "route": "/documents/library",
+      "samples": 6,
+      "p50Ms": 21.618099999999686,
+      "p95Ms": 32.59299999999985,
+      "maxMs": 32.59299999999985
+    },
+    {
+      "route": "/documents/planning-checklist",
+      "samples": 6,
+      "p50Ms": 21.7175000000002,
+      "p95Ms": 73.87089999999989,
+      "maxMs": 73.87089999999989
+    },
+    {
+      "route": "/discovery/catalogue",
+      "samples": 6,
+      "p50Ms": 22.5296000000003,
+      "p95Ms": 76.85989999999993,
+      "maxMs": 76.85989999999993
+    },
+    {
+      "route": "/visa-preparation/context",
+      "samples": 6,
+      "p50Ms": 22.9042000000004,
+      "p95Ms": 93.05450000000019,
+      "maxMs": 93.05450000000019
+    },
+    {
+      "route": "/document-workflow/requests",
+      "samples": 6,
+      "p50Ms": 28.61740000000009,
+      "p95Ms": 39.227400000000216,
+      "maxMs": 39.227400000000216
+    }
+  ],
+  "overall": {
+    "samples": 44,
+    "p50Ms": 26.395899999999983,
+    "p95Ms": 101.53929999999991,
+    "maxMs": 333.43489999999997
+  },
+  "queryPlans": [
+    {
+      "label": "owner-documents",
+      "planningMs": 7.565,
+      "executionMs": 0.058,
+      "rootNode": "Limit",
+      "actualRows": 0,
+      "estimatedRows": 1,
+      "sharedHits": 4
+    },
+    {
+      "label": "pending-requests",
+      "planningMs": 4.776,
+      "executionMs": 0.09,
+      "rootNode": "Limit",
+      "actualRows": 0,
+      "estimatedRows": 1,
+      "sharedHits": 5
+    },
+    {
+      "label": "published-catalogue",
+      "planningMs": 4.777,
+      "executionMs": 0.189,
+      "rootNode": "Limit",
+      "actualRows": 20,
+      "estimatedRows": 20,
+      "sharedHits": 19
+    }
+  ],
+  "externalRequests": 0,
+  "limitations": [
+    "Six samples per route on one development host; background OCR and other checks may compete for CPU.",
+    "Empty synthetic owner and actual small catalogue are not representative production cardinalities.",
+    "Read-only API burst does not establish upload/worker throughput or 10000-user capacity."
+  ]
+}

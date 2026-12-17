@@ -1,0 +1,40 @@
+{
+  "backend": {
+    "suites": 43,
+    "tests": 441,
+    "passed": true
+  },
+  "python": {
+    "tests": 180,
+    "subtests": 4,
+    "passed": true,
+    "warnings": 1
+  },
+  "isolatedPostgres": {
+    "auth": 55,
+    "profile": 28,
+    "vault": 43
+  },
+  "liveClamavChecks": 34,
+  "liveVisaApiChecks": 49,
+  "stakeholderApiChecks": 29,
+  "catalogueMaintenanceChecks": 15,
+  "frontendFormNavigationChecks": 74,
+  "sameStudentJourneyCheckpoints": 9,
+  "sameStudentJourneyCompleted": true,
+  "responsiveViewportChecks": 496,
+  "routeRolePairs": 62,
+  "axeScopes": 25,
+  "axeViolations": 0,
+  "axeIncomplete": 0,
+  "supportBrowserChecks": 13,
+  "assetChecks": 12,
+  "emailRenderChecks": 6,
+  "backendBuildLint": true,
+  "frontendBuildTypeScriptLint": true,
+  "externalGeneration": false,
+  "realEmailSentByTests": false,
+  "ownerAcceptance": "PENDING",
+  "productionReadiness": "NOT_ESTABLISHED",
+  "note": "Distinct suite/scenario counts; not summed into a single product test total."
+}

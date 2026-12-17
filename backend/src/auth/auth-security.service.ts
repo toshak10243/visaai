@@ -737,7 +737,9 @@ export class AuthSecurityService implements OnModuleInit, OnModuleDestroy {
         }
         try {
           const mail = this.open(job.payload);
-          if (job.document_request_id && process.env.LOCAL_OCR_ACCEPTANCE === 'true' && /@example\.test$/i.test(mail.to)) {
+          // Reserved synthetic recipients must never reach a real SMTP provider
+          // during local acceptance, including signup/recovery (not just reminders).
+          if (process.env.LOCAL_OCR_ACCEPTANCE === 'true' && /@example\.test$/i.test(mail.to)) {
             await this.db.query("UPDATE auth_mail_jobs SET status='expired',payload=NULL,leased_until=NULL WHERE id=$1",[job.id]);
             continue;
           }

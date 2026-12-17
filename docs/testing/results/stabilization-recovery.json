@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-17T11:13:50.529Z",
+  "scope": "Actual local logical database snapshot, encrypted vault backup and isolated restore; no app workers/network integrations started on restored data",
+  "status": "passed",
+  "backupMs": 20794,
+  "restoreAndVerificationMs": 13173,
+  "publicTableCountsMatched": true,
+  "allReferencedLocalFileHashesMatched": true,
+  "encryptedResultsReviewsSuggestionsDecrypted": true,
+  "approvalLedgerMatched": true,
+  "missingKeysDenied": true,
+  "isolatedOldKeyCompatibility": true,
+  "liveDatabaseOverwritten": false,
+  "externalRequests": 0,
+  "limitations": [
+    "Logical local snapshot only; no off-host disaster, PITR/WAL, cloud object recovery or production RTO/SLA claim.",
+    "Actual private row counts, file identities and plaintext values are never exported. Encrypted backups require separately secured existing keys.",
+    "Per-payload decrypt verification bounded to 100 results, reviews and suggestions each; table counts cover all public tables."
+  ]
+}

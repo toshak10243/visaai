@@ -1,0 +1,21 @@
+# Stabilization bug register
+
+17 December 2026. Baseline `9377bf6`. Only observed defects are recorded as fixed; unexecuted scenarios are not implied passed.
+
+| ID | Severity / scope | Reproduction and root cause | Fix and verification |
+| --- | --- | --- | --- |
+| QA-001 | P1 session client | Start an authenticated request, delay its failed refresh, then install a successful newer login. The old refresh's 401 unconditionally cleared the new access token and emitted session-expired. New regression failed with actual token null. | Compare session generation before clearing state. Focused regression now preserves the newer login and emits no expired event. No backend/cookie checks weakened. |
+| QA-002 | P2 session rotation | Delay one old-token 401 while a faster request refreshes successfully. The late response caused a second unnecessary refresh. Regression observed two rotations instead of one. | Retry the delayed request with the current in-memory access credential before rotating again; one-retry bound remains. Regression observes exactly one rotation. |
+| QA-003 | P2 OCR reconciliation UI | In a populated academic review, open Controlled profile update. Unstyled `form-grid` and inline labels crowded dropdowns together. Screenshot inspected using synthetic data. | Shared `ws-form-grid`/`ws-field` and explicit IDs/label associations; integrated browser checks select, confirm and reconcile a supported field. Original machine results remain immutable. |
+| QA-004 | P2 accessibility | Profile fallback avatar used aria-label on a generic span without an applicable role. Axe returned aria-prohibited-attr as incomplete. | Add image semantics for labelled initials; final scoped browser audit verifies the actual rendered profile. |
+| QA-005 | P3 accessibility | Three role dashboard scopes reported contrast checks inconclusive on decorative Unicode arrows. | Replace those glyphs with hidden SVG arrows, retaining visible action text and inherited colours; rerun scoped axe. This does not claim full accessibility certification. |
+| QA-006 | P2 synthetic mail safety | Acceptance worker suppressed reserved example.test document reminders only; signup/recovery fixtures could otherwise reach the configured SMTP provider. | Suppress all reserved example.test outbox deliveries in acceptance mode, erase payload and classify expired, never sent. Actual signup OTP still uses the HMAC challenge via a local synthetic mail sink. Normal real-recipient mail behavior is unchanged. |
+| QA-007 | Moderate dependency | Production npm audit identified node-semver ReDoS in nested jsonwebtoken dependency (GHSA-rfgr-cjwv-66j6). | Compatible semver patch update only, lifecycle scripts disabled; final audit and auth regression determine delivered status. No major framework upgrade. |
+
+Test-harness corrections: old pre-rebrand mobile drawer name, boolean onboarding selects, implicit-label option text, outbox erasure timing and treating `/universities/legacy` as a UUID detail route were invalid assertions/assumptions, not product defects. Initial failed runs are excluded from passing counts. Builds and service restarts are serialized before final browser verification to avoid testing a changing artifact.
+
+Additional recovery fixes: **QA-008 (P2)** ? OCR review now exposes the existing protected failed-scan retry with a blocked-state explanation; the synthetic failure fixture must recover through actual ClamAV. **QA-009 (P2)** ? native restart previously waited for Next/Nest listeners but sampled OCR HTTP readiness only once; bounded all-port readiness polling removes the premature failure without treating unavailable services as healthy.
+
+**QA-010 (P2)** ? manual synthetic dashboard screenshot showed the fixed support trigger covering Continue. It now selects a non-overlapping vertical placement on layout/scroll/resize, or temporarily hides when all positions conflict; the dedicated support page remains available. Browser regression checks actual control rectangles and keyboard/dialog behavior.
+
+No reproduced P0 defect was established by the completed checks. That is not a claim that all vulnerabilities or all data-loss cases have been excluded. Real-device, independent OCR, full manual assistive technology, provider inbox/OAuth and staging failure/capacity checks remain open.

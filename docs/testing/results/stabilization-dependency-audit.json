@@ -1,0 +1,239 @@
+{
+  "backend": {
+    "allDependencies": {
+      "info": 0,
+      "low": 3,
+      "moderate": 20,
+      "high": 2,
+      "critical": 0,
+      "total": 25
+    },
+    "productionDependencies": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "findings": [
+      {
+        "package": "@jest/core",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "@jest/expect",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "@jest/globals",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "@jest/reporters",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "@jest/transform",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": {
+          "name": "ts-jest",
+          "version": "29.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "@nestjs/cli",
+        "severity": "low",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "@nestjs/mau",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": {
+          "name": "@nestjs/mau",
+          "version": "0.0.6",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "babel-jest",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": {
+          "name": "ts-jest",
+          "version": "29.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "babel-plugin-istanbul",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": {
+          "name": "ts-jest",
+          "version": "29.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "external-editor",
+        "severity": "low",
+        "developmentOnly": true,
+        "fixAvailable": {
+          "name": "@nestjs/mau",
+          "version": "0.0.6",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "glob",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": {
+          "name": "ts-jest",
+          "version": "29.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "inquirer",
+        "severity": "low",
+        "developmentOnly": true,
+        "fixAvailable": {
+          "name": "@nestjs/mau",
+          "version": "0.0.6",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "jest",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "jest-circus",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "jest-cli",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "jest-config",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "jest-resolve-dependencies",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "jest-runner",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "jest-runtime",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "jest-snapshot",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": true
+      },
+      {
+        "package": "minimatch",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": {
+          "name": "ts-jest",
+          "version": "29.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "test-exclude",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": {
+          "name": "ts-jest",
+          "version": "29.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "tmp",
+        "severity": "high",
+        "developmentOnly": true,
+        "fixAvailable": {
+          "name": "@nestjs/mau",
+          "version": "0.0.6",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "ts-jest",
+        "severity": "moderate",
+        "developmentOnly": true,
+        "fixAvailable": {
+          "name": "ts-jest",
+          "version": "29.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "undici",
+        "severity": "high",
+        "developmentOnly": true,
+        "fixAvailable": {
+          "name": "@nestjs/mau",
+          "version": "0.0.6",
+          "isSemVerMajor": true
+        }
+      }
+    ]
+  },
+  "frontend": {
+    "allDependencies": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "productionDependencies": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "findings": []
+  }
+}

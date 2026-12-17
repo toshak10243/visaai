@@ -36,6 +36,7 @@ export function ProfileAvatar({
     <span
       className="account-initial"
       style={{ width: size, height: size }}
+      role="img"
       aria-label="Profile initials"
     >
       {name?.trim().slice(0, 1) || 'S'}

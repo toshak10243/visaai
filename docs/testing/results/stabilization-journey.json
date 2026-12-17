@@ -1,0 +1,38 @@
+{
+  "completed": true,
+  "stage": "callback and restoration",
+  "checks": [
+    "real registration, unchecked marketing, actual OTP challenge consumption",
+    "all eight onboarding sections saved through browser, 100% information completion",
+    "actual image upload, clean ClamAV, native OCR, saved correction, explicit confirmation and reconciliation",
+    "preparation export contains current extraction and persisted correction",
+    "saved-profile recommendations, shortlist and side-by-side comparison",
+    "authenticated private-link resume upload follows clean scan and local extraction",
+    "isolated failed-scan fixture recovers through protected retry and real ClamAV",
+    "saved financial plan, declared funding, conservative visa assessment and private report",
+    "consent callback and logout/login retain portfolio and private shortlist"
+  ],
+  "errors": [],
+  "serverFailures": [],
+  "timings": [
+    {
+      "operation": "/profiles/portfolio",
+      "ms": 44.05649999999969
+    },
+    {
+      "operation": "/profiles/portfolio",
+      "ms": 39.399099999998725
+    },
+    {
+      "operation": "/profiles/portfolio",
+      "ms": 56.86800000000221
+    },
+    {
+      "operation": "/discovery/saved",
+      "ms": 36.87360000000626
+    }
+  ],
+  "syntheticOnly": true,
+  "externalGeneration": false,
+  "actualInboxDelivery": false
+}

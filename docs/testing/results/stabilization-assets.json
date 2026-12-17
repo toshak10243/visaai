@@ -1,0 +1,19 @@
+{
+  "checks": 12,
+  "passed": [
+    "brand title, domain, self-hosted font and no old visible product name",
+    "manifest brand and palette",
+    "manifest icon 192x192 any",
+    "manifest icon 512x512 any",
+    "manifest icon 192x192 maskable",
+    "manifest icon 512x512 maskable",
+    "asset /favicon.ico",
+    "asset /apple-icon.png",
+    "asset /fonts/plus-jakarta-sans/PlusJakartaSans-Variable.ttf",
+    "asset /branding/digiabroad/logos/education-symbol.png",
+    "asset /branding/digiabroad/logos/wordmark.png",
+    "asset /branding/digiabroad/logos/horizontal-with-domain.png"
+  ],
+  "externalNavigation": false,
+  "physicalPwaInstall": false
+}

@@ -1,0 +1,6 @@
+{
+  "ping": "PONG",
+  "usedForOcrQueue": false,
+  "queue": "PostgreSQL durable jobs",
+  "localOnly": true
+}

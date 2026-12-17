@@ -1,0 +1,699 @@
+{
+  "syntheticOnly": true,
+  "dataset": "Existing known development fixtures; no independent accuracy claim",
+  "secondaryEnabled": false,
+  "documents": 24,
+  "fieldMatches": 49,
+  "annotatedFields": 49,
+  "records": [
+    {
+      "case": 1,
+      "category": "marksheet_12",
+      "format": "searchable-pdf",
+      "annotatedFields": 4,
+      "status": "COMPLETED",
+      "detectedType": "academic",
+      "fieldMatches": 4,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 737.0,
+        "parsingValidationMs": 136.96,
+        "secondaryOrchestrationMs": 0.12
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 2,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 3466.28,
+      "cpuSeconds": 0.578,
+      "sampledPeakRssBytes": 92663808
+    },
+    {
+      "case": 2,
+      "category": "degree",
+      "format": "searchable-pdf",
+      "annotatedFields": 2,
+      "status": "COMPLETED",
+      "detectedType": "academic",
+      "fieldMatches": 2,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 19.93,
+        "parsingValidationMs": 6.91,
+        "secondaryOrchestrationMs": 0.09
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 39.29,
+      "cpuSeconds": 0.016,
+      "sampledPeakRssBytes": 89518080
+    },
+    {
+      "case": 3,
+      "category": "ielts_trf",
+      "format": "searchable-pdf",
+      "annotatedFields": 2,
+      "status": "COMPLETED",
+      "detectedType": "ielts",
+      "fieldMatches": 2,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 17.2,
+        "parsingValidationMs": 20.44,
+        "secondaryOrchestrationMs": 0.07
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 61.15,
+      "cpuSeconds": 0.031,
+      "sampledPeakRssBytes": 91295744
+    },
+    {
+      "case": 4,
+      "category": "pte_score",
+      "format": "searchable-pdf",
+      "annotatedFields": 1,
+      "status": "COMPLETED",
+      "detectedType": "pte",
+      "fieldMatches": 1,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 21.34,
+        "parsingValidationMs": 5.54,
+        "secondaryOrchestrationMs": 0.14
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 41.39,
+      "cpuSeconds": 0.047,
+      "sampledPeakRssBytes": 89698304
+    },
+    {
+      "case": 5,
+      "category": "toefl_score",
+      "format": "searchable-pdf",
+      "annotatedFields": 1,
+      "status": "COMPLETED",
+      "detectedType": "toefl",
+      "fieldMatches": 1,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 29.05,
+        "parsingValidationMs": 5.65,
+        "secondaryOrchestrationMs": 0.1
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 41.59,
+      "cpuSeconds": 0.031,
+      "sampledPeakRssBytes": 89743360
+    },
+    {
+      "case": 6,
+      "category": "duolingo",
+      "format": "searchable-pdf",
+      "annotatedFields": 1,
+      "status": "COMPLETED",
+      "detectedType": "duolingo",
+      "fieldMatches": 1,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 22.35,
+        "parsingValidationMs": 1.8,
+        "secondaryOrchestrationMs": 0.07
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 33.08,
+      "cpuSeconds": 0.031,
+      "sampledPeakRssBytes": 89743360
+    },
+    {
+      "case": 7,
+      "category": "resume",
+      "format": "searchable-pdf",
+      "annotatedFields": 2,
+      "status": "COMPLETED",
+      "detectedType": "resume",
+      "fieldMatches": 2,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 34.77,
+        "parsingValidationMs": 41.3,
+        "secondaryOrchestrationMs": 0.13
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 107.34,
+      "cpuSeconds": 0.109,
+      "sampledPeakRssBytes": 92622848
+    },
+    {
+      "case": 8,
+      "category": "experience_letter",
+      "format": "searchable-pdf",
+      "annotatedFields": 1,
+      "status": "COMPLETED",
+      "detectedType": "employment",
+      "fieldMatches": 1,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 28.86,
+        "parsingValidationMs": 11.09,
+        "secondaryOrchestrationMs": 0.13
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 53.54,
+      "cpuSeconds": 0.062,
+      "sampledPeakRssBytes": 89788416
+    },
+    {
+      "case": 9,
+      "category": "bank_statement",
+      "format": "searchable-pdf",
+      "annotatedFields": 2,
+      "status": "COMPLETED",
+      "detectedType": "financial",
+      "fieldMatches": 2,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.026755852842809364,
+      "wordErrorRate": 0.02127659574468085,
+      "timings": {
+        "localExtractionMs": 19.96,
+        "parsingValidationMs": 14.59,
+        "secondaryOrchestrationMs": 0.12
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 1,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 88.75,
+      "cpuSeconds": 0.094,
+      "sampledPeakRssBytes": 89853952
+    },
+    {
+      "case": 10,
+      "category": "loan_letter",
+      "format": "searchable-pdf",
+      "annotatedFields": 1,
+      "status": "COMPLETED",
+      "detectedType": "funding",
+      "fieldMatches": 1,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 15.7,
+        "parsingValidationMs": 6.92,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 33.58,
+      "cpuSeconds": 0.031,
+      "sampledPeakRssBytes": 91648000
+    },
+    {
+      "case": 11,
+      "category": "offer_letter",
+      "format": "searchable-pdf",
+      "annotatedFields": 1,
+      "status": "COMPLETED",
+      "detectedType": "university",
+      "fieldMatches": 1,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 22.0,
+        "parsingValidationMs": 12.05,
+        "secondaryOrchestrationMs": 0.04
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 56.79,
+      "cpuSeconds": 0.047,
+      "sampledPeakRssBytes": 90038272
+    },
+    {
+      "case": 12,
+      "category": "visa_refusal",
+      "format": "searchable-pdf",
+      "annotatedFields": 1,
+      "status": "COMPLETED",
+      "detectedType": "immigration",
+      "fieldMatches": 1,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 27.67,
+        "parsingValidationMs": 5.56,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 42.37,
+      "cpuSeconds": 0.031,
+      "sampledPeakRssBytes": 90034176
+    },
+    {
+      "case": 13,
+      "category": "passport",
+      "format": "searchable-pdf",
+      "annotatedFields": 1,
+      "status": "COMPLETED",
+      "detectedType": "passport",
+      "fieldMatches": 1,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 26.62,
+        "parsingValidationMs": 12.87,
+        "secondaryOrchestrationMs": 0.08
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 68.99,
+      "cpuSeconds": 0.078,
+      "sampledPeakRssBytes": 89948160
+    },
+    {
+      "case": 14,
+      "category": "unknown",
+      "format": "searchable-pdf",
+      "annotatedFields": 0,
+      "status": "PARTIAL",
+      "detectedType": "UNKNOWN",
+      "fieldMatches": 0,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 19.4,
+        "parsingValidationMs": 0.75,
+        "secondaryOrchestrationMs": 0.02
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 24.04,
+      "cpuSeconds": 0.031,
+      "sampledPeakRssBytes": 89935872
+    },
+    {
+      "case": 15,
+      "category": "marksheet_12",
+      "format": "image",
+      "annotatedFields": 4,
+      "status": "COMPLETED",
+      "detectedType": "academic",
+      "fieldMatches": 4,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 10812.84,
+        "parsingValidationMs": 6.99,
+        "secondaryOrchestrationMs": 0.14
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 1714.38,
+          "recognitionMs": 9065.19,
+          "recognitionCalls": 1
+        }
+      ],
+      "tableRows": 2,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 10848.32,
+      "cpuSeconds": 15.062,
+      "sampledPeakRssBytes": 580329472
+    },
+    {
+      "case": 16,
+      "category": "passport",
+      "format": "image",
+      "annotatedFields": 1,
+      "status": "COMPLETED",
+      "detectedType": "passport",
+      "fieldMatches": 1,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 6664.66,
+        "parsingValidationMs": 5.1,
+        "secondaryOrchestrationMs": 0.07
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 293.49,
+          "recognitionMs": 6346.63,
+          "recognitionCalls": 1
+        }
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 6703.6,
+      "cpuSeconds": 12.234,
+      "sampledPeakRssBytes": 831414272
+    },
+    {
+      "case": 17,
+      "category": "resume",
+      "format": "image",
+      "annotatedFields": 2,
+      "status": "COMPLETED",
+      "detectedType": "resume",
+      "fieldMatches": 2,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 5180.33,
+        "parsingValidationMs": 3.61,
+        "secondaryOrchestrationMs": 0.07
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 313.41,
+          "recognitionMs": 4840.6,
+          "recognitionCalls": 1
+        }
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 5210.27,
+      "cpuSeconds": 9.828,
+      "sampledPeakRssBytes": 794939392
+    },
+    {
+      "case": 18,
+      "category": "bank_statement",
+      "format": "image",
+      "annotatedFields": 2,
+      "status": "COMPLETED",
+      "detectedType": "financial",
+      "fieldMatches": 2,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.026755852842809364,
+      "wordErrorRate": 0.02127659574468085,
+      "timings": {
+        "localExtractionMs": 7262.99,
+        "parsingValidationMs": 7.82,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 490.42,
+          "recognitionMs": 6743.44,
+          "recognitionCalls": 1
+        }
+      ],
+      "tableRows": 1,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 7322.05,
+      "cpuSeconds": 12.297,
+      "sampledPeakRssBytes": 819900416
+    },
+    {
+      "case": 19,
+      "category": "ielts_trf",
+      "format": "image",
+      "annotatedFields": 2,
+      "status": "COMPLETED",
+      "detectedType": "ielts",
+      "fieldMatches": 2,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 6673.38,
+        "parsingValidationMs": 4.23,
+        "secondaryOrchestrationMs": 0.08
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 546.37,
+          "recognitionMs": 6108.45,
+          "recognitionCalls": 1
+        }
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 6692.04,
+      "cpuSeconds": 11.516,
+      "sampledPeakRssBytes": 842244096
+    },
+    {
+      "case": 20,
+      "category": "marksheet_12",
+      "format": "rotated",
+      "annotatedFields": 4,
+      "status": "COMPLETED",
+      "detectedType": "academic",
+      "fieldMatches": 4,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.4084507042253521,
+      "wordErrorRate": 0.4857142857142857,
+      "timings": {
+        "localExtractionMs": 5742.65,
+        "parsingValidationMs": 7.97,
+        "secondaryOrchestrationMs": 0.12
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 513.78,
+          "recognitionMs": 5199.82,
+          "recognitionCalls": 1
+        }
+      ],
+      "tableRows": 2,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 5779.57,
+      "cpuSeconds": 9.094,
+      "sampledPeakRssBytes": 842403840
+    },
+    {
+      "case": 21,
+      "category": "marksheet_12",
+      "format": "blurred",
+      "annotatedFields": 4,
+      "status": "PARTIAL",
+      "detectedType": "academic",
+      "fieldMatches": 4,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 4125.3,
+        "parsingValidationMs": 4.36,
+        "secondaryOrchestrationMs": 0.05
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 281.8,
+          "recognitionMs": 3791.47,
+          "recognitionCalls": 1
+        }
+      ],
+      "tableRows": 2,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 4141.39,
+      "cpuSeconds": 7.531,
+      "sampledPeakRssBytes": 796102656
+    },
+    {
+      "case": 22,
+      "category": "marksheet_12",
+      "format": "skewed",
+      "annotatedFields": 4,
+      "status": "COMPLETED",
+      "detectedType": "academic",
+      "fieldMatches": 4,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 6912.0,
+        "parsingValidationMs": 11.57,
+        "secondaryOrchestrationMs": 3.3
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 270.86,
+          "recognitionMs": 6623.36,
+          "recognitionCalls": 1
+        }
+      ],
+      "tableRows": 2,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 7468.51,
+      "cpuSeconds": 12.547,
+      "sampledPeakRssBytes": 695676928
+    },
+    {
+      "case": 23,
+      "category": "marksheet_12",
+      "format": "low_resolution",
+      "annotatedFields": 4,
+      "status": "PARTIAL",
+      "detectedType": "academic",
+      "fieldMatches": 4,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 3383.55,
+        "parsingValidationMs": 6.0,
+        "secondaryOrchestrationMs": 0.21
+      },
+      "pageTimings": [
+        {
+          "preprocessingMs": 118.55,
+          "recognitionMs": 3248.03,
+          "recognitionCalls": 1
+        }
+      ],
+      "tableRows": 2,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 3424.04,
+      "cpuSeconds": 5.062,
+      "sampledPeakRssBytes": 273137664
+    },
+    {
+      "case": 24,
+      "category": "resume",
+      "format": "docx",
+      "annotatedFields": 2,
+      "status": "COMPLETED",
+      "detectedType": "resume",
+      "fieldMatches": 2,
+      "missingFields": 0,
+      "incorrectFields": 0,
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "timings": {
+        "localExtractionMs": 338.38,
+        "parsingValidationMs": 6.73,
+        "secondaryOrchestrationMs": 0.1
+      },
+      "pageTimings": [
+        null
+      ],
+      "tableRows": 0,
+      "allFieldsRequireReview": true,
+      "externalRequests": 0,
+      "durationMs": 372.58,
+      "cpuSeconds": 0.375,
+      "sampledPeakRssBytes": 198471680
+    }
+  ],
+  "limitations": [
+    "Primary native/RapidOCR bounded regression only; separate Hindi/Paddle routing checks required.",
+    "Table rows counted; table-cell accuracy is not annotated by this corpus.",
+    "No real documents, independent held-out accuracy, mobile devices or staging capacity acceptance."
+  ]
+}

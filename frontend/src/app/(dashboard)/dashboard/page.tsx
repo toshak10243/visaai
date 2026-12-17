@@ -68,7 +68,7 @@ function StaffOverview() {
                           : 'Maintain sourced programme requirements and published versions.'}
                   </span>
                   <small>
-                    Open workspace <span aria-hidden="true">→</span>
+                    Open workspace <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
                   </small>
                 </Link>
               ))}

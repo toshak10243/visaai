@@ -1,0 +1,12 @@
+{
+  "scope": "Actual isolated loopback Paddle/FastAPI with generated SPECIMEN only",
+  "unauthorizedDenied": true,
+  "capabilitiesEngine": "paddleocr",
+  "streamResult": true,
+  "cancelledStreamRecovered": true,
+  "method": "paddleocr",
+  "annotatedMarksMatched": true,
+  "externalAiRequests": 0,
+  "authenticityVerified": false,
+  "productionReady": false
+}

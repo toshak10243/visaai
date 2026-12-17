@@ -72,12 +72,22 @@ def main():
   for _ in range(30):
    if listeners(3000) and listeners(4000):break
    time.sleep(1)
- status=[]
- for port,route in [(3000,'/login'),(4000,'/api/v1/auth/policies'),(8000,'/api/v1/documents/capabilities'),(8001,'/api/v1/documents/capabilities'),(8002,'/api/v1/documents/capabilities')]:
-  try:
-   r=httpx.get(f'http://127.0.0.1:{port}{route}',headers={'X-Service-Key':env.get('OCR_SERVICE_KEY','')} if port>=8000 else {},timeout=8,trust_env=False)
-   status.append({'port':port,'httpStatus':r.status_code,'healthy':r.status_code==200})
-  except Exception:status.append({'port':port,'healthy':False})
+ def http_status():
+  status=[]
+  for port,route in [(3000,'/login'),(4000,'/api/v1/auth/policies'),(8000,'/api/v1/documents/capabilities'),(8001,'/api/v1/documents/capabilities'),(8002,'/api/v1/documents/capabilities')]:
+   try:
+    r=httpx.get(f'http://127.0.0.1:{port}{route}',headers={'X-Service-Key':env.get('OCR_SERVICE_KEY','')} if port>=8000 else {},timeout=8,trust_env=False)
+    status.append({'port':port,'httpStatus':r.status_code,'healthy':r.status_code==200})
+   except Exception:status.append({'port':port,'healthy':False})
+  return status
+ # Process creation/listening is not HTTP readiness. Native Python imports can
+ # finish after Next/Nest are already listening, especially under local load.
+ status=http_status()
+ if args.action in ('start','restart'):
+  deadline=time.monotonic()+90
+  while not all(item['healthy'] for item in status) and time.monotonic()<deadline:
+   time.sleep(1)
+   status=http_status()
  scanner_command=['node','--env-file=.env','backend/scripts/check-clamav.cjs']
  if args.action in ('start','restart'):
   deadline=time.monotonic()+60
