@@ -1,4 +1,4 @@
-const FRONTEND = process.env.ACCEPTANCE_FRONTEND_URL || "http://localhost:3000";
+const FRONTEND = process.env.ACCEPTANCE_FRONTEND_URL || "http://localhost:3001";
 // Local synthetic-only UI inventory. Screenshots remain ignored; no owner accounts or provider calls.
 const {
   chromium,
@@ -113,7 +113,7 @@ async function main() {
     failures = [],
     accessibility = [],
     interactions = [];
-  const phase = process.env.PHASE662_ACCEPTANCE==='true'?"phase662":process.env.PHASE661_ACCEPTANCE==='true'?"phase661":process.env.PHASE66_JOURNEY==='true'?"phase66":"stabilization";
+  const phase = process.env.PHASE663_ACCEPTANCE==='true'?"phase663":process.env.PHASE662_ACCEPTANCE==='true'?"phase662":process.env.PHASE661_ACCEPTANCE==='true'?"phase661":process.env.PHASE66_JOURNEY==='true'?"phase66":"stabilization";
   await fs.mkdir(".local-tools/browser-evidence/ui65-" + phase, {
     recursive: true,
   });

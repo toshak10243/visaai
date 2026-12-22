@@ -1,0 +1,4881 @@
+{
+  "syntheticOnly": true,
+  "frozenBeforeEvaluation": true,
+  "semanticDesigns": 30,
+  "structuralRecipes": 6,
+  "encodedFiles": 180,
+  "cases": [
+    {
+      "id": "academic-0-png",
+      "file": "academic-0-png.png",
+      "family": "academic",
+      "format": "png",
+      "design": "academic-0",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Cedar 0",
+        "institution": "Fictional Beacon College 0",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Ecology",
+          "80",
+          "61"
+        ],
+        [
+          "Logic",
+          "80",
+          "68"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 0\nInstitution: Fictional Beacon College 0\nPassing Year: 2023\nSubject | Maximum | Obtained\nEcology | 80 | 61\nLogic | 80 | 68",
+      "sha256": "c78eef21dad731fda9ce202af63ad9c2ac99c7b10c209f1d6c636d7dd2cea736"
+    },
+    {
+      "id": "academic-0-jpeg",
+      "file": "academic-0-jpeg.jpg",
+      "family": "academic",
+      "format": "jpeg",
+      "design": "academic-0",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Cedar 0",
+        "institution": "Fictional Beacon College 0",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Ecology",
+          "80",
+          "61"
+        ],
+        [
+          "Logic",
+          "80",
+          "68"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 0\nInstitution: Fictional Beacon College 0\nPassing Year: 2023\nSubject | Maximum | Obtained\nEcology | 80 | 61\nLogic | 80 | 68",
+      "sha256": "38372b1befc14605334a2b77817af4859b644cde59ee7a2e5079094a55f0277b"
+    },
+    {
+      "id": "academic-0-scanned-pdf",
+      "file": "academic-0-scanned-pdf.pdf",
+      "family": "academic",
+      "format": "scanned-pdf",
+      "design": "academic-0",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Cedar 0",
+        "institution": "Fictional Beacon College 0",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Ecology",
+          "80",
+          "61"
+        ],
+        [
+          "Logic",
+          "80",
+          "68"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 0\nInstitution: Fictional Beacon College 0\nPassing Year: 2023\nSubject | Maximum | Obtained\nEcology | 80 | 61\nLogic | 80 | 68",
+      "sha256": "8c26f4ca1c68aaad4c8771102aff5c5e41755ce62f99cd122e7d582e261708bb"
+    },
+    {
+      "id": "academic-0-hybrid-pdf",
+      "file": "academic-0-hybrid-pdf.pdf",
+      "family": "academic",
+      "format": "hybrid-pdf",
+      "design": "academic-0",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Cedar 0",
+        "institution": "Fictional Beacon College 0",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Ecology",
+          "80",
+          "61"
+        ],
+        [
+          "Logic",
+          "80",
+          "68"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 0\nInstitution: Fictional Beacon College 0\nPassing Year: 2023\nSubject | Maximum | Obtained\nEcology | 80 | 61\nLogic | 80 | 68",
+      "sha256": "d5712117791a197c00cc830ecaa46e882e4f36c4ea2aa1cce953d1eb15334694"
+    },
+    {
+      "id": "academic-0-pdf",
+      "file": "academic-0-pdf.pdf",
+      "family": "academic",
+      "format": "pdf",
+      "design": "academic-0",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Cedar 0",
+        "institution": "Fictional Beacon College 0",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Ecology",
+          "80",
+          "61"
+        ],
+        [
+          "Logic",
+          "80",
+          "68"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 0\nInstitution: Fictional Beacon College 0\nPassing Year: 2023\nSubject | Maximum | Obtained\nEcology | 80 | 61\nLogic | 80 | 68",
+      "sha256": "e1e7c59ea21ebe8b0840c1c4ce729d967987f4c54a83fa8e498763e61909b480"
+    },
+    {
+      "id": "academic-0-docx",
+      "file": "academic-0-docx.docx",
+      "family": "academic",
+      "format": "docx",
+      "design": "academic-0",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Cedar 0",
+        "institution": "Fictional Beacon College 0",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Ecology",
+          "80",
+          "61"
+        ],
+        [
+          "Logic",
+          "80",
+          "68"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 0\nInstitution: Fictional Beacon College 0\nPassing Year: 2023\nSubject | Maximum | Obtained\nEcology | 80 | 61\nLogic | 80 | 68",
+      "sha256": "b40d9fccd89abbe527b0e1f1fd8bdb0a6d03e73c492b97a3f8098bc820574c20"
+    },
+    {
+      "id": "academic-1-png",
+      "file": "academic-1-png.png",
+      "family": "academic",
+      "format": "png",
+      "design": "academic-1",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Cedar 1",
+        "institution": "Fictional Beacon College 1",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "History",
+          "73",
+          "100"
+        ],
+        [
+          "Geometry",
+          "82",
+          "100"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 1\nInstitution: Fictional Beacon College 1\nPassing Year: 2023\nSubject | Obtained | Maximum\nHistory | 73 | 100\nGeometry | 82 | 100",
+      "sha256": "76276aa4d5cb5e386009c3d727c1616b209afe25e0320a0cb53b832c8e2cf143"
+    },
+    {
+      "id": "academic-1-jpeg",
+      "file": "academic-1-jpeg.jpg",
+      "family": "academic",
+      "format": "jpeg",
+      "design": "academic-1",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Cedar 1",
+        "institution": "Fictional Beacon College 1",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "History",
+          "73",
+          "100"
+        ],
+        [
+          "Geometry",
+          "82",
+          "100"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 1\nInstitution: Fictional Beacon College 1\nPassing Year: 2023\nSubject | Obtained | Maximum\nHistory | 73 | 100\nGeometry | 82 | 100",
+      "sha256": "3e7cecf5448c949b2fb7ed1ed47e3a0af23c803b531ce8aa3a3ad23bd61ffb48"
+    },
+    {
+      "id": "academic-1-scanned-pdf",
+      "file": "academic-1-scanned-pdf.pdf",
+      "family": "academic",
+      "format": "scanned-pdf",
+      "design": "academic-1",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Cedar 1",
+        "institution": "Fictional Beacon College 1",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "History",
+          "73",
+          "100"
+        ],
+        [
+          "Geometry",
+          "82",
+          "100"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 1\nInstitution: Fictional Beacon College 1\nPassing Year: 2023\nSubject | Obtained | Maximum\nHistory | 73 | 100\nGeometry | 82 | 100",
+      "sha256": "21f5716fcfff74361995df6bffb843af1b384f9784913929fa194f37cb6f2a35"
+    },
+    {
+      "id": "academic-1-hybrid-pdf",
+      "file": "academic-1-hybrid-pdf.pdf",
+      "family": "academic",
+      "format": "hybrid-pdf",
+      "design": "academic-1",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Cedar 1",
+        "institution": "Fictional Beacon College 1",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "History",
+          "73",
+          "100"
+        ],
+        [
+          "Geometry",
+          "82",
+          "100"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 1\nInstitution: Fictional Beacon College 1\nPassing Year: 2023\nSubject | Obtained | Maximum\nHistory | 73 | 100\nGeometry | 82 | 100",
+      "sha256": "1e6bd4ed2b42f7fa5269f51e71a246f81eab7988c00fb9c2b46e07e3aa90e3cc"
+    },
+    {
+      "id": "academic-1-pdf",
+      "file": "academic-1-pdf.pdf",
+      "family": "academic",
+      "format": "pdf",
+      "design": "academic-1",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Cedar 1",
+        "institution": "Fictional Beacon College 1",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "History",
+          "73",
+          "100"
+        ],
+        [
+          "Geometry",
+          "82",
+          "100"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 1\nInstitution: Fictional Beacon College 1\nPassing Year: 2023\nSubject | Obtained | Maximum\nHistory | 73 | 100\nGeometry | 82 | 100",
+      "sha256": "ee85abc619fd62f61be65d5da089fd7aa8dac88e403f51f2445358982faa19ca"
+    },
+    {
+      "id": "academic-1-docx",
+      "file": "academic-1-docx.docx",
+      "family": "academic",
+      "format": "docx",
+      "design": "academic-1",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Cedar 1",
+        "institution": "Fictional Beacon College 1",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "History",
+          "73",
+          "100"
+        ],
+        [
+          "Geometry",
+          "82",
+          "100"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 1\nInstitution: Fictional Beacon College 1\nPassing Year: 2023\nSubject | Obtained | Maximum\nHistory | 73 | 100\nGeometry | 82 | 100",
+      "sha256": "d086e46dbbd460e04ed7b70e57ec80b5229ca6554fa37e317c85c52679891f47"
+    },
+    {
+      "id": "academic-2-png",
+      "file": "academic-2-png.png",
+      "family": "academic",
+      "format": "png",
+      "design": "academic-2",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Cedar 2",
+        "institution": "Fictional Beacon College 2",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "A14",
+          "Ethics",
+          "60",
+          "48"
+        ],
+        [
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 2\nInstitution: Fictional Beacon College 2\nPassing Year: 2023\nCode | Subject | Maximum | Obtained\nA14 | Ethics | 60 | 48\nA29 | Design | 60 | 51",
+      "sha256": "85676cd652d1240f2a188fd41a1a0b37b9e90e96be59a8e977acdb5d5b6c6ff6"
+    },
+    {
+      "id": "academic-2-jpeg",
+      "file": "academic-2-jpeg.jpg",
+      "family": "academic",
+      "format": "jpeg",
+      "design": "academic-2",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Cedar 2",
+        "institution": "Fictional Beacon College 2",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "A14",
+          "Ethics",
+          "60",
+          "48"
+        ],
+        [
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 2\nInstitution: Fictional Beacon College 2\nPassing Year: 2023\nCode | Subject | Maximum | Obtained\nA14 | Ethics | 60 | 48\nA29 | Design | 60 | 51",
+      "sha256": "85eb1983f4ad517319ee871b07799d3d49f5e87c6b874d6e4f62d6095bdf1f9e"
+    },
+    {
+      "id": "academic-2-scanned-pdf",
+      "file": "academic-2-scanned-pdf.pdf",
+      "family": "academic",
+      "format": "scanned-pdf",
+      "design": "academic-2",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Cedar 2",
+        "institution": "Fictional Beacon College 2",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "A14",
+          "Ethics",
+          "60",
+          "48"
+        ],
+        [
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 2\nInstitution: Fictional Beacon College 2\nPassing Year: 2023\nCode | Subject | Maximum | Obtained\nA14 | Ethics | 60 | 48\nA29 | Design | 60 | 51",
+      "sha256": "380521761d94916354a5de93ae8d7b693e17fa3c99c877eb57ee74a54418e0d1"
+    },
+    {
+      "id": "academic-2-hybrid-pdf",
+      "file": "academic-2-hybrid-pdf.pdf",
+      "family": "academic",
+      "format": "hybrid-pdf",
+      "design": "academic-2",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Cedar 2",
+        "institution": "Fictional Beacon College 2",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "A14",
+          "Ethics",
+          "60",
+          "48"
+        ],
+        [
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 2\nInstitution: Fictional Beacon College 2\nPassing Year: 2023\nCode | Subject | Maximum | Obtained\nA14 | Ethics | 60 | 48\nA29 | Design | 60 | 51",
+      "sha256": "6d4789378abc1a0ac4cbc09442c53f4b69c18b3caf25dfced8d6d5fa17a205aa"
+    },
+    {
+      "id": "academic-2-pdf",
+      "file": "academic-2-pdf.pdf",
+      "family": "academic",
+      "format": "pdf",
+      "design": "academic-2",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Cedar 2",
+        "institution": "Fictional Beacon College 2",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "A14",
+          "Ethics",
+          "60",
+          "48"
+        ],
+        [
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 2\nInstitution: Fictional Beacon College 2\nPassing Year: 2023\nCode | Subject | Maximum | Obtained\nA14 | Ethics | 60 | 48\nA29 | Design | 60 | 51",
+      "sha256": "ff503d9f31e15a70683901fe96540f00d8f6cbac06c5125b75e0a1c26915dce5"
+    },
+    {
+      "id": "academic-2-docx",
+      "file": "academic-2-docx.docx",
+      "family": "academic",
+      "format": "docx",
+      "design": "academic-2",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Cedar 2",
+        "institution": "Fictional Beacon College 2",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "A14",
+          "Ethics",
+          "60",
+          "48"
+        ],
+        [
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 2\nInstitution: Fictional Beacon College 2\nPassing Year: 2023\nCode | Subject | Maximum | Obtained\nA14 | Ethics | 60 | 48\nA29 | Design | 60 | 51",
+      "sha256": "a408c3002f8003dc424ab4da6879217bc455705d23ab1bb39a13abf3f6dc9f16"
+    },
+    {
+      "id": "academic-3-png",
+      "file": "academic-3-png.png",
+      "family": "academic",
+      "format": "png",
+      "design": "academic-3",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Cedar 3",
+        "institution": "Fictional Beacon College 3",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Theory",
+          "Practical",
+          "Total"
+        ],
+        [
+          "Physics",
+          "51",
+          "23",
+          "74"
+        ],
+        [
+          "Chemistry",
+          "54",
+          "22",
+          "76"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 3\nInstitution: Fictional Beacon College 3\nPassing Year: 2023\nSubject | Theory | Practical | Total\nPhysics | 51 | 23 | 74\nChemistry | 54 | 22 | 76",
+      "sha256": "257b97a7ab27bd0568f7fe7795febefef62e6b6cf141c9caae8772d8dddc728e"
+    },
+    {
+      "id": "academic-3-jpeg",
+      "file": "academic-3-jpeg.jpg",
+      "family": "academic",
+      "format": "jpeg",
+      "design": "academic-3",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Cedar 3",
+        "institution": "Fictional Beacon College 3",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Theory",
+          "Practical",
+          "Total"
+        ],
+        [
+          "Physics",
+          "51",
+          "23",
+          "74"
+        ],
+        [
+          "Chemistry",
+          "54",
+          "22",
+          "76"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 3\nInstitution: Fictional Beacon College 3\nPassing Year: 2023\nSubject | Theory | Practical | Total\nPhysics | 51 | 23 | 74\nChemistry | 54 | 22 | 76",
+      "sha256": "6d6718f7f69e73369044ce0ce093d1cae8782ed08948bd0dbb0c87696f16205a"
+    },
+    {
+      "id": "academic-3-scanned-pdf",
+      "file": "academic-3-scanned-pdf.pdf",
+      "family": "academic",
+      "format": "scanned-pdf",
+      "design": "academic-3",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Cedar 3",
+        "institution": "Fictional Beacon College 3",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Theory",
+          "Practical",
+          "Total"
+        ],
+        [
+          "Physics",
+          "51",
+          "23",
+          "74"
+        ],
+        [
+          "Chemistry",
+          "54",
+          "22",
+          "76"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 3\nInstitution: Fictional Beacon College 3\nPassing Year: 2023\nSubject | Theory | Practical | Total\nPhysics | 51 | 23 | 74\nChemistry | 54 | 22 | 76",
+      "sha256": "2bc0d7711c130c0e956cbf224053063fb36684f012b27eb593b89b2d9f1bf240"
+    },
+    {
+      "id": "academic-3-hybrid-pdf",
+      "file": "academic-3-hybrid-pdf.pdf",
+      "family": "academic",
+      "format": "hybrid-pdf",
+      "design": "academic-3",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Cedar 3",
+        "institution": "Fictional Beacon College 3",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Theory",
+          "Practical",
+          "Total"
+        ],
+        [
+          "Physics",
+          "51",
+          "23",
+          "74"
+        ],
+        [
+          "Chemistry",
+          "54",
+          "22",
+          "76"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 3\nInstitution: Fictional Beacon College 3\nPassing Year: 2023\nSubject | Theory | Practical | Total\nPhysics | 51 | 23 | 74\nChemistry | 54 | 22 | 76",
+      "sha256": "826ad017a256aa53b3045a3207ef71fbf8dc7c80e56ee414c3a4bc6941ac7453"
+    },
+    {
+      "id": "academic-3-pdf",
+      "file": "academic-3-pdf.pdf",
+      "family": "academic",
+      "format": "pdf",
+      "design": "academic-3",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Cedar 3",
+        "institution": "Fictional Beacon College 3",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Theory",
+          "Practical",
+          "Total"
+        ],
+        [
+          "Physics",
+          "51",
+          "23",
+          "74"
+        ],
+        [
+          "Chemistry",
+          "54",
+          "22",
+          "76"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 3\nInstitution: Fictional Beacon College 3\nPassing Year: 2023\nSubject | Theory | Practical | Total\nPhysics | 51 | 23 | 74\nChemistry | 54 | 22 | 76",
+      "sha256": "3f9d313a7d80de7c36d7724d3f98c9e0f919f67ca70c2444ea307ea3d81d304d"
+    },
+    {
+      "id": "academic-3-docx",
+      "file": "academic-3-docx.docx",
+      "family": "academic",
+      "format": "docx",
+      "design": "academic-3",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Cedar 3",
+        "institution": "Fictional Beacon College 3",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Theory",
+          "Practical",
+          "Total"
+        ],
+        [
+          "Physics",
+          "51",
+          "23",
+          "74"
+        ],
+        [
+          "Chemistry",
+          "54",
+          "22",
+          "76"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 3\nInstitution: Fictional Beacon College 3\nPassing Year: 2023\nSubject | Theory | Practical | Total\nPhysics | 51 | 23 | 74\nChemistry | 54 | 22 | 76",
+      "sha256": "13a2d0748b24438f20224881f24b7650444731f7af5f46364c1af40c58ef3570"
+    },
+    {
+      "id": "academic-4-png",
+      "file": "academic-4-png.png",
+      "family": "academic",
+      "format": "png",
+      "design": "academic-4",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Cedar 4",
+        "institution": "Fictional Beacon College 4",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Literature",
+          "4",
+          "A"
+        ],
+        [
+          "Sociology",
+          "3",
+          "B"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 4\nInstitution: Fictional Beacon College 4\nPassing Year: 2023\nSubject | Credits | Grade\nLiterature | 4 | A\nSociology | 3 | B",
+      "sha256": "4b02b665765fecdc879f248a3ec8eea19423d3d3644d3002aa9b62e78c687640"
+    },
+    {
+      "id": "academic-4-jpeg",
+      "file": "academic-4-jpeg.jpg",
+      "family": "academic",
+      "format": "jpeg",
+      "design": "academic-4",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Cedar 4",
+        "institution": "Fictional Beacon College 4",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Literature",
+          "4",
+          "A"
+        ],
+        [
+          "Sociology",
+          "3",
+          "B"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 4\nInstitution: Fictional Beacon College 4\nPassing Year: 2023\nSubject | Credits | Grade\nLiterature | 4 | A\nSociology | 3 | B",
+      "sha256": "5e598ca86621d4af7acaaafb90315cb65271feb7ef18d9adb4b9c2f312fceec5"
+    },
+    {
+      "id": "academic-4-scanned-pdf",
+      "file": "academic-4-scanned-pdf.pdf",
+      "family": "academic",
+      "format": "scanned-pdf",
+      "design": "academic-4",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Cedar 4",
+        "institution": "Fictional Beacon College 4",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Literature",
+          "4",
+          "A"
+        ],
+        [
+          "Sociology",
+          "3",
+          "B"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 4\nInstitution: Fictional Beacon College 4\nPassing Year: 2023\nSubject | Credits | Grade\nLiterature | 4 | A\nSociology | 3 | B",
+      "sha256": "59bcfdf46596a8c2b69bbd0c8d37b36d71ba3626d3082bb84cfd4f44a9d83bcb"
+    },
+    {
+      "id": "academic-4-hybrid-pdf",
+      "file": "academic-4-hybrid-pdf.pdf",
+      "family": "academic",
+      "format": "hybrid-pdf",
+      "design": "academic-4",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Cedar 4",
+        "institution": "Fictional Beacon College 4",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Literature",
+          "4",
+          "A"
+        ],
+        [
+          "Sociology",
+          "3",
+          "B"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 4\nInstitution: Fictional Beacon College 4\nPassing Year: 2023\nSubject | Credits | Grade\nLiterature | 4 | A\nSociology | 3 | B",
+      "sha256": "0092cdb1c5c1a7f2c6f1288d3545563d904a0d67d54a18c1615fdbaa92f916d5"
+    },
+    {
+      "id": "academic-4-pdf",
+      "file": "academic-4-pdf.pdf",
+      "family": "academic",
+      "format": "pdf",
+      "design": "academic-4",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Cedar 4",
+        "institution": "Fictional Beacon College 4",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Literature",
+          "4",
+          "A"
+        ],
+        [
+          "Sociology",
+          "3",
+          "B"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 4\nInstitution: Fictional Beacon College 4\nPassing Year: 2023\nSubject | Credits | Grade\nLiterature | 4 | A\nSociology | 3 | B",
+      "sha256": "ce9daad01247487a3cc66794c5aeabfd56a19a9074e4c6d402cd1e522db70a78"
+    },
+    {
+      "id": "academic-4-docx",
+      "file": "academic-4-docx.docx",
+      "family": "academic",
+      "format": "docx",
+      "design": "academic-4",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Cedar 4",
+        "institution": "Fictional Beacon College 4",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Literature",
+          "4",
+          "A"
+        ],
+        [
+          "Sociology",
+          "3",
+          "B"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 4\nInstitution: Fictional Beacon College 4\nPassing Year: 2023\nSubject | Credits | Grade\nLiterature | 4 | A\nSociology | 3 | B",
+      "sha256": "8ed6416f5f945465e7d8bb36730a0e69c07b93cde8803a58589f645f4a037a71"
+    },
+    {
+      "id": "academic-5-png",
+      "file": "academic-5-png.png",
+      "family": "academic",
+      "format": "png",
+      "design": "academic-5",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Cedar 5",
+        "institution": "Fictional Beacon College 5",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Data\nStructures",
+          "100",
+          "86"
+        ],
+        [
+          "Earth\nSciences",
+          "100",
+          "77"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 5\nInstitution: Fictional Beacon College 5\nPassing Year: 2023\nSubject | Maximum | Obtained\nData\nStructures | 100 | 86\nEarth\nSciences | 100 | 77",
+      "sha256": "94598113a7a52506f7e5ac3bb0b8d63239ec1f64c6dcb99a27225b6bb326b183"
+    },
+    {
+      "id": "academic-5-jpeg",
+      "file": "academic-5-jpeg.jpg",
+      "family": "academic",
+      "format": "jpeg",
+      "design": "academic-5",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Cedar 5",
+        "institution": "Fictional Beacon College 5",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Data\nStructures",
+          "100",
+          "86"
+        ],
+        [
+          "Earth\nSciences",
+          "100",
+          "77"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 5\nInstitution: Fictional Beacon College 5\nPassing Year: 2023\nSubject | Maximum | Obtained\nData\nStructures | 100 | 86\nEarth\nSciences | 100 | 77",
+      "sha256": "f771e530d92d7f79fced5014c0e45969d90e481e7913c5cc4e5acbc8e57cb558"
+    },
+    {
+      "id": "academic-5-scanned-pdf",
+      "file": "academic-5-scanned-pdf.pdf",
+      "family": "academic",
+      "format": "scanned-pdf",
+      "design": "academic-5",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Cedar 5",
+        "institution": "Fictional Beacon College 5",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Data\nStructures",
+          "100",
+          "86"
+        ],
+        [
+          "Earth\nSciences",
+          "100",
+          "77"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 5\nInstitution: Fictional Beacon College 5\nPassing Year: 2023\nSubject | Maximum | Obtained\nData\nStructures | 100 | 86\nEarth\nSciences | 100 | 77",
+      "sha256": "e6e14219ed88122077f02beb3419cbc7782ccf54770b4456389d96f5e985b8c7"
+    },
+    {
+      "id": "academic-5-hybrid-pdf",
+      "file": "academic-5-hybrid-pdf.pdf",
+      "family": "academic",
+      "format": "hybrid-pdf",
+      "design": "academic-5",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Cedar 5",
+        "institution": "Fictional Beacon College 5",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Data\nStructures",
+          "100",
+          "86"
+        ],
+        [
+          "Earth\nSciences",
+          "100",
+          "77"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 5\nInstitution: Fictional Beacon College 5\nPassing Year: 2023\nSubject | Maximum | Obtained\nData\nStructures | 100 | 86\nEarth\nSciences | 100 | 77",
+      "sha256": "d8db3ede1da874d6a87326bf21efc8309c665da0f2448e08b9f224ba7d566037"
+    },
+    {
+      "id": "academic-5-pdf",
+      "file": "academic-5-pdf.pdf",
+      "family": "academic",
+      "format": "pdf",
+      "design": "academic-5",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Cedar 5",
+        "institution": "Fictional Beacon College 5",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Data\nStructures",
+          "100",
+          "86"
+        ],
+        [
+          "Earth\nSciences",
+          "100",
+          "77"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 5\nInstitution: Fictional Beacon College 5\nPassing Year: 2023\nSubject | Maximum | Obtained\nData\nStructures | 100 | 86\nEarth\nSciences | 100 | 77",
+      "sha256": "bac08f4f089446004ae9289f616cfe87ab2b14383f3cce949fcfadc88c117b4d"
+    },
+    {
+      "id": "academic-5-docx",
+      "file": "academic-5-docx.docx",
+      "family": "academic",
+      "format": "docx",
+      "design": "academic-5",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Cedar 5",
+        "institution": "Fictional Beacon College 5",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Data\nStructures",
+          "100",
+          "86"
+        ],
+        [
+          "Earth\nSciences",
+          "100",
+          "77"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 5\nInstitution: Fictional Beacon College 5\nPassing Year: 2023\nSubject | Maximum | Obtained\nData\nStructures | 100 | 86\nEarth\nSciences | 100 | 77",
+      "sha256": "3c5338b587c81f916cf36621fa81a715912e6d552709bd6080ee462032d8673d"
+    },
+    {
+      "id": "academic-6-png",
+      "file": "academic-6-png.png",
+      "family": "academic",
+      "format": "png",
+      "design": "academic-6",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Cedar 6",
+        "institution": "Fictional Beacon College 6",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 6\nInstitution: Fictional Beacon College 6\nPassing Year: 2023\nSubject | Maximum | Obtained\nCivics | 100 | \nStatistics | 100 | 81",
+      "sha256": "8144e87e738703e4dfb22b335a46a994452a8beca528d3182c3a45677430a799"
+    },
+    {
+      "id": "academic-6-jpeg",
+      "file": "academic-6-jpeg.jpg",
+      "family": "academic",
+      "format": "jpeg",
+      "design": "academic-6",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Cedar 6",
+        "institution": "Fictional Beacon College 6",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 6\nInstitution: Fictional Beacon College 6\nPassing Year: 2023\nSubject | Maximum | Obtained\nCivics | 100 | \nStatistics | 100 | 81",
+      "sha256": "9898a6e572df748ce380a62d7b54e99c7a5858b9560ab286654a3219cc3db722"
+    },
+    {
+      "id": "academic-6-scanned-pdf",
+      "file": "academic-6-scanned-pdf.pdf",
+      "family": "academic",
+      "format": "scanned-pdf",
+      "design": "academic-6",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Cedar 6",
+        "institution": "Fictional Beacon College 6",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 6\nInstitution: Fictional Beacon College 6\nPassing Year: 2023\nSubject | Maximum | Obtained\nCivics | 100 | \nStatistics | 100 | 81",
+      "sha256": "9c59a29d9a9b97e9c35234b1bc5f4e12882fc97d951567a5e25f0c18a3a0dcd8"
+    },
+    {
+      "id": "academic-6-hybrid-pdf",
+      "file": "academic-6-hybrid-pdf.pdf",
+      "family": "academic",
+      "format": "hybrid-pdf",
+      "design": "academic-6",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Cedar 6",
+        "institution": "Fictional Beacon College 6",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 6\nInstitution: Fictional Beacon College 6\nPassing Year: 2023\nSubject | Maximum | Obtained\nCivics | 100 | \nStatistics | 100 | 81",
+      "sha256": "2daf8e720e79cabbebc0a2b4c05d7065808a175a1be70ad291af57f4bebb5702"
+    },
+    {
+      "id": "academic-6-pdf",
+      "file": "academic-6-pdf.pdf",
+      "family": "academic",
+      "format": "pdf",
+      "design": "academic-6",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Cedar 6",
+        "institution": "Fictional Beacon College 6",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 6\nInstitution: Fictional Beacon College 6\nPassing Year: 2023\nSubject | Maximum | Obtained\nCivics | 100 | \nStatistics | 100 | 81",
+      "sha256": "775ca24ec2dd2433cae07fa243c9e21c8cea19c1d2ba9249106d555269f1ecdb"
+    },
+    {
+      "id": "academic-6-docx",
+      "file": "academic-6-docx.docx",
+      "family": "academic",
+      "format": "docx",
+      "design": "academic-6",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Cedar 6",
+        "institution": "Fictional Beacon College 6",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 6\nInstitution: Fictional Beacon College 6\nPassing Year: 2023\nSubject | Maximum | Obtained\nCivics | 100 | \nStatistics | 100 | 81",
+      "sha256": "ddbf740383dc8a38f43526d3e824ccfd8fe01ba226d955b4d28714bca0cc1d15"
+    },
+    {
+      "id": "academic-7-png",
+      "file": "academic-7-png.png",
+      "family": "academic",
+      "format": "png",
+      "design": "academic-7",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Cedar 7",
+        "institution": "Fictional Beacon College 7",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Grade"
+        ],
+        [
+          "Philosophy",
+          "100",
+          "79",
+          "B"
+        ],
+        [
+          "Astronomy",
+          "100",
+          "88",
+          "A"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 7\nInstitution: Fictional Beacon College 7\nPassing Year: 2023\nSubject | Maximum | Obtained | Grade\nPhilosophy | 100 | 79 | B\nAstronomy | 100 | 88 | A",
+      "sha256": "a31164b838b06d34cbcb4968c804035fbe0095eb146906afa050a4afa3a9a8b7"
+    },
+    {
+      "id": "academic-7-jpeg",
+      "file": "academic-7-jpeg.jpg",
+      "family": "academic",
+      "format": "jpeg",
+      "design": "academic-7",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Cedar 7",
+        "institution": "Fictional Beacon College 7",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Grade"
+        ],
+        [
+          "Philosophy",
+          "100",
+          "79",
+          "B"
+        ],
+        [
+          "Astronomy",
+          "100",
+          "88",
+          "A"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 7\nInstitution: Fictional Beacon College 7\nPassing Year: 2023\nSubject | Maximum | Obtained | Grade\nPhilosophy | 100 | 79 | B\nAstronomy | 100 | 88 | A",
+      "sha256": "7d60452e2a89c7444d5524fa797320c85a670744fd00f6b0d20b5384854f3bd5"
+    },
+    {
+      "id": "academic-7-scanned-pdf",
+      "file": "academic-7-scanned-pdf.pdf",
+      "family": "academic",
+      "format": "scanned-pdf",
+      "design": "academic-7",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Cedar 7",
+        "institution": "Fictional Beacon College 7",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Grade"
+        ],
+        [
+          "Philosophy",
+          "100",
+          "79",
+          "B"
+        ],
+        [
+          "Astronomy",
+          "100",
+          "88",
+          "A"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 7\nInstitution: Fictional Beacon College 7\nPassing Year: 2023\nSubject | Maximum | Obtained | Grade\nPhilosophy | 100 | 79 | B\nAstronomy | 100 | 88 | A",
+      "sha256": "134a4c3173158e7bf557d808cafa885d0008f39676ef8e1e8724e0e9dad0d9f8"
+    },
+    {
+      "id": "academic-7-hybrid-pdf",
+      "file": "academic-7-hybrid-pdf.pdf",
+      "family": "academic",
+      "format": "hybrid-pdf",
+      "design": "academic-7",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Cedar 7",
+        "institution": "Fictional Beacon College 7",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Grade"
+        ],
+        [
+          "Philosophy",
+          "100",
+          "79",
+          "B"
+        ],
+        [
+          "Astronomy",
+          "100",
+          "88",
+          "A"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 7\nInstitution: Fictional Beacon College 7\nPassing Year: 2023\nSubject | Maximum | Obtained | Grade\nPhilosophy | 100 | 79 | B\nAstronomy | 100 | 88 | A",
+      "sha256": "272f18ed32f0be011e15b44c6d493542148c36aa33bc0852a711e4f808e45869"
+    },
+    {
+      "id": "academic-7-pdf",
+      "file": "academic-7-pdf.pdf",
+      "family": "academic",
+      "format": "pdf",
+      "design": "academic-7",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Cedar 7",
+        "institution": "Fictional Beacon College 7",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Grade"
+        ],
+        [
+          "Philosophy",
+          "100",
+          "79",
+          "B"
+        ],
+        [
+          "Astronomy",
+          "100",
+          "88",
+          "A"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 7\nInstitution: Fictional Beacon College 7\nPassing Year: 2023\nSubject | Maximum | Obtained | Grade\nPhilosophy | 100 | 79 | B\nAstronomy | 100 | 88 | A",
+      "sha256": "10109effb365a95ede5f79223e6c2ab2567d11e04d2e769e46d8ceeb72e5a8f2"
+    },
+    {
+      "id": "academic-7-docx",
+      "file": "academic-7-docx.docx",
+      "family": "academic",
+      "format": "docx",
+      "design": "academic-7",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Cedar 7",
+        "institution": "Fictional Beacon College 7",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Grade"
+        ],
+        [
+          "Philosophy",
+          "100",
+          "79",
+          "B"
+        ],
+        [
+          "Astronomy",
+          "100",
+          "88",
+          "A"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 7\nInstitution: Fictional Beacon College 7\nPassing Year: 2023\nSubject | Maximum | Obtained | Grade\nPhilosophy | 100 | 79 | B\nAstronomy | 100 | 88 | A",
+      "sha256": "77cd5028919654cc7b2bb399c1f4df95998c358f2a5dfacb059cff9cc904203d"
+    },
+    {
+      "id": "academic-8-png",
+      "file": "academic-8-png.png",
+      "family": "academic",
+      "format": "png",
+      "design": "academic-8",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Cedar 8",
+        "institution": "Fictional Beacon College 8",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "I",
+          "Economics",
+          "3",
+          "A"
+        ],
+        [
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 8\nInstitution: Fictional Beacon College 8\nPassing Year: 2023\nSemester | Subject | Credits | Grade\nI | Economics | 3 | A\nII | Ecology | 4 | B",
+      "sha256": "00848bea9c17f4c7097666049d80012eb6e160a8071f38e3d6c850141a12a971"
+    },
+    {
+      "id": "academic-8-jpeg",
+      "file": "academic-8-jpeg.jpg",
+      "family": "academic",
+      "format": "jpeg",
+      "design": "academic-8",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Cedar 8",
+        "institution": "Fictional Beacon College 8",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "I",
+          "Economics",
+          "3",
+          "A"
+        ],
+        [
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 8\nInstitution: Fictional Beacon College 8\nPassing Year: 2023\nSemester | Subject | Credits | Grade\nI | Economics | 3 | A\nII | Ecology | 4 | B",
+      "sha256": "0169c4ee2f60608a05dd410f8eedeb802aa96d1cfa58cbc4aed5f8ee723f3d5b"
+    },
+    {
+      "id": "academic-8-scanned-pdf",
+      "file": "academic-8-scanned-pdf.pdf",
+      "family": "academic",
+      "format": "scanned-pdf",
+      "design": "academic-8",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Cedar 8",
+        "institution": "Fictional Beacon College 8",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "I",
+          "Economics",
+          "3",
+          "A"
+        ],
+        [
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 8\nInstitution: Fictional Beacon College 8\nPassing Year: 2023\nSemester | Subject | Credits | Grade\nI | Economics | 3 | A\nII | Ecology | 4 | B",
+      "sha256": "2c8e6c6edf79bff5f3f28a38da70635e6ba261e577bc43960b7cd78c30f41da3"
+    },
+    {
+      "id": "academic-8-hybrid-pdf",
+      "file": "academic-8-hybrid-pdf.pdf",
+      "family": "academic",
+      "format": "hybrid-pdf",
+      "design": "academic-8",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Cedar 8",
+        "institution": "Fictional Beacon College 8",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "I",
+          "Economics",
+          "3",
+          "A"
+        ],
+        [
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 8\nInstitution: Fictional Beacon College 8\nPassing Year: 2023\nSemester | Subject | Credits | Grade\nI | Economics | 3 | A\nII | Ecology | 4 | B",
+      "sha256": "a08543300d5a6cda2951538be97f96e96c3d46d0dcb99304d2b7f84deaa75d4e"
+    },
+    {
+      "id": "academic-8-pdf",
+      "file": "academic-8-pdf.pdf",
+      "family": "academic",
+      "format": "pdf",
+      "design": "academic-8",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Cedar 8",
+        "institution": "Fictional Beacon College 8",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "I",
+          "Economics",
+          "3",
+          "A"
+        ],
+        [
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 8\nInstitution: Fictional Beacon College 8\nPassing Year: 2023\nSemester | Subject | Credits | Grade\nI | Economics | 3 | A\nII | Ecology | 4 | B",
+      "sha256": "698bc7dda8b62a8fae3626ce2cab99e3cf42095c89a109751327ae022553d1b6"
+    },
+    {
+      "id": "academic-8-docx",
+      "file": "academic-8-docx.docx",
+      "family": "academic",
+      "format": "docx",
+      "design": "academic-8",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Cedar 8",
+        "institution": "Fictional Beacon College 8",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "I",
+          "Economics",
+          "3",
+          "A"
+        ],
+        [
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 8\nInstitution: Fictional Beacon College 8\nPassing Year: 2023\nSemester | Subject | Credits | Grade\nI | Economics | 3 | A\nII | Ecology | 4 | B",
+      "sha256": "3e23ecaf0efd04e55f8457582dbb2533f845527a50b716a9bbb42082bd7696eb"
+    },
+    {
+      "id": "academic-9-png",
+      "file": "academic-9-png.png",
+      "family": "academic",
+      "format": "png",
+      "design": "academic-9",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Cedar 9",
+        "institution": "Fictional Beacon College 9",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Hindi",
+          "100",
+          "84"
+        ],
+        [
+          "English",
+          "100",
+          "87"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 9\nInstitution: Fictional Beacon College 9\nPassing Year: 2023\nSubject | Maximum | Obtained\nHindi | 100 | 84\nEnglish | 100 | 87",
+      "sha256": "371d13166a442273a64ab7769c5407de48f2baf70c5b97e5f5eb92646e7fdba3"
+    },
+    {
+      "id": "academic-9-jpeg",
+      "file": "academic-9-jpeg.jpg",
+      "family": "academic",
+      "format": "jpeg",
+      "design": "academic-9",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Cedar 9",
+        "institution": "Fictional Beacon College 9",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Hindi",
+          "100",
+          "84"
+        ],
+        [
+          "English",
+          "100",
+          "87"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 9\nInstitution: Fictional Beacon College 9\nPassing Year: 2023\nSubject | Maximum | Obtained\nHindi | 100 | 84\nEnglish | 100 | 87",
+      "sha256": "18b90052706b385c86638a6e603dcced5a86e9c0ff0413f6929b1f17720f655f"
+    },
+    {
+      "id": "academic-9-scanned-pdf",
+      "file": "academic-9-scanned-pdf.pdf",
+      "family": "academic",
+      "format": "scanned-pdf",
+      "design": "academic-9",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Cedar 9",
+        "institution": "Fictional Beacon College 9",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Hindi",
+          "100",
+          "84"
+        ],
+        [
+          "English",
+          "100",
+          "87"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 9\nInstitution: Fictional Beacon College 9\nPassing Year: 2023\nSubject | Maximum | Obtained\nHindi | 100 | 84\nEnglish | 100 | 87",
+      "sha256": "1802626dfdb277bb98763917460e952f51b9a337970df1fe796d9efc481ff56f"
+    },
+    {
+      "id": "academic-9-hybrid-pdf",
+      "file": "academic-9-hybrid-pdf.pdf",
+      "family": "academic",
+      "format": "hybrid-pdf",
+      "design": "academic-9",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Cedar 9",
+        "institution": "Fictional Beacon College 9",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Hindi",
+          "100",
+          "84"
+        ],
+        [
+          "English",
+          "100",
+          "87"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 9\nInstitution: Fictional Beacon College 9\nPassing Year: 2023\nSubject | Maximum | Obtained\nHindi | 100 | 84\nEnglish | 100 | 87",
+      "sha256": "c447620dadbe3996a9aaf50cd5bc190e10898e3ee539ba73a7c590b49693532e"
+    },
+    {
+      "id": "academic-9-pdf",
+      "file": "academic-9-pdf.pdf",
+      "family": "academic",
+      "format": "pdf",
+      "design": "academic-9",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Cedar 9",
+        "institution": "Fictional Beacon College 9",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Hindi",
+          "100",
+          "84"
+        ],
+        [
+          "English",
+          "100",
+          "87"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 9\nInstitution: Fictional Beacon College 9\nPassing Year: 2023\nSubject | Maximum | Obtained\nHindi | 100 | 84\nEnglish | 100 | 87",
+      "sha256": "9c18ede56d554472c98d5eae384ae3eba4ede00bd9661fab04b58f456bc84c3c"
+    },
+    {
+      "id": "academic-9-docx",
+      "file": "academic-9-docx.docx",
+      "family": "academic",
+      "format": "docx",
+      "design": "academic-9",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Cedar 9",
+        "institution": "Fictional Beacon College 9",
+        "passingYear": "2023"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Hindi",
+          "100",
+          "84"
+        ],
+        [
+          "English",
+          "100",
+          "87"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Cedar 9\nInstitution: Fictional Beacon College 9\nPassing Year: 2023\nSubject | Maximum | Obtained\nHindi | 100 | 84\nEnglish | 100 | 87",
+      "sha256": "eff06f3c466bca07addcf00d5f28223af03ff8d08ba90012dcdccff0a906358d"
+    },
+    {
+      "id": "financial-0-png",
+      "file": "financial-0-png.png",
+      "family": "financial",
+      "format": "png",
+      "design": "financial-0",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Rowan 0",
+        "bankName": "Fictional Harbor Bank 0",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "Transfer",
+          "0.00",
+          "240.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "Travel",
+          "67.25",
+          "0.00",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 0\nBank Name: Fictional Harbor Bank 0\nCurrency: EUR\nDate | Description | Debit | Credit | Balance\n2025-03-04 | Transfer | 0.00 | 240.00 | 1640.00\n2025-03-19 | Travel | 67.25 | 0.00 | 1572.75",
+      "sha256": "042dae8353b3c2ab585ca0eb9f008ce0ccddc34be140747631fa2531e42ed054"
+    },
+    {
+      "id": "financial-0-jpeg",
+      "file": "financial-0-jpeg.jpg",
+      "family": "financial",
+      "format": "jpeg",
+      "design": "financial-0",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Rowan 0",
+        "bankName": "Fictional Harbor Bank 0",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "Transfer",
+          "0.00",
+          "240.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "Travel",
+          "67.25",
+          "0.00",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 0\nBank Name: Fictional Harbor Bank 0\nCurrency: EUR\nDate | Description | Debit | Credit | Balance\n2025-03-04 | Transfer | 0.00 | 240.00 | 1640.00\n2025-03-19 | Travel | 67.25 | 0.00 | 1572.75",
+      "sha256": "f810a64506a553ec8855546aa8a0de3306a3c6a523122efe66fad6c0145d8df2"
+    },
+    {
+      "id": "financial-0-scanned-pdf",
+      "file": "financial-0-scanned-pdf.pdf",
+      "family": "financial",
+      "format": "scanned-pdf",
+      "design": "financial-0",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Rowan 0",
+        "bankName": "Fictional Harbor Bank 0",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "Transfer",
+          "0.00",
+          "240.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "Travel",
+          "67.25",
+          "0.00",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 0\nBank Name: Fictional Harbor Bank 0\nCurrency: EUR\nDate | Description | Debit | Credit | Balance\n2025-03-04 | Transfer | 0.00 | 240.00 | 1640.00\n2025-03-19 | Travel | 67.25 | 0.00 | 1572.75",
+      "sha256": "5791324e8576e504669519d9241c924adf4577783cea284ea0cce426ddef866f"
+    },
+    {
+      "id": "financial-0-hybrid-pdf",
+      "file": "financial-0-hybrid-pdf.pdf",
+      "family": "financial",
+      "format": "hybrid-pdf",
+      "design": "financial-0",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Rowan 0",
+        "bankName": "Fictional Harbor Bank 0",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "Transfer",
+          "0.00",
+          "240.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "Travel",
+          "67.25",
+          "0.00",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 0\nBank Name: Fictional Harbor Bank 0\nCurrency: EUR\nDate | Description | Debit | Credit | Balance\n2025-03-04 | Transfer | 0.00 | 240.00 | 1640.00\n2025-03-19 | Travel | 67.25 | 0.00 | 1572.75",
+      "sha256": "cb3ff1967f8fa48298b079bae43380e4699eebb78c813a818cdf2af8bc9ab1a3"
+    },
+    {
+      "id": "financial-0-pdf",
+      "file": "financial-0-pdf.pdf",
+      "family": "financial",
+      "format": "pdf",
+      "design": "financial-0",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Rowan 0",
+        "bankName": "Fictional Harbor Bank 0",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "Transfer",
+          "0.00",
+          "240.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "Travel",
+          "67.25",
+          "0.00",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 0\nBank Name: Fictional Harbor Bank 0\nCurrency: EUR\nDate | Description | Debit | Credit | Balance\n2025-03-04 | Transfer | 0.00 | 240.00 | 1640.00\n2025-03-19 | Travel | 67.25 | 0.00 | 1572.75",
+      "sha256": "2f86690299eb066307d72eb3a4537ac12419dbb356e70c2f58ed994d3d195206"
+    },
+    {
+      "id": "financial-0-docx",
+      "file": "financial-0-docx.docx",
+      "family": "financial",
+      "format": "docx",
+      "design": "financial-0",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Rowan 0",
+        "bankName": "Fictional Harbor Bank 0",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "Transfer",
+          "0.00",
+          "240.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "Travel",
+          "67.25",
+          "0.00",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 0\nBank Name: Fictional Harbor Bank 0\nCurrency: EUR\nDate | Description | Debit | Credit | Balance\n2025-03-04 | Transfer | 0.00 | 240.00 | 1640.00\n2025-03-19 | Travel | 67.25 | 0.00 | 1572.75",
+      "sha256": "216d99084c9a3777f4370e55acb5076ab08a26d027115ba9a8a5cce84b1cba58"
+    },
+    {
+      "id": "financial-1-png",
+      "file": "financial-1-png.png",
+      "family": "financial",
+      "format": "png",
+      "design": "financial-1",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Rowan 1",
+        "bankName": "Fictional Harbor Bank 1",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 1\nBank Name: Fictional Harbor Bank 1\nCurrency: EUR\nDate | Credit | Debit | Balance\n2025-03-04 | 240.00 | 0.00 | 1640.00\n2025-03-19 | 0.00 | 67.25 | 1572.75",
+      "sha256": "0ae8f3aeec7007c78785f9c79b63e3c9e00d450e50e8831e1ea31518937ff753"
+    },
+    {
+      "id": "financial-1-jpeg",
+      "file": "financial-1-jpeg.jpg",
+      "family": "financial",
+      "format": "jpeg",
+      "design": "financial-1",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Rowan 1",
+        "bankName": "Fictional Harbor Bank 1",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 1\nBank Name: Fictional Harbor Bank 1\nCurrency: EUR\nDate | Credit | Debit | Balance\n2025-03-04 | 240.00 | 0.00 | 1640.00\n2025-03-19 | 0.00 | 67.25 | 1572.75",
+      "sha256": "0543b17a5e72795be5c18fe4f7473e7061df87cc3ccd64ff1fd56e2286bf3ac8"
+    },
+    {
+      "id": "financial-1-scanned-pdf",
+      "file": "financial-1-scanned-pdf.pdf",
+      "family": "financial",
+      "format": "scanned-pdf",
+      "design": "financial-1",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Rowan 1",
+        "bankName": "Fictional Harbor Bank 1",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 1\nBank Name: Fictional Harbor Bank 1\nCurrency: EUR\nDate | Credit | Debit | Balance\n2025-03-04 | 240.00 | 0.00 | 1640.00\n2025-03-19 | 0.00 | 67.25 | 1572.75",
+      "sha256": "0f31f12e9505360742efd54c09a3d6a0915a5792632e7ce7a3b1e1956c0edae6"
+    },
+    {
+      "id": "financial-1-hybrid-pdf",
+      "file": "financial-1-hybrid-pdf.pdf",
+      "family": "financial",
+      "format": "hybrid-pdf",
+      "design": "financial-1",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Rowan 1",
+        "bankName": "Fictional Harbor Bank 1",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 1\nBank Name: Fictional Harbor Bank 1\nCurrency: EUR\nDate | Credit | Debit | Balance\n2025-03-04 | 240.00 | 0.00 | 1640.00\n2025-03-19 | 0.00 | 67.25 | 1572.75",
+      "sha256": "ad41b073e29e9cfe07c996e8f7abfe7f160ffea0a7fa9456394978e57ace0ab0"
+    },
+    {
+      "id": "financial-1-pdf",
+      "file": "financial-1-pdf.pdf",
+      "family": "financial",
+      "format": "pdf",
+      "design": "financial-1",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Rowan 1",
+        "bankName": "Fictional Harbor Bank 1",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 1\nBank Name: Fictional Harbor Bank 1\nCurrency: EUR\nDate | Credit | Debit | Balance\n2025-03-04 | 240.00 | 0.00 | 1640.00\n2025-03-19 | 0.00 | 67.25 | 1572.75",
+      "sha256": "8583c5c54077bb9c26d5a8c5ec50ae6bca56642592fa4935c42ead7638bdbea7"
+    },
+    {
+      "id": "financial-1-docx",
+      "file": "financial-1-docx.docx",
+      "family": "financial",
+      "format": "docx",
+      "design": "financial-1",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Rowan 1",
+        "bankName": "Fictional Harbor Bank 1",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 1\nBank Name: Fictional Harbor Bank 1\nCurrency: EUR\nDate | Credit | Debit | Balance\n2025-03-04 | 240.00 | 0.00 | 1640.00\n2025-03-19 | 0.00 | 67.25 | 1572.75",
+      "sha256": "9d94bdc428374bcddc1d72799822cacf156d3095abcaafac1208048b465b58d3"
+    },
+    {
+      "id": "financial-2-png",
+      "file": "financial-2-png.png",
+      "family": "financial",
+      "format": "png",
+      "design": "financial-2",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 2",
+        "bankName": "Fictional Harbor Bank 2",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Rent",
+          "650.50",
+          "EUR"
+        ],
+        [
+          "Books",
+          "42.75",
+          "EUR"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 2\nBank Name: Fictional Harbor Bank 2\nCurrency: EUR\nDescription | Amount | Currency\nRent | 650.50 | EUR\nBooks | 42.75 | EUR",
+      "sha256": "d180c20907c8d5e81e2dfff056d7afb9eb255c471c7881e4329ea52f7c2d3ca0"
+    },
+    {
+      "id": "financial-2-jpeg",
+      "file": "financial-2-jpeg.jpg",
+      "family": "financial",
+      "format": "jpeg",
+      "design": "financial-2",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 2",
+        "bankName": "Fictional Harbor Bank 2",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Rent",
+          "650.50",
+          "EUR"
+        ],
+        [
+          "Books",
+          "42.75",
+          "EUR"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 2\nBank Name: Fictional Harbor Bank 2\nCurrency: EUR\nDescription | Amount | Currency\nRent | 650.50 | EUR\nBooks | 42.75 | EUR",
+      "sha256": "569d30a8db7ab27a04df23a33e25f06523d64e4fb0352a860eb33a97a812ae53"
+    },
+    {
+      "id": "financial-2-scanned-pdf",
+      "file": "financial-2-scanned-pdf.pdf",
+      "family": "financial",
+      "format": "scanned-pdf",
+      "design": "financial-2",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 2",
+        "bankName": "Fictional Harbor Bank 2",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Rent",
+          "650.50",
+          "EUR"
+        ],
+        [
+          "Books",
+          "42.75",
+          "EUR"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 2\nBank Name: Fictional Harbor Bank 2\nCurrency: EUR\nDescription | Amount | Currency\nRent | 650.50 | EUR\nBooks | 42.75 | EUR",
+      "sha256": "5dc37fd80991ae563741e1e781301a722cade8fff4ba3c142f5ca281a3336962"
+    },
+    {
+      "id": "financial-2-hybrid-pdf",
+      "file": "financial-2-hybrid-pdf.pdf",
+      "family": "financial",
+      "format": "hybrid-pdf",
+      "design": "financial-2",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 2",
+        "bankName": "Fictional Harbor Bank 2",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Rent",
+          "650.50",
+          "EUR"
+        ],
+        [
+          "Books",
+          "42.75",
+          "EUR"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 2\nBank Name: Fictional Harbor Bank 2\nCurrency: EUR\nDescription | Amount | Currency\nRent | 650.50 | EUR\nBooks | 42.75 | EUR",
+      "sha256": "a70f5f9190106e669af9c23d0c89c551887a21c3767510800da57239917302f4"
+    },
+    {
+      "id": "financial-2-pdf",
+      "file": "financial-2-pdf.pdf",
+      "family": "financial",
+      "format": "pdf",
+      "design": "financial-2",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 2",
+        "bankName": "Fictional Harbor Bank 2",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Rent",
+          "650.50",
+          "EUR"
+        ],
+        [
+          "Books",
+          "42.75",
+          "EUR"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 2\nBank Name: Fictional Harbor Bank 2\nCurrency: EUR\nDescription | Amount | Currency\nRent | 650.50 | EUR\nBooks | 42.75 | EUR",
+      "sha256": "06e7a5b4ca7701a415a70ed25b6fd5b1e5b349bfed618f2f308232dff664e224"
+    },
+    {
+      "id": "financial-2-docx",
+      "file": "financial-2-docx.docx",
+      "family": "financial",
+      "format": "docx",
+      "design": "financial-2",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 2",
+        "bankName": "Fictional Harbor Bank 2",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Rent",
+          "650.50",
+          "EUR"
+        ],
+        [
+          "Books",
+          "42.75",
+          "EUR"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 2\nBank Name: Fictional Harbor Bank 2\nCurrency: EUR\nDescription | Amount | Currency\nRent | 650.50 | EUR\nBooks | 42.75 | EUR",
+      "sha256": "0ed10735d160f76ae8134452cb56e89b1f60426a549519c21fc1b7d0bf353c21"
+    },
+    {
+      "id": "financial-3-png",
+      "file": "financial-3-png.png",
+      "family": "financial",
+      "format": "png",
+      "design": "financial-3",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 3",
+        "bankName": "Fictional Harbor Bank 3",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Paper",
+          "4",
+          "13.50"
+        ],
+        [
+          "Pencil",
+          "8",
+          "2.25"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 3\nBank Name: Fictional Harbor Bank 3\nCurrency: EUR\nItem | Quantity | Price\nPaper | 4 | 13.50\nPencil | 8 | 2.25",
+      "sha256": "92bd3e75230c86a90b4478d1a33a45b4951ba6b3219c1004f500ff4f6fdba4cc"
+    },
+    {
+      "id": "financial-3-jpeg",
+      "file": "financial-3-jpeg.jpg",
+      "family": "financial",
+      "format": "jpeg",
+      "design": "financial-3",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 3",
+        "bankName": "Fictional Harbor Bank 3",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Paper",
+          "4",
+          "13.50"
+        ],
+        [
+          "Pencil",
+          "8",
+          "2.25"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 3\nBank Name: Fictional Harbor Bank 3\nCurrency: EUR\nItem | Quantity | Price\nPaper | 4 | 13.50\nPencil | 8 | 2.25",
+      "sha256": "799ea1914bc354a95b02a9dbab6b28fd6f97caa162d118ab608eb209197cd668"
+    },
+    {
+      "id": "financial-3-scanned-pdf",
+      "file": "financial-3-scanned-pdf.pdf",
+      "family": "financial",
+      "format": "scanned-pdf",
+      "design": "financial-3",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 3",
+        "bankName": "Fictional Harbor Bank 3",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Paper",
+          "4",
+          "13.50"
+        ],
+        [
+          "Pencil",
+          "8",
+          "2.25"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 3\nBank Name: Fictional Harbor Bank 3\nCurrency: EUR\nItem | Quantity | Price\nPaper | 4 | 13.50\nPencil | 8 | 2.25",
+      "sha256": "65267351eb531a583ef8369ae086862408be8d865e850410944cec32365f61cb"
+    },
+    {
+      "id": "financial-3-hybrid-pdf",
+      "file": "financial-3-hybrid-pdf.pdf",
+      "family": "financial",
+      "format": "hybrid-pdf",
+      "design": "financial-3",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 3",
+        "bankName": "Fictional Harbor Bank 3",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Paper",
+          "4",
+          "13.50"
+        ],
+        [
+          "Pencil",
+          "8",
+          "2.25"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 3\nBank Name: Fictional Harbor Bank 3\nCurrency: EUR\nItem | Quantity | Price\nPaper | 4 | 13.50\nPencil | 8 | 2.25",
+      "sha256": "481516d3d1cbd4173a3a0a4cbe6073954c29596aa6b91989d5d245546ce58177"
+    },
+    {
+      "id": "financial-3-pdf",
+      "file": "financial-3-pdf.pdf",
+      "family": "financial",
+      "format": "pdf",
+      "design": "financial-3",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 3",
+        "bankName": "Fictional Harbor Bank 3",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Paper",
+          "4",
+          "13.50"
+        ],
+        [
+          "Pencil",
+          "8",
+          "2.25"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 3\nBank Name: Fictional Harbor Bank 3\nCurrency: EUR\nItem | Quantity | Price\nPaper | 4 | 13.50\nPencil | 8 | 2.25",
+      "sha256": "71430b30e0ac636103c2183e19b0e7e4f2ba789a0d4976258cd9971919dc5fbf"
+    },
+    {
+      "id": "financial-3-docx",
+      "file": "financial-3-docx.docx",
+      "family": "financial",
+      "format": "docx",
+      "design": "financial-3",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 3",
+        "bankName": "Fictional Harbor Bank 3",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Paper",
+          "4",
+          "13.50"
+        ],
+        [
+          "Pencil",
+          "8",
+          "2.25"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 3\nBank Name: Fictional Harbor Bank 3\nCurrency: EUR\nItem | Quantity | Price\nPaper | 4 | 13.50\nPencil | 8 | 2.25",
+      "sha256": "78484abbdd7191db26669052fee80fb30ff92898699d17a8feff7cba1fb55748"
+    },
+    {
+      "id": "financial-4-png",
+      "file": "financial-4-png.png",
+      "family": "financial",
+      "format": "png",
+      "design": "financial-4",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Rowan 4",
+        "bankName": "Fictional Harbor Bank 4",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Amount"
+        ],
+        [
+          "2025-03-04",
+          "Study\ngrant",
+          "240.00"
+        ],
+        [
+          "2025-03-19",
+          "Rail\nticket",
+          "67.25"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 4\nBank Name: Fictional Harbor Bank 4\nCurrency: EUR\nDate | Description | Amount\n2025-03-04 | Study\ngrant | 240.00\n2025-03-19 | Rail\nticket | 67.25",
+      "sha256": "22510e5518a020ab46f609709708b8480eb9920887c1b54c4bc0d35a76604f2a"
+    },
+    {
+      "id": "financial-4-jpeg",
+      "file": "financial-4-jpeg.jpg",
+      "family": "financial",
+      "format": "jpeg",
+      "design": "financial-4",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Rowan 4",
+        "bankName": "Fictional Harbor Bank 4",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Amount"
+        ],
+        [
+          "2025-03-04",
+          "Study\ngrant",
+          "240.00"
+        ],
+        [
+          "2025-03-19",
+          "Rail\nticket",
+          "67.25"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 4\nBank Name: Fictional Harbor Bank 4\nCurrency: EUR\nDate | Description | Amount\n2025-03-04 | Study\ngrant | 240.00\n2025-03-19 | Rail\nticket | 67.25",
+      "sha256": "f85d85804356d329f300c6294a436fd91de9bae11b94d41bceeebc47a713f3a4"
+    },
+    {
+      "id": "financial-4-scanned-pdf",
+      "file": "financial-4-scanned-pdf.pdf",
+      "family": "financial",
+      "format": "scanned-pdf",
+      "design": "financial-4",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Rowan 4",
+        "bankName": "Fictional Harbor Bank 4",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Amount"
+        ],
+        [
+          "2025-03-04",
+          "Study\ngrant",
+          "240.00"
+        ],
+        [
+          "2025-03-19",
+          "Rail\nticket",
+          "67.25"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 4\nBank Name: Fictional Harbor Bank 4\nCurrency: EUR\nDate | Description | Amount\n2025-03-04 | Study\ngrant | 240.00\n2025-03-19 | Rail\nticket | 67.25",
+      "sha256": "bb49e48e4492d50156ce8015f5db083ebc1d6a1a8a3d964e1d07fc671e6bb3d8"
+    },
+    {
+      "id": "financial-4-hybrid-pdf",
+      "file": "financial-4-hybrid-pdf.pdf",
+      "family": "financial",
+      "format": "hybrid-pdf",
+      "design": "financial-4",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Rowan 4",
+        "bankName": "Fictional Harbor Bank 4",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Amount"
+        ],
+        [
+          "2025-03-04",
+          "Study\ngrant",
+          "240.00"
+        ],
+        [
+          "2025-03-19",
+          "Rail\nticket",
+          "67.25"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 4\nBank Name: Fictional Harbor Bank 4\nCurrency: EUR\nDate | Description | Amount\n2025-03-04 | Study\ngrant | 240.00\n2025-03-19 | Rail\nticket | 67.25",
+      "sha256": "52c82cee204cf662105211bf13af06461c5fb361b65180c229dbba62e3687208"
+    },
+    {
+      "id": "financial-4-pdf",
+      "file": "financial-4-pdf.pdf",
+      "family": "financial",
+      "format": "pdf",
+      "design": "financial-4",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Rowan 4",
+        "bankName": "Fictional Harbor Bank 4",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Amount"
+        ],
+        [
+          "2025-03-04",
+          "Study\ngrant",
+          "240.00"
+        ],
+        [
+          "2025-03-19",
+          "Rail\nticket",
+          "67.25"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 4\nBank Name: Fictional Harbor Bank 4\nCurrency: EUR\nDate | Description | Amount\n2025-03-04 | Study\ngrant | 240.00\n2025-03-19 | Rail\nticket | 67.25",
+      "sha256": "d79d6905e88c9d6c6f757dbed108a15ad7de7ba2e8fda765d27f49d6bbeb9a3a"
+    },
+    {
+      "id": "financial-4-docx",
+      "file": "financial-4-docx.docx",
+      "family": "financial",
+      "format": "docx",
+      "design": "financial-4",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Rowan 4",
+        "bankName": "Fictional Harbor Bank 4",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Amount"
+        ],
+        [
+          "2025-03-04",
+          "Study\ngrant",
+          "240.00"
+        ],
+        [
+          "2025-03-19",
+          "Rail\nticket",
+          "67.25"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 4\nBank Name: Fictional Harbor Bank 4\nCurrency: EUR\nDate | Description | Amount\n2025-03-04 | Study\ngrant | 240.00\n2025-03-19 | Rail\nticket | 67.25",
+      "sha256": "6067b3c9fef1c93d18dae5c1294ffe49f52800cdc284cb93b3e73cf8ed5fc20f"
+    },
+    {
+      "id": "financial-5-png",
+      "file": "financial-5-png.png",
+      "family": "financial",
+      "format": "png",
+      "design": "financial-5",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Rowan 5",
+        "bankName": "Fictional Harbor Bank 5",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Debit",
+          "Credit"
+        ],
+        [
+          "Grant",
+          "",
+          "240.00"
+        ],
+        [
+          "Travel",
+          "67.25",
+          ""
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 5\nBank Name: Fictional Harbor Bank 5\nCurrency: EUR\nDescription | Debit | Credit\nGrant |  | 240.00\nTravel | 67.25 | ",
+      "sha256": "a013a07416268742d5373f6b3a7fbd5fe38f487cc02211415cb2e0af350111f1"
+    },
+    {
+      "id": "financial-5-jpeg",
+      "file": "financial-5-jpeg.jpg",
+      "family": "financial",
+      "format": "jpeg",
+      "design": "financial-5",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Rowan 5",
+        "bankName": "Fictional Harbor Bank 5",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Debit",
+          "Credit"
+        ],
+        [
+          "Grant",
+          "",
+          "240.00"
+        ],
+        [
+          "Travel",
+          "67.25",
+          ""
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 5\nBank Name: Fictional Harbor Bank 5\nCurrency: EUR\nDescription | Debit | Credit\nGrant |  | 240.00\nTravel | 67.25 | ",
+      "sha256": "ba84ab4e4d4f7b503effcd3e61d6c193f20e5558a9aba4e84b5a5bfe711c4f8a"
+    },
+    {
+      "id": "financial-5-scanned-pdf",
+      "file": "financial-5-scanned-pdf.pdf",
+      "family": "financial",
+      "format": "scanned-pdf",
+      "design": "financial-5",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Rowan 5",
+        "bankName": "Fictional Harbor Bank 5",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Debit",
+          "Credit"
+        ],
+        [
+          "Grant",
+          "",
+          "240.00"
+        ],
+        [
+          "Travel",
+          "67.25",
+          ""
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 5\nBank Name: Fictional Harbor Bank 5\nCurrency: EUR\nDescription | Debit | Credit\nGrant |  | 240.00\nTravel | 67.25 | ",
+      "sha256": "571e21d0ee49aadc95874caa5721f26f9be316677905ffbb95801d244a6bccf5"
+    },
+    {
+      "id": "financial-5-hybrid-pdf",
+      "file": "financial-5-hybrid-pdf.pdf",
+      "family": "financial",
+      "format": "hybrid-pdf",
+      "design": "financial-5",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Rowan 5",
+        "bankName": "Fictional Harbor Bank 5",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Debit",
+          "Credit"
+        ],
+        [
+          "Grant",
+          "",
+          "240.00"
+        ],
+        [
+          "Travel",
+          "67.25",
+          ""
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 5\nBank Name: Fictional Harbor Bank 5\nCurrency: EUR\nDescription | Debit | Credit\nGrant |  | 240.00\nTravel | 67.25 | ",
+      "sha256": "590e3501b39af6713835bb223573cc911386fb62453d1e54239eaa3deefebc1d"
+    },
+    {
+      "id": "financial-5-pdf",
+      "file": "financial-5-pdf.pdf",
+      "family": "financial",
+      "format": "pdf",
+      "design": "financial-5",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Rowan 5",
+        "bankName": "Fictional Harbor Bank 5",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Debit",
+          "Credit"
+        ],
+        [
+          "Grant",
+          "",
+          "240.00"
+        ],
+        [
+          "Travel",
+          "67.25",
+          ""
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 5\nBank Name: Fictional Harbor Bank 5\nCurrency: EUR\nDescription | Debit | Credit\nGrant |  | 240.00\nTravel | 67.25 | ",
+      "sha256": "cc00cd025a9eb50c2a7c22ea6035a94af9baa89222ce5c483b37997f06b64e1b"
+    },
+    {
+      "id": "financial-5-docx",
+      "file": "financial-5-docx.docx",
+      "family": "financial",
+      "format": "docx",
+      "design": "financial-5",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Rowan 5",
+        "bankName": "Fictional Harbor Bank 5",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Debit",
+          "Credit"
+        ],
+        [
+          "Grant",
+          "",
+          "240.00"
+        ],
+        [
+          "Travel",
+          "67.25",
+          ""
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 5\nBank Name: Fictional Harbor Bank 5\nCurrency: EUR\nDescription | Debit | Credit\nGrant |  | 240.00\nTravel | 67.25 | ",
+      "sha256": "bcd7360941f775f5bd612cf89f7f7e0ee16177e46ad72b6ddf42145f4aa21a53"
+    },
+    {
+      "id": "financial-6-png",
+      "file": "financial-6-png.png",
+      "family": "financial",
+      "format": "png",
+      "design": "financial-6",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Rowan 6",
+        "bankName": "Fictional Harbor Bank 6",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Fee",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Tuition",
+          "16400.00",
+          "EUR"
+        ],
+        [
+          "Insurance",
+          "420.00",
+          "EUR"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 6\nBank Name: Fictional Harbor Bank 6\nCurrency: EUR\nFee | Amount | Currency\nTuition | 16400.00 | EUR\nInsurance | 420.00 | EUR",
+      "sha256": "c35ba8b7b2296aab76fa18b270046d4c284952c89903ac7d38316b24561915a9"
+    },
+    {
+      "id": "financial-6-jpeg",
+      "file": "financial-6-jpeg.jpg",
+      "family": "financial",
+      "format": "jpeg",
+      "design": "financial-6",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Rowan 6",
+        "bankName": "Fictional Harbor Bank 6",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Fee",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Tuition",
+          "16400.00",
+          "EUR"
+        ],
+        [
+          "Insurance",
+          "420.00",
+          "EUR"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 6\nBank Name: Fictional Harbor Bank 6\nCurrency: EUR\nFee | Amount | Currency\nTuition | 16400.00 | EUR\nInsurance | 420.00 | EUR",
+      "sha256": "09596a0b113a22785b6599e1047aced4df4123ffb11b95928fd9fdde68284bc3"
+    },
+    {
+      "id": "financial-6-scanned-pdf",
+      "file": "financial-6-scanned-pdf.pdf",
+      "family": "financial",
+      "format": "scanned-pdf",
+      "design": "financial-6",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Rowan 6",
+        "bankName": "Fictional Harbor Bank 6",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Fee",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Tuition",
+          "16400.00",
+          "EUR"
+        ],
+        [
+          "Insurance",
+          "420.00",
+          "EUR"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 6\nBank Name: Fictional Harbor Bank 6\nCurrency: EUR\nFee | Amount | Currency\nTuition | 16400.00 | EUR\nInsurance | 420.00 | EUR",
+      "sha256": "94627845b1baf381622a09c0fe0731b17ea9f064a33c5603d91e026a755a7e89"
+    },
+    {
+      "id": "financial-6-hybrid-pdf",
+      "file": "financial-6-hybrid-pdf.pdf",
+      "family": "financial",
+      "format": "hybrid-pdf",
+      "design": "financial-6",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Rowan 6",
+        "bankName": "Fictional Harbor Bank 6",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Fee",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Tuition",
+          "16400.00",
+          "EUR"
+        ],
+        [
+          "Insurance",
+          "420.00",
+          "EUR"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 6\nBank Name: Fictional Harbor Bank 6\nCurrency: EUR\nFee | Amount | Currency\nTuition | 16400.00 | EUR\nInsurance | 420.00 | EUR",
+      "sha256": "d59cade694da05741cd101969055d684c0e4c9e5b284a111b5af8c3183e5848a"
+    },
+    {
+      "id": "financial-6-pdf",
+      "file": "financial-6-pdf.pdf",
+      "family": "financial",
+      "format": "pdf",
+      "design": "financial-6",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Rowan 6",
+        "bankName": "Fictional Harbor Bank 6",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Fee",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Tuition",
+          "16400.00",
+          "EUR"
+        ],
+        [
+          "Insurance",
+          "420.00",
+          "EUR"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 6\nBank Name: Fictional Harbor Bank 6\nCurrency: EUR\nFee | Amount | Currency\nTuition | 16400.00 | EUR\nInsurance | 420.00 | EUR",
+      "sha256": "0aa063a167070283fc26e94aede5a3b8f7aa2a00255a8a8ffeec7393dd8337f1"
+    },
+    {
+      "id": "financial-6-docx",
+      "file": "financial-6-docx.docx",
+      "family": "financial",
+      "format": "docx",
+      "design": "financial-6",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Rowan 6",
+        "bankName": "Fictional Harbor Bank 6",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Fee",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Tuition",
+          "16400.00",
+          "EUR"
+        ],
+        [
+          "Insurance",
+          "420.00",
+          "EUR"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 6\nBank Name: Fictional Harbor Bank 6\nCurrency: EUR\nFee | Amount | Currency\nTuition | 16400.00 | EUR\nInsurance | 420.00 | EUR",
+      "sha256": "c88a3e6bffa22b6531c4374fd2c7e92b539824535e858467022330b7af9e2fc7"
+    },
+    {
+      "id": "financial-7-png",
+      "file": "financial-7-png.png",
+      "family": "financial",
+      "format": "png",
+      "design": "financial-7",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank 7",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Reference",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "RF201",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 7\nBank Name: Fictional Harbor Bank 7\nCurrency: EUR\nDate | Reference | Balance\n2025-03-04 | RF201 | 1640.00\n2025-03-19 | RF309 | 1572.75",
+      "sha256": "253bbbcc1202e2d6847d22ebcb878b7fe4bae73dfe2856194c5fcc549981d36b"
+    },
+    {
+      "id": "financial-7-jpeg",
+      "file": "financial-7-jpeg.jpg",
+      "family": "financial",
+      "format": "jpeg",
+      "design": "financial-7",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank 7",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Reference",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "RF201",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 7\nBank Name: Fictional Harbor Bank 7\nCurrency: EUR\nDate | Reference | Balance\n2025-03-04 | RF201 | 1640.00\n2025-03-19 | RF309 | 1572.75",
+      "sha256": "ab874a682725fde17d0bc93a04bb1615628edb9f525d91980bc62b55349d89a3"
+    },
+    {
+      "id": "financial-7-scanned-pdf",
+      "file": "financial-7-scanned-pdf.pdf",
+      "family": "financial",
+      "format": "scanned-pdf",
+      "design": "financial-7",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank 7",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Reference",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "RF201",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 7\nBank Name: Fictional Harbor Bank 7\nCurrency: EUR\nDate | Reference | Balance\n2025-03-04 | RF201 | 1640.00\n2025-03-19 | RF309 | 1572.75",
+      "sha256": "6e28878c26b5011aed5f1b1a2fb7ef1e09742beb9394101905be22ee0ab7cbcd"
+    },
+    {
+      "id": "financial-7-hybrid-pdf",
+      "file": "financial-7-hybrid-pdf.pdf",
+      "family": "financial",
+      "format": "hybrid-pdf",
+      "design": "financial-7",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank 7",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Reference",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "RF201",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 7\nBank Name: Fictional Harbor Bank 7\nCurrency: EUR\nDate | Reference | Balance\n2025-03-04 | RF201 | 1640.00\n2025-03-19 | RF309 | 1572.75",
+      "sha256": "c072964dd544dff499184fd6bc280328f5f525f2ede7d7527da4f6881948ee40"
+    },
+    {
+      "id": "financial-7-pdf",
+      "file": "financial-7-pdf.pdf",
+      "family": "financial",
+      "format": "pdf",
+      "design": "financial-7",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank 7",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Reference",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "RF201",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 7\nBank Name: Fictional Harbor Bank 7\nCurrency: EUR\nDate | Reference | Balance\n2025-03-04 | RF201 | 1640.00\n2025-03-19 | RF309 | 1572.75",
+      "sha256": "86d41d312fb9ae64f1fdfaa50bec2bab5ef17c1f5fb17ddbb953b2aa1eb54e51"
+    },
+    {
+      "id": "financial-7-docx",
+      "file": "financial-7-docx.docx",
+      "family": "financial",
+      "format": "docx",
+      "design": "financial-7",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank 7",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Reference",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "RF201",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 7\nBank Name: Fictional Harbor Bank 7\nCurrency: EUR\nDate | Reference | Balance\n2025-03-04 | RF201 | 1640.00\n2025-03-19 | RF309 | 1572.75",
+      "sha256": "45ad2b4b43e6aced7cd1f0d3a9447531ee3615ec22fc2a64996d3a916f42fd4d"
+    },
+    {
+      "id": "financial-8-png",
+      "file": "financial-8-png.png",
+      "family": "financial",
+      "format": "png",
+      "design": "financial-8",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 8",
+        "bankName": "Fictional Harbor Bank 8",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Currency",
+          "Amount"
+        ],
+        [
+          "Accommodation",
+          "EUR",
+          "650.50"
+        ],
+        [
+          "Deposit",
+          "EUR",
+          "210.00"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 8\nBank Name: Fictional Harbor Bank 8\nCurrency: EUR\nDescription | Currency | Amount\nAccommodation | EUR | 650.50\nDeposit | EUR | 210.00",
+      "sha256": "c04bba5d04870055fbfcc578ab1a1728c02ada8c755c46d8e4657fea778a92b4"
+    },
+    {
+      "id": "financial-8-jpeg",
+      "file": "financial-8-jpeg.jpg",
+      "family": "financial",
+      "format": "jpeg",
+      "design": "financial-8",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 8",
+        "bankName": "Fictional Harbor Bank 8",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Currency",
+          "Amount"
+        ],
+        [
+          "Accommodation",
+          "EUR",
+          "650.50"
+        ],
+        [
+          "Deposit",
+          "EUR",
+          "210.00"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 8\nBank Name: Fictional Harbor Bank 8\nCurrency: EUR\nDescription | Currency | Amount\nAccommodation | EUR | 650.50\nDeposit | EUR | 210.00",
+      "sha256": "8d778f2eeb031422f86e8217159b896ceafb352938f53053bde5efeaf4e9df63"
+    },
+    {
+      "id": "financial-8-scanned-pdf",
+      "file": "financial-8-scanned-pdf.pdf",
+      "family": "financial",
+      "format": "scanned-pdf",
+      "design": "financial-8",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 8",
+        "bankName": "Fictional Harbor Bank 8",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Currency",
+          "Amount"
+        ],
+        [
+          "Accommodation",
+          "EUR",
+          "650.50"
+        ],
+        [
+          "Deposit",
+          "EUR",
+          "210.00"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 8\nBank Name: Fictional Harbor Bank 8\nCurrency: EUR\nDescription | Currency | Amount\nAccommodation | EUR | 650.50\nDeposit | EUR | 210.00",
+      "sha256": "a2af06bf41c18ee425c8b41e689eb5fb6f9f72bc9698543805eb67ae1ebdbf70"
+    },
+    {
+      "id": "financial-8-hybrid-pdf",
+      "file": "financial-8-hybrid-pdf.pdf",
+      "family": "financial",
+      "format": "hybrid-pdf",
+      "design": "financial-8",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 8",
+        "bankName": "Fictional Harbor Bank 8",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Currency",
+          "Amount"
+        ],
+        [
+          "Accommodation",
+          "EUR",
+          "650.50"
+        ],
+        [
+          "Deposit",
+          "EUR",
+          "210.00"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 8\nBank Name: Fictional Harbor Bank 8\nCurrency: EUR\nDescription | Currency | Amount\nAccommodation | EUR | 650.50\nDeposit | EUR | 210.00",
+      "sha256": "1472ffdf3c40b956718a2a6bd7d8c55191ba46cfbe2ec3a6ea2d3b8f0cedd17d"
+    },
+    {
+      "id": "financial-8-pdf",
+      "file": "financial-8-pdf.pdf",
+      "family": "financial",
+      "format": "pdf",
+      "design": "financial-8",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 8",
+        "bankName": "Fictional Harbor Bank 8",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Currency",
+          "Amount"
+        ],
+        [
+          "Accommodation",
+          "EUR",
+          "650.50"
+        ],
+        [
+          "Deposit",
+          "EUR",
+          "210.00"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 8\nBank Name: Fictional Harbor Bank 8\nCurrency: EUR\nDescription | Currency | Amount\nAccommodation | EUR | 650.50\nDeposit | EUR | 210.00",
+      "sha256": "9b58d0c42d796f5eb66db847b5fae05e55ff1df4b6f546265f5adf4d76d186d5"
+    },
+    {
+      "id": "financial-8-docx",
+      "file": "financial-8-docx.docx",
+      "family": "financial",
+      "format": "docx",
+      "design": "financial-8",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 8",
+        "bankName": "Fictional Harbor Bank 8",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Description",
+          "Currency",
+          "Amount"
+        ],
+        [
+          "Accommodation",
+          "EUR",
+          "650.50"
+        ],
+        [
+          "Deposit",
+          "EUR",
+          "210.00"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 8\nBank Name: Fictional Harbor Bank 8\nCurrency: EUR\nDescription | Currency | Amount\nAccommodation | EUR | 650.50\nDeposit | EUR | 210.00",
+      "sha256": "8f4ca4a32782ef0bbb3b975303bbb8505b5bd9d2bd028787290195b04cdf50db"
+    },
+    {
+      "id": "financial-9-png",
+      "file": "financial-9-png.png",
+      "family": "financial",
+      "format": "png",
+      "design": "financial-9",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 9",
+        "bankName": "Fictional Harbor Bank 9",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Item",
+          "Price",
+          "Quantity"
+        ],
+        [
+          "Notebook",
+          "13.50",
+          "4"
+        ],
+        [
+          "Marker",
+          "2.25",
+          "8"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 9\nBank Name: Fictional Harbor Bank 9\nCurrency: EUR\nItem | Price | Quantity\nNotebook | 13.50 | 4\nMarker | 2.25 | 8",
+      "sha256": "86ce2bc4b3961ac90ac5fba00afde6bfd12a9fe52df62c227688cf8061b4ec7e"
+    },
+    {
+      "id": "financial-9-jpeg",
+      "file": "financial-9-jpeg.jpg",
+      "family": "financial",
+      "format": "jpeg",
+      "design": "financial-9",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 9",
+        "bankName": "Fictional Harbor Bank 9",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Item",
+          "Price",
+          "Quantity"
+        ],
+        [
+          "Notebook",
+          "13.50",
+          "4"
+        ],
+        [
+          "Marker",
+          "2.25",
+          "8"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 9\nBank Name: Fictional Harbor Bank 9\nCurrency: EUR\nItem | Price | Quantity\nNotebook | 13.50 | 4\nMarker | 2.25 | 8",
+      "sha256": "a38d135d1916cd7939c31a9798d1b62606b6136157380f3de850f97cc550c9cb"
+    },
+    {
+      "id": "financial-9-scanned-pdf",
+      "file": "financial-9-scanned-pdf.pdf",
+      "family": "financial",
+      "format": "scanned-pdf",
+      "design": "financial-9",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 9",
+        "bankName": "Fictional Harbor Bank 9",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Item",
+          "Price",
+          "Quantity"
+        ],
+        [
+          "Notebook",
+          "13.50",
+          "4"
+        ],
+        [
+          "Marker",
+          "2.25",
+          "8"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 9\nBank Name: Fictional Harbor Bank 9\nCurrency: EUR\nItem | Price | Quantity\nNotebook | 13.50 | 4\nMarker | 2.25 | 8",
+      "sha256": "79a7809b3705634a413b2a888939b10f1bbcaa844a9a6f86c62b00e357a9262d"
+    },
+    {
+      "id": "financial-9-hybrid-pdf",
+      "file": "financial-9-hybrid-pdf.pdf",
+      "family": "financial",
+      "format": "hybrid-pdf",
+      "design": "financial-9",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 9",
+        "bankName": "Fictional Harbor Bank 9",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Item",
+          "Price",
+          "Quantity"
+        ],
+        [
+          "Notebook",
+          "13.50",
+          "4"
+        ],
+        [
+          "Marker",
+          "2.25",
+          "8"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 9\nBank Name: Fictional Harbor Bank 9\nCurrency: EUR\nItem | Price | Quantity\nNotebook | 13.50 | 4\nMarker | 2.25 | 8",
+      "sha256": "b91379ea620abcb7ba727d5a09f6b4ec4e9e13be8ef6fa93bd1778a0547e97a7"
+    },
+    {
+      "id": "financial-9-pdf",
+      "file": "financial-9-pdf.pdf",
+      "family": "financial",
+      "format": "pdf",
+      "design": "financial-9",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 9",
+        "bankName": "Fictional Harbor Bank 9",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Item",
+          "Price",
+          "Quantity"
+        ],
+        [
+          "Notebook",
+          "13.50",
+          "4"
+        ],
+        [
+          "Marker",
+          "2.25",
+          "8"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 9\nBank Name: Fictional Harbor Bank 9\nCurrency: EUR\nItem | Price | Quantity\nNotebook | 13.50 | 4\nMarker | 2.25 | 8",
+      "sha256": "0dfb595d2340569c8c4e45e81c04a920db839dcf0674bb3bbfa177b234d0efc5"
+    },
+    {
+      "id": "financial-9-docx",
+      "file": "financial-9-docx.docx",
+      "family": "financial",
+      "format": "docx",
+      "design": "financial-9",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 9",
+        "bankName": "Fictional Harbor Bank 9",
+        "currency": "EUR"
+      },
+      "cells": [
+        [
+          "Item",
+          "Price",
+          "Quantity"
+        ],
+        [
+          "Notebook",
+          "13.50",
+          "4"
+        ],
+        [
+          "Marker",
+          "2.25",
+          "8"
+        ]
+      ],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nBANK STATEMENT\nAccount Holder: Specimen Rowan 9\nBank Name: Fictional Harbor Bank 9\nCurrency: EUR\nItem | Price | Quantity\nNotebook | 13.50 | 4\nMarker | 2.25 | 8",
+      "sha256": "231afa1674a4ffcae8bbde6f6f0ad892a5ee2a6ad3e1bf51782f970b62148af6"
+    },
+    {
+      "id": "degree-png",
+      "file": "degree-png.png",
+      "family": "academic",
+      "format": "png",
+      "design": "degree",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Fern",
+        "university": "Fictional Harbor University"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nDEGREE CERTIFICATE\nStudent Name: Specimen Fern\nUniversity: Fictional Harbor University\nQualification: Bachelor of Marine Science",
+      "sha256": "bd59cd4370909692d47d6320fb46e1e481453d8e80832fcf3cd2f74e7083b001"
+    },
+    {
+      "id": "degree-jpeg",
+      "file": "degree-jpeg.jpg",
+      "family": "academic",
+      "format": "jpeg",
+      "design": "degree",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Fern",
+        "university": "Fictional Harbor University"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nDEGREE CERTIFICATE\nStudent Name: Specimen Fern\nUniversity: Fictional Harbor University\nQualification: Bachelor of Marine Science",
+      "sha256": "5a46ce6e8020f8d9c01d21fde05a65b46c9c793e283ebfc7aa428b316e8456d2"
+    },
+    {
+      "id": "degree-scanned-pdf",
+      "file": "degree-scanned-pdf.pdf",
+      "family": "academic",
+      "format": "scanned-pdf",
+      "design": "degree",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Fern",
+        "university": "Fictional Harbor University"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nDEGREE CERTIFICATE\nStudent Name: Specimen Fern\nUniversity: Fictional Harbor University\nQualification: Bachelor of Marine Science",
+      "sha256": "a0ea453f5323eea664d45e8640fd16d23cf751c57e067c338b888f888ef8296f"
+    },
+    {
+      "id": "degree-hybrid-pdf",
+      "file": "degree-hybrid-pdf.pdf",
+      "family": "academic",
+      "format": "hybrid-pdf",
+      "design": "degree",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Fern",
+        "university": "Fictional Harbor University"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nDEGREE CERTIFICATE\nStudent Name: Specimen Fern\nUniversity: Fictional Harbor University\nQualification: Bachelor of Marine Science",
+      "sha256": "6b2726ad29015011e36ba6d0b8b2ebbfe4f22f20e29be03faa25a847f38b60e8"
+    },
+    {
+      "id": "degree-pdf",
+      "file": "degree-pdf.pdf",
+      "family": "academic",
+      "format": "pdf",
+      "design": "degree",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Fern",
+        "university": "Fictional Harbor University"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nDEGREE CERTIFICATE\nStudent Name: Specimen Fern\nUniversity: Fictional Harbor University\nQualification: Bachelor of Marine Science",
+      "sha256": "2d41aa7dc2981169f163b661a61e52728a87c372a0695877dd6c9cd5ba53a927"
+    },
+    {
+      "id": "degree-docx",
+      "file": "degree-docx.docx",
+      "family": "academic",
+      "format": "docx",
+      "design": "degree",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Fern",
+        "university": "Fictional Harbor University"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nDEGREE CERTIFICATE\nStudent Name: Specimen Fern\nUniversity: Fictional Harbor University\nQualification: Bachelor of Marine Science",
+      "sha256": "c95bb5a63864e7604d688eb66dfe21e6ca2b686658c7993dceef623e6aed52ac"
+    },
+    {
+      "id": "resume-png",
+      "file": "resume-png.png",
+      "family": "resume",
+      "format": "png",
+      "design": "resume",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Elm",
+        "email": "elm@example.test",
+        "location": "Fictional Borough"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nCURRICULUM VITAE\nFull Name: Specimen Elm\nEmail: elm@example.test\nLocation: Fictional Borough\nSummary: Builds accessible laboratory tools and maintains reproducible test suites.\nSkills: Go, Kotlin, Terraform",
+      "sha256": "f90c6c0000b005a15e1bf32f77cac80699e2562af64cef46a86b56045c0fdce2"
+    },
+    {
+      "id": "resume-jpeg",
+      "file": "resume-jpeg.jpg",
+      "family": "resume",
+      "format": "jpeg",
+      "design": "resume",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Elm",
+        "email": "elm@example.test",
+        "location": "Fictional Borough"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nCURRICULUM VITAE\nFull Name: Specimen Elm\nEmail: elm@example.test\nLocation: Fictional Borough\nSummary: Builds accessible laboratory tools and maintains reproducible test suites.\nSkills: Go, Kotlin, Terraform",
+      "sha256": "fed6f98c4de4605842a060e350e1867712337fa2693be6b61dd96eef3df0138b"
+    },
+    {
+      "id": "resume-scanned-pdf",
+      "file": "resume-scanned-pdf.pdf",
+      "family": "resume",
+      "format": "scanned-pdf",
+      "design": "resume",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Elm",
+        "email": "elm@example.test",
+        "location": "Fictional Borough"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nCURRICULUM VITAE\nFull Name: Specimen Elm\nEmail: elm@example.test\nLocation: Fictional Borough\nSummary: Builds accessible laboratory tools and maintains reproducible test suites.\nSkills: Go, Kotlin, Terraform",
+      "sha256": "ec8f9c7c3049536d4ddcd5a46a62aab74eb2fa15fd2435eaa94d3c1549bc4c53"
+    },
+    {
+      "id": "resume-hybrid-pdf",
+      "file": "resume-hybrid-pdf.pdf",
+      "family": "resume",
+      "format": "hybrid-pdf",
+      "design": "resume",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Elm",
+        "email": "elm@example.test",
+        "location": "Fictional Borough"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nCURRICULUM VITAE\nFull Name: Specimen Elm\nEmail: elm@example.test\nLocation: Fictional Borough\nSummary: Builds accessible laboratory tools and maintains reproducible test suites.\nSkills: Go, Kotlin, Terraform",
+      "sha256": "aabaf288be901f93ae342df3202f5c49efe996258d730fcdb83383a3a70ef502"
+    },
+    {
+      "id": "resume-pdf",
+      "file": "resume-pdf.pdf",
+      "family": "resume",
+      "format": "pdf",
+      "design": "resume",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Elm",
+        "email": "elm@example.test",
+        "location": "Fictional Borough"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nCURRICULUM VITAE\nFull Name: Specimen Elm\nEmail: elm@example.test\nLocation: Fictional Borough\nSummary: Builds accessible laboratory tools and maintains reproducible test suites.\nSkills: Go, Kotlin, Terraform",
+      "sha256": "4262fdea84d57e119e345e1312407c9c362da8444d3fd3557e30151c5f9b2501"
+    },
+    {
+      "id": "resume-docx",
+      "file": "resume-docx.docx",
+      "family": "resume",
+      "format": "docx",
+      "design": "resume",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Elm",
+        "email": "elm@example.test",
+        "location": "Fictional Borough"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nCURRICULUM VITAE\nFull Name: Specimen Elm\nEmail: elm@example.test\nLocation: Fictional Borough\nSummary: Builds accessible laboratory tools and maintains reproducible test suites.\nSkills: Go, Kotlin, Terraform",
+      "sha256": "aa3c6971cc69084d0e459e9a2bc24459ff62b230e6f2845d83442d3bf074473a"
+    },
+    {
+      "id": "employment-png",
+      "file": "employment-png.png",
+      "family": "employment",
+      "format": "png",
+      "design": "employment",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Ash",
+        "organization": "Fictional Harbor Labs",
+        "jobTitle": "Research Engineer"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Ash\nOrganization: Fictional Harbor Labs\nDesignation: Research Engineer\nStart Date: 2021-09-01\nEnd Date: 2025-01-31",
+      "sha256": "c0cf52851372818248810556f002fad6f22a352490865c7b8165be2b69afd25c"
+    },
+    {
+      "id": "employment-jpeg",
+      "file": "employment-jpeg.jpg",
+      "family": "employment",
+      "format": "jpeg",
+      "design": "employment",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Ash",
+        "organization": "Fictional Harbor Labs",
+        "jobTitle": "Research Engineer"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Ash\nOrganization: Fictional Harbor Labs\nDesignation: Research Engineer\nStart Date: 2021-09-01\nEnd Date: 2025-01-31",
+      "sha256": "48f8e65bea9d1aec500e4179935944848663326ace53ced18221a1c4fe94e761"
+    },
+    {
+      "id": "employment-scanned-pdf",
+      "file": "employment-scanned-pdf.pdf",
+      "family": "employment",
+      "format": "scanned-pdf",
+      "design": "employment",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Ash",
+        "organization": "Fictional Harbor Labs",
+        "jobTitle": "Research Engineer"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Ash\nOrganization: Fictional Harbor Labs\nDesignation: Research Engineer\nStart Date: 2021-09-01\nEnd Date: 2025-01-31",
+      "sha256": "1b9255d8e4ed386f3c3b45470ee9edf51ffce8fd508e6b25758df790cee3fec2"
+    },
+    {
+      "id": "employment-hybrid-pdf",
+      "file": "employment-hybrid-pdf.pdf",
+      "family": "employment",
+      "format": "hybrid-pdf",
+      "design": "employment",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Ash",
+        "organization": "Fictional Harbor Labs",
+        "jobTitle": "Research Engineer"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Ash\nOrganization: Fictional Harbor Labs\nDesignation: Research Engineer\nStart Date: 2021-09-01\nEnd Date: 2025-01-31",
+      "sha256": "60ede4e1a38be16b756f903355a1bc08dd11b5f71fd25f49ce7239a40a24aa42"
+    },
+    {
+      "id": "employment-pdf",
+      "file": "employment-pdf.pdf",
+      "family": "employment",
+      "format": "pdf",
+      "design": "employment",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Ash",
+        "organization": "Fictional Harbor Labs",
+        "jobTitle": "Research Engineer"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Ash\nOrganization: Fictional Harbor Labs\nDesignation: Research Engineer\nStart Date: 2021-09-01\nEnd Date: 2025-01-31",
+      "sha256": "d406e1ab362bd15a9f1149b580e0dc25f9c781f4f99be23ea72459462f92f203"
+    },
+    {
+      "id": "employment-docx",
+      "file": "employment-docx.docx",
+      "family": "employment",
+      "format": "docx",
+      "design": "employment",
+      "structuralRecipe": 4,
+      "fields": {
+        "fullName": "Specimen Ash",
+        "organization": "Fictional Harbor Labs",
+        "jobTitle": "Research Engineer"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Ash\nOrganization: Fictional Harbor Labs\nDesignation: Research Engineer\nStart Date: 2021-09-01\nEnd Date: 2025-01-31",
+      "sha256": "7e1a71b4809f4bc77c8f717a56712f6da1018e8c285ab708ff1e140e149a9ec9"
+    },
+    {
+      "id": "english-png",
+      "file": "english-png.png",
+      "family": "english",
+      "format": "png",
+      "design": "english",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Maple",
+        "overall": "76"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nPTE ACADEMIC SCORE REPORT\nCandidate Name: Specimen Maple\nOverall Score: 76\nTest Date: 2025-06-18",
+      "sha256": "85a99a1f3aac2ad936fe63983a88605d2bd5581e98c5dc7df9b77b931e682c23"
+    },
+    {
+      "id": "english-jpeg",
+      "file": "english-jpeg.jpg",
+      "family": "english",
+      "format": "jpeg",
+      "design": "english",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Maple",
+        "overall": "76"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nPTE ACADEMIC SCORE REPORT\nCandidate Name: Specimen Maple\nOverall Score: 76\nTest Date: 2025-06-18",
+      "sha256": "9474687f1d43162269a6a98b3d4a9247d082000ec5ae930a037ed0541923fb18"
+    },
+    {
+      "id": "english-scanned-pdf",
+      "file": "english-scanned-pdf.pdf",
+      "family": "english",
+      "format": "scanned-pdf",
+      "design": "english",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Maple",
+        "overall": "76"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nPTE ACADEMIC SCORE REPORT\nCandidate Name: Specimen Maple\nOverall Score: 76\nTest Date: 2025-06-18",
+      "sha256": "2200b97e21f493755d4021f73073a0e789ec3f694fea36924e1eef8708cc8808"
+    },
+    {
+      "id": "english-hybrid-pdf",
+      "file": "english-hybrid-pdf.pdf",
+      "family": "english",
+      "format": "hybrid-pdf",
+      "design": "english",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Maple",
+        "overall": "76"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nPTE ACADEMIC SCORE REPORT\nCandidate Name: Specimen Maple\nOverall Score: 76\nTest Date: 2025-06-18",
+      "sha256": "5a88abbc8559c1c061c3ddd249135526f926919d12bd8d7204a1265983d225e5"
+    },
+    {
+      "id": "english-pdf",
+      "file": "english-pdf.pdf",
+      "family": "english",
+      "format": "pdf",
+      "design": "english",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Maple",
+        "overall": "76"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nPTE ACADEMIC SCORE REPORT\nCandidate Name: Specimen Maple\nOverall Score: 76\nTest Date: 2025-06-18",
+      "sha256": "a904ab35bebbf02cbf9bfe97cb9c3746f59d55b8de15086f2e220c6eea2ea164"
+    },
+    {
+      "id": "english-docx",
+      "file": "english-docx.docx",
+      "family": "english",
+      "format": "docx",
+      "design": "english",
+      "structuralRecipe": 5,
+      "fields": {
+        "fullName": "Specimen Maple",
+        "overall": "76"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nPTE ACADEMIC SCORE REPORT\nCandidate Name: Specimen Maple\nOverall Score: 76\nTest Date: 2025-06-18",
+      "sha256": "c591fe7f0e6fabed0f0ed416dd4a0a155b67de5d69bdbd59b2f1999d21c4d67f"
+    },
+    {
+      "id": "passport-png",
+      "file": "passport-png.png",
+      "family": "passport",
+      "format": "png",
+      "design": "passport",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Pine",
+        "passportNumber": "R7654321",
+        "nationality": "UTO",
+        "dateOfBirth": "2000-11-23"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nPASSPORT SPECIMEN NOT VALID\nFull Name: Specimen Pine\nPassport Number: R7654321\nNationality: UTO\nDate of Birth: 2000-11-23",
+      "sha256": "a2a42426214139fec9d686606a7d84b01afc0c6d7bcc3392abab3f8d9a89f489"
+    },
+    {
+      "id": "passport-jpeg",
+      "file": "passport-jpeg.jpg",
+      "family": "passport",
+      "format": "jpeg",
+      "design": "passport",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Pine",
+        "passportNumber": "R7654321",
+        "nationality": "UTO",
+        "dateOfBirth": "2000-11-23"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nPASSPORT SPECIMEN NOT VALID\nFull Name: Specimen Pine\nPassport Number: R7654321\nNationality: UTO\nDate of Birth: 2000-11-23",
+      "sha256": "e11f7d0f3928604d709596a664cc8fc984b72b1cb7b7188e2ec4516e8bb1bc25"
+    },
+    {
+      "id": "passport-scanned-pdf",
+      "file": "passport-scanned-pdf.pdf",
+      "family": "passport",
+      "format": "scanned-pdf",
+      "design": "passport",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Pine",
+        "passportNumber": "R7654321",
+        "nationality": "UTO",
+        "dateOfBirth": "2000-11-23"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nPASSPORT SPECIMEN NOT VALID\nFull Name: Specimen Pine\nPassport Number: R7654321\nNationality: UTO\nDate of Birth: 2000-11-23",
+      "sha256": "a03dc802f69229a64528703e151f63cf1185c865512e5d8b3aee4d706ed2bb52"
+    },
+    {
+      "id": "passport-hybrid-pdf",
+      "file": "passport-hybrid-pdf.pdf",
+      "family": "passport",
+      "format": "hybrid-pdf",
+      "design": "passport",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Pine",
+        "passportNumber": "R7654321",
+        "nationality": "UTO",
+        "dateOfBirth": "2000-11-23"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nPASSPORT SPECIMEN NOT VALID\nFull Name: Specimen Pine\nPassport Number: R7654321\nNationality: UTO\nDate of Birth: 2000-11-23",
+      "sha256": "1206cf0a47338cf22221e5b1d4fb4d387655f7ad63d9487c19685605e5a54e8d"
+    },
+    {
+      "id": "passport-pdf",
+      "file": "passport-pdf.pdf",
+      "family": "passport",
+      "format": "pdf",
+      "design": "passport",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Pine",
+        "passportNumber": "R7654321",
+        "nationality": "UTO",
+        "dateOfBirth": "2000-11-23"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nPASSPORT SPECIMEN NOT VALID\nFull Name: Specimen Pine\nPassport Number: R7654321\nNationality: UTO\nDate of Birth: 2000-11-23",
+      "sha256": "1e7c1260aec46792a56b20cccee890c3da3090d4fb398ad2987560561ee3a19b"
+    },
+    {
+      "id": "passport-docx",
+      "file": "passport-docx.docx",
+      "family": "passport",
+      "format": "docx",
+      "design": "passport",
+      "structuralRecipe": 0,
+      "fields": {
+        "fullName": "Specimen Pine",
+        "passportNumber": "R7654321",
+        "nationality": "UTO",
+        "dateOfBirth": "2000-11-23"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nPASSPORT SPECIMEN NOT VALID\nFull Name: Specimen Pine\nPassport Number: R7654321\nNationality: UTO\nDate of Birth: 2000-11-23",
+      "sha256": "c818d24c477f4662803039b7f4301c68cf8f74651198ffcd7a2a31edfb70a52c"
+    },
+    {
+      "id": "loan-png",
+      "file": "loan-png.png",
+      "family": "funding",
+      "format": "png",
+      "design": "loan",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Birch",
+        "loanAmount": "935000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Birch\nLoan Amount: 935000.00\nCurrency: INR",
+      "sha256": "2f603be6131fd9a28ddd83546021e283d87c6bd69e71f93792de2a20abd40d30"
+    },
+    {
+      "id": "loan-jpeg",
+      "file": "loan-jpeg.jpg",
+      "family": "funding",
+      "format": "jpeg",
+      "design": "loan",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Birch",
+        "loanAmount": "935000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Birch\nLoan Amount: 935000.00\nCurrency: INR",
+      "sha256": "f2d5e59b3ca1db46bc484a8489bc54dafee4874d83cc3b14ea21e0d993f6663b"
+    },
+    {
+      "id": "loan-scanned-pdf",
+      "file": "loan-scanned-pdf.pdf",
+      "family": "funding",
+      "format": "scanned-pdf",
+      "design": "loan",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Birch",
+        "loanAmount": "935000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Birch\nLoan Amount: 935000.00\nCurrency: INR",
+      "sha256": "9f3539dbafca3fbc3355e1fa048bba6cfde2bdbd0b2ad4828f64f3d8e0f4dd9d"
+    },
+    {
+      "id": "loan-hybrid-pdf",
+      "file": "loan-hybrid-pdf.pdf",
+      "family": "funding",
+      "format": "hybrid-pdf",
+      "design": "loan",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Birch",
+        "loanAmount": "935000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Birch\nLoan Amount: 935000.00\nCurrency: INR",
+      "sha256": "f5368b9353f9a35f61269cb6cbd34f546519aeaf8b46fed538b28cf3fe0849c4"
+    },
+    {
+      "id": "loan-pdf",
+      "file": "loan-pdf.pdf",
+      "family": "funding",
+      "format": "pdf",
+      "design": "loan",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Birch",
+        "loanAmount": "935000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Birch\nLoan Amount: 935000.00\nCurrency: INR",
+      "sha256": "a222ca5b274a37f72fd8360165fc509753efac8264d8d50315c949292214a4fb"
+    },
+    {
+      "id": "loan-docx",
+      "file": "loan-docx.docx",
+      "family": "funding",
+      "format": "docx",
+      "design": "loan",
+      "structuralRecipe": 1,
+      "fields": {
+        "fullName": "Specimen Birch",
+        "loanAmount": "935000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Birch\nLoan Amount: 935000.00\nCurrency: INR",
+      "sha256": "7901567388c209ddf74d05ccd0e7c86d4edc1c596f998ff871fb83f346eacb55"
+    },
+    {
+      "id": "scholarship-png",
+      "file": "scholarship-png.png",
+      "family": "funding",
+      "format": "png",
+      "design": "scholarship",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Willow",
+        "scholarshipAmount": "3250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Willow\nScholarship Amount: 3250.00\nCurrency: GBP",
+      "sha256": "0673f5e1d2eda66352c19bc284184f40f64651f593c81e9f0e6ec57da3d07ee6"
+    },
+    {
+      "id": "scholarship-jpeg",
+      "file": "scholarship-jpeg.jpg",
+      "family": "funding",
+      "format": "jpeg",
+      "design": "scholarship",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Willow",
+        "scholarshipAmount": "3250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Willow\nScholarship Amount: 3250.00\nCurrency: GBP",
+      "sha256": "302b24d9e2f4abe1a700677c659f4377bf5c4e78b5c76a789290ae8afec74a1c"
+    },
+    {
+      "id": "scholarship-scanned-pdf",
+      "file": "scholarship-scanned-pdf.pdf",
+      "family": "funding",
+      "format": "scanned-pdf",
+      "design": "scholarship",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Willow",
+        "scholarshipAmount": "3250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Willow\nScholarship Amount: 3250.00\nCurrency: GBP",
+      "sha256": "8d21f74929049f0d1b33ead4e177c8e5cda2164b0680aaaf0b0abaa5b0d4f8eb"
+    },
+    {
+      "id": "scholarship-hybrid-pdf",
+      "file": "scholarship-hybrid-pdf.pdf",
+      "family": "funding",
+      "format": "hybrid-pdf",
+      "design": "scholarship",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Willow",
+        "scholarshipAmount": "3250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Willow\nScholarship Amount: 3250.00\nCurrency: GBP",
+      "sha256": "77712db00c77191c53978f2538f7fb1b0fd7d854a50a5ead5e083a08b1547f49"
+    },
+    {
+      "id": "scholarship-pdf",
+      "file": "scholarship-pdf.pdf",
+      "family": "funding",
+      "format": "pdf",
+      "design": "scholarship",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Willow",
+        "scholarshipAmount": "3250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Willow\nScholarship Amount: 3250.00\nCurrency: GBP",
+      "sha256": "a11aacbfbb0440c64078cfd71adcce48fd77a43fee6d084dd6a71ddd57c016c0"
+    },
+    {
+      "id": "scholarship-docx",
+      "file": "scholarship-docx.docx",
+      "family": "funding",
+      "format": "docx",
+      "design": "scholarship",
+      "structuralRecipe": 2,
+      "fields": {
+        "fullName": "Specimen Willow",
+        "scholarshipAmount": "3250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Willow\nScholarship Amount: 3250.00\nCurrency: GBP",
+      "sha256": "5991744ee8fc9ac8b50de7ef141af25b6f4e523b14dcfaad4237fd7ba2270c53"
+    },
+    {
+      "id": "offer-png",
+      "file": "offer-png.png",
+      "family": "university",
+      "format": "png",
+      "design": "offer",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Hazel",
+        "university": "Fictional Harbor University",
+        "tuitionFee": "18400.00"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Hazel\nUniversity: Fictional Harbor University\nCourse: Master of Coastal Engineering\nTuition Fee: 18400.00\nCurrency: CAD",
+      "sha256": "3c64d7294d986cbda9e7b332bd5be3469b3e654cc74f6f80b77950f66ab40cac"
+    },
+    {
+      "id": "offer-jpeg",
+      "file": "offer-jpeg.jpg",
+      "family": "university",
+      "format": "jpeg",
+      "design": "offer",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Hazel",
+        "university": "Fictional Harbor University",
+        "tuitionFee": "18400.00"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Hazel\nUniversity: Fictional Harbor University\nCourse: Master of Coastal Engineering\nTuition Fee: 18400.00\nCurrency: CAD",
+      "sha256": "3aa3e61fe80b6aac60ca086ece08461a72ca8f71ab3456c05096ef784048524b"
+    },
+    {
+      "id": "offer-scanned-pdf",
+      "file": "offer-scanned-pdf.pdf",
+      "family": "university",
+      "format": "scanned-pdf",
+      "design": "offer",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Hazel",
+        "university": "Fictional Harbor University",
+        "tuitionFee": "18400.00"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Hazel\nUniversity: Fictional Harbor University\nCourse: Master of Coastal Engineering\nTuition Fee: 18400.00\nCurrency: CAD",
+      "sha256": "f8960f7cf0f814f1178dd7132932bab181e31e3c8da98504cc4e92f7449c5345"
+    },
+    {
+      "id": "offer-hybrid-pdf",
+      "file": "offer-hybrid-pdf.pdf",
+      "family": "university",
+      "format": "hybrid-pdf",
+      "design": "offer",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Hazel",
+        "university": "Fictional Harbor University",
+        "tuitionFee": "18400.00"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Hazel\nUniversity: Fictional Harbor University\nCourse: Master of Coastal Engineering\nTuition Fee: 18400.00\nCurrency: CAD",
+      "sha256": "257b0b45f2d3499ef1ac84f6349a628eb1568a6a6484ed1763d1031ea28ea968"
+    },
+    {
+      "id": "offer-pdf",
+      "file": "offer-pdf.pdf",
+      "family": "university",
+      "format": "pdf",
+      "design": "offer",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Hazel",
+        "university": "Fictional Harbor University",
+        "tuitionFee": "18400.00"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Hazel\nUniversity: Fictional Harbor University\nCourse: Master of Coastal Engineering\nTuition Fee: 18400.00\nCurrency: CAD",
+      "sha256": "92c0faf08887d6f5b65bc1c5d57cb3151a327bd0f7ca007e64723f9ed8a85b41"
+    },
+    {
+      "id": "offer-docx",
+      "file": "offer-docx.docx",
+      "family": "university",
+      "format": "docx",
+      "design": "offer",
+      "structuralRecipe": 3,
+      "fields": {
+        "fullName": "Specimen Hazel",
+        "university": "Fictional Harbor University",
+        "tuitionFee": "18400.00"
+      },
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Hazel\nUniversity: Fictional Harbor University\nCourse: Master of Coastal Engineering\nTuition Fee: 18400.00\nCurrency: CAD",
+      "sha256": "21f4b2e18e7d85681a00921d4ec40fe0ea122b51195d67dbcee61917a2255bb0"
+    },
+    {
+      "id": "unknown-png",
+      "file": "unknown-png.png",
+      "family": "UNKNOWN",
+      "format": "png",
+      "design": "unknown",
+      "structuralRecipe": 4,
+      "fields": {},
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nLABORATORY EQUIPMENT MEMO\nReference: EQ-209\nStorage: Cabinet C",
+      "sha256": "53d539ecf6abd48c0f3846264b743cd6954010b688bfff90c1a83f7db9c7a4d9"
+    },
+    {
+      "id": "unknown-jpeg",
+      "file": "unknown-jpeg.jpg",
+      "family": "UNKNOWN",
+      "format": "jpeg",
+      "design": "unknown",
+      "structuralRecipe": 4,
+      "fields": {},
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nLABORATORY EQUIPMENT MEMO\nReference: EQ-209\nStorage: Cabinet C",
+      "sha256": "a3c386c9762bbfec526a2ac6c1a95ddd4c71b6da4c031d7d120415fc50232e54"
+    },
+    {
+      "id": "unknown-scanned-pdf",
+      "file": "unknown-scanned-pdf.pdf",
+      "family": "UNKNOWN",
+      "format": "scanned-pdf",
+      "design": "unknown",
+      "structuralRecipe": 4,
+      "fields": {},
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nLABORATORY EQUIPMENT MEMO\nReference: EQ-209\nStorage: Cabinet C",
+      "sha256": "353e62ca15a6888d565901980697617b745592d64c224d3006d035a3767ad9f8"
+    },
+    {
+      "id": "unknown-hybrid-pdf",
+      "file": "unknown-hybrid-pdf.pdf",
+      "family": "UNKNOWN",
+      "format": "hybrid-pdf",
+      "design": "unknown",
+      "structuralRecipe": 4,
+      "fields": {},
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nLABORATORY EQUIPMENT MEMO\nReference: EQ-209\nStorage: Cabinet C",
+      "sha256": "ec43c22262e75037abed582a93845342a5d41797ef19965be8c7c8cf5be41a78"
+    },
+    {
+      "id": "unknown-pdf",
+      "file": "unknown-pdf.pdf",
+      "family": "UNKNOWN",
+      "format": "pdf",
+      "design": "unknown",
+      "structuralRecipe": 4,
+      "fields": {},
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nLABORATORY EQUIPMENT MEMO\nReference: EQ-209\nStorage: Cabinet C",
+      "sha256": "9b74238113424246d9257ad8fdd7dff7556aae66f4f41e5839d2e0b8559d0f9c"
+    },
+    {
+      "id": "unknown-docx",
+      "file": "unknown-docx.docx",
+      "family": "UNKNOWN",
+      "format": "docx",
+      "design": "unknown",
+      "structuralRecipe": 4,
+      "fields": {},
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nLABORATORY EQUIPMENT MEMO\nReference: EQ-209\nStorage: Cabinet C",
+      "sha256": "255dd34737a4704e6fbbdf08c7c272b7462f45decc51a31ec17e9f9923a9bf5b"
+    },
+    {
+      "id": "mixed-png",
+      "file": "mixed-png.png",
+      "family": "UNKNOWN",
+      "format": "png",
+      "design": "mixed",
+      "structuralRecipe": 5,
+      "fields": {},
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nSPECIMEN MEETING NOTES\nTopic: Community garden planning\nNext Step: Request an accessible venue",
+      "sha256": "1f339c315d513a7d99f625a2a36114eebe61872d0a372deaae30f573e8b71c52"
+    },
+    {
+      "id": "mixed-jpeg",
+      "file": "mixed-jpeg.jpg",
+      "family": "UNKNOWN",
+      "format": "jpeg",
+      "design": "mixed",
+      "structuralRecipe": 5,
+      "fields": {},
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nSPECIMEN MEETING NOTES\nTopic: Community garden planning\nNext Step: Request an accessible venue",
+      "sha256": "5bf9f61cc325109820285bf14585d04cf481ca687395d0346f3773925409de47"
+    },
+    {
+      "id": "mixed-scanned-pdf",
+      "file": "mixed-scanned-pdf.pdf",
+      "family": "UNKNOWN",
+      "format": "scanned-pdf",
+      "design": "mixed",
+      "structuralRecipe": 5,
+      "fields": {},
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nSPECIMEN MEETING NOTES\nTopic: Community garden planning\nNext Step: Request an accessible venue",
+      "sha256": "bdfddec2b71589387276ca7310986a04e1510ad16f3e33dcc107e77b9564fe74"
+    },
+    {
+      "id": "mixed-hybrid-pdf",
+      "file": "mixed-hybrid-pdf.pdf",
+      "family": "UNKNOWN",
+      "format": "hybrid-pdf",
+      "design": "mixed",
+      "structuralRecipe": 5,
+      "fields": {},
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nSPECIMEN MEETING NOTES\nTopic: Community garden planning\nNext Step: Request an accessible venue",
+      "sha256": "9178ad419e5f1990d29bff1dbf1cf43b34da4fb58ebdc958cc243cce86a2ac7c"
+    },
+    {
+      "id": "mixed-pdf",
+      "file": "mixed-pdf.pdf",
+      "family": "UNKNOWN",
+      "format": "pdf",
+      "design": "mixed",
+      "structuralRecipe": 5,
+      "fields": {},
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nSPECIMEN MEETING NOTES\nTopic: Community garden planning\nNext Step: Request an accessible venue",
+      "sha256": "b7d5e95fc3f8a374daaa545f6e759da57b88f3e52a91beaa3c1763c7c2dcceda"
+    },
+    {
+      "id": "mixed-docx",
+      "file": "mixed-docx.docx",
+      "family": "UNKNOWN",
+      "format": "docx",
+      "design": "mixed",
+      "structuralRecipe": 5,
+      "fields": {},
+      "cells": [],
+      "expectedText": "SPECIMEN - FICTIONAL QUALITY EVALUATION\nSPECIMEN MEETING NOTES\nTopic: Community garden planning\nNext Step: Request an accessible venue",
+      "sha256": "380d13688a7fa1e665017ba58826fdea5c9ec88693ca627359a446f921a8bc07"
+    }
+  ]
+}

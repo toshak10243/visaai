@@ -1,5 +1,10 @@
 # Local retrieval foundation — Phase 6.6
 
+## Phase 6.6.3 checkpoint
+
+[Current acceptance](../planning/PHASE663_ACCEPTANCE.md) supersedes older local-port/status notes below. Current local app3001; port3000 belongs to another repository. Exact-route contracts, separate conflict candidates and direct/derived provenance are implemented; deterministic support is not general entailment. Candidate97%Recall@1 differs from accepted80%positive recall in the new synthetic set. Real/synthetic indexing and external generation remain off outside separately approved tests. Larger reranker/NLI preflight is metadata only. No Phase7/8 or production/accuracy approval. Preserve all current authorization, scan, encryption, consent and history controls.
+
+
 ## Phase 6.6.2 checkpoint — 22 December 2026
 
 Read [current acceptance](../planning/PHASE662_ACCEPTANCE.md) for scoped results and unresolved defects. Current DigiAbroad URL is http://localhost:3001/documents because3000 belongs to another repository. Use `python scripts/acceptance-local.py status --frontend-port 3001`. Keep real indexing and external generation disabled; no new owner-document authorization or real sample was exercised. All prior gates remain open.

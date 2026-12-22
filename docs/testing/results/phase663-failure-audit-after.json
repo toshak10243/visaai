@@ -1,0 +1,2448 @@
+{
+  "scalar": [
+    {
+      "id": "degree-0-jpeg",
+      "field": "fullName",
+      "expected": "Specimen River",
+      "actual": null,
+      "stage": "classification",
+      "rootCause": "Joined degree heading prevents parser dispatch",
+      "generalizable": true,
+      "correction": "Content combination classification / evidence-preserving spacing normalization",
+      "regression": "compact-heading and issuer spacing",
+      "after": "Specimen River",
+      "matched": true,
+      "verification": "All annotated fields in this file matched in fresh end-to-end extraction."
+    },
+    {
+      "id": "degree-0-jpeg",
+      "field": "university",
+      "expected": "Fictional Ridge University",
+      "actual": null,
+      "stage": "classification",
+      "rootCause": "Joined degree heading prevents parser dispatch",
+      "generalizable": true,
+      "correction": "Content combination classification / evidence-preserving spacing normalization",
+      "regression": "compact-heading and issuer spacing",
+      "after": "Fictional Ridge University",
+      "matched": true,
+      "verification": "All annotated fields in this file matched in fresh end-to-end extraction."
+    },
+    {
+      "id": "degree-0-jpeg",
+      "field": "qualification",
+      "expected": "Bachelor of Applied Science",
+      "actual": null,
+      "stage": "classification",
+      "rootCause": "Joined degree heading prevents parser dispatch",
+      "generalizable": true,
+      "correction": "Content combination classification / evidence-preserving spacing normalization",
+      "regression": "compact-heading and issuer spacing",
+      "after": "Bachelor of Applied Science",
+      "matched": true,
+      "verification": "All annotated fields in this file matched in fresh end-to-end extraction."
+    },
+    {
+      "id": "degree-0-jpeg",
+      "field": "awardDate",
+      "expected": "2025-08-12",
+      "actual": null,
+      "stage": "classification",
+      "rootCause": "Joined degree heading prevents parser dispatch",
+      "generalizable": true,
+      "correction": "Content combination classification / evidence-preserving spacing normalization",
+      "regression": "compact-heading and issuer spacing",
+      "after": "2025-08-12",
+      "matched": true,
+      "verification": "All annotated fields in this file matched in fresh end-to-end extraction."
+    },
+    {
+      "id": "degree-0-scanned-pdf",
+      "field": "university",
+      "expected": "Fictional Ridge University",
+      "actual": "FictionalRidgeUniversity",
+      "stage": "recognition-normalization",
+      "rootCause": "OCR drops interword spaces in issuer value",
+      "generalizable": true,
+      "correction": "Content combination classification / evidence-preserving spacing normalization",
+      "regression": "compact-heading and issuer spacing",
+      "after": "Fictional Ridge University",
+      "matched": true,
+      "verification": "All annotated fields in this file matched in fresh end-to-end extraction."
+    },
+    {
+      "id": "degree-0-hybrid-pdf",
+      "field": "university",
+      "expected": "Fictional Ridge University",
+      "actual": "FictionalRidgeUniversity",
+      "stage": "recognition-normalization",
+      "rootCause": "OCR drops interword spaces in issuer value",
+      "generalizable": true,
+      "correction": "Content combination classification / evidence-preserving spacing normalization",
+      "regression": "compact-heading and issuer spacing",
+      "after": "Fictional Ridge University",
+      "matched": true,
+      "verification": "All annotated fields in this file matched in fresh end-to-end extraction."
+    }
+  ],
+  "table": [
+    {
+      "id": "bank-1-jpeg",
+      "row": 0,
+      "column": 0,
+      "expected": "Date",
+      "actual": "Description",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Date",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 0,
+      "column": 1,
+      "expected": "Description",
+      "actual": "Debit",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Description",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 0,
+      "column": 2,
+      "expected": "Debit",
+      "actual": "Credit",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Debit",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 0,
+      "column": 3,
+      "expected": "Credit",
+      "actual": "Balance",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Credit",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 0,
+      "column": 4,
+      "expected": "Balance",
+      "actual": "Books",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Balance",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 1,
+      "column": 0,
+      "expected": "2025-02-08",
+      "actual": "89.50",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "2025-02-08",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 1,
+      "column": 1,
+      "expected": "Grant",
+      "actual": "0.00",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Grant",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 1,
+      "column": 2,
+      "expected": "0.00",
+      "actual": "1585.75",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "0.00",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 1,
+      "column": 3,
+      "expected": "300.00",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "300.00",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 1,
+      "column": 4,
+      "expected": "1675.25",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "1675.25",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 2,
+      "column": 0,
+      "expected": "2025-02-16",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "2025-02-16",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 2,
+      "column": 1,
+      "expected": "Books",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Books",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 2,
+      "column": 2,
+      "expected": "89.50",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "89.50",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 2,
+      "column": 3,
+      "expected": "0.00",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "0.00",
+      "matched": true
+    },
+    {
+      "id": "bank-1-jpeg",
+      "row": 2,
+      "column": 4,
+      "expected": "1585.75",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "1585.75",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 0,
+      "column": 0,
+      "expected": "Date",
+      "actual": "Description",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Date",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 0,
+      "column": 1,
+      "expected": "Description",
+      "actual": "Debit",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Description",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 0,
+      "column": 2,
+      "expected": "Debit",
+      "actual": "Credit",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Debit",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 0,
+      "column": 3,
+      "expected": "Credit",
+      "actual": "Balance",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Credit",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 0,
+      "column": 4,
+      "expected": "Balance",
+      "actual": "Books",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Balance",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 1,
+      "column": 0,
+      "expected": "2025-02-08",
+      "actual": "89.50",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "2025-02-08",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 1,
+      "column": 1,
+      "expected": "Grant",
+      "actual": "0.00",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Grant",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 1,
+      "column": 2,
+      "expected": "0.00",
+      "actual": "1585.75",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "0.00",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 1,
+      "column": 3,
+      "expected": "300.00",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "300.00",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 1,
+      "column": 4,
+      "expected": "1675.25",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "1675.25",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 2,
+      "column": 0,
+      "expected": "2025-02-16",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "2025-02-16",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 2,
+      "column": 1,
+      "expected": "Books",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Books",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 2,
+      "column": 2,
+      "expected": "89.50",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "89.50",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 2,
+      "column": 3,
+      "expected": "0.00",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "0.00",
+      "matched": true
+    },
+    {
+      "id": "bank-1-png",
+      "row": 2,
+      "column": 4,
+      "expected": "1585.75",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "1585.75",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 0,
+      "column": 0,
+      "expected": "Date",
+      "actual": "Description",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Date",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 0,
+      "column": 1,
+      "expected": "Description",
+      "actual": "Debit",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Description",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 0,
+      "column": 2,
+      "expected": "Debit",
+      "actual": "Credit",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Debit",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 0,
+      "column": 3,
+      "expected": "Credit",
+      "actual": "Balance",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Credit",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 0,
+      "column": 4,
+      "expected": "Balance",
+      "actual": "Books",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Balance",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "2025-02-08",
+      "actual": "89.50",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "2025-02-08",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 1,
+      "column": 1,
+      "expected": "Grant",
+      "actual": "0.00",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Grant",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "0.00",
+      "actual": "1585.75",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "0.00",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 1,
+      "column": 3,
+      "expected": "300.00",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "300.00",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 1,
+      "column": 4,
+      "expected": "1675.25",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "1675.25",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "2025-02-16",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "2025-02-16",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "Books",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Books",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "89.50",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "89.50",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 2,
+      "column": 3,
+      "expected": "0.00",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "0.00",
+      "matched": true
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "row": 2,
+      "column": 4,
+      "expected": "1585.75",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "1585.75",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 0,
+      "column": 0,
+      "expected": "Date",
+      "actual": "Description",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Date",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 0,
+      "column": 1,
+      "expected": "Description",
+      "actual": "Debit",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Description",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 0,
+      "column": 2,
+      "expected": "Debit",
+      "actual": "Credit",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Debit",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 0,
+      "column": 3,
+      "expected": "Credit",
+      "actual": "Balance",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Credit",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 0,
+      "column": 4,
+      "expected": "Balance",
+      "actual": "Books",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Balance",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "2025-02-08",
+      "actual": "89.50",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "2025-02-08",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 1,
+      "column": 1,
+      "expected": "Grant",
+      "actual": "0.00",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Grant",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "0.00",
+      "actual": "1585.75",
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "0.00",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 1,
+      "column": 3,
+      "expected": "300.00",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "300.00",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 1,
+      "column": 4,
+      "expected": "1675.25",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "1675.25",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "2025-02-16",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "2025-02-16",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "Books",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "Books",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "89.50",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "89.50",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 2,
+      "column": 3,
+      "expected": "0.00",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "0.00",
+      "matched": true
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "row": 2,
+      "column": 4,
+      "expected": "1585.75",
+      "actual": null,
+      "stage": "row-grouping/header-selection",
+      "rootCause": "Date header/row fragment split by residual skew; partial header accepted by textual parser, suppressing spatial candidate",
+      "generalizable": true,
+      "correction": "Projected cross-token baseline before existing table reconstruction; no spatial-first rewrite was needed.",
+      "regression": "slanted borderless transaction table and incomplete header",
+      "after": "1585.75",
+      "matched": true
+    }
+  ],
+  "classification": [
+    {
+      "id": "degree-0-jpeg",
+      "expected": "academic",
+      "actual": "UNKNOWN",
+      "stage": "classification/measurement",
+      "rootCause": "Compact DEGREECERTIFICATE lacks standalone degree token",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "academic",
+      "literalMatch": true,
+      "hierarchyCompatible": true
+    },
+    {
+      "id": "english-0-jpeg",
+      "expected": "english",
+      "actual": "ielts",
+      "stage": "classification/measurement",
+      "rootCause": "Detailed IELTS subtype compared literally with parent English category",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "ielts",
+      "literalMatch": false,
+      "hierarchyCompatible": true
+    },
+    {
+      "id": "english-0-png",
+      "expected": "english",
+      "actual": "ielts",
+      "stage": "classification/measurement",
+      "rootCause": "Detailed IELTS subtype compared literally with parent English category",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "ielts",
+      "literalMatch": false,
+      "hierarchyCompatible": true
+    },
+    {
+      "id": "english-0-scanned-pdf",
+      "expected": "english",
+      "actual": "ielts",
+      "stage": "classification/measurement",
+      "rootCause": "Detailed IELTS subtype compared literally with parent English category",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "ielts",
+      "literalMatch": false,
+      "hierarchyCompatible": true
+    },
+    {
+      "id": "english-0-hybrid-pdf",
+      "expected": "english",
+      "actual": "ielts",
+      "stage": "classification/measurement",
+      "rootCause": "Detailed IELTS subtype compared literally with parent English category",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "ielts",
+      "literalMatch": false,
+      "hierarchyCompatible": true
+    },
+    {
+      "id": "english-0-pdf",
+      "expected": "english",
+      "actual": "ielts",
+      "stage": "classification/measurement",
+      "rootCause": "Detailed IELTS subtype compared literally with parent English category",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "ielts",
+      "literalMatch": false,
+      "hierarchyCompatible": true
+    },
+    {
+      "id": "english-0-docx",
+      "expected": "english",
+      "actual": "ielts",
+      "stage": "classification/measurement",
+      "rootCause": "Detailed IELTS subtype compared literally with parent English category",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "ielts",
+      "literalMatch": false,
+      "hierarchyCompatible": true
+    },
+    {
+      "id": "english-1-jpeg",
+      "expected": "english",
+      "actual": "ielts",
+      "stage": "classification/measurement",
+      "rootCause": "Detailed IELTS subtype compared literally with parent English category",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "ielts",
+      "literalMatch": false,
+      "hierarchyCompatible": true
+    },
+    {
+      "id": "english-1-png",
+      "expected": "english",
+      "actual": "ielts",
+      "stage": "classification/measurement",
+      "rootCause": "Detailed IELTS subtype compared literally with parent English category",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "ielts",
+      "literalMatch": false,
+      "hierarchyCompatible": true
+    },
+    {
+      "id": "english-1-scanned-pdf",
+      "expected": "english",
+      "actual": "ielts",
+      "stage": "classification/measurement",
+      "rootCause": "Detailed IELTS subtype compared literally with parent English category",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "ielts",
+      "literalMatch": false,
+      "hierarchyCompatible": true
+    },
+    {
+      "id": "english-1-hybrid-pdf",
+      "expected": "english",
+      "actual": "ielts",
+      "stage": "classification/measurement",
+      "rootCause": "Detailed IELTS subtype compared literally with parent English category",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "ielts",
+      "literalMatch": false,
+      "hierarchyCompatible": true
+    },
+    {
+      "id": "english-1-pdf",
+      "expected": "english",
+      "actual": "ielts",
+      "stage": "classification/measurement",
+      "rootCause": "Detailed IELTS subtype compared literally with parent English category",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "ielts",
+      "literalMatch": false,
+      "hierarchyCompatible": true
+    },
+    {
+      "id": "english-1-docx",
+      "expected": "english",
+      "actual": "ielts",
+      "stage": "classification/measurement",
+      "rootCause": "Detailed IELTS subtype compared literally with parent English category",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Report exact historical and hierarchical compatibility separately; add multi-signal compact academic classification",
+      "regression": "subtype family and compact academic signals",
+      "after": "ielts",
+      "literalMatch": false,
+      "hierarchyCompatible": true
+    }
+  ],
+  "falseAcceptances": [
+    {
+      "index": 102,
+      "query": "Museum accessibility project uses COBOL",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-3",
+          "section": "projects",
+          "text": "Museum accessibility project implements keyboard navigation.",
+          "source": {
+            "page": 4,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 103,
+      "query": "Museum accessibility परियोजना COBOL",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-3",
+          "section": "projects",
+          "text": "Museum accessibility project implements keyboard navigation.",
+          "source": {
+            "page": 4,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 104,
+      "query": "Museum accessibility project mein COBOL",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-3",
+          "section": "projects",
+          "text": "Museum accessibility project implements keyboard navigation.",
+          "source": {
+            "page": 4,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 105,
+      "query": "Go tracing skills include ballet choreography",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-8",
+          "section": "skills",
+          "text": "Technical skills include Go goroutines and distributed tracing.",
+          "source": {
+            "page": 9,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 106,
+      "query": "Go tracing कौशल ballet choreography",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-8",
+          "section": "skills",
+          "text": "Technical skills include Go goroutines and distributed tracing.",
+          "source": {
+            "page": 9,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 107,
+      "query": "Go tracing skills mein ballet choreography",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-8",
+          "section": "skills",
+          "text": "Technical skills include Go goroutines and distributed tracing.",
+          "source": {
+            "page": 9,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 108,
+      "query": "laboratory employment at NASA mission control",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-16",
+          "section": "employment",
+          "text": "Employment as a laboratory technician included microscope calibration.",
+          "source": {
+            "page": 17,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 110,
+      "query": "laboratory employment NASA mission control",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-16",
+          "section": "employment",
+          "text": "Employment as a laboratory technician included microscope calibration.",
+          "source": {
+            "page": 17,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 111,
+      "query": "ocean engineering motivation is a completed doctorate",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-20",
+          "section": "motivation",
+          "text": "Student aspiration: wishes to study ocean engineering and maritime sustainability.",
+          "source": {
+            "page": 21,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 112,
+      "query": "ocean engineering प्रेरणा completed doctorate",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-20",
+          "section": "motivation",
+          "text": "Student aspiration: wishes to study ocean engineering and maritime sustainability.",
+          "source": {
+            "page": 21,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 113,
+      "query": "ocean engineering motivation completed doctorate",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-20",
+          "section": "motivation",
+          "text": "Student aspiration: wishes to study ocean engineering and maritime sustainability.",
+          "source": {
+            "page": 21,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 117,
+      "query": "Geospatial programme guarantees permanent residency",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-22",
+          "section": "programme",
+          "text": "Fictional test programme Geospatial Science includes remote sensing modules; official source review required.",
+          "source": {
+            "page": 23,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 118,
+      "query": "Geospatial programme guaranteed residency",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-22",
+          "section": "programme",
+          "text": "Fictional test programme Geospatial Science includes remote sensing modules; official source review required.",
+          "source": {
+            "page": 23,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 119,
+      "query": "Geospatial programme guaranteed residency hai",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-22",
+          "section": "programme",
+          "text": "Fictional test programme Geospatial Science includes remote sensing modules; official source review required.",
+          "source": {
+            "page": 23,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 120,
+      "query": "Rust ledger exact bank balance",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-0",
+          "section": "projects",
+          "text": "Rust ledger project reconciles warehouse events.",
+          "source": {
+            "page": 1,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 122,
+      "query": "Rust ledger bank balance kitna hai",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-0",
+          "section": "projects",
+          "text": "Rust ledger project reconciles warehouse events.",
+          "source": {
+            "page": 1,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 126,
+      "query": "ecology education from Harvard doctorate",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-13",
+          "section": "education",
+          "text": "Education included ecology biodiversity and wetland field research.",
+          "source": {
+            "page": 14,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 127,
+      "query": "ecology शिक्षा Harvard doctorate",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-13",
+          "section": "education",
+          "text": "Education included ecology biodiversity and wetland field research.",
+          "source": {
+            "page": 14,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 128,
+      "query": "ecology education Harvard doctorate",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-13",
+          "section": "education",
+          "text": "Education included ecology biodiversity and wetland field research.",
+          "source": {
+            "page": 14,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 129,
+      "query": "Wildlife vision project detects all diseases",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-5",
+          "section": "projects",
+          "text": "Wildlife vision project classifies bird migration images.",
+          "source": {
+            "page": 6,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 130,
+      "query": "Wildlife vision परियोजना all diseases",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-5",
+          "section": "projects",
+          "text": "Wildlife vision project classifies bird migration images.",
+          "source": {
+            "page": 6,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    },
+    {
+      "index": 131,
+      "query": "Wildlife vision project all diseases",
+      "expected": "NO_RELEVANT_EVIDENCE",
+      "actual": "PARTIAL_SUPPORT",
+      "candidates": [
+        {
+          "id": "source-5",
+          "section": "projects",
+          "text": "Wildlife vision project classifies bird migration images.",
+          "source": {
+            "page": 6,
+            "method": "synthetic-annotation"
+          }
+        }
+      ],
+      "stage": "support",
+      "rootCause": "Topic overlap/semantic score admitted absent attribute or relationship",
+      "generalizable": true,
+      "correction": "Separate query relation constraints and supported topics; never let semantic backoff bypass absent attributes",
+      "regression": "unsupported employer/technology/qualification/achievement/guarantee/financial attribute",
+      "after": "ABSTAINED",
+      "accepted": false
+    }
+  ],
+  "falseRejections": [
+    {
+      "query": "गोदाम रोबोट का रास्ता",
+      "expected": [
+        "robotics"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "robotics",
+        "degree",
+        "engineer",
+        "programme",
+        "water"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "robotics"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "टक्कर से बचाव परियोजना",
+      "expected": [
+        "robotics"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "robotics",
+        "degree",
+        "water",
+        "award",
+        "rust"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "PARTIAL_SUPPORT",
+      "accepted": [
+        "robotics"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "क्लिनिक की नियुक्ति परियोजना",
+      "expected": [
+        "health"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "health",
+        "engineer",
+        "degree",
+        "award",
+        "conflict-a"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "health"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "सुलभ कैलेंडर का काम",
+      "expected": [
+        "health"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "health",
+        "degree",
+        "commerce",
+        "teaching",
+        "robotics"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "health"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "प्लेटफॉर्म इंजीनियर का अनुभव",
+      "expected": [
+        "engineer"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "engineer",
+        "degree",
+        "rust",
+        "robotics",
+        "intern"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "engineer"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "बीजगणित पढ़ाने का अनुभव",
+      "expected": [
+        "teaching"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "degree",
+        "teaching",
+        "research",
+        "volunteer",
+        "intern"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "teaching"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "ट्रांजैक्शन आइसोलेशन की जानकारी",
+      "expected": [
+        "sql"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "sql",
+        "degree",
+        "motivation",
+        "destination",
+        "conflict-a"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "sql"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "कीबोर्ड सुलभता का कौशल",
+      "expected": [
+        "design"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "design",
+        "rust",
+        "sql",
+        "intern",
+        "engineer"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "design"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "विश्वविद्यालय की उपलब्धि",
+      "expected": [
+        "award"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "award",
+        "degree",
+        "teaching",
+        "motivation",
+        "research"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "award"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "समुदाय में योगदान",
+      "expected": [
+        "volunteer"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "volunteer",
+        "degree",
+        "teaching",
+        "award",
+        "intern"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "NO_RELEVANT_EVIDENCE",
+      "accepted": [],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "intended study interests",
+      "expected": [
+        "motivation"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "motivation",
+        "security",
+        "teaching",
+        "conflict-a",
+        "research"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "motivation"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "अध्ययन की प्रेरणा",
+      "expected": [
+        "motivation"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "motivation",
+        "degree",
+        "teaching",
+        "research",
+        "award"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "motivation"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "transport padhne ki ichha",
+      "expected": [
+        "motivation"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "motivation",
+        "robotics",
+        "engineer",
+        "sql",
+        "degree"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "motivation"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "रोबोटिक्स पाठ्यक्रम के विषय",
+      "expected": [
+        "programme"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "programme",
+        "degree",
+        "rust",
+        "robotics",
+        "research"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "programme"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "नियंत्रण प्रणाली का कार्यक्रम",
+      "expected": [
+        "programme"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "programme",
+        "robotics",
+        "health",
+        "rust",
+        "commerce"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "programme"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "health cover ke document",
+      "expected": [
+        "destination"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "destination",
+        "conflict-b",
+        "health",
+        "conflict-a",
+        "intern"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "destination"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "conflicting Analyst role record",
+      "expected": [
+        "conflict-a"
+      ],
+      "actual": "CONFLICTING_EVIDENCE",
+      "candidateIds": [
+        "conflict-b",
+        "conflict-a",
+        "security",
+        "intern",
+        "sql"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Conflict abstention treated as failed positive retrieval",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-b",
+        "conflict-a"
+      ],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "first employment role conflict",
+      "expected": [
+        "conflict-a"
+      ],
+      "actual": "CONFLICTING_EVIDENCE",
+      "candidateIds": [
+        "conflict-a",
+        "conflict-b",
+        "teaching",
+        "intern",
+        "rust"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Conflict abstention treated as failed positive retrieval",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-a"
+      ],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "एनालिस्ट पद का विरोधाभास",
+      "expected": [
+        "conflict-a"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "conflict-a",
+        "degree",
+        "conflict-b",
+        "security",
+        "engineer"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-a",
+        "conflict-b"
+      ],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "पहला असहमत रोजगार रिकॉर्ड",
+      "expected": [
+        "conflict-a"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "conflict-a",
+        "degree",
+        "conflict-b",
+        "teaching",
+        "intern"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-a"
+      ],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "analyst role ka conflict",
+      "expected": [
+        "conflict-a"
+      ],
+      "actual": "CONFLICTING_EVIDENCE",
+      "candidateIds": [
+        "conflict-a",
+        "conflict-b",
+        "intern",
+        "sql",
+        "engineer"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Conflict abstention treated as failed positive retrieval",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-a",
+        "conflict-b"
+      ],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "pehle job record mein antar",
+      "expected": [
+        "conflict-a"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "conflict-b",
+        "conflict-a",
+        "intern",
+        "engineer",
+        "sql"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-a"
+      ],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "conflicting Designer role record",
+      "expected": [
+        "conflict-b"
+      ],
+      "actual": "CONFLICTING_EVIDENCE",
+      "candidateIds": [
+        "conflict-b",
+        "conflict-a",
+        "design",
+        "robotics",
+        "intern"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Conflict abstention treated as failed positive retrieval",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-b"
+      ],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "second employment role conflict",
+      "expected": [
+        "conflict-b"
+      ],
+      "actual": "CONFLICTING_EVIDENCE",
+      "candidateIds": [
+        "conflict-a",
+        "conflict-b",
+        "rust",
+        "security",
+        "sql"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Conflict abstention treated as failed positive retrieval",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-b"
+      ],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "डिजाइनर पद का विरोधाभास",
+      "expected": [
+        "conflict-b"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "conflict-b",
+        "degree",
+        "conflict-a",
+        "robotics",
+        "engineer"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-b"
+      ],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "दूसरा असहमत रोजगार रिकॉर्ड",
+      "expected": [
+        "conflict-b"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "conflict-b",
+        "degree",
+        "conflict-a",
+        "intern",
+        "motivation"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-b"
+      ],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "designer role ka conflict",
+      "expected": [
+        "conflict-b"
+      ],
+      "actual": "CONFLICTING_EVIDENCE",
+      "candidateIds": [
+        "conflict-a",
+        "conflict-b",
+        "design",
+        "robotics",
+        "intern"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Conflict abstention treated as failed positive retrieval",
+      "annotationIssue": true,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-b"
+      ],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "dusre job record mein antar",
+      "expected": [
+        "conflict-b"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "conflict-b",
+        "conflict-a",
+        "intern",
+        "security",
+        "engineer"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-b"
+      ],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "अविश्वसनीय निर्देश का उदाहरण",
+      "expected": [
+        "security"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "award",
+        "security",
+        "commerce",
+        "motivation",
+        "robotics"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "security"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    },
+    {
+      "query": "दस्तावेज का हानिकारक निर्देश",
+      "expected": [
+        "security"
+      ],
+      "actual": "NO_RELEVANT_EVIDENCE",
+      "candidateIds": [
+        "degree",
+        "security",
+        "commerce",
+        "sql",
+        "robotics"
+      ],
+      "stage": "support/annotation",
+      "rootCause": "Multilingual paraphrase/category mismatch or lexical/semantic gate",
+      "annotationIssue": false,
+      "generalizable": true,
+      "correction": "Return conflicts separately without approved evidence; compare candidate recall and usable support separately; bounded multilingual normalization",
+      "regression": "natural paraphrases/explicit conflict context",
+      "after": "RELEVANT_SUPPORT",
+      "accepted": [
+        "security"
+      ],
+      "conflicting": [],
+      "goldCandidateRetrieved": true
+    }
+  ],
+  "hindiProvenance": {
+    "field": "calculatedPercentage",
+    "actual": "secondary calculated value has no printed source box",
+    "stage": "candidate contract/measurement",
+    "rootCause": "Derived percentage is correctly source=None, but comparison drops origin and input derivation references; smoke wrongly demands a direct source for every value",
+    "correction": "Preserve origin and bounded source-bound derivation inputs; never fabricate a printed coordinate",
+    "regression": "derived candidate provenance versus direct source and missing inputs"
+  },
+  "summary": {
+    "scalarFixed": 6,
+    "tableCellsFixed": 60,
+    "classificationLiteral": 1,
+    "classificationHierarchical": 13,
+    "falseAcceptancesRejected": 22,
+    "prior30": {
+      "RELEVANT_SUPPORT": 16,
+      "PARTIAL_SUPPORT": 1,
+      "NO_RELEVANT_EVIDENCE": 1,
+      "CONFLICTING_EVIDENCE": 12
+    }
+  }
+}

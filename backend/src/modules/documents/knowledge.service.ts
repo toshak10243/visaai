@@ -468,7 +468,7 @@ export class KnowledgeService {
         retrieveChunks(chunks, body.query, body.mode, vector),
         semanticSupport(chunks, vector),
       );
-      const items = assessment.accepted.map((c) => ({
+      const bind = (c: (typeof assessment.accepted)[number]) => ({
         ...c,
         documentId: id,
         versionId: r.version_id,
@@ -483,11 +483,14 @@ export class KnowledgeService {
         )
           ? "student-aspiration"
           : "confirmed-document-statement",
-      }));
+      });
+      const items = assessment.accepted.map(bind);
+      const conflictingEvidence = assessment.conflicting.map(bind);
       await this.audit(m, u, id, "knowledge.retrieved");
       return {
         status: items.length ? "EVIDENCE" : "INSUFFICIENT_EVIDENCE",
         ...evidenceContext(body.purpose, items),
+        conflictingEvidence,
         support: {
           outcome: assessment.outcome,
           candidateCount: assessment.candidateCount,
@@ -531,10 +534,13 @@ export class KnowledgeService {
         : (await this.embed([body.query], true))[0];
     const evidence: any[] = [];
     const outcomes: string[] = [];
+    const conflictingEvidence: any[] = [];
     for (const id of ids) {
       const result = await this.retrieve(u, id, body, shared);
       if ("support" in result) outcomes.push(result.support.outcome);
       if ("evidence" in result) evidence.push(...result.evidence);
+      if ("conflictingEvidence" in result)
+        conflictingEvidence.push(...result.conflictingEvidence);
     }
     return this.db.transaction(async (m) => {
       for (const id of [...ids].sort()) {
@@ -560,6 +566,7 @@ export class KnowledgeService {
           body.purpose,
           outcomes.includes("CONFLICTING_EVIDENCE") ? [] : bounded,
         ),
+        conflictingEvidence: conflictingEvidence.slice(0, 5),
         support: {
           outcome: outcomes.includes("CONFLICTING_EVIDENCE")
             ? "CONFLICTING_EVIDENCE"

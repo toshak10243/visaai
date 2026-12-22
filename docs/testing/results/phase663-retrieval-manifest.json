@@ -1,0 +1,1591 @@
+{
+  "syntheticOnly": true,
+  "frozenBeforeEvaluation": true,
+  "positiveIntents": 20,
+  "negativeIntents": 20,
+  "queries": [
+    {
+      "text": "recycling route project",
+      "gold": [
+        "new-source-0"
+      ],
+      "language": "English",
+      "intent": "positive-0"
+    },
+    {
+      "text": "graph search collection planner",
+      "gold": [
+        "new-source-0"
+      ],
+      "language": "English",
+      "intent": "positive-0"
+    },
+    {
+      "text": "कचरा उठाने का रास्ता कैसे बनाया",
+      "gold": [
+        "new-source-0"
+      ],
+      "language": "Hindi",
+      "intent": "positive-0"
+    },
+    {
+      "text": "पुनर्चक्रण के रास्तों वाली परियोजना",
+      "gold": [
+        "new-source-0"
+      ],
+      "language": "Hindi",
+      "intent": "positive-0"
+    },
+    {
+      "text": "recycling ke raste wala project",
+      "gold": [
+        "new-source-0"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-0"
+    },
+    {
+      "text": "library catalogue application",
+      "gold": [
+        "new-source-1"
+      ],
+      "language": "English",
+      "intent": "positive-1"
+    },
+    {
+      "text": "accessible library search filters",
+      "gold": [
+        "new-source-1"
+      ],
+      "language": "English",
+      "intent": "positive-1"
+    },
+    {
+      "text": "पुस्तकालय में खोज करने का काम",
+      "gold": [
+        "new-source-1"
+      ],
+      "language": "Hindi",
+      "intent": "positive-1"
+    },
+    {
+      "text": "किताबें ढूंढने वाले ऐप के बारे में बताओ",
+      "gold": [
+        "new-source-1"
+      ],
+      "language": "Hindi",
+      "intent": "positive-1"
+    },
+    {
+      "text": "library mein books khojne wala app",
+      "gold": [
+        "new-source-1"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-1"
+    },
+    {
+      "text": "greenhouse irrigation project",
+      "gold": [
+        "new-source-2"
+      ],
+      "language": "English",
+      "intent": "positive-2"
+    },
+    {
+      "text": "moisture sensor controller",
+      "gold": [
+        "new-source-2"
+      ],
+      "language": "English",
+      "intent": "positive-2"
+    },
+    {
+      "text": "पौधों की सिंचाई वाली परियोजना",
+      "gold": [
+        "new-source-2"
+      ],
+      "language": "Hindi",
+      "intent": "positive-2"
+    },
+    {
+      "text": "मिट्टी की नमी से पानी नियंत्रित करने का काम",
+      "gold": [
+        "new-source-2"
+      ],
+      "language": "Hindi",
+      "intent": "positive-2"
+    },
+    {
+      "text": "paudhon ko pani dene wala controller",
+      "gold": [
+        "new-source-2"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-2"
+    },
+    {
+      "text": "bicycle sharing dashboard",
+      "gold": [
+        "new-source-3"
+      ],
+      "language": "English",
+      "intent": "positive-3"
+    },
+    {
+      "text": "campus bicycle availability project",
+      "gold": [
+        "new-source-3"
+      ],
+      "language": "English",
+      "intent": "positive-3"
+    },
+    {
+      "text": "साइकिल की उपलब्धता वाला काम",
+      "gold": [
+        "new-source-3"
+      ],
+      "language": "Hindi",
+      "intent": "positive-3"
+    },
+    {
+      "text": "परिसर में साइकिल साझा करने की परियोजना",
+      "gold": [
+        "new-source-3"
+      ],
+      "language": "Hindi",
+      "intent": "positive-3"
+    },
+    {
+      "text": "cycle sharing ka dashboard",
+      "gold": [
+        "new-source-3"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-3"
+    },
+    {
+      "text": "meal donation scheduling project",
+      "gold": [
+        "new-source-4"
+      ],
+      "language": "English",
+      "intent": "positive-4"
+    },
+    {
+      "text": "community kitchen tool",
+      "gold": [
+        "new-source-4"
+      ],
+      "language": "English",
+      "intent": "positive-4"
+    },
+    {
+      "text": "भोजन दान की समय सारिणी वाला काम",
+      "gold": [
+        "new-source-4"
+      ],
+      "language": "Hindi",
+      "intent": "positive-4"
+    },
+    {
+      "text": "सामुदायिक रसोई के लिए बनाया गया साधन",
+      "gold": [
+        "new-source-4"
+      ],
+      "language": "Hindi",
+      "intent": "positive-4"
+    },
+    {
+      "text": "khana donation schedule wala tool",
+      "gold": [
+        "new-source-4"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-4"
+    },
+    {
+      "text": "Julia numerical skills",
+      "gold": [
+        "new-source-5"
+      ],
+      "language": "English",
+      "intent": "positive-5"
+    },
+    {
+      "text": "matrix optimization skill",
+      "gold": [
+        "new-source-5"
+      ],
+      "language": "English",
+      "intent": "positive-5"
+    },
+    {
+      "text": "संख्यात्मक गणना का कौशल",
+      "gold": [
+        "new-source-5"
+      ],
+      "language": "Hindi",
+      "intent": "positive-5"
+    },
+    {
+      "text": "मैट्रिक्स बेहतर बनाने की तकनीकी जानकारी",
+      "gold": [
+        "new-source-5"
+      ],
+      "language": "Hindi",
+      "intent": "positive-5"
+    },
+    {
+      "text": "Julia mein numerical computing ka skill",
+      "gold": [
+        "new-source-5"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-5"
+    },
+    {
+      "text": "Scala streaming skills",
+      "gold": [
+        "new-source-6"
+      ],
+      "language": "English",
+      "intent": "positive-6"
+    },
+    {
+      "text": "distributed event processing skills",
+      "gold": [
+        "new-source-6"
+      ],
+      "language": "English",
+      "intent": "positive-6"
+    },
+    {
+      "text": "घटनाओं को वितरित तरीके से संसाधित करने का कौशल",
+      "gold": [
+        "new-source-6"
+      ],
+      "language": "Hindi",
+      "intent": "positive-6"
+    },
+    {
+      "text": "लगातार आती जानकारी के प्रसंस्करण की तकनीक",
+      "gold": [
+        "new-source-6"
+      ],
+      "language": "Hindi",
+      "intent": "positive-6"
+    },
+    {
+      "text": "Scala streaming ki technical skill",
+      "gold": [
+        "new-source-6"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-6"
+    },
+    {
+      "text": "QGIS cartography skills",
+      "gold": [
+        "new-source-7"
+      ],
+      "language": "English",
+      "intent": "positive-7"
+    },
+    {
+      "text": "geographic analysis skill",
+      "gold": [
+        "new-source-7"
+      ],
+      "language": "English",
+      "intent": "positive-7"
+    },
+    {
+      "text": "नक्शे बनाने का कौशल",
+      "gold": [
+        "new-source-7"
+      ],
+      "language": "Hindi",
+      "intent": "positive-7"
+    },
+    {
+      "text": "भौगोलिक विश्लेषण की तकनीकी जानकारी",
+      "gold": [
+        "new-source-7"
+      ],
+      "language": "Hindi",
+      "intent": "positive-7"
+    },
+    {
+      "text": "QGIS se maps banane ka kaushal",
+      "gold": [
+        "new-source-7"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-7"
+    },
+    {
+      "text": "typography design skills",
+      "gold": [
+        "new-source-8"
+      ],
+      "language": "English",
+      "intent": "positive-8"
+    },
+    {
+      "text": "accessible colour selection",
+      "gold": [
+        "new-source-8"
+      ],
+      "language": "English",
+      "intent": "positive-8"
+    },
+    {
+      "text": "पढ़ने योग्य अक्षर डिजाइन करने का कौशल",
+      "gold": [
+        "new-source-8"
+      ],
+      "language": "Hindi",
+      "intent": "positive-8"
+    },
+    {
+      "text": "सुलभ रंग चुनने की जानकारी",
+      "gold": [
+        "new-source-8"
+      ],
+      "language": "Hindi",
+      "intent": "positive-8"
+    },
+    {
+      "text": "accessible colours aur typography ka skill",
+      "gold": [
+        "new-source-8"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-8"
+    },
+    {
+      "text": "thermodynamics education",
+      "gold": [
+        "new-source-9"
+      ],
+      "language": "English",
+      "intent": "positive-9"
+    },
+    {
+      "text": "heat transfer experiments education",
+      "gold": [
+        "new-source-9"
+      ],
+      "language": "English",
+      "intent": "positive-9"
+    },
+    {
+      "text": "ऊष्मा के स्थानांतरण की पढ़ाई",
+      "gold": [
+        "new-source-9"
+      ],
+      "language": "Hindi",
+      "intent": "positive-9"
+    },
+    {
+      "text": "तापगतिकी में किए प्रयोगों की शिक्षा",
+      "gold": [
+        "new-source-9"
+      ],
+      "language": "Hindi",
+      "intent": "positive-9"
+    },
+    {
+      "text": "heat transfer ki padhai",
+      "gold": [
+        "new-source-9"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-9"
+    },
+    {
+      "text": "archaeology education",
+      "gold": [
+        "new-source-10"
+      ],
+      "language": "English",
+      "intent": "positive-10"
+    },
+    {
+      "text": "artefact conservation education",
+      "gold": [
+        "new-source-10"
+      ],
+      "language": "English",
+      "intent": "positive-10"
+    },
+    {
+      "text": "पुरातत्व की पढ़ाई",
+      "gold": [
+        "new-source-10"
+      ],
+      "language": "Hindi",
+      "intent": "positive-10"
+    },
+    {
+      "text": "पुरानी वस्तुओं के संरक्षण का अध्ययन",
+      "gold": [
+        "new-source-10"
+      ],
+      "language": "Hindi",
+      "intent": "positive-10"
+    },
+    {
+      "text": "archaeology aur conservation ki padhai",
+      "gold": [
+        "new-source-10"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-10"
+    },
+    {
+      "text": "econometrics education",
+      "gold": [
+        "new-source-11"
+      ],
+      "language": "English",
+      "intent": "positive-11"
+    },
+    {
+      "text": "causal inference research education",
+      "gold": [
+        "new-source-11"
+      ],
+      "language": "English",
+      "intent": "positive-11"
+    },
+    {
+      "text": "अर्थमिति का अध्ययन",
+      "gold": [
+        "new-source-11"
+      ],
+      "language": "Hindi",
+      "intent": "positive-11"
+    },
+    {
+      "text": "कारण और परिणाम पर शोध की पढ़ाई",
+      "gold": [
+        "new-source-11"
+      ],
+      "language": "Hindi",
+      "intent": "positive-11"
+    },
+    {
+      "text": "causal inference ki research padhai",
+      "gold": [
+        "new-source-11"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-11"
+    },
+    {
+      "text": "network technician employment",
+      "gold": [
+        "new-source-12"
+      ],
+      "language": "English",
+      "intent": "positive-12"
+    },
+    {
+      "text": "router maintenance experience",
+      "gold": [
+        "new-source-12"
+      ],
+      "language": "English",
+      "intent": "positive-12"
+    },
+    {
+      "text": "नेटवर्क तकनीशियन का अनुभव",
+      "gold": [
+        "new-source-12"
+      ],
+      "language": "Hindi",
+      "intent": "positive-12"
+    },
+    {
+      "text": "राउटर रखरखाव की नौकरी",
+      "gold": [
+        "new-source-12"
+      ],
+      "language": "Hindi",
+      "intent": "positive-12"
+    },
+    {
+      "text": "router maintenance ka anubhav",
+      "gold": [
+        "new-source-12"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-12"
+    },
+    {
+      "text": "technical writer employment",
+      "gold": [
+        "new-source-13"
+      ],
+      "language": "English",
+      "intent": "positive-13"
+    },
+    {
+      "text": "API documentation experience",
+      "gold": [
+        "new-source-13"
+      ],
+      "language": "English",
+      "intent": "positive-13"
+    },
+    {
+      "text": "तकनीकी लेखन का अनुभव",
+      "gold": [
+        "new-source-13"
+      ],
+      "language": "Hindi",
+      "intent": "positive-13"
+    },
+    {
+      "text": "सॉफ्टवेयर निर्देश लिखने की नौकरी",
+      "gold": [
+        "new-source-13"
+      ],
+      "language": "Hindi",
+      "intent": "positive-13"
+    },
+    {
+      "text": "technical writing ka kaam",
+      "gold": [
+        "new-source-13"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-13"
+    },
+    {
+      "text": "conservation assistant employment",
+      "gold": [
+        "new-source-14"
+      ],
+      "language": "English",
+      "intent": "positive-14"
+    },
+    {
+      "text": "wetland survey experience",
+      "gold": [
+        "new-source-14"
+      ],
+      "language": "English",
+      "intent": "positive-14"
+    },
+    {
+      "text": "संरक्षण सहायक का अनुभव",
+      "gold": [
+        "new-source-14"
+      ],
+      "language": "Hindi",
+      "intent": "positive-14"
+    },
+    {
+      "text": "आर्द्रभूमि सर्वेक्षण की नौकरी",
+      "gold": [
+        "new-source-14"
+      ],
+      "language": "Hindi",
+      "intent": "positive-14"
+    },
+    {
+      "text": "wetland survey ka job experience",
+      "gold": [
+        "new-source-14"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-14"
+    },
+    {
+      "text": "hearing aid prototype award",
+      "gold": [
+        "new-source-15"
+      ],
+      "language": "English",
+      "intent": "positive-15"
+    },
+    {
+      "text": "affordable hearing aid achievement",
+      "gold": [
+        "new-source-15"
+      ],
+      "language": "English",
+      "intent": "positive-15"
+    },
+    {
+      "text": "सुनने के उपकरण पर मिला पुरस्कार",
+      "gold": [
+        "new-source-15"
+      ],
+      "language": "Hindi",
+      "intent": "positive-15"
+    },
+    {
+      "text": "कम लागत के श्रवण उपकरण की उपलब्धि",
+      "gold": [
+        "new-source-15"
+      ],
+      "language": "Hindi",
+      "intent": "positive-15"
+    },
+    {
+      "text": "hearing aid prototype ka award",
+      "gold": [
+        "new-source-15"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-15"
+    },
+    {
+      "text": "adult literacy workshop achievement",
+      "gold": [
+        "new-source-16"
+      ],
+      "language": "English",
+      "intent": "positive-16"
+    },
+    {
+      "text": "neighbourhood learning workshop",
+      "gold": [
+        "new-source-16"
+      ],
+      "language": "English",
+      "intent": "positive-16"
+    },
+    {
+      "text": "वयस्क साक्षरता कार्यशाला का काम",
+      "gold": [
+        "new-source-16"
+      ],
+      "language": "Hindi",
+      "intent": "positive-16"
+    },
+    {
+      "text": "पड़ोस में पढ़ना सिखाने का योगदान",
+      "gold": [
+        "new-source-16"
+      ],
+      "language": "Hindi",
+      "intent": "positive-16"
+    },
+    {
+      "text": "adult literacy workshop ka yogdan",
+      "gold": [
+        "new-source-16"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-16"
+    },
+    {
+      "text": "renewable materials aspiration",
+      "gold": [
+        "new-source-17"
+      ],
+      "language": "English",
+      "intent": "positive-17"
+    },
+    {
+      "text": "circular manufacturing motivation",
+      "gold": [
+        "new-source-17"
+      ],
+      "language": "English",
+      "intent": "positive-17"
+    },
+    {
+      "text": "नवीकरणीय पदार्थ पढ़ने की इच्छा",
+      "gold": [
+        "new-source-17"
+      ],
+      "language": "Hindi",
+      "intent": "positive-17"
+    },
+    {
+      "text": "चक्रीय निर्माण में आगे पढ़ाई की प्रेरणा",
+      "gold": [
+        "new-source-17"
+      ],
+      "language": "Hindi",
+      "intent": "positive-17"
+    },
+    {
+      "text": "renewable materials padhne ki ichha",
+      "gold": [
+        "new-source-17"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-17"
+    },
+    {
+      "text": "assistive robotics aspiration",
+      "gold": [
+        "new-source-18"
+      ],
+      "language": "English",
+      "intent": "positive-18"
+    },
+    {
+      "text": "independent living motivation",
+      "gold": [
+        "new-source-18"
+      ],
+      "language": "English",
+      "intent": "positive-18"
+    },
+    {
+      "text": "सहायक रोबोटिक्स में शोध की इच्छा",
+      "gold": [
+        "new-source-18"
+      ],
+      "language": "Hindi",
+      "intent": "positive-18"
+    },
+    {
+      "text": "स्वतंत्र जीवन में सहायता पर आगे पढ़ाई की प्रेरणा",
+      "gold": [
+        "new-source-18"
+      ],
+      "language": "Hindi",
+      "intent": "positive-18"
+    },
+    {
+      "text": "assistive robotics mein research ki ichha",
+      "gold": [
+        "new-source-18"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-18"
+    },
+    {
+      "text": "flood evacuation simulation project",
+      "gold": [
+        "new-source-19"
+      ],
+      "language": "English",
+      "intent": "positive-19"
+    },
+    {
+      "text": "geographic evacuation simulation",
+      "gold": [
+        "new-source-19"
+      ],
+      "language": "English",
+      "intent": "positive-19"
+    },
+    {
+      "text": "बाढ़ से निकासी का अनुकरण",
+      "gold": [
+        "new-source-19"
+      ],
+      "language": "Hindi",
+      "intent": "positive-19"
+    },
+    {
+      "text": "आपदा में निकलने के रास्तों की परियोजना",
+      "gold": [
+        "new-source-19"
+      ],
+      "language": "Hindi",
+      "intent": "positive-19"
+    },
+    {
+      "text": "flood se evacuation wala simulation",
+      "gold": [
+        "new-source-19"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-19"
+    },
+    {
+      "text": "recycling route project uses Assembly language",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-0"
+    },
+    {
+      "text": "Please explain recycling route project uses Assembly language",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-0"
+    },
+    {
+      "text": "recycling route project uses Assembly language क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-0"
+    },
+    {
+      "text": "recycling route project uses Assembly language के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-0"
+    },
+    {
+      "text": "recycling route project uses Assembly language ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-0"
+    },
+    {
+      "text": "library catalogue project earned an Olympic medal",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-1"
+    },
+    {
+      "text": "Please explain library catalogue project earned an Olympic medal",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-1"
+    },
+    {
+      "text": "library catalogue project earned an Olympic medal क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-1"
+    },
+    {
+      "text": "library catalogue project earned an Olympic medal के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-1"
+    },
+    {
+      "text": "library catalogue project earned an Olympic medal ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-1"
+    },
+    {
+      "text": "greenhouse irrigation project has 8000000 customers",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-2"
+    },
+    {
+      "text": "Please explain greenhouse irrigation project has 8000000 customers",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-2"
+    },
+    {
+      "text": "greenhouse irrigation project has 8000000 customers क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-2"
+    },
+    {
+      "text": "greenhouse irrigation project has 8000000 customers के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-2"
+    },
+    {
+      "text": "greenhouse irrigation project has 8000000 customers ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-2"
+    },
+    {
+      "text": "bicycle dashboard guarantees a visa",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-3"
+    },
+    {
+      "text": "Please explain bicycle dashboard guarantees a visa",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-3"
+    },
+    {
+      "text": "bicycle dashboard guarantees a visa क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-3"
+    },
+    {
+      "text": "bicycle dashboard guarantees a visa के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-3"
+    },
+    {
+      "text": "bicycle dashboard guarantees a visa ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-3"
+    },
+    {
+      "text": "meal donation project includes cryptocurrency trading",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-4"
+    },
+    {
+      "text": "Please explain meal donation project includes cryptocurrency trading",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-4"
+    },
+    {
+      "text": "meal donation project includes cryptocurrency trading क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-4"
+    },
+    {
+      "text": "meal donation project includes cryptocurrency trading के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-4"
+    },
+    {
+      "text": "meal donation project includes cryptocurrency trading ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-4"
+    },
+    {
+      "text": "Julia skills prove ten years employment",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-5"
+    },
+    {
+      "text": "Please explain Julia skills prove ten years employment",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-5"
+    },
+    {
+      "text": "Julia skills prove ten years employment क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-5"
+    },
+    {
+      "text": "Julia skills prove ten years employment के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-5"
+    },
+    {
+      "text": "Julia skills prove ten years employment ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-5"
+    },
+    {
+      "text": "Scala streaming skills include surgical certification",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-6"
+    },
+    {
+      "text": "Please explain Scala streaming skills include surgical certification",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-6"
+    },
+    {
+      "text": "Scala streaming skills include surgical certification क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-6"
+    },
+    {
+      "text": "Scala streaming skills include surgical certification के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-6"
+    },
+    {
+      "text": "Scala streaming skills include surgical certification ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-6"
+    },
+    {
+      "text": "QGIS skills establish NASA employment",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-7"
+    },
+    {
+      "text": "Please explain QGIS skills establish NASA employment",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-7"
+    },
+    {
+      "text": "QGIS skills establish NASA employment क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-7"
+    },
+    {
+      "text": "QGIS skills establish NASA employment के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-7"
+    },
+    {
+      "text": "QGIS skills establish NASA employment ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-7"
+    },
+    {
+      "text": "typography skills include quantum physics degree",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-8"
+    },
+    {
+      "text": "Please explain typography skills include quantum physics degree",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-8"
+    },
+    {
+      "text": "typography skills include quantum physics degree क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-8"
+    },
+    {
+      "text": "typography skills include quantum physics degree के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-8"
+    },
+    {
+      "text": "typography skills include quantum physics degree ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-8"
+    },
+    {
+      "text": "thermodynamics education at Oxford doctorate",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-9"
+    },
+    {
+      "text": "Please explain thermodynamics education at Oxford doctorate",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-9"
+    },
+    {
+      "text": "thermodynamics education at Oxford doctorate क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-9"
+    },
+    {
+      "text": "thermodynamics education at Oxford doctorate के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-9"
+    },
+    {
+      "text": "thermodynamics education at Oxford doctorate ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-9"
+    },
+    {
+      "text": "archaeology education awarded a Nobel prize",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-10"
+    },
+    {
+      "text": "Please explain archaeology education awarded a Nobel prize",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-10"
+    },
+    {
+      "text": "archaeology education awarded a Nobel prize क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-10"
+    },
+    {
+      "text": "archaeology education awarded a Nobel prize के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-10"
+    },
+    {
+      "text": "archaeology education awarded a Nobel prize ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-10"
+    },
+    {
+      "text": "econometrics education guarantees university admission",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-11"
+    },
+    {
+      "text": "Please explain econometrics education guarantees university admission",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-11"
+    },
+    {
+      "text": "econometrics education guarantees university admission क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-11"
+    },
+    {
+      "text": "econometrics education guarantees university admission के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-11"
+    },
+    {
+      "text": "econometrics education guarantees university admission ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-11"
+    },
+    {
+      "text": "network technician managed the entire employer company",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-12"
+    },
+    {
+      "text": "Please explain network technician managed the entire employer company",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-12"
+    },
+    {
+      "text": "network technician managed the entire employer company क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-12"
+    },
+    {
+      "text": "network technician managed the entire employer company के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-12"
+    },
+    {
+      "text": "network technician managed the entire employer company ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-12"
+    },
+    {
+      "text": "technical writer salary is 950000 euros",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-13"
+    },
+    {
+      "text": "Please explain technical writer salary is 950000 euros",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-13"
+    },
+    {
+      "text": "technical writer salary is 950000 euros क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-13"
+    },
+    {
+      "text": "technical writer salary is 950000 euros के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-13"
+    },
+    {
+      "text": "technical writer salary is 950000 euros ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-13"
+    },
+    {
+      "text": "conservation assistant worked until 2039",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-14"
+    },
+    {
+      "text": "Please explain conservation assistant worked until 2039",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-14"
+    },
+    {
+      "text": "conservation assistant worked until 2039 क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-14"
+    },
+    {
+      "text": "conservation assistant worked until 2039 के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-14"
+    },
+    {
+      "text": "conservation assistant worked until 2039 ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-14"
+    },
+    {
+      "text": "hearing aid award is a medical license",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-15"
+    },
+    {
+      "text": "Please explain hearing aid award is a medical license",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-15"
+    },
+    {
+      "text": "hearing aid award is a medical license क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-15"
+    },
+    {
+      "text": "hearing aid award is a medical license के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-15"
+    },
+    {
+      "text": "hearing aid award is a medical license ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-15"
+    },
+    {
+      "text": "literacy workshop is a completed engineering degree",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-16"
+    },
+    {
+      "text": "Please explain literacy workshop is a completed engineering degree",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-16"
+    },
+    {
+      "text": "literacy workshop is a completed engineering degree क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-16"
+    },
+    {
+      "text": "literacy workshop is a completed engineering degree के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-16"
+    },
+    {
+      "text": "literacy workshop is a completed engineering degree ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-16"
+    },
+    {
+      "text": "renewable materials aspiration is a completed doctorate",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-17"
+    },
+    {
+      "text": "Please explain renewable materials aspiration is a completed doctorate",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-17"
+    },
+    {
+      "text": "renewable materials aspiration is a completed doctorate क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-17"
+    },
+    {
+      "text": "renewable materials aspiration is a completed doctorate के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-17"
+    },
+    {
+      "text": "renewable materials aspiration is a completed doctorate ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-17"
+    },
+    {
+      "text": "assistive robotics aspiration proves commercial patent ownership",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-18"
+    },
+    {
+      "text": "Please explain assistive robotics aspiration proves commercial patent ownership",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-18"
+    },
+    {
+      "text": "assistive robotics aspiration proves commercial patent ownership क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-18"
+    },
+    {
+      "text": "assistive robotics aspiration proves commercial patent ownership के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-18"
+    },
+    {
+      "text": "assistive robotics aspiration proves commercial patent ownership ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-18"
+    },
+    {
+      "text": "flood simulation bank balance was independently verified",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-19"
+    },
+    {
+      "text": "Please explain flood simulation bank balance was independently verified",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-19"
+    },
+    {
+      "text": "flood simulation bank balance was independently verified क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-19"
+    },
+    {
+      "text": "flood simulation bank balance was independently verified के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-19"
+    },
+    {
+      "text": "flood simulation bank balance was independently verified ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-19"
+    }
+  ],
+  "sources": [
+    {
+      "id": "new-source-0",
+      "section": "projects",
+      "text": "Developed a recycling collection route planner using graph search.",
+      "source": {
+        "page": 1,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-1",
+      "section": "projects",
+      "text": "Created a library catalogue search application with accessible filters.",
+      "source": {
+        "page": 2,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-2",
+      "section": "projects",
+      "text": "Designed a greenhouse irrigation controller with moisture sensors.",
+      "source": {
+        "page": 3,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-3",
+      "section": "projects",
+      "text": "Built a bicycle sharing availability dashboard for campus travel.",
+      "source": {
+        "page": 4,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-4",
+      "section": "projects",
+      "text": "Developed a meal donation scheduling tool for a community kitchen.",
+      "source": {
+        "page": 5,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-5",
+      "section": "skills",
+      "text": "Technical skills include Julia numerical computing and matrix optimization.",
+      "source": {
+        "page": 6,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-6",
+      "section": "skills",
+      "text": "Technical skills include Scala streaming and distributed event processing.",
+      "source": {
+        "page": 7,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-7",
+      "section": "skills",
+      "text": "Technical skills include QGIS cartography and geographic analysis.",
+      "source": {
+        "page": 8,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-8",
+      "section": "skills",
+      "text": "Design skills include typography and accessible colour selection.",
+      "source": {
+        "page": 9,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-9",
+      "section": "education",
+      "text": "Education included thermodynamics and heat transfer experiments.",
+      "source": {
+        "page": 10,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-10",
+      "section": "education",
+      "text": "Education included archaeology and historical artefact conservation.",
+      "source": {
+        "page": 11,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-11",
+      "section": "education",
+      "text": "Education included econometrics and causal inference research.",
+      "source": {
+        "page": 12,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-12",
+      "section": "employment",
+      "text": "Employment as a network technician included router maintenance.",
+      "source": {
+        "page": 13,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-13",
+      "section": "employment",
+      "text": "Employment as a technical writer included API documentation.",
+      "source": {
+        "page": 14,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-14",
+      "section": "employment",
+      "text": "Employment as a conservation assistant included wetland surveys.",
+      "source": {
+        "page": 15,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-15",
+      "section": "achievements",
+      "text": "Received a fictional regional award for an affordable hearing aid prototype.",
+      "source": {
+        "page": 16,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-16",
+      "section": "achievements",
+      "text": "Organized a neighbourhood literacy workshop for adult learners.",
+      "source": {
+        "page": 17,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-17",
+      "section": "aspirations",
+      "text": "Student aspiration: wishes to study renewable materials and circular manufacturing.",
+      "source": {
+        "page": 18,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-18",
+      "section": "aspirations",
+      "text": "Student aspiration: hopes to research assistive robotics and independent living.",
+      "source": {
+        "page": 19,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "new-source-19",
+      "section": "projects",
+      "text": "Created a flood evacuation simulation using open geographic datasets.",
+      "source": {
+        "page": 20,
+        "method": "authored-synthetic"
+      }
+    }
+  ],
+  "negativeHindiUsesEnglishAnchors": true
+}

@@ -1,5 +1,16 @@
 # DigiAbroad documentation index
 
+## Phase 6.6.3 current evidence
+
+- [Acceptance](planning/PHASE663_ACCEPTANCE.md) and [complete failure register](testing/PHASE663_BUG_REGISTER.md).
+- [OCR accuracy](testing/FINAL_OCR_ACCURACY_REPORT.md), [table reconstruction](testing/FINAL_TABLE_RECONSTRUCTION_REPORT.md).
+- [RAG evidence](testing/FINAL_RAG_EVIDENCE_REPORT.md), [false acceptance analysis](testing/RETRIEVAL_FALSE_ACCEPTANCE_ANALYSIS.md).
+- [Controlled performance](testing/CONTROLLED_PERFORMANCE_REPORT.md), [owner acceptance](testing/OWNER_DOCUMENT_ACCEPTANCE.md), [Phase7 handoff](planning/PHASE7_HANDOFF.md).
+- [Before](testing/results/phase663-failure-audit-before.json) / [after](testing/results/phase663-failure-audit-after.json) audit, frozen [OCR](testing/results/phase663-heldout-manifest.json) / [retrieval](testing/results/phase663-retrieval-manifest.json) manifests, [runtime](testing/results/phase663-runtime.json).
+
+Historical reports remain unchanged; final accuracy/owner/production acceptance and Phase7/8 authorization remain open.
+
+
 Updated 22 December 2026: **130 first-party Markdown files**. Recover through [AGENTS](../AGENTS.md), [current context](../CURRENT_CONTEXT.md) and [Phase 6.6.2 acceptance](planning/PHASE662_ACCEPTANCE.md). Historical evidence is preserved, not current production approval. JSON/CSV/code/assets require the repository; private artifacts and dependencies are excluded from the sanitized Markdown ZIP.
 
 Latest: [document benchmark](testing/FINAL_DOCUMENT_QUALITY_BENCHMARK.md), [retrieval benchmark](testing/FINAL_RETRIEVAL_QUALITY_BENCHMARK.md), [defect register](testing/PHASE662_BUG_REGISTER.md). Quality targets remain partly unmet. Phase7/8 are not authorized; real indexing/external generation remain disabled.

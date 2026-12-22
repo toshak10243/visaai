@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "route": "COMPARED",
+  "secondaryType": "academic",
+  "fieldCandidates": 4,
+  "sourceEvidencePreserved": false,
+  "limitations": [
+    "One generated route check, not representative Hindi accuracy.",
+    "Primary values were not silently replaced."
+  ],
+  "provenanceComplete": true,
+  "directCandidates": 3,
+  "derivedCandidates": 1,
+  "derivedValuesHaveFabricatedPrintedSource": false
+}

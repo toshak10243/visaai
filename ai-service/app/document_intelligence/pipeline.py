@@ -26,6 +26,24 @@ def group_ocr_rows(lines):
             if dx>max(60,height*2) and abs(dy/dx)<.15:
                 slopes.append(dy/dx)
     slope=statistics.median(slopes) if len(slopes)>=3 else 0
+    # Axis-aligned OCR boxes can have zero top-edge slope on a slanted page.
+    # Estimate a second baseline from neighbouring, similarly sized tokens.
+    # Bounded work; coordinates and the original token objects are untouched.
+    positioned=[]
+    for item in lines:
+        box=item.get('bbox')
+        if box:
+            positioned.append((sum(p[0] for p in box)/len(box),sum(p[1] for p in box)/len(box),
+                               max(p[1] for p in box)-min(p[1] for p in box)))
+    positioned.sort(key=lambda p:p[1]);pair_slopes=[]
+    for i,(x,y,h) in enumerate(positioned):
+        for xx,yy,hh in positioned[i+1:i+41]:
+            if yy-y > max(h,hh)*.9:break
+            dx=xx-x
+            if abs(dx)>max(200,4*max(h,hh)) and min(h,hh)>0 and max(h,hh)/min(h,hh)<1.7:
+                value=(yy-y)/dx
+                if abs(value)<.06:pair_slopes.append(value)
+    if len(pair_slopes)>=6:slope=statistics.median(pair_slopes)
     # Do not merge different vertical text lines into a fictitious horizontal table row.
     boxed = [x for x in lines if x.get("bbox")]
     if (

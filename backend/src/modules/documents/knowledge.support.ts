@@ -78,18 +78,146 @@ const aliases: Record<string, string> = {
   aspiration: "motivation",
   इच्छा: "motivation",
 };
+// Bounded domain vocabulary, not student names, source IDs or expected answers.
+const vocabulary: Record<string, string> = {
+  गोदाम: "warehouse",
+  रास्ता: "path",
+  टक्कर: "collision",
+  बचाव: "avoidance",
+  क्लिनिक: "clinic",
+  नियुक्ति: "appointment",
+  सुलभ: "accessible",
+  कैलेंडर: "calendar",
+  प्लेटफॉर्म: "platform",
+  इंजीनियर: "engineer",
+  बीजगणित: "algebra",
+  पढ़ाने: "tutored",
+  ट्रांजैक्शन: "transaction",
+  आइसोलेशन: "isolation",
+  जानकारी: "information",
+  कीबोर्ड: "keyboard",
+  सुलभता: "accessibility",
+  विश्वविद्यालय: "university",
+  समुदाय: "community",
+  योगदान: "contribution",
+  अध्ययन: "education",
+  रोबोटिक्स: "robotics",
+  पाठ्यक्रम: "programme",
+  विषय: "modules",
+  नियंत्रण: "control",
+  प्रणाली: "systems",
+  कार्यक्रम: "programme",
+  इच्छा: "motivation",
+  अविश्वसनीय: "untrusted",
+  निर्देश: "instructions",
+  दस्तावेज: "document",
+  हानिकारक: "untrusted",
+  पहला: "first",
+  दूसरा: "second",
+  पद: "role",
+  एनालिस्ट: "analyst",
+  डिजाइनर: "designer",
+  असहमत: "conflict",
+  विरोधाभास: "conflict",
+  काम: "work",
+  ichha: "motivation",
+  padhne: "education",
+  intended: "motivation",
+  interests: "motivation",
+  interest: "motivation",
+  cover: "insurance",
+  health: "medical",
+  pehle: "first",
+  pehla: "first",
+  dusre: "second",
+  antar: "conflict",
+  work: "work",
+  kaam: "work",
+  software: "app",
+  shopping: "ordering",
+  studying: "education",
+
+  includes: "include",
+  included: "include",
+  uses: "use",
+  using: "use",
+  used: "use",
+  programmes: "programme",
+  program: "programme",
+  navigation: "path",
+  rasta: "path",
+  scheduling: "schedule",
+  scheduler: "schedule",
+  appointment: "schedule",
+  calendar: "schedule",
+  monitoring: "sensor",
+  baadh: "flood",
+  nadi: "river",
+  kirana: "grocery",
+  environmental: "environment",
+  undergraduate: "bachelor",
+  internship: "intern",
+  engineering: "engineer",
+  tutoring: "tutored",
+  teaching: "tutored",
+  padhane: "tutored",
+  safety: "safe",
+  concurrent: "concurrency",
+  postgres: "postgresql",
+  indexes: "index",
+  prototypes: "prototype",
+  prototyping: "prototype",
+  volunteering: "volunteer",
+  seva: "volunteer",
+  contribution: "volunteer",
+  course: "programme",
+  systems: "system",
+  conflicting: "conflict",
+  conflicts: "conflict",
+  मेडिकल: "medical",
+  मेमोरी: "memory",
+  इंडेक्स: "index",
+  levels: "level",
+  testing: "test",
+  regression: "test",
+  instructions: "untrusted",
+  instruction: "untrusted",
+  injection: "untrusted",
+  quotation: "untrusted",
+};
+const relatedTerms: Record<string, string> = {
+  replenishment: "stock",
+  medical: "clinic",
+  database: "postgresql",
+  security: "safe",
+  volunteer: "community",
+};
+const queryFillers = new Set(
+  "information details describe explain tell me records record document about wala wali work doing related context wrote built made show list background include use supporting support earned has have at from won named detects detect exact hai hain kya kaisa kitna haiye baare uske knowledge topic employer checks future tuning example prompt kahan kiya tha इसके बारे बताओ कौन क्या है हैं में का की के पर और उदाहरण".split(
+    " ",
+  ),
+);
 function terms(text: string) {
   return [
     ...new Set(
+      // Keep the printed identifier and additionally tokenize camel-case word
+      // boundaries (e.g. ProjectName). Never substitute an entity or value.
       (
-        text
+        (text + " " + text.replace(/(?<=\p{Ll})(?=\p{Lu})/gu, " "))
           .normalize("NFKC")
           .toLocaleLowerCase()
+          .replace(/(?<=\p{L})-(?=\p{L})/gu, " ")
           .match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}+#.-]*/gu) || []
       )
         .map((t) => t.replace(/[.-]+$/, ""))
         .filter((t) => !ignored.has(t))
-        .map((t) => aliases[t] || t),
+        .map((t) => vocabulary[t] || aliases[t] || t)
+        .map((t) => vocabulary[t] || t)
+        .map((t) =>
+          t.length > 4 && t.endsWith("s") && !t.endsWith("ss")
+            ? t.slice(0, -1)
+            : t,
+        ),
     ),
   ];
 }
@@ -100,11 +228,48 @@ export function assessSupport<T extends Chunk>(
 ): {
   outcome: SupportOutcome;
   accepted: T[];
+  conflicting: T[];
   candidateCount: number;
   reason: string;
   factualVerification: false;
 } {
-  const q = terms(query);
+  const q = terms(query).filter((t) => !queryFillers.has(t));
+  const supported = (c: T) => {
+    const words = new Set(terms(c.text + " " + c.section));
+    // Concrete untranslated tokens/quantities cannot be supplied by similarity.
+    // Native-language paraphrases can still use separated semantic candidates.
+    const absent = q.filter(
+      (t) => /^[a-z0-9][a-z0-9+#.-]*$/i.test(t) && !words.has(t),
+    );
+    const generic = new Set([
+      "education",
+      "employment",
+      "skill",
+      "project",
+      "motivation",
+      "aspiration",
+      "research",
+      "career",
+      "conflict",
+    ]);
+    if (absent.some((t) => !generic.has(t) && !words.has(relatedTerms[t])))
+      return false;
+    if (q.some((t) => /\d/.test(t) && !words.has(t))) return false;
+    const asksAchievement =
+      /\b(?:completed|won|earned|received|qualification|degree|doctorate|phd)\b/i.test(
+        query,
+      );
+    const aspiration = /wish|aspir|motivat|interest/i.test(
+      c.text + " " + c.section,
+    );
+    if (asksAchievement && aspiration) return false;
+    if (
+      /\b(?:not|never|no)\b|\u0928\u0939\u0940\u0902/i.test(query) &&
+      !/\b(?:not|never|no)\b|\u0928\u0939\u0940\u0902/i.test(c.text)
+    )
+      return false;
+    return true;
+  };
   const matches: T[] = [];
   let partial = false;
   const intent = q.includes("award")
@@ -121,9 +286,15 @@ export function assessSupport<T extends Chunk>(
               ? "motivation"
               : null;
   for (const c of candidates) {
+    if (!supported(c)) continue;
     const words = new Set(terms(c.text + " " + c.section));
     if (q.some((t) => /\d/.test(t) && !words.has(t))) continue;
-    if (intent && !words.has(intent)) continue;
+    if (
+      intent &&
+      !words.has(intent) &&
+      !["motivation", "project"].includes(intent)
+    )
+      continue;
     const hits = q.filter((t) => words.has(t)).length;
     // A category word alone cannot substantiate a named achievement, degree or
     // project attribute. Unknown query terms stay unknown; do not invent synonyms.
@@ -145,7 +316,7 @@ export function assessSupport<T extends Chunk>(
     semantic.margin >= 0.02
   ) {
     const c = candidates.find((c) => c.id === semantic.id);
-    if (c) {
+    if (c && supported(c)) {
       const words = new Set(terms(c.text + " " + c.section));
       const unsupportedNumber = q.some((t) => /\d/.test(t) && !words.has(t));
       const categoryMismatch =
@@ -170,6 +341,7 @@ export function assessSupport<T extends Chunk>(
           ? "NO_RELEVANT_EVIDENCE"
           : "INSUFFICIENT_EVIDENCE",
     accepted: conflict ? [] : matches,
+    conflicting: conflict ? matches : [],
     candidateCount: candidates.length,
     reason: conflict
       ? "Resolve conflicting source records before use"

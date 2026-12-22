@@ -1,5 +1,14 @@
 # Development status
 
+## Phase 6.6.3 - 22 December 2026
+
+Current owner-authorized targeted OCR/evidence work from `11b56d2`; read [acceptance](docs/planning/PHASE663_ACCEPTANCE.md) and [complete failure register](docs/testing/PHASE663_BUG_REGISTER.md). Old exposed6 scalar/60cell/1 genuine classification defects and22 unsupported retrieval relationships corrected; twelve IELTS parent-label mismatches are measurement distinctions. Fresh old OCR624/624 fields,324/324 cells. New independent first pass392/498 fields,1093/1206 cells,178/180 parent classifications; new RAG candidateRecall@1=97%, accepted80/100 positives,100/100 negative rejection. Remaining local accuracy work is not externally blocked or accepted. No universal/production/final accuracy claim.
+
+Full final source backend483 tests; Python195+4subtests; frontend74workspace;496responsive browser checks. Full journey failed at camel-case support before fix; final full synthetic-index retest and expanded security/outage rerun remain open after automatic approval review returned only blocked-by-policy. Ordinary-mode restart succeeded; safe3001 application running with generation and real/synthetic indexing off (timestamped runtime evidence, verify live health). No real document accessed, new model weights, paid calls, ledgers reset, automatic confirmation or Phase7/8 start. Preserve all previous gates.
+
+Approved current frontend: **http://localhost:3001/documents**; port3000 belongs to another repository. Helper defaults3001. Recover from root memory and linked current reports before work; preserve old evidence and record new failures, don't tune held-out results then call them independent. Current acceptance is the canonical detailed checkpoint; historical sections below remain history.
+
+
 ## Phase 6.6.2 — 22 December 2026
 
 Current owner-authorized targeted OCR/retrieval correction from `85de2cf`; [acceptance](docs/planning/PHASE662_ACCEPTANCE.md), [defects](docs/testing/PHASE662_BUG_REGISTER.md), [document benchmark](docs/testing/FINAL_DOCUMENT_QUALITY_BENCHMARK.md), [retrieval benchmark](docs/testing/FINAL_RETRIEVAL_QUALITY_BENCHMARK.md). Demonstrated label/fragment/skew fixes and separate unverified support screening/search highlighting delivered. Exposed development fields328/344; new authored held-out618/624, tables264/324, classification107/120. New retrieval75/75 positives,53/75 negatives rejected;22 unsupported false acceptances remain. Do not call final accuracy acceptance complete. New20designs/120encodings and150translatedqueries are synthetic and now exposed; do not tune and relabel them independent.

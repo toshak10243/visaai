@@ -1,4 +1,4 @@
-const FRONTEND = process.env.ACCEPTANCE_FRONTEND_URL || "http://localhost:3000";
+const FRONTEND = process.env.ACCEPTANCE_FRONTEND_URL || "http://localhost:3001";
 // One real local browser student across existing phases. Synthetic-only; no SMTP or external AI.
 const {
   chromium,
@@ -640,7 +640,7 @@ async function main() {
       .screenshot({ path: dir + "/journey-last-state.png" })
       .catch(() => {});
     await fs.writeFile(
-      process.env.PHASE662_ACCEPTANCE==='true'?"docs/testing/results/phase662-journey.json":process.env.PHASE661_ACCEPTANCE==='true'?"docs/testing/results/phase661-journey.json":process.env.PHASE66_JOURNEY==='true'?"docs/testing/results/phase66-journey.json":"docs/testing/results/stabilization-journey.json",
+      process.env.PHASE663_ACCEPTANCE==='true'?"docs/testing/results/phase663-journey.json":process.env.PHASE662_ACCEPTANCE==='true'?"docs/testing/results/phase662-journey.json":process.env.PHASE661_ACCEPTANCE==='true'?"docs/testing/results/phase661-journey.json":process.env.PHASE66_JOURNEY==='true'?"docs/testing/results/phase66-journey.json":"docs/testing/results/stabilization-journey.json",
       JSON.stringify(
         {
           completed,

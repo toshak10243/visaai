@@ -32,3 +32,12 @@ Historical Gemini accounting: Phase 4.2 13 admissions/four successful, USD 0.213
 ## Phase 6.6.2 — targeted correction authority, 22 December 2026
 
 See [acceptance](../planning/PHASE662_ACCEPTANCE.md) and [defect register](../testing/PHASE662_BUG_REGISTER.md). Preserve original evidence/history; field parsing views can split known labelled fragments, and sloped row grouping uses original-coordinate projection. Retrieval support is a separate unverified heuristic; semantic backoff stays partial, exact facts use deterministic services. No broad architecture/engine replacement or new infrastructure. Old and new exposed heldouts must not become independent claims after tuning. New tables/classification and unsupported-query false acceptances remain local quality issues, not externally blocked work. No real access/indexing or paid calls; previous ledgers/gates preserved. Port3000 is unrelated; explicit3001 testing preserves ownership guard. Phase7/8 still require approval, no generation implemented.
+
+
+## 22 December 2026 - Phase 6.6.3 evidence and geometry boundaries
+
+Retain RapidOCR, optional isolated Paddle/Hindi, pinned local E5, encrypted version-bound results, durable PostgreSQL queues and bounded fallback storage. Axis-aligned token boxes require a separate cross-token baseline estimate; project reading order without mutating original coordinates. Compact academic classification needs corroborating labels. Derived candidates carry source-bound inputs/formula, never fictional printed boxes.
+
+Candidate ranking and usable support are separate. Both lexical and semantic paths apply concrete-token/quantity/negation/aspiration constraints; explicit conflicts return separate authorized candidates with zero accepted claims. Domain vocabulary is development-calibrated heuristic support, not general NLI/factual confidence. Exact structured routes stay deterministic. Optional reranker/NLI models received metadata/license preflight only; no measured benefit/resource fit, weights download or adoption. No new paid/private/external indexing or generation.
+
+New independent failures remain open and are not used to tune this release. Thirty semantic designs share six rendering recipes; 200 queries share forty intents. Do not inflate structural/intent independence. Local app defaults3001 and protects unrelated3000. Full synthetic-mode journey retest remains open after automatic review blocked that action; safer ordinary-mode restart succeeded. See [acceptance](../planning/PHASE663_ACCEPTANCE.md).

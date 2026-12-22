@@ -6,7 +6,7 @@ sys.path.insert(0,str(ROOT/'ai-service/.packages'))
 import httpx,psutil
 from dotenv import dotenv_values
 
-frontend_port=3001 if '--phase662' in sys.argv else 3000
+frontend_port=3001
 result=json.loads(subprocess.check_output([sys.executable,'scripts/acceptance-local.py','status','--frontend-port',str(frontend_port)],cwd=ROOT).decode())
 key=dotenv_values(ROOT/'.env').get('OCR_SERVICE_KEY','')
 embedding=httpx.get('http://127.0.0.1:8003/health',headers={'X-Service-Key':key},trust_env=False,timeout=8)
@@ -21,5 +21,5 @@ assert providersAbsent and indexingDisabled and env.get('LOCAL_OCR_ACCEPTANCE')=
 result.update(timestampUtc=datetime.datetime.now(datetime.timezone.utc).isoformat(),embedding=embedding.json(),
               internalListenersLoopbackOnly=True,providerKeysAbsentInBackend=providersAbsent,
               ordinaryAndSyntheticIndexingDisabled=indexingDisabled,noRealOwnerDocumentsAccessed=True)
-(ROOT/('docs/testing/results/phase662-runtime.json' if '--phase662' in sys.argv else 'docs/testing/results/phase661-runtime.json')).write_text(json.dumps(result,indent=2)+'\n')
+(ROOT/('docs/testing/results/phase663-runtime.json' if '--phase663' in sys.argv else 'docs/testing/results/phase662-runtime.json' if '--phase662' in sys.argv else 'docs/testing/results/phase661-runtime.json')).write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result))

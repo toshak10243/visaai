@@ -21,3 +21,8 @@ Current 22 December 2026. See [product decisions](../../PRODUCT_MEMORY.md) and [
 ## Phase 6.6.2 — targeted correction authority, 22 December 2026
 
 See [acceptance](../planning/PHASE662_ACCEPTANCE.md) and [defect register](../testing/PHASE662_BUG_REGISTER.md). Preserve original evidence/history; field parsing views can split known labelled fragments, and sloped row grouping uses original-coordinate projection. Retrieval support is a separate unverified heuristic; semantic backoff stays partial, exact facts use deterministic services. No broad architecture/engine replacement or new infrastructure. Old and new exposed heldouts must not become independent claims after tuning. New tables/classification and unsupported-query false acceptances remain local quality issues, not externally blocked work. No real access/indexing or paid calls; previous ledgers/gates preserved. Port3000 is unrelated; explicit3001 testing preserves ownership guard. Phase7/8 still require approval, no generation implemented.
+
+
+## 22 December 2026 - Phase 6.6.3 authority
+
+Owner said start/continue the supplied targeted accuracy, provenance, support and performance task. Preserve approved DigiAbroad design and architecture; no Phase7/8, paid generation, real external data transfer, new infrastructure or assumed owner acceptance. Approved current local frontend3001; never interfere with another project on3000. Original failures and held-out metrics must remain visible, with complete before/after audit and actual unsuccessful tests disclosed. Real cases still require private authorized development/held-out separation. Commit/push verified changes and update sanitized documentation archive. Final accuracy/production acceptance is not implied by test counts or job completion.

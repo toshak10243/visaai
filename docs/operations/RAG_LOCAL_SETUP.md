@@ -1,5 +1,10 @@
 # Native local retrieval setup
 
+## Phase 6.6.3 checkpoint
+
+[Current acceptance](../planning/PHASE663_ACCEPTANCE.md) supersedes older local-port/status notes below. Current local app3001; port3000 belongs to another repository. Exact-route contracts, separate conflict candidates and direct/derived provenance are implemented; deterministic support is not general entailment. Candidate97%Recall@1 differs from accepted80%positive recall in the new synthetic set. Real/synthetic indexing and external generation remain off outside separately approved tests. Larger reranker/NLI preflight is metadata only. No Phase7/8 or production/accuracy approval. Preserve all current authorization, scan, encryption, consent and history controls.
+
+
 From repository root, no Docker, no privileged pgvector install and no paid provider. Preserve configured keys; never print credentials. Read [security policy](../security/KNOWLEDGE_INDEX_SECURITY.md).
 
 ```powershell

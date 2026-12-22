@@ -70,7 +70,7 @@ def freeze():
  manifest=dict(syntheticOnly=True,frozenBeforeEvaluation=True,documentDesigns=20,layoutRelationshipFamilies=2,balancedEncodings=True,cases=cases)
  target.write_text(json.dumps(manifest,indent=2)+'\n');(ROOT/'docs/testing/results/phase662-heldout-manifest.json').write_bytes(target.read_bytes());return manifest
 
-def evaluate():
+def evaluate(phase="phase662"):
  from app.document_intelligence.pipeline import analyze
  from app.core.config import settings
  settings.OCR_SECONDARY_ENABLED=False
@@ -86,9 +86,9 @@ def evaluate():
     numericFields=sum(v.replace('.','').isdigit() for v in c['fields'].values()),numericFieldsMatched=sum(v.replace('.','').isdigit() and fields.get(k)==v for k,v in c['fields'].items()),externalRequests=r['aiFallback']['externalRequests'],timings=r['timings'])
   except Exception as exc:row.update(status='FAILED',errorClass=type(exc).__name__)
   row.update(durationMs=(time.perf_counter()-start)*1000,cpuSeconds=time.process_time()-cpu,rssAtCompletionBytes=proc.memory_info().rss);records.append(row)
-  (ROOT/'docs/testing/results/phase662-heldout.json').write_text(json.dumps(dict(syntheticOnly=True,manifestSha256=hashlib.sha256((STORE/'manifest.json').read_bytes()).hexdigest(),records=records),indent=2)+'\n');print(c['id'],row['status'],flush=True)
+  (ROOT/f'docs/testing/results/{phase}-heldout.json').write_text(json.dumps(dict(syntheticOnly=True,manifestSha256=hashlib.sha256((STORE/'manifest.json').read_bytes()).hexdigest(),records=records),indent=2)+'\n');print(c['id'],row['status'],flush=True)
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('action',choices=['freeze','evaluate']);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('action',choices=['freeze','evaluate']);p.add_argument('--phase663',action='store_true');a=p.parse_args()
  if a.action=='freeze':print(json.dumps(dict(documents=len(freeze()['cases']),designs=20,layoutRelationshipFamilies=2)))
- else:evaluate()
+ else:evaluate("phase663-regression" if a.phase663 else "phase662")

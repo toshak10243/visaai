@@ -7,7 +7,7 @@ import httpx,psutil
 from dotenv import dotenv_values
 
 def main():
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('action',choices=['start','status','stop','restart']);parser.add_argument('--frontend-port',type=int,choices=[3000,3001],default=3000);args=parser.parse_args();frontend_port=args.frontend_port
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('action',choices=['start','status','stop','restart']);parser.add_argument('--frontend-port',type=int,choices=[3000,3001],default=3001);args=parser.parse_args();frontend_port=args.frontend_port
  env={**os.environ,**{k:v for k,v in dotenv_values(ROOT/'.env').items() if v is not None}}
  runtime=ROOT/'.local-tools/acceptance-runtime';runtime.mkdir(parents=True,exist_ok=True)
  state=runtime/'processes.json';owned=json.loads(state.read_text()) if state.exists() else []

@@ -1,5 +1,14 @@
 > Latest authority: [Phase 6.6.2](PHASE662_ACCEPTANCE.md), targeted delivery with remaining support/table/classification acceptance gaps. Phase7/8 unauthorized; current local frontend3001, real indexing/generation disabled.
 
+## Current Phase 6.6.3 checkpoint - 22 December 2026
+
+See [current acceptance](../planning/PHASE663_ACCEPTANCE.md), [OCR](../testing/FINAL_OCR_ACCURACY_REPORT.md), [tables](../testing/FINAL_TABLE_RECONSTRUCTION_REPORT.md), [RAG](../testing/FINAL_RAG_EVIDENCE_REPORT.md) and [complete failure audit](../testing/PHASE663_BUG_REGISTER.md). Final accuracy acceptance remains open; new independent scalar392/498, cells1093/1206, classifications178/180, accepted RAG positives80/100 and negatives100/100 rejected. These are bounded synthetic tests, not owner/production acceptance. Remaining local defects are not infrastructure blockers.
+
+Current local URL **http://localhost:3001/documents**; port3000 is another repository. `python scripts/acceptance-local.py start|status|restart|stop --frontend-port 3001`; optional worker `python scripts/knowledge-local.py start|status|stop`. Safe ordinary mode disables external generation and both indexing modes. Never enable private indexing or bypass scans to complete acceptance. Full synthetic-index journey retest remains open after automatic approval review blocked that action; ordinary safe restart succeeded.
+
+Real owner cases remain private and need authorization, separate development/held-out annotations and explicit student confirmation. No new real document was opened/reprocessed/confirmed. All historical OCR/research/OAuth/legal/credentials/storage/staging/production gates remain open. No Phase7/8 authorization. Historical sections below do not override this checkpoint.
+
+
 > Current recovery entry point (22 December 2026): [root PRODUCT_MEMORY](../../PRODUCT_MEMORY.md), [current context](../../CURRENT_CONTEXT.md) and [agent protocol](../../AGENTS.md). Detailed dated history below is preserved; later root authority supersedes obsolete holds/fonts/scope. Historical evidence is not newly verified.
 
 # DigiAbroad — persistent product requirements and decisions

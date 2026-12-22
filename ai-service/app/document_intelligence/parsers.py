@@ -322,6 +322,10 @@ def classify(text, selected):
     hindi_marks_labels = re.findall(r"(?:कुल अंक|प्राप्तांक|पूर्णांक)", text)
     if len(set(hindi_marks_labels)) >= 2:
         matches.setdefault("academic", []).extend(hindi_marks_labels)
+    # Compact degree titles require corroborating issuer/qualification/date
+    # labels, not filename or upload-category inference.
+    if re.search(r"\bdegree\s*certificate\b", text, re.I) and sum(bool(re.search(v,text,re.I)) for v in [r"university\s*:",r"qualification\s*:",r"award\s*date\s*:"]) >= 2:
+        matches.setdefault('academic',[]).extend(['degree certificate','issuer/award field combination'])
     ordered = sorted(((len(v), k) for k, v in matches.items() if v), reverse=True)
     detected = ordered[0][1] if ordered else "UNKNOWN"
     # A resume's education section or an employment offer's generic title is
@@ -408,6 +412,15 @@ def structured(pages, selected, extra_tables=None):
             unicodedata.normalize("NFKC", value).strip() if value is not None else None
         )
         dtype = "text"
+        if key in ('institution','university') and normalized:
+            # Do not split an already spaced issuer's ordinary branded token
+            # (e.g. McMaster). Only a token with multiple fused word boundaries
+            # is a spacing candidate; original evidence still requires review.
+            boundary=r'(?<=[a-z])(?=[A-Z][a-z])'
+            spaced=re.sub(r'\S+',lambda m: re.sub(boundary,' ',m[0]) if len(re.findall(boundary,m[0]))>=2 else m[0],normalized)
+            if spaced != normalized:
+                normalized=spaced
+                finding('text.issuer-spacing',key,'Camel-case issuer spacing normalized; compare original printed evidence before confirmation.',source)
         if key in NUMERIC:
             dtype = "decimal"
             parsed = decimal_value(normalized, numeric_locale)

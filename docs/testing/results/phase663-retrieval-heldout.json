@@ -1,0 +1,2624 @@
+{
+  "syntheticOnly": true,
+  "metrics": {
+    "positive": 100,
+    "negative": 100,
+    "negativeRejection": 1.0,
+    "falseAcceptance": 0.0,
+    "positiveFalseRejection": 0.2,
+    "recallAt1": 0.8,
+    "recallAt3": 0.8,
+    "recallAt5": 0.8,
+    "mrr": 0.8,
+    "evidencePrecision": 1.0
+  },
+  "rows": [
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-3",
+        "new-source-17",
+        "new-source-4",
+        "new-source-2"
+      ],
+      "accepted": [
+        "new-source-0"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-1",
+        "new-source-2",
+        "new-source-4",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-0"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-19",
+        "new-source-4",
+        "new-source-17",
+        "new-source-2"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-19",
+        "new-source-17",
+        "new-source-2",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-0"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-17",
+        "new-source-3",
+        "new-source-4",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-0",
+        "new-source-6",
+        "new-source-4",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-1"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-0",
+        "new-source-8",
+        "new-source-18",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-1"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-0",
+        "new-source-13",
+        "new-source-16",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-13",
+        "new-source-0",
+        "new-source-19",
+        "new-source-16"
+      ],
+      "accepted": [
+        "new-source-1"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-4",
+        "new-source-3",
+        "new-source-16",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-0",
+        "new-source-17",
+        "new-source-19",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-2"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-19",
+        "new-source-0",
+        "new-source-3",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-2"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-19",
+        "new-source-0",
+        "new-source-14",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-2"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-19",
+        "new-source-14",
+        "new-source-0",
+        "new-source-12"
+      ],
+      "accepted": [
+        "new-source-2"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-12",
+        "new-source-3",
+        "new-source-13",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-6",
+        "new-source-2",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-3"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-17",
+        "new-source-18",
+        "new-source-0",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-3"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-6",
+        "new-source-12",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-3"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-4",
+        "new-source-0",
+        "new-source-16",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-3"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-6",
+        "new-source-0",
+        "new-source-4",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-0",
+        "new-source-6",
+        "new-source-17",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-4"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-16",
+        "new-source-2",
+        "new-source-3",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-4"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-13",
+        "new-source-0",
+        "new-source-12",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-4"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-16",
+        "new-source-2",
+        "new-source-15",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-4"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-6",
+        "new-source-0",
+        "new-source-1",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-7",
+        "new-source-6",
+        "new-source-8",
+        "new-source-19"
+      ],
+      "accepted": [
+        "new-source-5"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-8",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-5"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-7",
+        "new-source-8",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-7",
+        "new-source-13",
+        "new-source-8",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-8",
+        "new-source-19"
+      ],
+      "accepted": [
+        "new-source-5"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-8",
+        "new-source-7",
+        "new-source-1"
+      ],
+      "accepted": [
+        "new-source-6"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-8",
+        "new-source-7",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-6"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-13",
+        "new-source-8",
+        "new-source-19",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-6"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-6",
+        "new-source-19",
+        "new-source-2",
+        "new-source-7"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-7",
+        "new-source-13",
+        "new-source-1"
+      ],
+      "accepted": [
+        "new-source-6"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-5",
+        "new-source-8",
+        "new-source-6",
+        "new-source-0"
+      ],
+      "accepted": [
+        "new-source-7"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-19",
+        "new-source-5",
+        "new-source-8",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-7"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-7",
+        "new-source-13",
+        "new-source-0",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-19",
+        "new-source-2",
+        "new-source-13",
+        "new-source-5"
+      ],
+      "accepted": [
+        "new-source-7"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-19",
+        "new-source-0",
+        "new-source-2",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-5",
+        "new-source-7",
+        "new-source-6",
+        "new-source-0"
+      ],
+      "accepted": [
+        "new-source-8"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-1",
+        "new-source-18",
+        "new-source-15",
+        "new-source-0"
+      ],
+      "accepted": [
+        "new-source-8"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-13",
+        "new-source-1",
+        "new-source-16",
+        "new-source-7"
+      ],
+      "accepted": [
+        "new-source-8"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-1",
+        "new-source-2",
+        "new-source-0",
+        "new-source-19"
+      ],
+      "accepted": [
+        "new-source-8"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-1",
+        "new-source-6",
+        "new-source-7",
+        "new-source-5"
+      ],
+      "accepted": [
+        "new-source-8"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-5"
+      ],
+      "accepted": [
+        "new-source-9"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [
+        "new-source-9"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-19",
+        "new-source-17",
+        "new-source-2",
+        "new-source-16"
+      ],
+      "accepted": [
+        "new-source-9"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-10",
+        "new-source-11",
+        "new-source-17",
+        "new-source-19"
+      ],
+      "accepted": [
+        "new-source-9"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-6",
+        "new-source-2",
+        "new-source-4",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-9"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-9",
+        "new-source-11",
+        "new-source-17",
+        "new-source-16"
+      ],
+      "accepted": [
+        "new-source-10"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-9",
+        "new-source-11",
+        "new-source-14",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-10"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-17",
+        "new-source-16",
+        "new-source-9",
+        "new-source-11"
+      ],
+      "accepted": [
+        "new-source-10"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-17",
+        "new-source-14",
+        "new-source-19",
+        "new-source-0"
+      ],
+      "accepted": [
+        "new-source-10"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-14",
+        "new-source-17",
+        "new-source-3",
+        "new-source-7"
+      ],
+      "accepted": [
+        "new-source-10"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-9",
+        "new-source-10",
+        "new-source-5",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-11"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-9",
+        "new-source-18",
+        "new-source-10",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-11"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-17",
+        "new-source-19",
+        "new-source-0",
+        "new-source-9"
+      ],
+      "accepted": [
+        "new-source-11"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-17",
+        "new-source-18",
+        "new-source-9",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-18",
+        "new-source-17",
+        "new-source-1",
+        "new-source-19"
+      ],
+      "accepted": [
+        "new-source-11"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-13",
+        "new-source-14",
+        "new-source-6",
+        "new-source-5"
+      ],
+      "accepted": [
+        "new-source-12"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-0",
+        "new-source-18",
+        "new-source-17",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-12"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-13",
+        "new-source-6",
+        "new-source-19",
+        "new-source-0"
+      ],
+      "accepted": [
+        "new-source-12"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-0",
+        "new-source-13",
+        "new-source-14",
+        "new-source-2"
+      ],
+      "accepted": [
+        "new-source-12"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-0",
+        "new-source-2",
+        "new-source-3",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-5",
+        "new-source-12",
+        "new-source-7",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-13"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-6",
+        "new-source-1",
+        "new-source-8",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-13"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-7",
+        "new-source-6",
+        "new-source-8",
+        "new-source-12"
+      ],
+      "accepted": [
+        "new-source-13"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-12",
+        "new-source-0",
+        "new-source-6",
+        "new-source-8"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-13",
+        "new-source-6",
+        "new-source-7",
+        "new-source-8"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-12",
+        "new-source-13",
+        "new-source-10",
+        "new-source-18"
+      ],
+      "accepted": [
+        "new-source-14"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-2",
+        "new-source-19",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [
+        "new-source-14"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-13",
+        "new-source-15",
+        "new-source-19",
+        "new-source-2"
+      ],
+      "accepted": [
+        "new-source-14"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-0",
+        "new-source-19",
+        "new-source-7",
+        "new-source-2"
+      ],
+      "accepted": [
+        "new-source-14"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-7",
+        "new-source-2",
+        "new-source-6",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-14"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-18",
+        "new-source-8",
+        "new-source-2",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-15"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-18",
+        "new-source-1",
+        "new-source-16",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-15"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-2",
+        "new-source-4",
+        "new-source-1",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-15"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-2",
+        "new-source-1",
+        "new-source-4",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-15"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-6",
+        "new-source-4",
+        "new-source-18",
+        "new-source-2"
+      ],
+      "accepted": [
+        "new-source-15"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-1",
+        "new-source-6",
+        "new-source-18",
+        "new-source-8"
+      ],
+      "accepted": [
+        "new-source-16"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-4",
+        "new-source-17",
+        "new-source-18",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-13",
+        "new-source-8",
+        "new-source-1",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-16"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-11",
+        "new-source-10",
+        "new-source-4",
+        "new-source-15"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-4",
+        "new-source-1",
+        "new-source-6",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-18",
+        "new-source-2",
+        "new-source-0",
+        "new-source-5"
+      ],
+      "accepted": [
+        "new-source-17"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-3",
+        "new-source-0",
+        "new-source-18",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-17"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-18",
+        "new-source-16",
+        "new-source-9",
+        "new-source-1"
+      ],
+      "accepted": [
+        "new-source-17"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-9",
+        "new-source-19",
+        "new-source-3",
+        "new-source-10"
+      ],
+      "accepted": [
+        "new-source-17"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-2",
+        "new-source-0",
+        "new-source-19",
+        "new-source-18"
+      ],
+      "accepted": [
+        "new-source-17"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-15",
+        "new-source-2",
+        "new-source-1"
+      ],
+      "accepted": [
+        "new-source-18"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-16",
+        "new-source-4",
+        "new-source-2"
+      ],
+      "accepted": [
+        "new-source-18"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-14",
+        "new-source-13",
+        "new-source-1"
+      ],
+      "accepted": [
+        "new-source-18"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-16",
+        "new-source-17",
+        "new-source-15",
+        "new-source-11"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-11",
+        "new-source-17",
+        "new-source-15",
+        "new-source-2"
+      ],
+      "accepted": [
+        "new-source-18"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-17",
+        "new-source-0",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-19"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-7",
+        "new-source-2",
+        "new-source-0",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-19"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-0",
+        "new-source-14",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-19"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-0",
+        "new-source-2",
+        "new-source-17",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-19"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-6",
+        "new-source-17",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-19"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-17",
+        "new-source-4",
+        "new-source-3",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-17",
+        "new-source-3",
+        "new-source-4",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-17",
+        "new-source-13",
+        "new-source-3",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-13",
+        "new-source-17",
+        "new-source-3",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-17",
+        "new-source-3",
+        "new-source-4",
+        "new-source-16"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-15",
+        "new-source-0",
+        "new-source-4",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-15",
+        "new-source-0",
+        "new-source-4",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-15",
+        "new-source-13",
+        "new-source-0",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-15",
+        "new-source-13",
+        "new-source-0",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-15",
+        "new-source-0",
+        "new-source-13",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-0",
+        "new-source-6",
+        "new-source-17",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-0",
+        "new-source-19",
+        "new-source-4",
+        "new-source-17"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-14",
+        "new-source-19",
+        "new-source-0",
+        "new-source-17"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-19",
+        "new-source-0",
+        "new-source-14",
+        "new-source-17"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-0",
+        "new-source-14",
+        "new-source-19",
+        "new-source-17"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-1",
+        "new-source-2",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-1",
+        "new-source-2",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-1",
+        "new-source-13",
+        "new-source-2"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-2",
+        "new-source-1",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-1",
+        "new-source-2",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-17",
+        "new-source-6",
+        "new-source-0",
+        "new-source-15"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-17",
+        "new-source-0",
+        "new-source-3",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-17",
+        "new-source-13",
+        "new-source-15",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-17",
+        "new-source-13",
+        "new-source-3",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-17",
+        "new-source-15",
+        "new-source-6",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-8",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-8",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-13",
+        "new-source-8"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-13",
+        "new-source-8"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-13",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-7",
+        "new-source-8",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-7",
+        "new-source-8",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-7",
+        "new-source-8",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-7",
+        "new-source-5",
+        "new-source-8",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-7",
+        "new-source-8",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-5",
+        "new-source-6",
+        "new-source-8",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-5",
+        "new-source-6",
+        "new-source-8",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-5",
+        "new-source-13",
+        "new-source-6",
+        "new-source-14"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-5",
+        "new-source-13",
+        "new-source-12",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-5",
+        "new-source-13",
+        "new-source-6",
+        "new-source-8"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-5",
+        "new-source-7",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-5",
+        "new-source-7",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-7",
+        "new-source-5",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-7",
+        "new-source-5",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-7",
+        "new-source-5",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-5"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-11",
+        "new-source-9",
+        "new-source-0",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-11",
+        "new-source-9",
+        "new-source-0",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-11",
+        "new-source-9",
+        "new-source-0",
+        "new-source-15"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-11",
+        "new-source-0",
+        "new-source-9",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-11",
+        "new-source-9",
+        "new-source-0",
+        "new-source-15"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-9",
+        "new-source-10",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-9",
+        "new-source-10",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-10",
+        "new-source-9",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-10",
+        "new-source-9",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-10",
+        "new-source-9",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-6",
+        "new-source-13",
+        "new-source-5",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-6",
+        "new-source-13",
+        "new-source-5",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-13",
+        "new-source-6",
+        "new-source-5",
+        "new-source-7"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-13",
+        "new-source-6",
+        "new-source-0",
+        "new-source-7"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-13",
+        "new-source-6",
+        "new-source-5",
+        "new-source-7"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-10",
+        "new-source-2",
+        "new-source-0",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-10",
+        "new-source-2",
+        "new-source-0",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-10",
+        "new-source-13",
+        "new-source-2",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-10",
+        "new-source-13",
+        "new-source-2",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-10",
+        "new-source-13",
+        "new-source-2",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-1",
+        "new-source-2",
+        "new-source-4",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-1",
+        "new-source-2",
+        "new-source-4",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-1",
+        "new-source-13",
+        "new-source-2",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-1",
+        "new-source-2",
+        "new-source-13",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-1",
+        "new-source-4",
+        "new-source-2",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-1",
+        "new-source-3",
+        "new-source-0",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-1",
+        "new-source-0",
+        "new-source-3",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-1",
+        "new-source-13",
+        "new-source-0",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-13",
+        "new-source-3",
+        "new-source-0",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-13",
+        "new-source-1",
+        "new-source-0",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-0",
+        "new-source-2",
+        "new-source-18",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-0",
+        "new-source-2",
+        "new-source-3",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-0",
+        "new-source-13",
+        "new-source-2",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-0",
+        "new-source-2",
+        "new-source-13",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-0",
+        "new-source-2",
+        "new-source-13",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-15",
+        "new-source-1",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-15",
+        "new-source-1",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-15",
+        "new-source-13",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-15",
+        "new-source-13",
+        "new-source-2"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-15",
+        "new-source-13",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-15",
+        "new-source-6",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-0",
+        "new-source-3",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-15",
+        "new-source-1",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-15",
+        "new-source-3",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-15",
+        "new-source-6",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE"
+    }
+  ],
+  "byLanguage": {
+    "English": {
+      "positive": 40,
+      "negative": 40,
+      "negativeRejection": 1.0,
+      "falseAcceptance": 0.0,
+      "positiveFalseRejection": 0.025,
+      "recallAt1": 0.975,
+      "recallAt3": 0.975,
+      "recallAt5": 0.975,
+      "mrr": 0.975,
+      "evidencePrecision": 1.0
+    },
+    "Hindi": {
+      "positive": 40,
+      "negative": 40,
+      "negativeRejection": 1.0,
+      "falseAcceptance": 0.0,
+      "positiveFalseRejection": 0.25,
+      "recallAt1": 0.75,
+      "recallAt3": 0.75,
+      "recallAt5": 0.75,
+      "mrr": 0.75,
+      "evidencePrecision": 1.0
+    },
+    "Hinglish": {
+      "positive": 20,
+      "negative": 20,
+      "negativeRejection": 1.0,
+      "falseAcceptance": 0.0,
+      "positiveFalseRejection": 0.45,
+      "recallAt1": 0.55,
+      "recallAt3": 0.55,
+      "recallAt5": 0.55,
+      "mrr": 0.55,
+      "evidencePrecision": 1.0
+    }
+  },
+  "embeddingP50Ms": 17.713950015604496,
+  "embeddingP95Ms": 29.383699991740286,
+  "generation": false,
+  "candidateMetrics": {
+    "recallAt1": 0.97,
+    "recallAt3": 1.0,
+    "recallAt5": 1.0,
+    "mrr": 0.985
+  }
+}

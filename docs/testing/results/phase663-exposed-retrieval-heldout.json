@@ -1,0 +1,59 @@
+{
+  "dataset": "heldout",
+  "queries": 150,
+  "metrics": {
+    "positive": 75,
+    "negative": 75,
+    "negativeRejection": 1.0,
+    "falseAcceptance": 0.0,
+    "positiveFalseRejection": 0.0,
+    "recallAt1": 1.0,
+    "recallAt3": 1.0,
+    "recallAt5": 1.0,
+    "mrr": 1.0,
+    "evidencePrecision": 1.0
+  },
+  "diagnostics": null,
+  "byLanguage": {
+    "English": {
+      "positive": 25,
+      "negative": 25,
+      "negativeRejection": 1.0,
+      "falseAcceptance": 0.0,
+      "positiveFalseRejection": 0.0,
+      "recallAt1": 1.0,
+      "recallAt3": 1.0,
+      "recallAt5": 1.0,
+      "mrr": 1.0,
+      "evidencePrecision": 1.0
+    },
+    "Hindi": {
+      "positive": 25,
+      "negative": 25,
+      "negativeRejection": 1.0,
+      "falseAcceptance": 0.0,
+      "positiveFalseRejection": 0.0,
+      "recallAt1": 1.0,
+      "recallAt3": 1.0,
+      "recallAt5": 1.0,
+      "mrr": 1.0,
+      "evidencePrecision": 1.0
+    },
+    "Hinglish": {
+      "positive": 25,
+      "negative": 25,
+      "negativeRejection": 1.0,
+      "falseAcceptance": 0.0,
+      "positiveFalseRejection": 0.0,
+      "recallAt1": 1.0,
+      "recallAt3": 1.0,
+      "recallAt5": 1.0,
+      "mrr": 1.0,
+      "evidencePrecision": 1.0
+    }
+  },
+  "failures": [],
+  "embeddingP50Ms": 6.724099977873266,
+  "embeddingP95Ms": 10.527800011914223,
+  "generation": false
+}

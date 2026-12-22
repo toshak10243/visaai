@@ -35,3 +35,15 @@ No new OCR/test performance claimed by this documentation session. Avoid persona
 See [acceptance](../planning/PHASE662_ACCEPTANCE.md) and [defect register](../testing/PHASE662_BUG_REGISTER.md). Preserve original evidence/history; field parsing views can split known labelled fragments, and sloped row grouping uses original-coordinate projection. Retrieval support is a separate unverified heuristic; semantic backoff stays partial, exact facts use deterministic services. No broad architecture/engine replacement or new infrastructure. Old and new exposed heldouts must not become independent claims after tuning. New tables/classification and unsupported-query false acceptances remain local quality issues, not externally blocked work. No real access/indexing or paid calls; previous ledgers/gates preserved. Port3000 is unrelated; explicit3001 testing preserves ownership guard. Phase7/8 still require approval, no generation implemented.
 
 A support filter that rejects irrelevant queries but also rejects valid paraphrases is not solved quality. Report both. Scalar accuracy, numeric recognition, ordered table association, classification and missing-warning detection need separate denominators. Completion RSS must never be presented as peak RAM. Initial failed runs do not count as passes.
+
+
+## 22 December 2026 - Phase 6.6.3
+
+- Axis-aligned detector rectangles can conceal page slant; edge-only slope misses row association even with all numbers recognized.
+- Literal subtype-vs-parent classification and requiring printed boxes for calculated values are evaluation mistakes; preserve old metrics and add correct separate dimensions.
+- Topic similarity cannot substantiate an absent employer, technology, award, guarantee, balance or completed qualification. A blanket concrete-token guard initially rejected64/120 old positives; development-only morphology/relationships improved preservation. New language queries still reject20/100, so heuristic support is not NLI.
+- Compound printed identifiers need original-token plus camel-case word boundaries. Live journey exposed this after unit/benchmark passes. Do not weaken the journey assertion; final synthetic-index rerun remains pending after automatic approval rejection.
+- New independent OCR still has leading formatter delimiters on separated labels and complex native-PDF table failures. Preserve100wrong/6missing annotated first-pass values; these are local defects, not external blockers. No universal accuracy claim.
+- Concurrent local OCR/E5/model loading caused an allocation failure and memory pressure. Separate controlled samples from concurrent throughput logs. A detailed measurement rerun had a process pause; do not use its timings as controlled latency or peak-RAM evidence.
+- PowerShell pipe encoding corrupted newly inserted Hindi literals in an early attempt; fixed with UTF-8 patching. Initial syntax/test failures are not passing evidence. Prefer explicit UTF-8 reads and tool patches.
+- Approval review allowed ordinary safe restart but blocked synthetic-mode restart/grouped expanded checks. Preserve the block, report its exact scope and avoid hidden alternate execution.

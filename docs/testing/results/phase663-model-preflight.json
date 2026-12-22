@@ -1,0 +1,34 @@
+[
+  {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "name": "model.safetensors",
+        "size": 2271071852,
+        "sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286"
+      }
+    ],
+    "adopted": false,
+    "weightsDownloaded": false,
+    "cpuLatencyMeasured": false,
+    "reason": "No measured resource/quality advantage established; retain existing pinned local models."
+  },
+  {
+    "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+    "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+    "license": "mit",
+    "files": [
+      {
+        "name": "model.safetensors",
+        "size": 557652046,
+        "sha256": "65af59b1ff4450b09ecbf13ca35c840dbf038b26ff8e10e5ea89ca724828ed1e"
+      }
+    ],
+    "adopted": false,
+    "weightsDownloaded": false,
+    "cpuLatencyMeasured": false,
+    "reason": "No measured resource/quality advantage established; retain existing pinned local models."
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "completed": false,
+  "stage": "visa",
+  "checks": [
+    "real registration, unchecked marketing, actual OTP challenge consumption",
+    "all eight onboarding sections saved through browser, 100% information completion",
+    "actual image upload, clean ClamAV, native OCR, saved correction, explicit confirmation and reconciliation",
+    "preparation export contains current extraction and persisted correction",
+    "saved-profile recommendations, shortlist and side-by-side comparison",
+    "authenticated private-link resume upload follows clean scan and local extraction",
+    "isolated failed-scan fixture recovers through protected retry and real ClamAV",
+    "Phase66 actual DOCX upload/clean scan/native structure/review/explicit confirmation"
+  ],
+  "errors": [],
+  "serverFailures": [],
+  "timings": [
+    {
+      "operation": "/profiles/portfolio",
+      "ms": 329.8814999999995
+    },
+    {
+      "operation": "/profiles/portfolio",
+      "ms": 38.46340000000055
+    },
+    {
+      "operation": "/documents/:id/extractions",
+      "ms": 42.66250000000582
+    },
+    {
+      "operation": "/documents/:id/extractions/:id",
+      "ms": 45.30000000000291
+    },
+    {
+      "operation": "/documents/:id/extractions/:id",
+      "ms": 26.489499999996042
+    },
+    {
+      "operation": "/documents/:id/knowledge",
+      "ms": 19.866900000008172
+    },
+    {
+      "operation": "/documents/:id/knowledge",
+      "ms": 21.279899999994086
+    },
+    {
+      "operation": "/documents/:id/knowledge",
+      "ms": 21.845100000005914
+    },
+    {
+      "operation": "/documents/:id/knowledge",
+      "ms": 44.04970000000321
+    },
+    {
+      "operation": "/documents/:id/knowledge",
+      "ms": 33.17169999999169
+    },
+    {
+      "operation": "/documents/:id/knowledge",
+      "ms": 24.370599999994738
+    },
+    {
+      "operation": "/documents/:id/knowledge/retrieve",
+      "ms": 106.17810000000463
+    }
+  ],
+  "syntheticOnly": true,
+  "externalGeneration": false,
+  "actualInboxDelivery": false
+}

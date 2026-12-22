@@ -1,0 +1,4418 @@
+{
+  "syntheticOnly": true,
+  "newIndependent": {
+    "files": 180,
+    "fieldMatches": 392,
+    "annotatedFields": 498,
+    "wrongFields": 100,
+    "missingFields": 6,
+    "alignedTableCellsMatched": 1093,
+    "annotatedCells": 1206,
+    "familyClassificationCorrect": 178,
+    "uniquePrintedNumericTokens": 726,
+    "numericTokensRecognized": 726,
+    "numericFields": 84,
+    "numericFieldsMatched": 62,
+    "populatedFields": 554,
+    "directSourceFields": 554,
+    "derivedFields": 0,
+    "statuses": {
+      "COMPLETED": 164,
+      "PARTIAL": 16
+    },
+    "p50Ms": 5471.152749989415,
+    "p95Ms": 8790.702699974645,
+    "externalRequests": 0
+  },
+  "byFormat": {
+    "docx": {
+      "files": 30,
+      "fieldMatches": 83,
+      "annotatedFields": 83,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "alignedTableCellsMatched": 201,
+      "annotatedCells": 201,
+      "familyClassificationCorrect": 30,
+      "uniquePrintedNumericTokens": 121,
+      "numericTokensRecognized": 121,
+      "numericFields": 14,
+      "numericFieldsMatched": 14,
+      "populatedFields": 94,
+      "directSourceFields": 94,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 28,
+        "PARTIAL": 2
+      },
+      "p50Ms": 207.70400000037625,
+      "p95Ms": 406.95079998113215,
+      "externalRequests": 0
+    },
+    "hybrid-pdf": {
+      "files": 30,
+      "fieldMatches": 55,
+      "annotatedFields": 83,
+      "wrongFields": 25,
+      "missingFields": 3,
+      "alignedTableCellsMatched": 192,
+      "annotatedCells": 201,
+      "familyClassificationCorrect": 29,
+      "uniquePrintedNumericTokens": 121,
+      "numericTokensRecognized": 121,
+      "numericFields": 14,
+      "numericFieldsMatched": 8,
+      "populatedFields": 91,
+      "directSourceFields": 91,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 26,
+        "PARTIAL": 4
+      },
+      "p50Ms": 6358.150200016098,
+      "p95Ms": 8790.702699974645,
+      "externalRequests": 0
+    },
+    "jpeg": {
+      "files": 30,
+      "fieldMatches": 58,
+      "annotatedFields": 83,
+      "wrongFields": 25,
+      "missingFields": 0,
+      "alignedTableCellsMatched": 192,
+      "annotatedCells": 201,
+      "familyClassificationCorrect": 30,
+      "uniquePrintedNumericTokens": 121,
+      "numericTokensRecognized": 121,
+      "numericFields": 14,
+      "numericFieldsMatched": 9,
+      "populatedFields": 92,
+      "directSourceFields": 92,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 28,
+        "PARTIAL": 2
+      },
+      "p50Ms": 6034.010000003036,
+      "p95Ms": 8857.543700025417,
+      "externalRequests": 0
+    },
+    "pdf": {
+      "files": 30,
+      "fieldMatches": 83,
+      "annotatedFields": 83,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "alignedTableCellsMatched": 124,
+      "annotatedCells": 201,
+      "familyClassificationCorrect": 30,
+      "uniquePrintedNumericTokens": 121,
+      "numericTokensRecognized": 121,
+      "numericFields": 14,
+      "numericFieldsMatched": 14,
+      "populatedFields": 94,
+      "directSourceFields": 94,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 28,
+        "PARTIAL": 2
+      },
+      "p50Ms": 49.84525000327267,
+      "p95Ms": 92.29230001801625,
+      "externalRequests": 0
+    },
+    "png": {
+      "files": 30,
+      "fieldMatches": 58,
+      "annotatedFields": 83,
+      "wrongFields": 25,
+      "missingFields": 0,
+      "alignedTableCellsMatched": 192,
+      "annotatedCells": 201,
+      "familyClassificationCorrect": 30,
+      "uniquePrintedNumericTokens": 121,
+      "numericTokensRecognized": 121,
+      "numericFields": 14,
+      "numericFieldsMatched": 9,
+      "populatedFields": 92,
+      "directSourceFields": 92,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 28,
+        "PARTIAL": 2
+      },
+      "p50Ms": 5981.6190999990795,
+      "p95Ms": 12501.887299993541,
+      "externalRequests": 0
+    },
+    "scanned-pdf": {
+      "files": 30,
+      "fieldMatches": 55,
+      "annotatedFields": 83,
+      "wrongFields": 25,
+      "missingFields": 3,
+      "alignedTableCellsMatched": 192,
+      "annotatedCells": 201,
+      "familyClassificationCorrect": 29,
+      "uniquePrintedNumericTokens": 121,
+      "numericTokensRecognized": 121,
+      "numericFields": 14,
+      "numericFieldsMatched": 8,
+      "populatedFields": 91,
+      "directSourceFields": 91,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 26,
+        "PARTIAL": 4
+      },
+      "p50Ms": 6577.198699989822,
+      "p95Ms": 9634.842599974945,
+      "externalRequests": 0
+    }
+  },
+  "byFamily": {
+    "UNKNOWN": {
+      "files": 12,
+      "fieldMatches": 0,
+      "annotatedFields": 0,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "familyClassificationCorrect": 12,
+      "uniquePrintedNumericTokens": 6,
+      "numericTokensRecognized": 6,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "populatedFields": 20,
+      "directSourceFields": 20,
+      "derivedFields": 0,
+      "statuses": {
+        "PARTIAL": 12
+      },
+      "p50Ms": 3889.8598000232596,
+      "p95Ms": 4452.559800003655,
+      "externalRequests": 0
+    },
+    "academic": {
+      "files": 66,
+      "fieldMatches": 142,
+      "annotatedFields": 192,
+      "wrongFields": 44,
+      "missingFields": 6,
+      "alignedTableCellsMatched": 579,
+      "annotatedCells": 612,
+      "familyClassificationCorrect": 64,
+      "uniquePrintedNumericTokens": 294,
+      "numericTokensRecognized": 294,
+      "numericFields": 60,
+      "numericFieldsMatched": 46,
+      "populatedFields": 196,
+      "directSourceFields": 196,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 64,
+        "PARTIAL": 2
+      },
+      "p50Ms": 6619.899800018175,
+      "p95Ms": 9721.956600027625,
+      "externalRequests": 0
+    },
+    "employment": {
+      "files": 6,
+      "fieldMatches": 18,
+      "annotatedFields": 18,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "familyClassificationCorrect": 6,
+      "uniquePrintedNumericTokens": 30,
+      "numericTokensRecognized": 30,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "populatedFields": 30,
+      "directSourceFields": 30,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 6
+      },
+      "p50Ms": 4942.052999977022,
+      "p95Ms": 5573.403400019743,
+      "externalRequests": 0
+    },
+    "english": {
+      "files": 6,
+      "fieldMatches": 4,
+      "annotatedFields": 12,
+      "wrongFields": 8,
+      "missingFields": 0,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "familyClassificationCorrect": 6,
+      "uniquePrintedNumericTokens": 24,
+      "numericTokensRecognized": 24,
+      "numericFields": 6,
+      "numericFieldsMatched": 2,
+      "populatedFields": 14,
+      "directSourceFields": 14,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 6
+      },
+      "p50Ms": 5459.636949992273,
+      "p95Ms": 6154.146699991543,
+      "externalRequests": 0
+    },
+    "financial": {
+      "files": 60,
+      "fieldMatches": 144,
+      "annotatedFields": 180,
+      "wrongFields": 36,
+      "missingFields": 0,
+      "alignedTableCellsMatched": 514,
+      "annotatedCells": 594,
+      "familyClassificationCorrect": 60,
+      "uniquePrintedNumericTokens": 336,
+      "numericTokensRecognized": 336,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "populatedFields": 180,
+      "directSourceFields": 180,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 60
+      },
+      "p50Ms": 5968.244049989153,
+      "p95Ms": 6939.539399987552,
+      "externalRequests": 0
+    },
+    "funding": {
+      "files": 12,
+      "fieldMatches": 24,
+      "annotatedFields": 36,
+      "wrongFields": 12,
+      "missingFields": 0,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "familyClassificationCorrect": 12,
+      "uniquePrintedNumericTokens": 12,
+      "numericTokensRecognized": 12,
+      "numericFields": 12,
+      "numericFieldsMatched": 8,
+      "populatedFields": 36,
+      "directSourceFields": 36,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 10,
+        "PARTIAL": 2
+      },
+      "p50Ms": 4474.6159500209615,
+      "p95Ms": 6725.351600034628,
+      "externalRequests": 0
+    },
+    "passport": {
+      "files": 6,
+      "fieldMatches": 24,
+      "annotatedFields": 24,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "familyClassificationCorrect": 6,
+      "uniquePrintedNumericTokens": 18,
+      "numericTokensRecognized": 18,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "populatedFields": 24,
+      "directSourceFields": 24,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 6
+      },
+      "p50Ms": 4552.1688500011805,
+      "p95Ms": 6083.279000013135,
+      "externalRequests": 0
+    },
+    "resume": {
+      "files": 6,
+      "fieldMatches": 18,
+      "annotatedFields": 18,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "familyClassificationCorrect": 6,
+      "uniquePrintedNumericTokens": 0,
+      "numericTokensRecognized": 0,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "populatedFields": 24,
+      "directSourceFields": 24,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 6
+      },
+      "p50Ms": 5078.035800019279,
+      "p95Ms": 6577.841799997259,
+      "externalRequests": 0
+    },
+    "university": {
+      "files": 6,
+      "fieldMatches": 18,
+      "annotatedFields": 18,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "familyClassificationCorrect": 6,
+      "uniquePrintedNumericTokens": 6,
+      "numericTokensRecognized": 6,
+      "numericFields": 6,
+      "numericFieldsMatched": 6,
+      "populatedFields": 30,
+      "directSourceFields": 30,
+      "derivedFields": 0,
+      "statuses": {
+        "COMPLETED": 6
+      },
+      "p50Ms": 3834.934249985963,
+      "p95Ms": 4546.576699998695,
+      "externalRequests": 0
+    }
+  },
+  "oldExposed": {
+    "fields": [
+      624,
+      624
+    ],
+    "tableCells": [
+      324,
+      324
+    ]
+  },
+  "independentFailures": [
+    {
+      "id": "academic-2-png",
+      "format": "png",
+      "family": "academic",
+      "design": "academic-2",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 8583.19,
+        "parsingValidationMs": 7.64,
+        "secondaryOrchestrationMs": 0.13
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.025974025974025976,
+      "wordErrorRate": 0.07317073170731707,
+      "uniquePrintedNumericTokens": 5,
+      "numericTokensRecognized": 5,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 2",
+          "actual": "| Specimen Cedar 2",
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 2",
+          "actual": "| Fictional Beacon College 2",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "| 2023",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "A14",
+          "Ethics",
+          "60",
+          "48"
+        ],
+        [
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "A14",
+          "Ethics",
+          "60",
+          "48",
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 512.29,
+          "recognitionMs": 8039.64,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 8632.443899987265,
+      "cpuSeconds": 13.359375,
+      "completionRssBytes": 198893568
+    },
+    {
+      "id": "academic-2-jpeg",
+      "format": "jpeg",
+      "family": "academic",
+      "design": "academic-2",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 8948.49,
+        "parsingValidationMs": 33.18,
+        "secondaryOrchestrationMs": 0.13
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.030303030303030304,
+      "wordErrorRate": 0.0975609756097561,
+      "uniquePrintedNumericTokens": 5,
+      "numericTokensRecognized": 5,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 2",
+          "actual": "| Specimen Cedar 2",
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 2",
+          "actual": "| Fictional Beacon College 2",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "| 2023",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "A14",
+          "Ethics",
+          "60",
+          "48"
+        ],
+        [
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "A14",
+          "Ethics",
+          "60",
+          "48",
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 583.17,
+          "recognitionMs": 8300.46,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 9120.083299989346,
+      "cpuSeconds": 14.140625,
+      "completionRssBytes": 198696960
+    },
+    {
+      "id": "academic-2-scanned-pdf",
+      "format": "scanned-pdf",
+      "family": "academic",
+      "design": "academic-2",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 10780.45,
+        "parsingValidationMs": 7.52,
+        "secondaryOrchestrationMs": 0.12
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.025974025974025976,
+      "wordErrorRate": 0.07317073170731707,
+      "uniquePrintedNumericTokens": 5,
+      "numericTokensRecognized": 5,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 2",
+          "actual": "| Specimen Cedar 2",
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 2",
+          "actual": "| Fictional Beacon College 2",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "| 2023",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "A14",
+          "Ethics",
+          "60",
+          "48"
+        ],
+        [
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "A14",
+          "Ethics",
+          "60",
+          "48",
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 1585.97,
+          "recognitionMs": 8751.25,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 10836.180599988438,
+      "cpuSeconds": 14.625,
+      "completionRssBytes": 199733248
+    },
+    {
+      "id": "academic-2-hybrid-pdf",
+      "format": "hybrid-pdf",
+      "family": "academic",
+      "design": "academic-2",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 9642.56,
+        "parsingValidationMs": 9.68,
+        "secondaryOrchestrationMs": 0.2
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.33766233766233766,
+      "wordErrorRate": 0.2926829268292683,
+      "uniquePrintedNumericTokens": 5,
+      "numericTokensRecognized": 5,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 2",
+          "actual": "| Specimen Cedar 2",
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 2",
+          "actual": "| Fictional Beacon College 2",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "| 2023",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "A14",
+          "Ethics",
+          "60",
+          "48"
+        ],
+        [
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "A14",
+          "Ethics",
+          "60",
+          "48",
+          "A29",
+          "Design",
+          "60",
+          "51"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {},
+        {
+          "preprocessingMs": 1384.06,
+          "recognitionMs": 8016.79,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 9711.077300016768,
+      "cpuSeconds": 15.078125,
+      "completionRssBytes": 167481344
+    },
+    {
+      "id": "academic-5-png",
+      "format": "png",
+      "family": "academic",
+      "design": "academic-5",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 7,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 129373.2,
+        "parsingValidationMs": 18.82
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.16883116883116883,
+      "wordErrorRate": 0.1891891891891892,
+      "uniquePrintedNumericTokens": 5,
+      "numericTokensRecognized": 5,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 5",
+          "actual": "| Specimen Cedar 5",
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 5",
+          "actual": "| Fictional Beacon College 5",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "| 2023",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Data\nStructures",
+          "100",
+          "86"
+        ],
+        [
+          "Earth\nSciences",
+          "100",
+          "77"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Data",
+          "100",
+          "86",
+          "Earth",
+          "100",
+          "77"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 541.18,
+          "recognitionMs": 128795.67,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 129440.54280000273,
+      "cpuSeconds": 15.59375,
+      "completionRssBytes": 106311680
+    },
+    {
+      "id": "academic-5-jpeg",
+      "format": "jpeg",
+      "family": "academic",
+      "design": "academic-5",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 7,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 7254.2,
+        "parsingValidationMs": 6.13,
+        "secondaryOrchestrationMs": 0.22
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.16883116883116883,
+      "wordErrorRate": 0.1891891891891892,
+      "uniquePrintedNumericTokens": 5,
+      "numericTokensRecognized": 5,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 5",
+          "actual": "| Specimen Cedar 5",
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 5",
+          "actual": "| Fictional Beacon College 5",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "| 2023",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Data\nStructures",
+          "100",
+          "86"
+        ],
+        [
+          "Earth\nSciences",
+          "100",
+          "77"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Data",
+          "100",
+          "86",
+          "Earth",
+          "100",
+          "77"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 596.27,
+          "recognitionMs": 6608.49,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 7290.56989995297,
+      "cpuSeconds": 13.65625,
+      "completionRssBytes": 94085120
+    },
+    {
+      "id": "academic-5-scanned-pdf",
+      "format": "scanned-pdf",
+      "family": "academic",
+      "design": "academic-5",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 7,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 8160.71,
+        "parsingValidationMs": 9.08,
+        "secondaryOrchestrationMs": 0.2
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.16883116883116883,
+      "wordErrorRate": 0.1891891891891892,
+      "uniquePrintedNumericTokens": 5,
+      "numericTokensRecognized": 5,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 5",
+          "actual": "| Specimen Cedar 5",
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 5",
+          "actual": "| Fictional Beacon College 5",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "| 2023",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Data\nStructures",
+          "100",
+          "86"
+        ],
+        [
+          "Earth\nSciences",
+          "100",
+          "77"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Data",
+          "100",
+          "86",
+          "Earth",
+          "100",
+          "77"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 826.06,
+          "recognitionMs": 7115.59,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 8216.622599982657,
+      "cpuSeconds": 14.828125,
+      "completionRssBytes": 94818304
+    },
+    {
+      "id": "academic-5-hybrid-pdf",
+      "format": "hybrid-pdf",
+      "family": "academic",
+      "design": "academic-5",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 7,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 8221.93,
+        "parsingValidationMs": 11.04,
+        "secondaryOrchestrationMs": 0.11
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.4805194805194805,
+      "wordErrorRate": 0.43243243243243246,
+      "uniquePrintedNumericTokens": 5,
+      "numericTokensRecognized": 5,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 5",
+          "actual": "| Specimen Cedar 5",
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 5",
+          "actual": "| Fictional Beacon College 5",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "| 2023",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Data\nStructures",
+          "100",
+          "86"
+        ],
+        [
+          "Earth\nSciences",
+          "100",
+          "77"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Data",
+          "100",
+          "86",
+          "Earth",
+          "100",
+          "77"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {},
+        {
+          "preprocessingMs": 1092.02,
+          "recognitionMs": 6782.8,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 8298.801500000991,
+      "cpuSeconds": 14.46875,
+      "completionRssBytes": 95518720
+    },
+    {
+      "id": "academic-6-png",
+      "format": "png",
+      "family": "academic",
+      "design": "academic-6",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 4,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 7027.56,
+        "parsingValidationMs": 8.1,
+        "secondaryOrchestrationMs": 0.31
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.009302325581395349,
+      "wordErrorRate": 0.029411764705882353,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 1,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 6",
+          "actual": "Specimen Cedar 6",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 6",
+          "actual": "Fictional Beacon College 6",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "2023",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 490.85,
+          "recognitionMs": 6504.62,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 7073.088100005407,
+      "cpuSeconds": 13.078125,
+      "completionRssBytes": 154976256
+    },
+    {
+      "id": "academic-6-jpeg",
+      "format": "jpeg",
+      "family": "academic",
+      "design": "academic-6",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 4,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 6795.65,
+        "parsingValidationMs": 9.4,
+        "secondaryOrchestrationMs": 0.11
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.009302325581395349,
+      "wordErrorRate": 0.029411764705882353,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 1,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 6",
+          "actual": "Specimen Cedar 6",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 6",
+          "actual": "Fictional Beacon College 6",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "2023",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 538.24,
+          "recognitionMs": 6218.87,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6837.635300005786,
+      "cpuSeconds": 12.703125,
+      "completionRssBytes": 160108544
+    },
+    {
+      "id": "academic-6-scanned-pdf",
+      "format": "scanned-pdf",
+      "family": "academic",
+      "design": "academic-6",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 4,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 7816.37,
+        "parsingValidationMs": 9.46,
+        "secondaryOrchestrationMs": 0.11
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.009302325581395349,
+      "wordErrorRate": 0.029411764705882353,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 1,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 6",
+          "actual": "Specimen Cedar 6",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 6",
+          "actual": "Fictional Beacon College 6",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "2023",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 1146.39,
+          "recognitionMs": 6436.35,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 7866.306499985512,
+      "cpuSeconds": 14.140625,
+      "completionRssBytes": 160395264
+    },
+    {
+      "id": "academic-6-hybrid-pdf",
+      "format": "hybrid-pdf",
+      "family": "academic",
+      "design": "academic-6",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 4,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 7181.98,
+        "parsingValidationMs": 8.38,
+        "secondaryOrchestrationMs": 0.16
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.34418604651162793,
+      "wordErrorRate": 0.29411764705882354,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 1,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 6",
+          "actual": "Specimen Cedar 6",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 6",
+          "actual": "Fictional Beacon College 6",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "2023",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {},
+        {
+          "preprocessingMs": 1015.69,
+          "recognitionMs": 5926.4,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 7245.792199973948,
+      "cpuSeconds": 13.0625,
+      "completionRssBytes": 160731136
+    },
+    {
+      "id": "academic-6-pdf",
+      "format": "pdf",
+      "family": "academic",
+      "design": "academic-6",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 4,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 27.97,
+        "parsingValidationMs": 6.37,
+        "secondaryOrchestrationMs": 0.19
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 1,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 6",
+          "actual": "Specimen Cedar 6",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 6",
+          "actual": "Fictional Beacon College 6",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "2023",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {}
+      ],
+      "durationMs": 75.40730002801865,
+      "cpuSeconds": 0.15625,
+      "completionRssBytes": 160813056
+    },
+    {
+      "id": "academic-7-scanned-pdf",
+      "format": "scanned-pdf",
+      "family": "academic",
+      "design": "academic-7",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 3,
+      "detectedType": "UNKNOWN",
+      "familyClassificationCorrect": false,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 7642.03,
+        "parsingValidationMs": 9.22,
+        "secondaryOrchestrationMs": 0.1
+      },
+      "externalRequests": 0,
+      "status": "PARTIAL",
+      "characterErrorRate": 0.012658227848101266,
+      "wordErrorRate": 0.07317073170731707,
+      "uniquePrintedNumericTokens": 5,
+      "numericTokensRecognized": 5,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 7",
+          "actual": null,
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 7",
+          "actual": null,
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": null,
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Grade"
+        ],
+        [
+          "Philosophy",
+          "100",
+          "79",
+          "B"
+        ],
+        [
+          "Astronomy",
+          "100",
+          "88",
+          "A"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Grade",
+          "Philosophy",
+          "100",
+          "79",
+          "B",
+          "Astronomy",
+          "100",
+          "88",
+          "A"
+        ]
+      ],
+      "populatedFields": 2,
+      "directSourceFields": 2,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 996.78,
+          "recognitionMs": 6430.69,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 7699.729599989951,
+      "cpuSeconds": 13.9375,
+      "completionRssBytes": 166649856
+    },
+    {
+      "id": "academic-7-hybrid-pdf",
+      "format": "hybrid-pdf",
+      "family": "academic",
+      "design": "academic-7",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 3,
+      "detectedType": "UNKNOWN",
+      "familyClassificationCorrect": false,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 7270.77,
+        "parsingValidationMs": 5.2,
+        "secondaryOrchestrationMs": 0.14
+      },
+      "externalRequests": 0,
+      "status": "PARTIAL",
+      "characterErrorRate": 0.31645569620253167,
+      "wordErrorRate": 0.2926829268292683,
+      "uniquePrintedNumericTokens": 5,
+      "numericTokensRecognized": 5,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 7",
+          "actual": null,
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 7",
+          "actual": null,
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": null,
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Grade"
+        ],
+        [
+          "Philosophy",
+          "100",
+          "79",
+          "B"
+        ],
+        [
+          "Astronomy",
+          "100",
+          "88",
+          "A"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Grade",
+          "Philosophy",
+          "100",
+          "79",
+          "B",
+          "Astronomy",
+          "100",
+          "88",
+          "A"
+        ]
+      ],
+      "populatedFields": 2,
+      "directSourceFields": 2,
+      "derivedFields": 0,
+      "pageTimings": [
+        {},
+        {
+          "preprocessingMs": 910.73,
+          "recognitionMs": 6152.96,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 7317.352100042626,
+      "cpuSeconds": 13.25,
+      "completionRssBytes": 167006208
+    },
+    {
+      "id": "academic-8-png",
+      "format": "png",
+      "family": "academic",
+      "design": "academic-8",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 6238.35,
+        "parsingValidationMs": 6.71,
+        "secondaryOrchestrationMs": 0.13
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.026200873362445413,
+      "wordErrorRate": 0.07317073170731707,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 8",
+          "actual": "| Specimen Cedar 8",
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 8",
+          "actual": "| Fictional Beacon College 8",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "| 2023",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "I",
+          "Economics",
+          "3",
+          "A"
+        ],
+        [
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade",
+          "I",
+          "Economics",
+          "3",
+          "A",
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 364.09,
+          "recognitionMs": 5849.36,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6278.140000009444,
+      "cpuSeconds": 11.953125,
+      "completionRssBytes": 170602496
+    },
+    {
+      "id": "academic-8-jpeg",
+      "format": "jpeg",
+      "family": "academic",
+      "design": "academic-8",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 6706.65,
+        "parsingValidationMs": 7.63,
+        "secondaryOrchestrationMs": 0.07
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.03056768558951965,
+      "wordErrorRate": 0.0975609756097561,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 8",
+          "actual": "| Specimen Cedar 8",
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 8",
+          "actual": "| Fictional Beacon College 8",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "| 2023",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "I",
+          "Economics",
+          "3",
+          "A"
+        ],
+        [
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade",
+          "I",
+          "Economics",
+          "3",
+          "A",
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 475.42,
+          "recognitionMs": 6198.26,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6775.140699988697,
+      "cpuSeconds": 12.890625,
+      "completionRssBytes": 170569728
+    },
+    {
+      "id": "academic-8-scanned-pdf",
+      "format": "scanned-pdf",
+      "family": "academic",
+      "design": "academic-8",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 6979.33,
+        "parsingValidationMs": 7.88,
+        "secondaryOrchestrationMs": 0.11
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.03056768558951965,
+      "wordErrorRate": 0.0975609756097561,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 8",
+          "actual": "| Specimen Cedar 8",
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 8",
+          "actual": "| Fictional Beacon College 8",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "| 2023",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "I",
+          "Economics",
+          "3",
+          "A"
+        ],
+        [
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade",
+          "I",
+          "Economics",
+          "3",
+          "A",
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 959.61,
+          "recognitionMs": 5811.95,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 7012.908199976664,
+      "cpuSeconds": 12.9375,
+      "completionRssBytes": 171470848
+    },
+    {
+      "id": "academic-8-hybrid-pdf",
+      "format": "hybrid-pdf",
+      "family": "academic",
+      "design": "academic-8",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 6338.48,
+        "parsingValidationMs": 10.42,
+        "secondaryOrchestrationMs": 0.18
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.34497816593886466,
+      "wordErrorRate": 0.3170731707317073,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cedar 8",
+          "actual": "| Specimen Cedar 8",
+          "matched": false
+        },
+        "institution": {
+          "expected": "Fictional Beacon College 8",
+          "actual": "| Fictional Beacon College 8",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "| 2023",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "I",
+          "Economics",
+          "3",
+          "A"
+        ],
+        [
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Semester",
+          "Subject",
+          "Credits",
+          "Grade",
+          "I",
+          "Economics",
+          "3",
+          "A",
+          "II",
+          "Ecology",
+          "4",
+          "B"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {},
+        {
+          "preprocessingMs": 686.86,
+          "recognitionMs": 5487.45,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6401.809900009539,
+      "cpuSeconds": 11.78125,
+      "completionRssBytes": 171466752
+    },
+    {
+      "id": "financial-1-png",
+      "format": "png",
+      "family": "financial",
+      "design": "financial-1",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 6730.25,
+        "parsingValidationMs": 5.47,
+        "secondaryOrchestrationMs": 0.04
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.024896265560165973,
+      "wordErrorRate": 0.07317073170731707,
+      "uniquePrintedNumericTokens": 10,
+      "numericTokensRecognized": 10,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 1",
+          "actual": "| Specimen Rowan 1",
+          "matched": false
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 1",
+          "actual": "| Fictional Harbor Bank 1",
+          "matched": false
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "| EUR",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance",
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00",
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 427.18,
+          "recognitionMs": 6280.21,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6759.619800024666,
+      "cpuSeconds": 12.671875,
+      "completionRssBytes": 189722624
+    },
+    {
+      "id": "financial-1-jpeg",
+      "format": "jpeg",
+      "family": "financial",
+      "design": "financial-1",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 6591.11,
+        "parsingValidationMs": 9.45,
+        "secondaryOrchestrationMs": 0.23
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.029045643153526972,
+      "wordErrorRate": 0.12195121951219512,
+      "uniquePrintedNumericTokens": 10,
+      "numericTokensRecognized": 10,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 1",
+          "actual": "| Specimen Rowan 1",
+          "matched": false
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 1",
+          "actual": "| Fictional Harbor Bank 1",
+          "matched": false
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "| EUR",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance",
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00",
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 463.07,
+          "recognitionMs": 6089.7,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6657.596600009128,
+      "cpuSeconds": 12.640625,
+      "completionRssBytes": 188321792
+    },
+    {
+      "id": "financial-1-scanned-pdf",
+      "format": "scanned-pdf",
+      "family": "financial",
+      "design": "financial-1",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 7029.54,
+        "parsingValidationMs": 10.92,
+        "secondaryOrchestrationMs": 0.13
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.029045643153526972,
+      "wordErrorRate": 0.12195121951219512,
+      "uniquePrintedNumericTokens": 10,
+      "numericTokensRecognized": 10,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 1",
+          "actual": "| Specimen Rowan 1",
+          "matched": false
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 1",
+          "actual": "| Fictional Harbor Bank 1",
+          "matched": false
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "| EUR",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance",
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00",
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 934.01,
+          "recognitionMs": 5864.33,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 7090.2599999681115,
+      "cpuSeconds": 12.890625,
+      "completionRssBytes": 189845504
+    },
+    {
+      "id": "financial-1-hybrid-pdf",
+      "format": "hybrid-pdf",
+      "family": "financial",
+      "design": "financial-1",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 12,
+      "annotatedCells": 12,
+      "timings": {
+        "localExtractionMs": 7963.02,
+        "parsingValidationMs": 10.65,
+        "secondaryOrchestrationMs": 0.1
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.3278008298755187,
+      "wordErrorRate": 0.34146341463414637,
+      "uniquePrintedNumericTokens": 10,
+      "numericTokensRecognized": 10,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 1",
+          "actual": "| Specimen Rowan 1",
+          "matched": false
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 1",
+          "actual": "| Fictional Harbor Bank 1",
+          "matched": false
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "| EUR",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Date",
+          "Credit",
+          "Debit",
+          "Balance",
+          "2025-03-04",
+          "240.00",
+          "0.00",
+          "1640.00",
+          "2025-03-19",
+          "0.00",
+          "67.25",
+          "1572.75"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {},
+        {
+          "preprocessingMs": 961.26,
+          "recognitionMs": 6747.27,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 8052.376799983904,
+      "cpuSeconds": 14.421875,
+      "completionRssBytes": 188665856
+    },
+    {
+      "id": "financial-2-pdf",
+      "format": "pdf",
+      "family": "financial",
+      "design": "financial-2",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 21.28,
+        "parsingValidationMs": 3.2,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "uniquePrintedNumericTokens": 3,
+      "numericTokensRecognized": 3,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 2",
+          "actual": "Specimen Rowan 2",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 2",
+          "actual": "Fictional Harbor Bank 2",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Rent",
+          "650.50",
+          "EUR"
+        ],
+        [
+          "Books",
+          "42.75",
+          "EUR"
+        ]
+      ],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {}
+      ],
+      "durationMs": 38.31999999238178,
+      "cpuSeconds": 0.078125,
+      "completionRssBytes": 194838528
+    },
+    {
+      "id": "financial-3-pdf",
+      "format": "pdf",
+      "family": "financial",
+      "design": "financial-3",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 17.74,
+        "parsingValidationMs": 5.46,
+        "secondaryOrchestrationMs": 0.1
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "uniquePrintedNumericTokens": 5,
+      "numericTokensRecognized": 5,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 3",
+          "actual": "Specimen Rowan 3",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 3",
+          "actual": "Fictional Harbor Bank 3",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Paper",
+          "4",
+          "13.50"
+        ],
+        [
+          "Pencil",
+          "8",
+          "2.25"
+        ]
+      ],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {}
+      ],
+      "durationMs": 51.38530000112951,
+      "cpuSeconds": 0.09375,
+      "completionRssBytes": 159158272
+    },
+    {
+      "id": "financial-4-png",
+      "format": "png",
+      "family": "financial",
+      "design": "financial-4",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 7,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 5887.01,
+        "parsingValidationMs": 9.12,
+        "secondaryOrchestrationMs": 0.13
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.13852813852813853,
+      "wordErrorRate": 0.1891891891891892,
+      "uniquePrintedNumericTokens": 7,
+      "numericTokensRecognized": 7,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 4",
+          "actual": "| Specimen Rowan 4",
+          "matched": false
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 4",
+          "actual": "| Fictional Harbor Bank 4",
+          "matched": false
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "| EUR",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Description",
+          "Amount"
+        ],
+        [
+          "2025-03-04",
+          "Study\ngrant",
+          "240.00"
+        ],
+        [
+          "2025-03-19",
+          "Rail\nticket",
+          "67.25"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Date",
+          "Description",
+          "Amount",
+          "2025-03-04",
+          "Study",
+          "240.00",
+          "2025-03-19",
+          "Rail",
+          "67.25"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 346.98,
+          "recognitionMs": 5518.4,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 5935.793999989983,
+      "cpuSeconds": 11.453125,
+      "completionRssBytes": 171540480
+    },
+    {
+      "id": "financial-4-jpeg",
+      "format": "jpeg",
+      "family": "financial",
+      "design": "financial-4",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 7,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 5562.12,
+        "parsingValidationMs": 8.43,
+        "secondaryOrchestrationMs": 0.13
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.13852813852813853,
+      "wordErrorRate": 0.1891891891891892,
+      "uniquePrintedNumericTokens": 7,
+      "numericTokensRecognized": 7,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 4",
+          "actual": "| Specimen Rowan 4",
+          "matched": false
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 4",
+          "actual": "| Fictional Harbor Bank 4",
+          "matched": false
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "| EUR",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Description",
+          "Amount"
+        ],
+        [
+          "2025-03-04",
+          "Study\ngrant",
+          "240.00"
+        ],
+        [
+          "2025-03-19",
+          "Rail\nticket",
+          "67.25"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Date",
+          "Description",
+          "Amount",
+          "2025-03-04",
+          "Study",
+          "240.00",
+          "2025-03-19",
+          "Rail",
+          "67.25"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 322.12,
+          "recognitionMs": 5208.15,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 5600.487600022461,
+      "cpuSeconds": 10.953125,
+      "completionRssBytes": 171741184
+    },
+    {
+      "id": "financial-4-scanned-pdf",
+      "format": "scanned-pdf",
+      "family": "financial",
+      "design": "financial-4",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 7,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 6428.92,
+        "parsingValidationMs": 8.94,
+        "secondaryOrchestrationMs": 0.08
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.13852813852813853,
+      "wordErrorRate": 0.1891891891891892,
+      "uniquePrintedNumericTokens": 7,
+      "numericTokensRecognized": 7,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 4",
+          "actual": "| Specimen Rowan 4",
+          "matched": false
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 4",
+          "actual": "| Fictional Harbor Bank 4",
+          "matched": false
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "| EUR",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Description",
+          "Amount"
+        ],
+        [
+          "2025-03-04",
+          "Study\ngrant",
+          "240.00"
+        ],
+        [
+          "2025-03-19",
+          "Rail\nticket",
+          "67.25"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Date",
+          "Description",
+          "Amount",
+          "2025-03-04",
+          "Study",
+          "240.00",
+          "2025-03-19",
+          "Rail",
+          "67.25"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 716.86,
+          "recognitionMs": 5535.93,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6469.85420002602,
+      "cpuSeconds": 11.984375,
+      "completionRssBytes": 164200448
+    },
+    {
+      "id": "financial-4-hybrid-pdf",
+      "format": "hybrid-pdf",
+      "family": "financial",
+      "design": "financial-4",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 7,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 6375.1,
+        "parsingValidationMs": 11.67,
+        "secondaryOrchestrationMs": 0.07
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.45021645021645024,
+      "wordErrorRate": 0.43243243243243246,
+      "uniquePrintedNumericTokens": 7,
+      "numericTokensRecognized": 7,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 4",
+          "actual": "| Specimen Rowan 4",
+          "matched": false
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 4",
+          "actual": "| Fictional Harbor Bank 4",
+          "matched": false
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "| EUR",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Description",
+          "Amount"
+        ],
+        [
+          "2025-03-04",
+          "Study\ngrant",
+          "240.00"
+        ],
+        [
+          "2025-03-19",
+          "Rail\nticket",
+          "67.25"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Date",
+          "Description",
+          "Amount",
+          "2025-03-04",
+          "Study",
+          "240.00",
+          "2025-03-19",
+          "Rail",
+          "67.25"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {},
+        {
+          "preprocessingMs": 844.94,
+          "recognitionMs": 5330.71,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6419.267599994782,
+      "cpuSeconds": 11.875,
+      "completionRssBytes": 180625408
+    },
+    {
+      "id": "financial-4-pdf",
+      "format": "pdf",
+      "family": "financial",
+      "design": "financial-4",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 19.18,
+        "parsingValidationMs": 7.87,
+        "secondaryOrchestrationMs": 0.14
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "uniquePrintedNumericTokens": 7,
+      "numericTokensRecognized": 7,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 4",
+          "actual": "Specimen Rowan 4",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 4",
+          "actual": "Fictional Harbor Bank 4",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Description",
+          "Amount"
+        ],
+        [
+          "2025-03-04",
+          "Study\ngrant",
+          "240.00"
+        ],
+        [
+          "2025-03-19",
+          "Rail\nticket",
+          "67.25"
+        ]
+      ],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {}
+      ],
+      "durationMs": 68.39640001999214,
+      "cpuSeconds": 0.140625,
+      "completionRssBytes": 180654080
+    },
+    {
+      "id": "financial-5-pdf",
+      "format": "pdf",
+      "family": "financial",
+      "design": "financial-5",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 20.19,
+        "parsingValidationMs": 6.02,
+        "secondaryOrchestrationMs": 0.1
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "uniquePrintedNumericTokens": 3,
+      "numericTokensRecognized": 3,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 5",
+          "actual": "Specimen Rowan 5",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 5",
+          "actual": "Fictional Harbor Bank 5",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Description",
+          "Debit",
+          "Credit"
+        ],
+        [
+          "Grant",
+          "",
+          "240.00"
+        ],
+        [
+          "Travel",
+          "67.25",
+          ""
+        ]
+      ],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {}
+      ],
+      "durationMs": 48.402700049337,
+      "cpuSeconds": 0.09375,
+      "completionRssBytes": 176705536
+    },
+    {
+      "id": "financial-6-pdf",
+      "format": "pdf",
+      "family": "financial",
+      "design": "financial-6",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 21.64,
+        "parsingValidationMs": 3.01,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "uniquePrintedNumericTokens": 3,
+      "numericTokensRecognized": 3,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 6",
+          "actual": "Specimen Rowan 6",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 6",
+          "actual": "Fictional Harbor Bank 6",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Fee",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Tuition",
+          "16400.00",
+          "EUR"
+        ],
+        [
+          "Insurance",
+          "420.00",
+          "EUR"
+        ]
+      ],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {}
+      ],
+      "durationMs": 32.8513000276871,
+      "cpuSeconds": 0.0625,
+      "completionRssBytes": 159150080
+    },
+    {
+      "id": "financial-7-png",
+      "format": "png",
+      "family": "financial",
+      "design": "financial-7",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 9,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 5962.11,
+        "parsingValidationMs": 9.78,
+        "secondaryOrchestrationMs": 0.14
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.027149321266968326,
+      "wordErrorRate": 0.08571428571428572,
+      "uniquePrintedNumericTokens": 7,
+      "numericTokensRecognized": 7,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 7",
+          "actual": "| Specimen Rowan 7",
+          "matched": false
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 7",
+          "actual": "| Fictional Harbor Bank 7",
+          "matched": false
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "| EUR",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Reference",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "RF201",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Date",
+          "Reference",
+          "Balance",
+          "2025-03-04",
+          "RF201",
+          "1640.00",
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 361.89,
+          "recognitionMs": 5577.51,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6011.205100046936,
+      "cpuSeconds": 11.5625,
+      "completionRssBytes": 168906752
+    },
+    {
+      "id": "financial-7-jpeg",
+      "format": "jpeg",
+      "family": "financial",
+      "design": "financial-7",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 9,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 5958.84,
+        "parsingValidationMs": 5.35,
+        "secondaryOrchestrationMs": 0.07
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.03619909502262444,
+      "wordErrorRate": 0.2,
+      "uniquePrintedNumericTokens": 7,
+      "numericTokensRecognized": 7,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 7",
+          "actual": "| Specimen Rowan 7",
+          "matched": false
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 7",
+          "actual": "| Fictional Harbor Bank7",
+          "matched": false
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "| EUR",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Reference",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "RF201",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Date",
+          "Reference",
+          "Balance",
+          "2025-03-04",
+          "RF201",
+          "1640.00",
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 458.33,
+          "recognitionMs": 5461.56,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 5984.455000027083,
+      "cpuSeconds": 11.140625,
+      "completionRssBytes": 172384256
+    },
+    {
+      "id": "financial-7-scanned-pdf",
+      "format": "scanned-pdf",
+      "family": "financial",
+      "design": "financial-7",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 9,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 6516.48,
+        "parsingValidationMs": 3.82,
+        "secondaryOrchestrationMs": 0.05
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.03619909502262444,
+      "wordErrorRate": 0.2,
+      "uniquePrintedNumericTokens": 7,
+      "numericTokensRecognized": 7,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 7",
+          "actual": "| Specimen Rowan 7",
+          "matched": false
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 7",
+          "actual": "| Fictional Harbor Bank7",
+          "matched": false
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "| EUR",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Reference",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "RF201",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Date",
+          "Reference",
+          "Balance",
+          "2025-03-04",
+          "RF201",
+          "1640.00",
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 784.14,
+          "recognitionMs": 5556.36,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6544.450799992774,
+      "cpuSeconds": 12.171875,
+      "completionRssBytes": 155508736
+    },
+    {
+      "id": "financial-7-hybrid-pdf",
+      "format": "hybrid-pdf",
+      "family": "financial",
+      "design": "financial-7",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 9,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 6339.01,
+        "parsingValidationMs": 5.71,
+        "secondaryOrchestrationMs": 0.14
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.36199095022624433,
+      "wordErrorRate": 0.45714285714285713,
+      "uniquePrintedNumericTokens": 7,
+      "numericTokensRecognized": 7,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 7",
+          "actual": "| Specimen Rowan 7",
+          "matched": false
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 7",
+          "actual": "| Fictional Harbor Bank7",
+          "matched": false
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "| EUR",
+          "matched": false
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Reference",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "RF201",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "actualTableCandidates": [
+        [
+          "Date",
+          "Reference",
+          "Balance",
+          "2025-03-04",
+          "RF201",
+          "1640.00",
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {},
+        {
+          "preprocessingMs": 710.07,
+          "recognitionMs": 5451.81,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6405.305499967653,
+      "cpuSeconds": 11.84375,
+      "completionRssBytes": 175710208
+    },
+    {
+      "id": "financial-7-pdf",
+      "format": "pdf",
+      "family": "financial",
+      "design": "financial-7",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 27.68,
+        "parsingValidationMs": 5.61,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "uniquePrintedNumericTokens": 7,
+      "numericTokensRecognized": 7,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 7",
+          "actual": "Specimen Rowan 7",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 7",
+          "actual": "Fictional Harbor Bank 7",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Date",
+          "Reference",
+          "Balance"
+        ],
+        [
+          "2025-03-04",
+          "RF201",
+          "1640.00"
+        ],
+        [
+          "2025-03-19",
+          "RF309",
+          "1572.75"
+        ]
+      ],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {}
+      ],
+      "durationMs": 54.40349999116734,
+      "cpuSeconds": 0.125,
+      "completionRssBytes": 175771648
+    },
+    {
+      "id": "financial-8-pdf",
+      "format": "pdf",
+      "family": "financial",
+      "design": "financial-8",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 24.04,
+        "parsingValidationMs": 3.61,
+        "secondaryOrchestrationMs": 0.04
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "uniquePrintedNumericTokens": 3,
+      "numericTokensRecognized": 3,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 8",
+          "actual": "Specimen Rowan 8",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 8",
+          "actual": "Fictional Harbor Bank 8",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Description",
+          "Currency",
+          "Amount"
+        ],
+        [
+          "Accommodation",
+          "EUR",
+          "650.50"
+        ],
+        [
+          "Deposit",
+          "EUR",
+          "210.00"
+        ]
+      ],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {}
+      ],
+      "durationMs": 40.65580002497882,
+      "cpuSeconds": 0.078125,
+      "completionRssBytes": 177782784
+    },
+    {
+      "id": "financial-9-pdf",
+      "format": "pdf",
+      "family": "financial",
+      "design": "financial-9",
+      "fieldMatches": 3,
+      "annotatedFields": 3,
+      "wrongFields": 0,
+      "missingFields": 0,
+      "detectedType": "financial",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 9,
+      "timings": {
+        "localExtractionMs": 19.89,
+        "parsingValidationMs": 5.18,
+        "secondaryOrchestrationMs": 0.11
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.0,
+      "wordErrorRate": 0.0,
+      "uniquePrintedNumericTokens": 5,
+      "numericTokensRecognized": 5,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan 9",
+          "actual": "Specimen Rowan 9",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Harbor Bank 9",
+          "actual": "Fictional Harbor Bank 9",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedTable": [
+        [
+          "Item",
+          "Price",
+          "Quantity"
+        ],
+        [
+          "Notebook",
+          "13.50",
+          "4"
+        ],
+        [
+          "Marker",
+          "2.25",
+          "8"
+        ]
+      ],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {}
+      ],
+      "durationMs": 46.040100045502186,
+      "cpuSeconds": 0.078125,
+      "completionRssBytes": 177938432
+    },
+    {
+      "id": "degree-png",
+      "format": "png",
+      "family": "academic",
+      "design": "degree",
+      "fieldMatches": 0,
+      "annotatedFields": 2,
+      "wrongFields": 2,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "timings": {
+        "localExtractionMs": 5339.37,
+        "parsingValidationMs": 9.27,
+        "secondaryOrchestrationMs": 0.08
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.03571428571428571,
+      "wordErrorRate": 0.15,
+      "uniquePrintedNumericTokens": 0,
+      "numericTokensRecognized": 0,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Fern",
+          "actual": "| Specimen Fern",
+          "matched": false
+        },
+        "university": {
+          "expected": "Fictional Harbor University",
+          "actual": "| Fictional Harbor University",
+          "matched": false
+        }
+      },
+      "annotatedTable": [],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 316.39,
+          "recognitionMs": 5005.74,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 5363.362999982201,
+      "cpuSeconds": 10.4375,
+      "completionRssBytes": 177766400
+    },
+    {
+      "id": "degree-jpeg",
+      "format": "jpeg",
+      "family": "academic",
+      "design": "degree",
+      "fieldMatches": 0,
+      "annotatedFields": 2,
+      "wrongFields": 2,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "timings": {
+        "localExtractionMs": 4847.14,
+        "parsingValidationMs": 3.26,
+        "secondaryOrchestrationMs": 0.05
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.03571428571428571,
+      "wordErrorRate": 0.15,
+      "uniquePrintedNumericTokens": 0,
+      "numericTokensRecognized": 0,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Fern",
+          "actual": "| Specimen Fern",
+          "matched": false
+        },
+        "university": {
+          "expected": "Fictional Harbor University",
+          "actual": "| Fictional Harbor University",
+          "matched": false
+        }
+      },
+      "annotatedTable": [],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 466.95,
+          "recognitionMs": 4347.82,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 4859.700999979395,
+      "cpuSeconds": 8.734375,
+      "completionRssBytes": 178032640
+    },
+    {
+      "id": "degree-scanned-pdf",
+      "format": "scanned-pdf",
+      "family": "academic",
+      "design": "degree",
+      "fieldMatches": 0,
+      "annotatedFields": 2,
+      "wrongFields": 2,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "timings": {
+        "localExtractionMs": 5044.57,
+        "parsingValidationMs": 4.61,
+        "secondaryOrchestrationMs": 0.09
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.03571428571428571,
+      "wordErrorRate": 0.15,
+      "uniquePrintedNumericTokens": 0,
+      "numericTokensRecognized": 0,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Fern",
+          "actual": "| Specimen Fern",
+          "matched": false
+        },
+        "university": {
+          "expected": "Fictional Harbor University",
+          "actual": "| Fictional Harbor University",
+          "matched": false
+        }
+      },
+      "annotatedTable": [],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 484.43,
+          "recognitionMs": 4449.43,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 5066.728999954648,
+      "cpuSeconds": 9.546875,
+      "completionRssBytes": 171126784
+    },
+    {
+      "id": "degree-hybrid-pdf",
+      "format": "hybrid-pdf",
+      "family": "academic",
+      "design": "degree",
+      "fieldMatches": 0,
+      "annotatedFields": 2,
+      "wrongFields": 2,
+      "missingFields": 0,
+      "detectedType": "academic",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "timings": {
+        "localExtractionMs": 5791.32,
+        "parsingValidationMs": 5.67,
+        "secondaryOrchestrationMs": 0.13
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.4642857142857143,
+      "wordErrorRate": 0.6,
+      "uniquePrintedNumericTokens": 0,
+      "numericTokensRecognized": 0,
+      "numericFields": 0,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Fern",
+          "actual": "| Specimen Fern",
+          "matched": false
+        },
+        "university": {
+          "expected": "Fictional Harbor University",
+          "actual": "| Fictional Harbor University",
+          "matched": false
+        }
+      },
+      "annotatedTable": [],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {},
+        {
+          "preprocessingMs": 684.11,
+          "recognitionMs": 4929.39,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 5828.3715000143275,
+      "cpuSeconds": 10.640625,
+      "completionRssBytes": 179380224
+    },
+    {
+      "id": "english-png",
+      "format": "png",
+      "family": "english",
+      "design": "english",
+      "fieldMatches": 0,
+      "annotatedFields": 2,
+      "wrongFields": 2,
+      "missingFields": 0,
+      "detectedType": "pte",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "timings": {
+        "localExtractionMs": 5414.94,
+        "parsingValidationMs": 18.45,
+        "secondaryOrchestrationMs": 0.09
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.04411764705882353,
+      "wordErrorRate": 0.15789473684210525,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Maple",
+          "actual": "| Specimen Maple",
+          "matched": false
+        },
+        "overall": {
+          "expected": "76",
+          "actual": "| 76",
+          "matched": false
+        }
+      },
+      "annotatedTable": [],
+      "actualTableCandidates": [],
+      "populatedFields": 2,
+      "directSourceFields": 2,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 430.24,
+          "recognitionMs": 4967.2,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 5444.89290000638,
+      "cpuSeconds": 10.296875,
+      "completionRssBytes": 185282560
+    },
+    {
+      "id": "english-jpeg",
+      "format": "jpeg",
+      "family": "english",
+      "design": "english",
+      "fieldMatches": 0,
+      "annotatedFields": 2,
+      "wrongFields": 2,
+      "missingFields": 0,
+      "detectedType": "pte",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "timings": {
+        "localExtractionMs": 5457.68,
+        "parsingValidationMs": 3.46,
+        "secondaryOrchestrationMs": 0.1
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.04411764705882353,
+      "wordErrorRate": 0.15789473684210525,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Maple",
+          "actual": "| Specimen Maple",
+          "matched": false
+        },
+        "overall": {
+          "expected": "76",
+          "actual": "| 76",
+          "matched": false
+        }
+      },
+      "annotatedTable": [],
+      "actualTableCandidates": [],
+      "populatedFields": 2,
+      "directSourceFields": 2,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 513.13,
+          "recognitionMs": 4907.16,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 5474.380999978166,
+      "cpuSeconds": 10.390625,
+      "completionRssBytes": 186695680
+    },
+    {
+      "id": "english-scanned-pdf",
+      "format": "scanned-pdf",
+      "family": "english",
+      "design": "english",
+      "fieldMatches": 0,
+      "annotatedFields": 2,
+      "wrongFields": 2,
+      "missingFields": 0,
+      "detectedType": "pte",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "timings": {
+        "localExtractionMs": 6137.31,
+        "parsingValidationMs": 4.61,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.04411764705882353,
+      "wordErrorRate": 0.15789473684210525,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Maple",
+          "actual": "| Specimen Maple",
+          "matched": false
+        },
+        "overall": {
+          "expected": "76",
+          "actual": "| 76",
+          "matched": false
+        }
+      },
+      "annotatedTable": [],
+      "actualTableCandidates": [],
+      "populatedFields": 2,
+      "directSourceFields": 2,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 862.72,
+          "recognitionMs": 5110.28,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6154.146699991543,
+      "cpuSeconds": 11.25,
+      "completionRssBytes": 189595648
+    },
+    {
+      "id": "english-hybrid-pdf",
+      "format": "hybrid-pdf",
+      "family": "english",
+      "design": "english",
+      "fieldMatches": 0,
+      "annotatedFields": 2,
+      "wrongFields": 2,
+      "missingFields": 0,
+      "detectedType": "pte",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "timings": {
+        "localExtractionMs": 6030.4,
+        "parsingValidationMs": 7.12,
+        "secondaryOrchestrationMs": 0.05
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.5735294117647058,
+      "wordErrorRate": 0.631578947368421,
+      "uniquePrintedNumericTokens": 4,
+      "numericTokensRecognized": 4,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Maple",
+          "actual": "| Specimen Maple",
+          "matched": false
+        },
+        "overall": {
+          "expected": "76",
+          "actual": "| 76",
+          "matched": false
+        }
+      },
+      "annotatedTable": [],
+      "actualTableCandidates": [],
+      "populatedFields": 2,
+      "directSourceFields": 2,
+      "derivedFields": 0,
+      "pageTimings": [
+        {},
+        {
+          "preprocessingMs": 768.24,
+          "recognitionMs": 5079.45,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 6057.018799998332,
+      "cpuSeconds": 11.234375,
+      "completionRssBytes": 190197760
+    },
+    {
+      "id": "scholarship-png",
+      "format": "png",
+      "family": "funding",
+      "design": "scholarship",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "funding",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "timings": {
+        "localExtractionMs": 5057.1,
+        "parsingValidationMs": 4.7,
+        "secondaryOrchestrationMs": 0.08
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.04411764705882353,
+      "wordErrorRate": 0.17647058823529413,
+      "uniquePrintedNumericTokens": 1,
+      "numericTokensRecognized": 1,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Willow",
+          "actual": "| Specimen Willow",
+          "matched": false
+        },
+        "scholarshipAmount": {
+          "expected": "3250.00",
+          "actual": "| 3250.00",
+          "matched": false
+        },
+        "currency": {
+          "expected": "GBP",
+          "actual": "| GBP",
+          "matched": false
+        }
+      },
+      "annotatedTable": [],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 317.57,
+          "recognitionMs": 4723.38,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 5072.890399955213,
+      "cpuSeconds": 9.640625,
+      "completionRssBytes": 175628288
+    },
+    {
+      "id": "scholarship-jpeg",
+      "format": "jpeg",
+      "family": "funding",
+      "design": "scholarship",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "funding",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "timings": {
+        "localExtractionMs": 3672.67,
+        "parsingValidationMs": 1.96,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.04411764705882353,
+      "wordErrorRate": 0.17647058823529413,
+      "uniquePrintedNumericTokens": 1,
+      "numericTokensRecognized": 1,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Willow",
+          "actual": "| Specimen Willow",
+          "matched": false
+        },
+        "scholarshipAmount": {
+          "expected": "3250.00",
+          "actual": "| 3250.00",
+          "matched": false
+        },
+        "currency": {
+          "expected": "GBP",
+          "actual": "| GBP",
+          "matched": false
+        }
+      },
+      "annotatedTable": [],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 265.32,
+          "recognitionMs": 3390.88,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 3678.8187000202015,
+      "cpuSeconds": 7.1875,
+      "completionRssBytes": 175734784
+    },
+    {
+      "id": "scholarship-scanned-pdf",
+      "format": "scanned-pdf",
+      "family": "funding",
+      "design": "scholarship",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "funding",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "timings": {
+        "localExtractionMs": 4255.52,
+        "parsingValidationMs": 6.26,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.04411764705882353,
+      "wordErrorRate": 0.17647058823529413,
+      "uniquePrintedNumericTokens": 1,
+      "numericTokensRecognized": 1,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Willow",
+          "actual": "| Specimen Willow",
+          "matched": false
+        },
+        "scholarshipAmount": {
+          "expected": "3250.00",
+          "actual": "| 3250.00",
+          "matched": false
+        },
+        "currency": {
+          "expected": "GBP",
+          "actual": "| GBP",
+          "matched": false
+        }
+      },
+      "annotatedTable": [],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {
+          "preprocessingMs": 548.5,
+          "recognitionMs": 3599.65,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 4280.617900018115,
+      "cpuSeconds": 7.921875,
+      "completionRssBytes": 187244544
+    },
+    {
+      "id": "scholarship-hybrid-pdf",
+      "format": "hybrid-pdf",
+      "family": "funding",
+      "design": "scholarship",
+      "fieldMatches": 0,
+      "annotatedFields": 3,
+      "wrongFields": 3,
+      "missingFields": 0,
+      "detectedType": "funding",
+      "familyClassificationCorrect": true,
+      "alignedTableCellsMatched": 0,
+      "annotatedCells": 0,
+      "timings": {
+        "localExtractionMs": 4743.01,
+        "parsingValidationMs": 5.53,
+        "secondaryOrchestrationMs": 0.09
+      },
+      "externalRequests": 0,
+      "status": "COMPLETED",
+      "characterErrorRate": 0.5735294117647058,
+      "wordErrorRate": 0.7058823529411765,
+      "uniquePrintedNumericTokens": 1,
+      "numericTokensRecognized": 1,
+      "numericFields": 1,
+      "numericFieldsMatched": 0,
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Willow",
+          "actual": "| Specimen Willow",
+          "matched": false
+        },
+        "scholarshipAmount": {
+          "expected": "3250.00",
+          "actual": "| 3250.00",
+          "matched": false
+        },
+        "currency": {
+          "expected": "GBP",
+          "actual": "| GBP",
+          "matched": false
+        }
+      },
+      "annotatedTable": [],
+      "actualTableCandidates": [],
+      "populatedFields": 3,
+      "directSourceFields": 3,
+      "derivedFields": 0,
+      "pageTimings": [
+        {},
+        {
+          "preprocessingMs": 675.98,
+          "recognitionMs": 3873.79,
+          "recognitionCalls": 1
+        }
+      ],
+      "durationMs": 4769.4443999789655,
+      "cpuSeconds": 8.6875,
+      "completionRssBytes": 188686336
+    }
+  ],
+  "limitations": [
+    "180 encoded files represent 30 semantic designs and six structural recipes, not 180 independent layouts.",
+    "New held-out errors were not used for parser or support policy tuning.",
+    "New scalar/table denominators are annotated subsets, not every field or token.",
+    "New corpus does not establish multilingual, merged-cell, mobile-device or owner-document accuracy.",
+    "Run overlapped another local regression and is not a controlled performance benchmark."
+  ],
+  "measurementRerunMatchesFirstPass": true,
+  "textMetrics": {
+    "macroCharacterErrorRate": 0.1082493508202832,
+    "macroWordErrorRate": 0.12133338347510172,
+    "scope": "Normalized full authored reference versus full extracted text; extra cover/footer/order differences count as errors."
+  },
+  "measurementRerunTimingsNotControlled": "Detailed rerun overlapped other tests and one process pause; use separate controlled profile for resource evidence."
+}

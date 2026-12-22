@@ -75,7 +75,7 @@ def metrics(rows,queries):
   **{f'recallAt{k}':sum(r<=k for r in ranks)/max(1,len(ranks)) for k in [1,3,5]},mrr=sum(1/r if r<999 else 0 for r in ranks)/max(1,len(ranks)),
   evidencePrecision=sum(x in q['gold'] for r,q in pos for x in r['accepted'])/max(1,sum(len(r['accepted']) for r,q in zip(rows,queries))))
 
-def evaluate(development=False):
+def evaluate(development=False,phase="phase662"):
  if development:
   data=json.loads((ROOT/'docs/testing/results/phase661-retrieval-manifest.json').read_text(encoding='utf-8'));label='development'
  else:data=freeze();label='heldout'
@@ -85,14 +85,14 @@ def evaluate(development=False):
  for q in data['queries']:
   start=time.perf_counter();query_vectors.append(model.encode([q['text']],True)[0]);times.append((time.perf_counter()-start)*1000)
  request=dict(chunks=[dict(**s,vector=v) for s,v in zip(data['sources'],vectors)],queries=[dict(**q,vector=v) for q,v in zip(data['queries'],query_vectors)])
- js="""const fs=require('fs'),{retrieveChunks,semanticSupport}=require('./backend/dist/modules/documents/knowledge.engine'),{assessSupport}=require('./backend/dist/modules/documents/knowledge.support');const d=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(d.queries.map(q=>{let c=retrieveChunks(d.chunks,q.text,'hybrid',q.vector),s=assessSupport(q.text,c,semanticSupport(d.chunks,q.vector)),scores=d.chunks.map(x=>({id:x.id,score:x.vector.reduce((sum,n,i)=>sum+n*q.vector[i],0)})).sort((a,b)=>b.score-a.score);return{candidates:c.map(x=>x.id),accepted:s.accepted.map(x=>x.id),outcome:s.outcome,similarity:scores[0].score,margin:scores[0].score-scores[1].score}})));"""
+ js="""const fs=require('fs'),{retrieveChunks,semanticSupport}=require('./backend/dist/modules/documents/knowledge.engine'),{assessSupport}=require('./backend/dist/modules/documents/knowledge.support');const d=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(d.queries.map(q=>{let c=retrieveChunks(d.chunks,q.text,'hybrid',q.vector),s=assessSupport(q.text,c,semanticSupport(d.chunks,q.vector)),scores=d.chunks.map(x=>({id:x.id,score:x.vector.reduce((sum,n,i)=>sum+n*q.vector[i],0)})).sort((a,b)=>b.score-a.score);return{candidates:c.map(x=>x.id),accepted:s.accepted.map(x=>x.id),conflicting:(s.conflicting||[]).map(x=>x.id),outcome:s.outcome,similarity:scores[0].score,margin:scores[0].score-scores[1].score}})));"""
  rows=json.loads(subprocess.check_output(['node','-e',js],input=json.dumps(request).encode(),cwd=ROOT))
  report=dict(dataset=label,queries=len(rows),metrics=metrics(rows,data['queries']),diagnostics=[dict(gold=q['gold'],language=q['language'],text=q['text'],**r) for r,q in zip(rows,data['queries'])] if development else None,byLanguage={lang:metrics([r for r,q in zip(rows,data['queries']) if q['language']==lang],[q for q in data['queries'] if q['language']==lang]) for lang in ['English','Hindi','Hinglish']},
   failures=[dict(queryIndex=i,language=q['language'],intent=q.get('intent'),gold=q['gold'],**r) for i,(r,q) in enumerate(zip(rows,data['queries'])) if bool(q['gold'])!=bool(r['accepted']) or(q['gold'] and r['accepted'] and r['accepted'][0] not in q['gold'])],
   embeddingP50Ms=statistics.median(times),embeddingP95Ms=sorted(times)[math.ceil(.95*len(times))-1],generation=False)
- (ROOT/f'docs/testing/results/phase662-retrieval-{label}.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report['metrics']))
+ (ROOT/f'docs/testing/results/{phase}-retrieval-{label}.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report['metrics']))
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('action',choices=['freeze','development','heldout']);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('action',choices=['freeze','development','heldout']);p.add_argument("--phase663",action="store_true");a=p.parse_args()
  if a.action=='freeze':print(json.dumps(dict(queries=len(freeze()['queries']),negative=75,positive=75)))
- else:evaluate(a.action=='development')
+ else:evaluate(a.action=='development', 'phase663-exposed' if a.phase663 else 'phase662')

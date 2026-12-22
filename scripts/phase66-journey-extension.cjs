@@ -1,4 +1,4 @@
-const FRONTEND = process.env.ACCEPTANCE_FRONTEND_URL || "http://localhost:3000";
+const FRONTEND = process.env.ACCEPTANCE_FRONTEND_URL || "http://localhost:3001";
 // Invoked only by the explicit Phase 6.6 synthetic browser workflow.
 const assert = require("assert/strict");
 const { execFileSync } = require("child_process");

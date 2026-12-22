@@ -12,7 +12,7 @@ const run=(action)=>execFileSync('python',['scripts/knowledge-local.py',action],
  try {
   await assert.rejects(()=>service.embed(['Synthetic unavailable worker'],true),e=>e.getStatus()===503&&!e.message.includes('ECONN'));checks++;
   check((await fetch('http://127.0.0.1:8000/api/v1/documents/capabilities',{headers:{'X-Service-Key':process.env.OCR_SERVICE_KEY||''}})).ok);
-  check((await fetch((process.env.ACCEPTANCE_FRONTEND_URL||'http://127.0.0.1:3000')+'/login')).ok);
+  check((await fetch((process.env.ACCEPTANCE_FRONTEND_URL||'http://127.0.0.1:3001')+'/login')).ok);
  } finally {run('start');}
  let ready=false;
  for(let i=0;i<30;i++){
@@ -21,6 +21,6 @@ const run=(action)=>execFileSync('python',['scripts/knowledge-local.py',action],
  }
  check(ready);
  check((await service.embed(['Synthetic recovered worker'],true))[0].length===384);
- fs.writeFileSync(process.env.PHASE662_ACCEPTANCE==='true'?'docs/testing/results/phase662-outage.json':'docs/testing/results/phase661-outage.json',JSON.stringify({passed:true,checks,actualOptionalWorkerStopRestart:true,redis:'PONG',ocrAndLoginHealthDuringEmbeddingOutage:true,noOwnerRows:true,generation:false},null,2)+'\n');
+ fs.writeFileSync(process.env.PHASE663_ACCEPTANCE==='true'?'docs/testing/results/phase663-outage.json':process.env.PHASE662_ACCEPTANCE==='true'?'docs/testing/results/phase662-outage.json':'docs/testing/results/phase661-outage.json',JSON.stringify({passed:true,checks,actualOptionalWorkerStopRestart:true,redis:'PONG',ocrAndLoginHealthDuringEmbeddingOutage:true,noOwnerRows:true,generation:false},null,2)+'\n');
  console.log(JSON.stringify({passed:true,checks}));
 })().catch(e=>{console.error('Synthetic outage check failed: '+e.message.slice(0,120));process.exitCode=1;});

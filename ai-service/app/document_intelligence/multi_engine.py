@@ -19,6 +19,17 @@ def reasons(result):
     return output
 
 
+def candidate_provenance(item, result):
+    if item.get('source'):
+        return {'kind':'DIRECT','source':item['source'],'complete':True}
+    if item.get('origin')=='calculated' and item['key']=='calculatedPercentage':
+        inputs=[f for f in result['fields'] if f['key'] in ('obtainedMarks','maximumMarks')]
+        return {'kind':'DERIVED','formula':'obtainedMarks / maximumMarks * 100',
+                'inputs':[{'field':f['key'],'value':f['normalized'],'source':f.get('source')} for f in inputs],
+                'complete':len(inputs)==2 and all(f.get('source') and f.get('normalized') is not None for f in inputs)}
+    return {'kind':'MISSING' if item.get('normalized') is None else 'UNBOUND','complete':False}
+
+
 def compare(primary, secondary):
     """Never overwrite the primary or shift table cells based on positional guesses."""
     fields = []
@@ -33,7 +44,7 @@ def compare(primary, secondary):
             continue
         outcome = "AGREEMENT" if field["normalized"] == other["normalized"] else "CONFLICT" if field["normalized"] is not None else "ALTERNATIVE_ONLY"
         fields.append({"field": field["key"], "outcome": outcome,
-                       "candidates": [{"engine": name, "original": item["original"], "normalized": item["normalized"], "source": item["source"], "reviewRequired": True,
+                       "candidates": [{"engine": name, "original": item["original"], "normalized": item["normalized"], "source": item["source"], "origin":item.get("origin","extracted"), "provenance":candidate_provenance(item,candidate_result), "reviewRequired": True,
                                        "validationFindings": [finding for finding in candidate_result['findings'] if finding.get('field') == field['key']]}
                                       for name, item, candidate_result in (("primary", field, primary), ("secondary-local", other, secondary))]})
     tables = [];rejected_tables=[]

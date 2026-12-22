@@ -1,0 +1,114 @@
+{
+  "syntheticOnly": true,
+  "sequential": true,
+  "baselineComparison": false,
+  "logicalCpuCount": 8,
+  "physicalMemoryBytes": 16889188352,
+  "processOnlyRss": true,
+  "records": [
+    {
+      "id": "bank-1-jpeg",
+      "condition": "cold-engine",
+      "durationMs": 6788.149999978486,
+      "cpuSeconds": 11.234375,
+      "sampledPeakRssBytes": 568152064,
+      "sampleIntervalMs": 50,
+      "stages": {
+        "localExtractionMs": 6450.12,
+        "parsingValidationMs": 45.69,
+        "secondaryOrchestrationMs": 0.16
+      },
+      "pageStages": [
+        {
+          "preprocessingMs": 356.32,
+          "recognitionMs": 6066.75,
+          "recognitionCalls": 1
+        }
+      ],
+      "externalRequests": 0
+    },
+    {
+      "id": "bank-1-jpeg",
+      "condition": "warm-process",
+      "durationMs": 4487.485199992079,
+      "cpuSeconds": 8.671875,
+      "sampledPeakRssBytes": 829906944,
+      "sampleIntervalMs": 50,
+      "stages": {
+        "localExtractionMs": 4479.66,
+        "parsingValidationMs": 5.83,
+        "secondaryOrchestrationMs": 0.09
+      },
+      "pageStages": [
+        {
+          "preprocessingMs": 281.73,
+          "recognitionMs": 4176.97,
+          "recognitionCalls": 1
+        }
+      ],
+      "externalRequests": 0
+    },
+    {
+      "id": "bank-1-jpeg",
+      "condition": "warm-process",
+      "durationMs": 4747.837400005665,
+      "cpuSeconds": 9.296875,
+      "sampledPeakRssBytes": 830562304,
+      "sampleIntervalMs": 50,
+      "stages": {
+        "localExtractionMs": 4735.71,
+        "parsingValidationMs": 8.48,
+        "secondaryOrchestrationMs": 0.12
+      },
+      "pageStages": [
+        {
+          "preprocessingMs": 240.32,
+          "recognitionMs": 4476.71,
+          "recognitionCalls": 1
+        }
+      ],
+      "externalRequests": 0
+    },
+    {
+      "id": "academic-0-pdf",
+      "condition": "warm-process",
+      "durationMs": 81.17540000239387,
+      "cpuSeconds": 0.140625,
+      "sampledPeakRssBytes": 182988800,
+      "sampleIntervalMs": 50,
+      "stages": {
+        "localExtractionMs": 65.66,
+        "parsingValidationMs": 14.48,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "pageStages": [
+        {}
+      ],
+      "externalRequests": 0
+    },
+    {
+      "id": "resume-0-docx",
+      "condition": "warm-process",
+      "durationMs": 212.87789999041706,
+      "cpuSeconds": 0.234375,
+      "sampledPeakRssBytes": 191434752,
+      "sampleIntervalMs": 50,
+      "stages": {
+        "localExtractionMs": 199.59,
+        "parsingValidationMs": 12.87,
+        "secondaryOrchestrationMs": 0.04
+      },
+      "pageStages": [
+        {}
+      ],
+      "externalRequests": 0
+    }
+  ],
+  "limitations": [
+    "Five exposed-file runs, three repetitions of one JPEG; not a capacity benchmark.",
+    "Idle application/background OS processes remain; no other project benchmark should run.",
+    "OCR extraction and parsing/validation are instrumented aggregates, not every substage.",
+    "No database persistence, queue wait, network, p95 capacity or ten-thousand-user claim.",
+    "No equivalent controlled old-code baseline; no measured speedup is claimed."
+  ]
+}
