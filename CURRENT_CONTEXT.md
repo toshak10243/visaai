@@ -1,5 +1,9 @@
 # Current recovery checkpoint
 
+## Phase6.6.1 — 22 December 2026
+
+Current scope from48a12f4: [functional evaluation](docs/planning/PHASE661_ACCEPTANCE.md). Frozen120documents/15families/8sharedlayouts (90heldout) and150multilingual queries/20positiveintents. Changes: text-search group navigation, request-local tokenization, authorized exact routing before embeddings, sanitized optional-worker503 and unestablished passage-support metadata. No OCR parser/ranking threshold tuning on heldout. No real owner documents accessed/indexed or paid generation. Final evidence/live state/next actions are in the acceptance checkpoint. Phase7/8 and all previous production gates remain open.
+
 ## Phase 6.6 current authority — 22 December 2026
 
 The memory delivery below is historical. Current owner-authorized work is **Phase 6.6 Universal Document Intelligence/Hybrid OCR and retrieval-only infrastructure** from e20e390. Read [acceptance](docs/planning/PHASE66_ACCEPTANCE.md), [retrieval architecture](docs/architecture/RAG_ARCHITECTURE.md), [security](docs/security/KNOWLEDGE_INDEX_SECURITY.md) and [setup](docs/operations/RAG_LOCAL_SETUP.md). Additive canonical/Word extraction, complete text search, pinned offline embeddings, encrypted scoped jobs/retrieval and inert future context contracts are delivered within recorded synthetic/local scope. Ordinary real/private indexing remains disabled; pgvector is unavailable. No new paid calls, external real-document transfer, automatic imports or Phase 7/8 work.

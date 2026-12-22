@@ -1,0 +1,68 @@
+{
+  "syntheticOnly": true,
+  "iterations": 120,
+  "limits": {
+    "documents": 3,
+    "chunksPerDocument": 160,
+    "returnItems": 5
+  },
+  "notDatabaseOrConcurrentCapacity": true,
+  "records": [
+    {
+      "chunks": 10,
+      "payloadBytes": 9541,
+      "encryptedBytes": 9569,
+      "p50SearchMs": 0.4170000000000016,
+      "p95SearchMs": 0.8803999999999803,
+      "maxSearchMs": 7.428799999999995,
+      "p95DecryptParseMs": 0.28470000000000084,
+      "rssBytes": 55615488,
+      "cpuMicros": {
+        "user": 78000,
+        "system": 31000
+      }
+    },
+    {
+      "chunks": 40,
+      "payloadBytes": 38221,
+      "encryptedBytes": 38249,
+      "p50SearchMs": 1.6219999999999573,
+      "p95SearchMs": 3.5343999999999767,
+      "maxSearchMs": 13.957599999999957,
+      "p95DecryptParseMs": 1.0772999999999797,
+      "rssBytes": 60104704,
+      "cpuMicros": {
+        "user": 250000,
+        "system": 16000
+      }
+    },
+    {
+      "chunks": 80,
+      "payloadBytes": 76461,
+      "encryptedBytes": 76489,
+      "p50SearchMs": 2.307899999999904,
+      "p95SearchMs": 3.655399999999986,
+      "maxSearchMs": 11.315500000000043,
+      "p95DecryptParseMs": 1.3777000000000044,
+      "rssBytes": 69656576,
+      "cpuMicros": {
+        "user": 407000,
+        "system": 31000
+      }
+    },
+    {
+      "chunks": 160,
+      "payloadBytes": 153061,
+      "encryptedBytes": 153089,
+      "p50SearchMs": 4.1737000000000535,
+      "p95SearchMs": 7.13799999999992,
+      "maxSearchMs": 10.969299999999976,
+      "p95DecryptParseMs": 2.669200000000046,
+      "rssBytes": 91713536,
+      "cpuMicros": {
+        "user": 641000,
+        "system": 62000
+      }
+    }
+  ]
+}

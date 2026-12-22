@@ -60,6 +60,23 @@ describe("protected knowledge contracts", () => {
     expect(c.generationPerformed).toBe(false);
     expect(c.evidence[0].trust).toBe("untrusted-source-data");
     expect(c.instructionBoundary).toContain("cannot authorize");
+    expect(c.evidenceSufficiency).toBe("NOT_ESTABLISHED");
+    expect(c.relevanceIsFactualConfidence).toBe(false);
+  });
+  it("keeps token matching and stable ties while sharing no request cache", () => {
+    const chunks = [
+      { id: "a", section: "skills", text: "React.js C++ PostgreSQL", source },
+      { id: "b", section: "skills", text: "PostgreSQL Docker", source },
+    ];
+    expect(
+      retrieveChunks(chunks, "React.js PostgreSQL React.js", "keyword").map(
+        (c) => c.id,
+      ),
+    ).toEqual(["a", "b"]);
+    expect(retrieveChunks(chunks, "unknown", "keyword")).toEqual([]);
+    expect(evidenceContext("future-sop", []).evidenceSufficiency).toBe(
+      "INSUFFICIENT",
+    );
   });
   it("does not semantically index arbitrary fields/bank identifiers/tables", () => {
     expect(
@@ -112,5 +129,51 @@ describe("protected knowledge contracts", () => {
     await expect(
       svc.context({} as any, ["same", "same"], body),
     ).rejects.toThrow();
+  });
+  it("authorizes exact queries then skips embeddings and index reads", async () => {
+    const svc: any = new KnowledgeService(
+      { transaction: (fn: any) => fn({}) } as any,
+      {} as any,
+      {} as any,
+    );
+    svc.source = jest.fn().mockResolvedValue({});
+    svc.embed = jest.fn(() => {
+      throw Error("Embeddings must not run");
+    });
+    const body = {
+      query: "What is my CGPA?",
+      mode: "hybrid",
+      purpose: "future-sop",
+    };
+    expect((await svc.retrieve({}, "doc", body)).status).toBe(
+      "STRUCTURED_SERVICE_REQUIRED",
+    );
+    expect((await svc.context({}, ["doc"], body)).route.service).toBe(
+      "confirmed-extraction",
+    );
+    expect(svc.embed).not.toHaveBeenCalled();
+    expect(svc.source).toHaveBeenCalledTimes(2);
+    svc.source.mockRejectedValue(new Error("Denied"));
+    await expect(svc.retrieve({}, "foreign", body)).rejects.toThrow("Denied");
+  });
+  it("maps transport and malformed embedding failures to sanitized retryable 503", async () => {
+    const original = global.fetch;
+    const svc: any = new KnowledgeService({} as any, {} as any, {} as any);
+    try {
+      global.fetch = jest
+        .fn()
+        .mockRejectedValue(new Error("private transport details")) as any;
+      await expect(
+        svc.embed(["Synthetic project"], true),
+      ).rejects.toMatchObject({ status: 503 });
+      global.fetch = jest
+        .fn()
+        .mockResolvedValue(new Response("not-json")) as any;
+      await expect(
+        svc.embed(["Synthetic project"], true),
+      ).rejects.toMatchObject({ status: 503 });
+    } finally {
+      global.fetch = original;
+    }
   });
 });

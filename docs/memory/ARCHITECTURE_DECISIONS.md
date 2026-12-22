@@ -1,5 +1,9 @@
 # Architecture decisions and source map
 
+## ADR-16 — Phase6.6.1
+
+Keep OCR/parsing/ranking architecture and frozen heldouts unchanged. Reuse keyword tokens per request only; enforce structured route after authorization before model use. Optional embedding transport/parser failure maps to sanitized503. Context marks support unestablished and relevance distinct from confidence. No shared plaintext cache/index activation/new database. [Future handoff](../planning/PHASE7_HANDOFF.md) explicitly excludes full profile/preferences/programme composition and generation.
+
 ## ADR-15 — Phase 6.6, 22 December 2026
 
 Additive canonical v1 keeps OCRv2/history; native Word blocks/notes/tables preserve complete bounded evidence. Separate optional offline ONNX E5-small pinned at614241f622f53c4eeff9890bdc4f31cfecc418b3, hashes and isolated tokenizers, measured against multilingual MiniLM. PostgreSQL18.6 lacks pgvector. Store bounded chunks **and vectors** under owner/index AES-GCM, never plaintext private FTS/ANN. Real indexing disabled pending host/legal/security approval; only explicitly gated verified reserved synthetic accounts may consent/index. Fenced jobs and version/result/review/consent locks reject stale publication/return; multi-document assembly rechecks snapshots. Exact fields remain structured and published dated university/immigration data separate. [Architecture](../architecture/RAG_ARCHITECTURE.md), [security](../security/KNOWLEDGE_INDEX_SECURITY.md), [acceptance](../planning/PHASE66_ACCEPTANCE.md). No generation or future-phase authorization.

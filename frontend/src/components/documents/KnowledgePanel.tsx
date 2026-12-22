@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/axios";
 import { apiErrorMessage } from "@/lib/api-error";
 
@@ -79,7 +79,7 @@ export function KnowledgePanel({ documentId }: { documentId: string }) {
               related-information search.
             </span>
           </label>
-          <div className="ws-actions">
+          <div className="button-row">
             <button
               className="ws-button"
               disabled={busy || !consent}
@@ -127,11 +127,24 @@ export function ExtractedContentSearch({
   pages: { number: number; text: string; method: string }[];
 }) {
   const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const groups = useRef<(HTMLDetailsElement | null)[]>([]);
   const selected = query.trim()
     ? pages.filter((p) =>
         p.text.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
       )
     : pages;
+  function navigate(offset: number) {
+    if (!selected.length) return;
+    const next = (active + offset + selected.length) % selected.length;
+    setActive(next);
+    const group = groups.current[next];
+    if (group) {
+      group.open = true;
+      group.scrollIntoView({ block: "center", behavior: "auto" });
+      group.querySelector("summary")?.focus();
+    }
+  }
   return (
     <section
       className="workspace-panel"
@@ -145,15 +158,51 @@ export function ExtractedContentSearch({
           type="search"
           maxLength={120}
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setActive(0);
+          }}
         />
       </label>
       <p role="status">
         {selected.length} matching page or logical block groups. Extraction
         limits and unreadable content remain listed below.
       </p>
-      {selected.map((p) => (
-        <details key={p.number}>
+      {query.trim() && (
+        <div
+          className="button-row"
+          aria-label="Extracted text search navigation"
+        >
+          <button
+            type="button"
+            className="ws-button"
+            disabled={!selected.length}
+            onClick={() => navigate(-1)}
+          >
+            Previous matching group
+          </button>
+          <button
+            type="button"
+            className="ws-button"
+            disabled={!selected.length}
+            onClick={() => navigate(1)}
+          >
+            Next matching group
+          </button>
+          <span>
+            {selected.length
+              ? `Group ${active + 1} of ${selected.length}`
+              : "No matching text"}
+          </span>
+        </div>
+      )}
+      {selected.map((p, i) => (
+        <details
+          key={p.number}
+          ref={(element) => {
+            groups.current[i] = element;
+          }}
+        >
           <summary>
             {p.method === "docx-text"
               ? "Word logical content"

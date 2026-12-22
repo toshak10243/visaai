@@ -1,5 +1,9 @@
 # Consolidated pending work
 
+## Phase6.6.1 acceptance
+
+Review [weak extraction categories](docs/testing/INDEPENDENT_DOCUMENT_BENCHMARK.md), [negative-query failures](docs/testing/INDEPENDENT_RETRIEVAL_BENCHMARK.md) and [private owner checklist](docs/testing/OWNER_DOCUMENT_ACCEPTANCE.md). Unestablished-support metadata is not a solved answerability detector. Broader camera/Hindi/Word visual-layout/complex-table and exhaustive false-positive evidence remain limited. Full future profile/preferences/motivation context composition needs Phase7 authority. Real indexing stays off; pgvector/host/legal and every previous gate remain open.
+
 ## Phase 6.6 dependencies
 
 Keep real private indexing disabled pending use-case, retention/legal, host/key/backup and private-vector security approval. Synthetic encryption tests do not grant approval. Native pgvector is unavailable: approved installation/staging/ANN/restore remain infrastructure dependencies; bounded encrypted fallback is not scalable DB vector search. Independent held-out OCR/retrieval, representative multilingual/mobile/academic/financial layouts and calibration remain open. Floating Word layout, external relationships, arbitrary PDF layers and merged tables retain limits; local timings are not speed/capacity guarantees. Public domains reuse existing published dated records, not a complete global semantic corpus. See [Phase6.6](docs/planning/PHASE66_ACCEPTANCE.md). All previous rows below remain open; Phase7/8 need explicit authorization.

@@ -1,5 +1,7 @@
 # Current roadmap and authorization
 
+Latest authorized subphase: [6.6.1 functional evaluation](docs/planning/PHASE661_ACCEPTANCE.md), with frozen synthetic evidence and minimal fixes. Owner/real-world/production acceptance remains open; Phase7/8 not started.
+
 22 December 2026. Recovery summary; [detailed dated roadmap](docs/planning/ROADMAP.md) remains preserved. Phase count is not engineering effort or production readiness.
 
 | Phase | Scope | State |

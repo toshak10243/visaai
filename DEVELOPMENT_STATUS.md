@@ -1,5 +1,9 @@
 # Development status
 
+## Phase6.6.1 current evaluation
+
+[Acceptance](docs/planning/PHASE661_ACCEPTANCE.md) records new120document/150query synthetic evaluation and measured weaknesses. Regression:44backend suites/452tests;188Python tests+4subtests; frontend build/TypeScript/lint/74checks. Protected knowledge37isolatedPG assertions and6actual optional-worker outage/recovery checks passed. Final browser/benchmark/runtime results are recorded in that report. Owner documents, general answerability and production readiness remain pending; no Phase7/8.
+
 ## Phase 6.6 — 22 December 2026
 
 Approved intermediate foundation from e20e390; [current acceptance](docs/planning/PHASE66_ACCEPTANCE.md). Canonical/Word improvements, protected local retrieval and future evidence contracts are delivered within synthetic scope. Latest backend 44 suites/449 tests; Python184 tests + four subtests; frontend build/TypeScript/lint/74 form checks; protected knowledge32 checks and actual synthetic journey14 checkpoints. Final browser/secondary results are reconciled in that acceptance report. Known OCR49/49 unchanged; eight targeted Word cells improve0/8 to8/8, without independent accuracy or speed gain claim. pgvector/real-private security approval remain open. Phase7/8 not started. Earlier checkpoint below remains historical.

@@ -1,5 +1,9 @@
 # Known issues and lessons
 
+## Phase6.6.1
+
+Numeric token recognition can pass while ordered tables/structured fields fail. Vector passages can be irrelevant; support metadata is not answerability proof. Enforce exact router before embeddings. Request-local token sets reduce repeated work without private-cache retention. Text search needed group navigation. Optional-worker failures need controlled503. Harness recovery must wait for HTTP readiness before dependent tests; a new fixture block's const-order error was corrected without weakening product checks. See [bug register](../testing/PHASE661_BUG_REGISTER.md); only final passing runs count.
+
 ## Phase 6.6 lessons
 
 Native Word omitted header/footer tables/textboxes and truncated long-line evidence despite complete raw text. Logical extraction/segmented sources fix tested cases, not visual Word pagination. New financial block metadata must be masked too. Original-file encryption does not protect embeddings: encrypt both chunks/vectors; keep real indexing disabled. Absent pgvector means bounded in-memory search is not DB ANN. E5/MiniLM similarity scales differ; an E5 threshold is not calibrated MiniLM policy. Report full-ranking and actual thresholded metrics separately, with weak languages visible. Preserve variable/contended local OCR observations, no speed claims. A legacy profile smoke's consent403 is not permission to weaken the guard.

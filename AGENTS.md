@@ -1,5 +1,7 @@
 # DigiAbroad permanent agent protocol
 
+Current owner authority: **Phase6.6.1 final functional evaluation** from `48a12f4`; read [acceptance](docs/planning/PHASE661_ACCEPTANCE.md), frozen benchmark manifests, bug register and [future handoff](docs/planning/PHASE7_HANDOFF.md). Preserve120-file/150-query heldout evidence; no tuning disguised as independent accuracy. Candidate passage support is unestablished, not factual confidence. Real indexing/external generation remain off. Phase7/8 remain unauthorized and all earlier gates open. Older dated checkpoints below are historical.
+
 ## Mandatory context recovery before work
 
 Read [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md), [PRODUCT_MEMORY.md](PRODUCT_MEMORY.md), [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md), [PENDING_TASKS.md](PENDING_TASKS.md), [ROADMAP.md](ROADMAP.md), [docs/INDEX.md](docs/INDEX.md), and all four records under [docs/memory](docs/memory/SESSION_HISTORY.md). Follow relevant linked module acceptance, security, architecture, operations and design documents and nested AGENTS.md. Inspect actual source, Git status/history and applicable tests before changes. Future sessions must recover from these files without relying on chat history.

@@ -1,0 +1,68 @@
+{
+  "syntheticDevelopmentOnly": true,
+  "independentLayouts": 1,
+  "variants": 6,
+  "coldFirstCallMs": 14851.358400017489,
+  "sameInputWarmMs": [
+    4280.09989997372,
+    4868.190000008326
+  ],
+  "records": [
+    {
+      "variant": "clear",
+      "fieldMatches": 4,
+      "annotatedFields": 4,
+      "status": "COMPLETED",
+      "durationMs": 14851.358400017489,
+      "cpuSeconds": 17.140625,
+      "rssAtCompletionBytes": 221532160
+    },
+    {
+      "variant": "rotation",
+      "fieldMatches": 4,
+      "annotatedFields": 4,
+      "status": "COMPLETED",
+      "durationMs": 7650.3187000053,
+      "cpuSeconds": 12.484375,
+      "rssAtCompletionBytes": 222507008
+    },
+    {
+      "variant": "moderate-blur",
+      "fieldMatches": 4,
+      "annotatedFields": 4,
+      "status": "COMPLETED",
+      "durationMs": 5135.343100002501,
+      "cpuSeconds": 9.15625,
+      "rssAtCompletionBytes": 223248384
+    },
+    {
+      "variant": "low-contrast",
+      "fieldMatches": 4,
+      "annotatedFields": 4,
+      "status": "COMPLETED",
+      "durationMs": 5241.3718000170775,
+      "cpuSeconds": 9.390625,
+      "rssAtCompletionBytes": 225017856
+    },
+    {
+      "variant": "small-text",
+      "fieldMatches": 4,
+      "annotatedFields": 4,
+      "status": "COMPLETED",
+      "durationMs": 3657.7430999604985,
+      "cpuSeconds": 7.421875,
+      "rssAtCompletionBytes": 221335552
+    },
+    {
+      "variant": "perspective-shadow",
+      "fieldMatches": 4,
+      "annotatedFields": 4,
+      "status": "PARTIAL",
+      "durationMs": 5466.593399993144,
+      "cpuSeconds": 10.296875,
+      "rssAtCompletionBytes": 223571968
+    }
+  ],
+  "notRealCameraCalibration": true,
+  "secondaryEnabled": false
+}

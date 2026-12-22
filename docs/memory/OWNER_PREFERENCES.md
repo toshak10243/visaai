@@ -1,5 +1,7 @@
 # Owner preferences and boundaries
 
+Phase6.6.1: safe independent synthetic testing and minimal generalizable fixes; preserve frozen heldout separation. No real owner document access without specific renewed authorization, no real indexing/external generation, no Phase7/8. Deliver actual weaknesses and clear private retest steps.
+
 Phase6.6 explicitly authorized: straightforward local-first reusable retrieval; no unnecessary RAG/LLM, new permanent DB or paid APIs. Exact deterministic grades/funds/checklists; complete bounded evidence and protected derivative indexes. Foundation does not authorize Phase7/8. See [current acceptance](../planning/PHASE66_ACCEPTANCE.md).
 
 Current 22 December 2026. See [product decisions](../../PRODUCT_MEMORY.md) and [agent protocol](../../AGENTS.md).

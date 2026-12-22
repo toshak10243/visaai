@@ -12,6 +12,7 @@ import { DocumentIntelligenceService } from "./document-intelligence.service";
 import { PrivateFileSecurity } from "./private-file-security";
 import { assertConsultantAccess } from "../consultants/consultant-access";
 import { User } from "../users/entities/user.entity";
+import { knowledgeRoute } from "./knowledge.routing";
 import {
   KNOWLEDGE_MODEL,
   knowledgeChunks,
@@ -195,9 +196,24 @@ export class KnowledgeService {
         r.owner_id,
       );
       const data = JSON.parse(original.toString("utf8"));
-      const [review]=await m.query('SELECT id,payload FROM document_extraction_reviews WHERE result_id=$1 AND revision=$2',[r.result_id,r.review_revision]);
-      const classification=review?JSON.parse(this.security.decrypt(review.payload,'ocr-review:'+review.id,r.owner_id).toString('utf8')).documentClassification:null;
-      if(classification&&!['resume','academic','employment','degree'].includes(classification))throw new ConflictException('The reviewed sensitive or unsupported category is excluded from semantic indexing');
+      const [review] = await m.query(
+        "SELECT id,payload FROM document_extraction_reviews WHERE result_id=$1 AND revision=$2",
+        [r.result_id, r.review_revision],
+      );
+      const classification = review
+        ? JSON.parse(
+            this.security
+              .decrypt(review.payload, "ocr-review:" + review.id, r.owner_id)
+              .toString("utf8"),
+          ).documentClassification
+        : null;
+      if (
+        classification &&
+        !["resume", "academic", "employment", "degree"].includes(classification)
+      )
+        throw new ConflictException(
+          "The reviewed sensitive or unsupported category is excluded from semantic indexing",
+        );
       if (
         !["resume", "academic", "employment", "degree"].includes(
           data.detectedType,
@@ -229,6 +245,17 @@ export class KnowledgeService {
     });
   }
   private async embed(texts: string[], query = false) {
+    try {
+      return await this.embeddingResponse(texts, query);
+    } catch {
+      // Optional retrieval failures must be controlled/retryable, not leak
+      // transport/parser details as an unexpected 500. OCR is independent.
+      throw new ServiceUnavailableException(
+        "Local knowledge model unavailable; retry later",
+      );
+    }
+  }
+  private async embeddingResponse(texts: string[], query: boolean) {
     // Hardcoded loopback endpoint: content never chooses URLs or model downloads.
     const response = await fetch("http://127.0.0.1:8003/embed", {
       method: "POST",
@@ -243,15 +270,24 @@ export class KnowledgeService {
       throw new ServiceUnavailableException(
         "Local knowledge model unavailable",
       );
-    const reader=response.body?.getReader();
-    if(!reader)throw new ServiceUnavailableException('Empty embedding response');
-    const parts:Buffer[]=[];let size=0;
-    try{
-      while(true){const item=await reader.read();if(item.done)break;size+=item.value.length;
-       if(size>150000)throw new ServiceUnavailableException('Embedding response limit');
-       parts.push(Buffer.from(item.value));}
-    }finally{await reader.cancel().catch(()=>undefined);}
-    const body=JSON.parse(Buffer.concat(parts).toString('utf8'));
+    const reader = response.body?.getReader();
+    if (!reader)
+      throw new ServiceUnavailableException("Empty embedding response");
+    const parts: Buffer[] = [];
+    let size = 0;
+    try {
+      while (true) {
+        const item = await reader.read();
+        if (item.done) break;
+        size += item.value.length;
+        if (size > 150000)
+          throw new ServiceUnavailableException("Embedding response limit");
+        parts.push(Buffer.from(item.value));
+      }
+    } finally {
+      await reader.cancel().catch(() => undefined);
+    }
+    const body = JSON.parse(Buffer.concat(parts).toString("utf8"));
     if (body.model !== KNOWLEDGE_MODEL)
       throw new ServiceUnavailableException(
         "Knowledge model version changed; reindex required",
@@ -384,6 +420,13 @@ export class KnowledgeService {
       throw new BadRequestException("A bounded nonempty query is required");
     // Authorization precedes embedding; again under shared locks before results.
     await this.db.transaction((m) => this.source(m, u, id, true));
+    const route = knowledgeRoute("student-private", body.query);
+    if (route.method === "structured")
+      return {
+        status: "STRUCTURED_SERVICE_REQUIRED",
+        route,
+        ...evidenceContext(body.purpose, []),
+      };
     const vector =
       body.mode === "keyword"
         ? undefined
@@ -451,6 +494,13 @@ export class KnowledgeService {
       for (const id of [...ids].sort())
         snapshots.set(id, await this.source(m, u, id, true));
     });
+    const route = knowledgeRoute("student-private", body.query);
+    if (route.method === "structured")
+      return {
+        status: "STRUCTURED_SERVICE_REQUIRED",
+        route,
+        ...evidenceContext(body.purpose, []),
+      };
     const shared =
       body.mode === "keyword"
         ? undefined

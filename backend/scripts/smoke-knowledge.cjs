@@ -169,6 +169,17 @@ const ok = (v) => {
       purpose: "future-interview",
     };
     ok((await service.retrieve(owner, doc, q)).status === "EVIDENCE");
+    let boundedConcurrency;
+    if(process.env.PHASE661_ACCEPTANCE==='true') {
+      const started=performance.now();
+      const reads=await Promise.all(Array.from({length:8},()=>service.retrieve(owner,doc,{...q,mode:'keyword'})));
+      ok(reads.every(r=>r.status==='EVIDENCE'&&r.evidence.every(e=>e.documentId===doc)));
+      boundedConcurrency={requests:8,mode:'keyword',durationMs:performance.now()-started,notCapacityEvidence:true};
+      const original=service.embed;
+      service.embed=async()=>{throw Error('Should not embed exact query');};
+      ok((await service.retrieve(owner,doc,{...q,query:'What is my CGPA?'})).status==='STRUCTURED_SERVICE_REQUIRED');
+      service.embed=original;
+    }
     ok((await service.context(owner,[doc],q)).status==='EVIDENCE');
     const realRetrieve=service.retrieve.bind(service);
     service.retrieve=async(...args)=>{const response=await realRetrieve(...args);await db.query('UPDATE knowledge_consents SET generation=$2 WHERE document_id=$1',[doc,randomUUID()]);return response;};
@@ -324,6 +335,27 @@ const ok = (v) => {
         )
       )[0].state === "cancelled",
     );
+    if(process.env.PHASE661_ACCEPTANCE==='true') {
+      await service.authorize(owner,doc);
+      service.embed=async(...args)=>{
+        const vectors=await realEmbed(...args);
+        await service.revoke(owner,doc);
+        return vectors;
+      };
+      await denied(()=>service.retrieve(owner,doc,q));
+      service.embed=realEmbed;
+      await service.authorize(owner,doc);
+      await service.enqueue(owner,doc);
+      service.embed=async(...args)=>{
+        const vectors=await realEmbed(...args);
+        await db.query('UPDATE documents SET "deletedAt"=now() WHERE id=$1',[doc]);
+        return vectors;
+      };
+      await service.tick();
+      ok((await db.query('SELECT id FROM knowledge_indexes WHERE document_id=$1',[doc])).length===0);
+      await denied(()=>service.retrieve(owner,doc,q));
+      await db.query('UPDATE documents SET "deletedAt"=NULL WHERE id=$1',[doc]);
+    }
     await db.query('UPDATE users SET "isActive"=false WHERE id=$1', [owner.id]);
     await denied(() => service.retrieve(owner, doc, q));
     const unauth = await fetch("http://127.0.0.1:8003/embed", {
@@ -343,12 +375,13 @@ const ok = (v) => {
       storage: "encrypted-byte-payloads",
       encryptedIndexBytes:payload.length,
       chunks:chunks.length,
+      boundedConcurrency,
       scannerEvidence:
         "isolated metadata fixtures only; separate live browser scan",
       generation: false,
     };
     fs.writeFileSync(
-      path.join(__dirname, "../../docs/testing/results/phase66-security.json"),
+      path.join(__dirname, process.env.PHASE661_ACCEPTANCE==='true'?"../../docs/testing/results/phase661-security.json":"../../docs/testing/results/phase66-security.json"),
       JSON.stringify(report, null, 2) + "\n",
     );
     console.log(JSON.stringify(report));

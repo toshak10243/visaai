@@ -1,5 +1,9 @@
 # Session and delivery history
 
+## 22 December 2026 — Phase6.6.1
+
+Continues48a12f4: frozen120document/150query evaluation, targeted search/routing/tokenization/transport/support-contract fixes. No private owner sample opened/indexed, paid generation, privileged extension or usage-ledger reset. [Acceptance](../planning/PHASE661_ACCEPTANCE.md) records actual tests/failures/limits/final runtime. All earlier gates and Phase7/8 holds preserved. Final delivery hash is discoverable in Git history, avoiding a self-referential report hash.
+
 Reconstructed 22 December 2026 from Git and linked acceptance reports. Git dates may differ from report work dates. Subjects describe intent, not complete external acceptance.
 
 ## Historical Git delivery ledger through 404d312

@@ -639,7 +639,7 @@ async function main() {
       .screenshot({ path: dir + "/journey-last-state.png" })
       .catch(() => {});
     await fs.writeFile(
-      process.env.PHASE66_JOURNEY==='true'?"docs/testing/results/phase66-journey.json":"docs/testing/results/stabilization-journey.json",
+      process.env.PHASE661_ACCEPTANCE==='true'?"docs/testing/results/phase661-journey.json":process.env.PHASE66_JOURNEY==='true'?"docs/testing/results/phase66-journey.json":"docs/testing/results/stabilization-journey.json",
       JSON.stringify(
         {
           completed,

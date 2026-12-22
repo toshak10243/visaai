@@ -508,6 +508,11 @@ def structured(pages, selected, extra_tables=None):
             add(key, None, origin="missing")
     # Real supported table rows require explicit column separators/header context. Unrecognized layouts remain raw text.
     for page in pages:
+        if page.method == 'docx-text' and any(t.get('method') == 'docx-table' for t in tables):
+            # Word's logical text already contains its native table cells. Do
+            # not interpret that same serialization as a second printed table.
+            # Keep distinct identical native tables (different XML paths).
+            continue
         header = None
         rows = []
         for line in page.lines:

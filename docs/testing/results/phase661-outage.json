@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": 6,
+  "actualOptionalWorkerStopRestart": true,
+  "redis": "PONG",
+  "ocrAndLoginHealthDuringEmbeddingOutage": true,
+  "noOwnerRows": true,
+  "generation": false
+}

@@ -4,7 +4,7 @@ const { execFileSync } = require("child_process");
 const path = require("path");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 module.exports = async ({ page, db, owner, call, mark, academicId }) => {
-  const generated = (kind) =>
+  const generated = (kind, extra = '') =>
     execFileSync(
       "python",
       [
@@ -15,7 +15,7 @@ module.exports = async ({ page, db, owner, call, mark, academicId }) => {
             path.resolve("ai-service/tests"),
           ]) +
           `;from docx import Document;from intelligence_fixtures import image_fixture
-text=${JSON.stringify("SPECIMEN RESUME\nFull Name: Synthetic Journey\nSoftware Developer\nSummary\nBuilds backend services for solar projects.\nSkills\nPython, React, PostgreSQL\nProjects\nSolarFlow: Built a Python customer management backend.")}
+text=${JSON.stringify("SPECIMEN RESUME\nFull Name: Synthetic Journey\nSoftware Developer\nSummary\nBuilds backend services for solar projects.\nSkills\nPython, React, PostgreSQL\nProjects\nSolarFlow: Built a Python customer management backend." + extra)}
 if ${JSON.stringify(kind)}=='docx':
  d=Document()
  for line in text.splitlines():d.add_paragraph(line)
@@ -125,6 +125,15 @@ else:
     },
   );
   assert.equal(retrieval.status, "EVIDENCE");
+  if (process.env.PHASE661_ACCEPTANCE === 'true') {
+    assert.equal(retrieval.evidenceSufficiency, 'NOT_ESTABLISHED');
+    const routed = await call('POST', `/documents/${native.doc}/knowledge/retrieve`, {
+      query: 'What is my CGPA?', mode: 'hybrid', purpose: 'future-sop'
+    });
+    assert.equal(routed.status, 'STRUCTURED_SERVICE_REQUIRED');
+    assert.equal(routed.route.service, 'confirmed-extraction');
+    mark('Phase661 exact query avoids semantic retrieval; candidate support is explicitly unestablished');
+  }
   assert(retrieval.evidence.some((e) => /Python|backend/i.test(e.text)));
   assert(
     retrieval.evidence.every(
@@ -188,13 +197,39 @@ else:
   mark(
     "Phase66 duplicate indexing idempotency and consent revocation erase protected index",
   );
+  if(process.env.PHASE661_ACCEPTANCE==='true') {
+    const before=await call('GET',`/documents/${native.doc}/details`);
+    await page.goto('http://localhost:3000/documents');
+    const row=page.getByRole('row').filter({hasText:'SPECIMEN-phase66.docx'});
+    await row.getByRole('button',{name:/Open details/}).click();
+    await page.getByLabel('Choose replacement document').setInputFiles({name:'SPECIMEN-replacement.docx',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',buffer:generated('docx','\nAdditional specimen replacement evidence')});
+    await page.getByRole('button',{name:'Upload / retry queued files',exact:true}).click();
+    let after;
+    for(let i=0;i<90;i++){
+      after=await call('GET',`/documents/${native.doc}/details`);
+      if(after.currentVersionId&&after.currentVersionId!==before.currentVersionId)break;
+      await sleep(1000);
+    }
+    assert(after.currentVersionId!==before.currentVersionId);
+    assert(after.versions.length>=2);
+    await assert.rejects(()=>call('POST',`/documents/${native.doc}/knowledge/retrieve`,{query:'Python',mode:'keyword',purpose:'future-sop'}));
+    await call('DELETE',`/documents/${native.doc}/vault`,{revision:after.fileRevision});
+    await assert.rejects(()=>call('GET',`/documents/${native.doc}/knowledge`));
+    mark('Phase661 actual browser replacement/clean release/version history/deletion and obsolete knowledge denial');
+  }
   await upload("scan");
   mark(
     "Phase66 actual scanned PDF ClamAV/OCR/confirmation without external generation",
   );
-  for (const width of [390, 768, 1440]) {
+  for (const width of process.env.PHASE661_ACCEPTANCE==='true'?[360,390,430,768,1024,1280,1440,1920]:[390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     assert(await page.locator("#extracted-content-query").isVisible());
+    if(process.env.PHASE661_ACCEPTANCE==='true') {
+      await page.getByLabel('Find text in this extraction').fill('Python');
+      await page.getByRole('button',{name:'Next matching group',exact:true}).click();
+      assert(await page.locator('details[open]').count()>0);
+      await page.getByRole('button',{name:'Previous matching group',exact:true}).click();
+    }
     assert(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth + 1,

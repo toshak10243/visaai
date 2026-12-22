@@ -1,0 +1,4901 @@
+{
+  "frozenBeforeEvaluation": true,
+  "layoutRecipes": 8,
+  "cases": [
+    {
+      "id": "specimen-1000",
+      "family": "class10",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1000.docx",
+      "sha256": "7d03df23047cab4d74f188b1d3e98677959d0a0a8269580bc8bb609e9e74a442",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1000\nSECONDARY SCHOOL MARKS STATEMENT CLASS X\nStudent Name: Specimen Learner 1000\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1000",
+        "SECONDARY SCHOOL MARKS STATEMENT CLASS X",
+        "Student Name: Specimen Learner 1000",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1000",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1001",
+      "family": "class10",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1001.pdf",
+      "sha256": "766a086945af0df20475379f1b94027ca17843d7e10fa034546bc0fd2bf66ead",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1001\nSECONDARY SCHOOL MARKS STATEMENT CLASS X\nStudent Name: Specimen Learner 1001\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1001",
+        "SECONDARY SCHOOL MARKS STATEMENT CLASS X",
+        "Student Name: Specimen Learner 1001",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1001",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1002",
+      "family": "class10",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1002.png",
+      "sha256": "66fdbc2c0c7c753d9f0ad268a6ade18b2bc8a23a40cfbece937dd53c11a9e9c2",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1002\nSECONDARY SCHOOL MARKS STATEMENT CLASS X\nStudent Name: Specimen Learner 1002\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1002",
+        "SECONDARY SCHOOL MARKS STATEMENT CLASS X",
+        "Student Name: Specimen Learner 1002",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1002",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1003",
+      "family": "class10",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1003.jpg",
+      "sha256": "fbd62142db0e38c0ff14de45375e750cbd39b96093cb2d2c3bb790749c7b786d",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1003\nSECONDARY SCHOOL MARKS STATEMENT CLASS X\nStudent Name: Specimen Learner 1003\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1003",
+        "SECONDARY SCHOOL MARKS STATEMENT CLASS X",
+        "Student Name: Specimen Learner 1003",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1003",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1004",
+      "family": "class10",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1004.pdf",
+      "sha256": "75c5382e151c2e521f160d948b8b2e9a69bc8351d1007722311f2e2ebd60f080",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1004\nSECONDARY SCHOOL MARKS STATEMENT CLASS X\nStudent Name: Specimen Learner 1004\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1004",
+        "SECONDARY SCHOOL MARKS STATEMENT CLASS X",
+        "Student Name: Specimen Learner 1004",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1004",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1005",
+      "family": "class10",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1005.pdf",
+      "sha256": "cc9ba962a6abc97a01fefc178c10493a40d120915377e02dea5367b28be8bff8",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1005\nSECONDARY SCHOOL MARKS STATEMENT CLASS X\nStudent Name: Specimen Learner 1005\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1005",
+        "SECONDARY SCHOOL MARKS STATEMENT CLASS X",
+        "Student Name: Specimen Learner 1005",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1005",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1006",
+      "family": "class10",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1006.pdf",
+      "sha256": "819c6b45a2802d9a5809a209c9aa92921a18470969c43668dddffba9dc73fdb8",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1006\nSECONDARY SCHOOL MARKS STATEMENT CLASS X\nStudent Name: Specimen Learner 1006\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1006",
+        "SECONDARY SCHOOL MARKS STATEMENT CLASS X",
+        "Student Name: Specimen Learner 1006",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1006",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1007",
+      "family": "class10",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1007.docx",
+      "sha256": "597fa4d347f021564670a6d35a0a7c433a14baedf04263e669345c8cd434e6cd",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1007\nSECONDARY SCHOOL MARKS STATEMENT CLASS X\nStudent Name: Specimen Learner 1007\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1007",
+        "SECONDARY SCHOOL MARKS STATEMENT CLASS X",
+        "Student Name: Specimen Learner 1007",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1007",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1008",
+      "family": "class12",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1008.docx",
+      "sha256": "edec317607142a840a012fe18c317f572663ad51a91268a1c0dd43b845b8d1ae",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1008\nSENIOR SECONDARY MARKSHEET CLASS XII\nStudent Name: Specimen Learner 1008\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1008",
+        "SENIOR SECONDARY MARKSHEET CLASS XII",
+        "Student Name: Specimen Learner 1008",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1008",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1009",
+      "family": "class12",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1009.pdf",
+      "sha256": "b13cf64872ae5812b7dfcdaa0c82a886f183e43db499891e378db4f055aef716",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1009\nSENIOR SECONDARY MARKSHEET CLASS XII\nStudent Name: Specimen Learner 1009\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1009",
+        "SENIOR SECONDARY MARKSHEET CLASS XII",
+        "Student Name: Specimen Learner 1009",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1009",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1010",
+      "family": "class12",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1010.png",
+      "sha256": "2ef0c076daf04de03780bc5c8bbc9aaa3deff22335b10b982fb49b8f621c1efc",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1010\nSENIOR SECONDARY MARKSHEET CLASS XII\nStudent Name: Specimen Learner 1010\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1010",
+        "SENIOR SECONDARY MARKSHEET CLASS XII",
+        "Student Name: Specimen Learner 1010",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1010",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1011",
+      "family": "class12",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1011.jpg",
+      "sha256": "38d68e95b67fd7c7e6675d2a582192c3cb0046a25b82a22461dba345fdfb1536",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1011\nSENIOR SECONDARY MARKSHEET CLASS XII\nStudent Name: Specimen Learner 1011\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1011",
+        "SENIOR SECONDARY MARKSHEET CLASS XII",
+        "Student Name: Specimen Learner 1011",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1011",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1012",
+      "family": "class12",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1012.pdf",
+      "sha256": "f92765e74891cbd11544ab9e3d98625d908386d1bfe8d05afbf11468b17efe9d",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1012\nSENIOR SECONDARY MARKSHEET CLASS XII\nStudent Name: Specimen Learner 1012\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1012",
+        "SENIOR SECONDARY MARKSHEET CLASS XII",
+        "Student Name: Specimen Learner 1012",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1012",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1013",
+      "family": "class12",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1013.pdf",
+      "sha256": "c65cf4a07ef8fad6ec3f4ca7e250e4ea56b5792ed941b24b010c11bfdafd62c8",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1013\nSENIOR SECONDARY MARKSHEET CLASS XII\nStudent Name: Specimen Learner 1013\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1013",
+        "SENIOR SECONDARY MARKSHEET CLASS XII",
+        "Student Name: Specimen Learner 1013",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1013",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1014",
+      "family": "class12",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1014.pdf",
+      "sha256": "1428b7aea2563d7e1aec4e4448efbb7a78e77eed8643cbebe07905a190efe518",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1014\nSENIOR SECONDARY MARKSHEET CLASS XII\nStudent Name: Specimen Learner 1014\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1014",
+        "SENIOR SECONDARY MARKSHEET CLASS XII",
+        "Student Name: Specimen Learner 1014",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1014",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1015",
+      "family": "class12",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1015.docx",
+      "sha256": "2538332126bf59e4c75108852b5d2f2fd4f1d7bce545e532b2e7f4bbe8ea64e6",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1015\nSENIOR SECONDARY MARKSHEET CLASS XII\nStudent Name: Specimen Learner 1015\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1015",
+        "SENIOR SECONDARY MARKSHEET CLASS XII",
+        "Student Name: Specimen Learner 1015",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1015",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1016",
+      "family": "university-marks",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1016.docx",
+      "sha256": "540de5498fe51fab49a8be5b0bc3d93211d117ebc667ce1d670fd2b2dd0d9b64",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1016\nUNIVERSITY SEMESTER MARKSHEET\nStudent Name: Specimen Learner 1016\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1016",
+        "UNIVERSITY SEMESTER MARKSHEET",
+        "Student Name: Specimen Learner 1016",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1016",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1017",
+      "family": "university-marks",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1017.pdf",
+      "sha256": "5c086b477c4af42a6989b9441848380220284dd2bb29d81fa7432084eb10c051",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1017\nUNIVERSITY SEMESTER MARKSHEET\nStudent Name: Specimen Learner 1017\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1017",
+        "UNIVERSITY SEMESTER MARKSHEET",
+        "Student Name: Specimen Learner 1017",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1017",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1018",
+      "family": "university-marks",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1018.png",
+      "sha256": "e363a71b89e420afa4113f789671c4f8891a2c86e70a0f7e05304cdf8e5cf1c8",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1018\nUNIVERSITY SEMESTER MARKSHEET\nStudent Name: Specimen Learner 1018\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1018",
+        "UNIVERSITY SEMESTER MARKSHEET",
+        "Student Name: Specimen Learner 1018",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1018",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1019",
+      "family": "university-marks",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1019.jpg",
+      "sha256": "0214f2a073a17d678d862a41cb9509eaefdf273ca687711453858c9205abab82",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1019\nUNIVERSITY SEMESTER MARKSHEET\nStudent Name: Specimen Learner 1019\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1019",
+        "UNIVERSITY SEMESTER MARKSHEET",
+        "Student Name: Specimen Learner 1019",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1019",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1020",
+      "family": "university-marks",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1020.pdf",
+      "sha256": "3c9f19a01672a0d462a67369b82ee0e0fc0ffd64940b4a2a9030a560e0bb077c",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1020\nUNIVERSITY SEMESTER MARKSHEET\nStudent Name: Specimen Learner 1020\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1020",
+        "UNIVERSITY SEMESTER MARKSHEET",
+        "Student Name: Specimen Learner 1020",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1020",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1021",
+      "family": "university-marks",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1021.pdf",
+      "sha256": "8f76adb68447acec7719e45ced509558469c4a0388976c931fd56af1ef33deb9",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1021\nUNIVERSITY SEMESTER MARKSHEET\nStudent Name: Specimen Learner 1021\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1021",
+        "UNIVERSITY SEMESTER MARKSHEET",
+        "Student Name: Specimen Learner 1021",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1021",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1022",
+      "family": "university-marks",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1022.pdf",
+      "sha256": "355b910a932119338e038c857f4d3445804d38d95345843f36282d5a699efa2a",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1022\nUNIVERSITY SEMESTER MARKSHEET\nStudent Name: Specimen Learner 1022\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1022",
+        "UNIVERSITY SEMESTER MARKSHEET",
+        "Student Name: Specimen Learner 1022",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1022",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1023",
+      "family": "university-marks",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1023.docx",
+      "sha256": "634df0e93055c85dc92160dbb219ef7758e0ba8dfda93adb88bc4e875bae326e",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1023\nUNIVERSITY SEMESTER MARKSHEET\nStudent Name: Specimen Learner 1023\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1023",
+        "UNIVERSITY SEMESTER MARKSHEET",
+        "Student Name: Specimen Learner 1023",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1023",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1024",
+      "family": "transcript",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1024.docx",
+      "sha256": "3ce58e84eb1c3f334d6817c18f478cbacbb0be7f7be333449c134156ddfa379f",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1024\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Learner 1024\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1024",
+        "ACADEMIC TRANSCRIPT",
+        "Student Name: Specimen Learner 1024",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1024",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1025",
+      "family": "transcript",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1025.pdf",
+      "sha256": "58f44493794d2ec8d28bd3619fd638e86325ea777d2f48bfa94dfb9f6d17db95",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1025\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Learner 1025\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1025",
+        "ACADEMIC TRANSCRIPT",
+        "Student Name: Specimen Learner 1025",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1025",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1026",
+      "family": "transcript",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1026.png",
+      "sha256": "6cfef2dd65b491d099c155b7adf89ffbd64fd2d96c10a62819e815b03cbcc139",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1026\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Learner 1026\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1026",
+        "ACADEMIC TRANSCRIPT",
+        "Student Name: Specimen Learner 1026",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1026",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1027",
+      "family": "transcript",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1027.jpg",
+      "sha256": "d1d3494d04b62a2fd2beeaa83fd51d2a37aaa3836f6c2b1f57a8e63af00b3e78",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1027\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Learner 1027\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1027",
+        "ACADEMIC TRANSCRIPT",
+        "Student Name: Specimen Learner 1027",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1027",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1028",
+      "family": "transcript",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1028.pdf",
+      "sha256": "e31841281803261a5eeefa2c9dc9cd483dee417d816969b895129397fe68f1a4",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1028\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Learner 1028\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1028",
+        "ACADEMIC TRANSCRIPT",
+        "Student Name: Specimen Learner 1028",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1028",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1029",
+      "family": "transcript",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1029.pdf",
+      "sha256": "2cae9ff7991fb69c24793d7e5b8c6ab8ea3e1c560fb957a4135fb35ee94ce6e4",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1029\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Learner 1029\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1029",
+        "ACADEMIC TRANSCRIPT",
+        "Student Name: Specimen Learner 1029",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1029",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1030",
+      "family": "transcript",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1030.pdf",
+      "sha256": "919ed496912bd32731776205556c26d1e382655d3b2ca75acc7e64b0d736995d",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1030\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Learner 1030\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1030",
+        "ACADEMIC TRANSCRIPT",
+        "Student Name: Specimen Learner 1030",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1030",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1031",
+      "family": "transcript",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1031.docx",
+      "sha256": "93ae72a4117892f96a94ad5db7308fa6d11294f2ea4098d75efbafccb9567b4a",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1031\nACADEMIC TRANSCRIPT\nStudent Name: Specimen Learner 1031\nInstitution: Fictional Learning Centre\nPassing Year: 2025\nQualification: Bachelor of Computing\nObtained Marks: 237\nMaximum Marks: 300\nPercentage: 79.00%\nSubject\nMaximum\nObtained\nComputing\n100\n83\nStatistics\n100\n76\nWriting\n100\n78\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1031",
+        "ACADEMIC TRANSCRIPT",
+        "Student Name: Specimen Learner 1031",
+        "Institution: Fictional Learning Centre",
+        "Passing Year: 2025",
+        "Qualification: Bachelor of Computing",
+        "Obtained Marks: 237",
+        "Maximum Marks: 300",
+        "Percentage: 79.00%",
+        "Subject",
+        "Maximum",
+        "Obtained",
+        "Computing",
+        "100",
+        "83",
+        "Statistics",
+        "100",
+        "76",
+        "Writing",
+        "100",
+        "78",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1031",
+        "obtainedMarks": "237",
+        "maximumMarks": "300",
+        "percentage": "79.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Computing",
+          "100",
+          "83"
+        ],
+        [
+          "Statistics",
+          "100",
+          "76"
+        ],
+        [
+          "Writing",
+          "100",
+          "78"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1032",
+      "family": "degree",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1032.docx",
+      "sha256": "afd3aa8b5dc7806258c25e98ea7303fab59e02902ea72f19c5b9277e015b1fda",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1032\nDEGREE CERTIFICATE\nStudent Name: Specimen Learner 1032\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nQualification: Bachelor of Computing\nAward Date: 2025-07-18",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1032",
+        "DEGREE CERTIFICATE",
+        "Student Name: Specimen Learner 1032",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Qualification: Bachelor of Computing",
+        "Award Date: 2025-07-18"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1032",
+        "qualification": "Bachelor of Computing"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1033",
+      "family": "degree",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1033.pdf",
+      "sha256": "8951a950d19cd55de703800f9064a6f0704fe16c3448d48a39cbc1315e23a86f",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1033\nDEGREE CERTIFICATE\nStudent Name: Specimen Learner 1033\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nQualification: Bachelor of Computing\nAward Date: 2025-07-18",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1033",
+        "DEGREE CERTIFICATE",
+        "Student Name: Specimen Learner 1033",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Qualification: Bachelor of Computing",
+        "Award Date: 2025-07-18"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1033",
+        "qualification": "Bachelor of Computing"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1034",
+      "family": "degree",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1034.png",
+      "sha256": "0675a81ac7b19407b7a6fa748e1fac0dd45aa4bae00ece655b2e2a248d308b18",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1034\nDEGREE CERTIFICATE\nStudent Name: Specimen Learner 1034\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nQualification: Bachelor of Computing\nAward Date: 2025-07-18",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1034",
+        "DEGREE CERTIFICATE",
+        "Student Name: Specimen Learner 1034",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Qualification: Bachelor of Computing",
+        "Award Date: 2025-07-18"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1034",
+        "qualification": "Bachelor of Computing"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1035",
+      "family": "degree",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1035.jpg",
+      "sha256": "8665a65883d8e38f999eb1acdcc79aca32c2b8c38340963a210f30f755f68fdf",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1035\nDEGREE CERTIFICATE\nStudent Name: Specimen Learner 1035\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nQualification: Bachelor of Computing\nAward Date: 2025-07-18",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1035",
+        "DEGREE CERTIFICATE",
+        "Student Name: Specimen Learner 1035",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Qualification: Bachelor of Computing",
+        "Award Date: 2025-07-18"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1035",
+        "qualification": "Bachelor of Computing"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1036",
+      "family": "degree",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1036.pdf",
+      "sha256": "cdda0f2679c14067669b1dd136f5e1da034f89259152d3c7e92b9ffd25df1407",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1036\nDEGREE CERTIFICATE\nStudent Name: Specimen Learner 1036\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nQualification: Bachelor of Computing\nAward Date: 2025-07-18",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1036",
+        "DEGREE CERTIFICATE",
+        "Student Name: Specimen Learner 1036",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Qualification: Bachelor of Computing",
+        "Award Date: 2025-07-18"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1036",
+        "qualification": "Bachelor of Computing"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1037",
+      "family": "degree",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1037.pdf",
+      "sha256": "7365a8f490257450c6baf8cdcbd9d4b6d06a4456c1f6de5edc342f2baf591b9d",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1037\nDEGREE CERTIFICATE\nStudent Name: Specimen Learner 1037\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nQualification: Bachelor of Computing\nAward Date: 2025-07-18",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1037",
+        "DEGREE CERTIFICATE",
+        "Student Name: Specimen Learner 1037",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Qualification: Bachelor of Computing",
+        "Award Date: 2025-07-18"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1037",
+        "qualification": "Bachelor of Computing"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1038",
+      "family": "degree",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1038.pdf",
+      "sha256": "697d4b07c5ada98f10448ef8e7615af968fd7f1739792f43b4945d85e447987f",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1038\nDEGREE CERTIFICATE\nStudent Name: Specimen Learner 1038\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nQualification: Bachelor of Computing\nAward Date: 2025-07-18",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1038",
+        "DEGREE CERTIFICATE",
+        "Student Name: Specimen Learner 1038",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Qualification: Bachelor of Computing",
+        "Award Date: 2025-07-18"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1038",
+        "qualification": "Bachelor of Computing"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1039",
+      "family": "degree",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1039.docx",
+      "sha256": "902795daae8b4a8cebcf55ceedcffee5384826a5c179765a009ca90adc9ae73a",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1039\nDEGREE CERTIFICATE\nStudent Name: Specimen Learner 1039\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nQualification: Bachelor of Computing\nAward Date: 2025-07-18\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1039",
+        "DEGREE CERTIFICATE",
+        "Student Name: Specimen Learner 1039",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Qualification: Bachelor of Computing",
+        "Award Date: 2025-07-18",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1039",
+        "qualification": "Bachelor of Computing"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1040",
+      "family": "resume",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1040.docx",
+      "sha256": "89a3e93cafba343591fc710d319466d70cff17f34a8ad82abf016b0a77f131dd",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1040\nCURRICULUM VITAE\nFull Name: Specimen Learner 1040\nEmail: specimen1040@example.test\nLocation: Test City, India\nSoftware Engineer\nSummary\nBuilds reliable inventory services and carefully documents migration decisions.\nSkills\nPython, TypeScript, PostgreSQL, React\nEducation\nFictional Institute - Bachelor of Computing\nEmployment\nFictional Labs | Software Engineer | Jan 2022 - Dec 2024\nDeveloped a warehouse scheduler supporting 125 synthetic deliveries.\nProjects\nAtlas Ledger: Implemented event reconciliation for 250 synthetic records.\nResearch Portal: Built accessible search and exported complete annotated evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1040",
+        "CURRICULUM VITAE",
+        "Full Name: Specimen Learner 1040",
+        "Email: specimen1040@example.test",
+        "Location: Test City, India",
+        "Software Engineer",
+        "Summary",
+        "Builds reliable inventory services and carefully documents migration decisions.",
+        "Skills",
+        "Python, TypeScript, PostgreSQL, React",
+        "Education",
+        "Fictional Institute - Bachelor of Computing",
+        "Employment",
+        "Fictional Labs | Software Engineer | Jan 2022 - Dec 2024",
+        "Developed a warehouse scheduler supporting 125 synthetic deliveries.",
+        "Projects",
+        "Atlas Ledger: Implemented event reconciliation for 250 synthetic records.",
+        "Research Portal: Built accessible search and exported complete annotated evidence."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1040",
+        "email": "specimen1040@example.test"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1041",
+      "family": "resume",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1041.pdf",
+      "sha256": "a1b160286e9cce2634a6b474d56399aa8f9d3853d1a5f28da89361f72820fdc2",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1041\nCURRICULUM VITAE\nFull Name: Specimen Learner 1041\nEmail: specimen1041@example.test\nLocation: Test City, India\nSoftware Engineer\nSummary\nBuilds reliable inventory services and carefully documents migration decisions.\nSkills\nPython, TypeScript, PostgreSQL, React\nEducation\nFictional Institute - Bachelor of Computing\nEmployment\nFictional Labs | Software Engineer | Jan 2022 - Dec 2024\nDeveloped a warehouse scheduler supporting 125 synthetic deliveries.\nProjects\nAtlas Ledger: Implemented event reconciliation for 250 synthetic records.\nResearch Portal: Built accessible search and exported complete annotated evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1041",
+        "CURRICULUM VITAE",
+        "Full Name: Specimen Learner 1041",
+        "Email: specimen1041@example.test",
+        "Location: Test City, India",
+        "Software Engineer",
+        "Summary",
+        "Builds reliable inventory services and carefully documents migration decisions.",
+        "Skills",
+        "Python, TypeScript, PostgreSQL, React",
+        "Education",
+        "Fictional Institute - Bachelor of Computing",
+        "Employment",
+        "Fictional Labs | Software Engineer | Jan 2022 - Dec 2024",
+        "Developed a warehouse scheduler supporting 125 synthetic deliveries.",
+        "Projects",
+        "Atlas Ledger: Implemented event reconciliation for 250 synthetic records.",
+        "Research Portal: Built accessible search and exported complete annotated evidence."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1041",
+        "email": "specimen1041@example.test"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1042",
+      "family": "resume",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1042.png",
+      "sha256": "40be70bf4cebe5ed04c27668d87bcca2c3297178830dd32f7857f0f1b4dcdea5",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1042\nCURRICULUM VITAE\nFull Name: Specimen Learner 1042\nEmail: specimen1042@example.test\nLocation: Test City, India\nSoftware Engineer\nSummary\nBuilds reliable inventory services and carefully documents migration decisions.\nSkills\nPython, TypeScript, PostgreSQL, React\nEducation\nFictional Institute - Bachelor of Computing\nEmployment\nFictional Labs | Software Engineer | Jan 2022 - Dec 2024\nDeveloped a warehouse scheduler supporting 125 synthetic deliveries.\nProjects\nAtlas Ledger: Implemented event reconciliation for 250 synthetic records.\nResearch Portal: Built accessible search and exported complete annotated evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1042",
+        "CURRICULUM VITAE",
+        "Full Name: Specimen Learner 1042",
+        "Email: specimen1042@example.test",
+        "Location: Test City, India",
+        "Software Engineer",
+        "Summary",
+        "Builds reliable inventory services and carefully documents migration decisions.",
+        "Skills",
+        "Python, TypeScript, PostgreSQL, React",
+        "Education",
+        "Fictional Institute - Bachelor of Computing",
+        "Employment",
+        "Fictional Labs | Software Engineer | Jan 2022 - Dec 2024",
+        "Developed a warehouse scheduler supporting 125 synthetic deliveries.",
+        "Projects",
+        "Atlas Ledger: Implemented event reconciliation for 250 synthetic records.",
+        "Research Portal: Built accessible search and exported complete annotated evidence."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1042",
+        "email": "specimen1042@example.test"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1043",
+      "family": "resume",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1043.jpg",
+      "sha256": "2264350a6628d2c1e469d0a974c529c590b9f84561bd3856378d282d8276babf",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1043\nCURRICULUM VITAE\nFull Name: Specimen Learner 1043\nEmail: specimen1043@example.test\nLocation: Test City, India\nSoftware Engineer\nSummary\nBuilds reliable inventory services and carefully documents migration decisions.\nSkills\nPython, TypeScript, PostgreSQL, React\nEducation\nFictional Institute - Bachelor of Computing\nEmployment\nFictional Labs | Software Engineer | Jan 2022 - Dec 2024\nDeveloped a warehouse scheduler supporting 125 synthetic deliveries.\nProjects\nAtlas Ledger: Implemented event reconciliation for 250 synthetic records.\nResearch Portal: Built accessible search and exported complete annotated evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1043",
+        "CURRICULUM VITAE",
+        "Full Name: Specimen Learner 1043",
+        "Email: specimen1043@example.test",
+        "Location: Test City, India",
+        "Software Engineer",
+        "Summary",
+        "Builds reliable inventory services and carefully documents migration decisions.",
+        "Skills",
+        "Python, TypeScript, PostgreSQL, React",
+        "Education",
+        "Fictional Institute - Bachelor of Computing",
+        "Employment",
+        "Fictional Labs | Software Engineer | Jan 2022 - Dec 2024",
+        "Developed a warehouse scheduler supporting 125 synthetic deliveries.",
+        "Projects",
+        "Atlas Ledger: Implemented event reconciliation for 250 synthetic records.",
+        "Research Portal: Built accessible search and exported complete annotated evidence."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1043",
+        "email": "specimen1043@example.test"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1044",
+      "family": "resume",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1044.pdf",
+      "sha256": "704c46b211e32e870250886e31acf51dd5b5390fb2cf6794616b31604e2a7d4d",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1044\nCURRICULUM VITAE\nFull Name: Specimen Learner 1044\nEmail: specimen1044@example.test\nLocation: Test City, India\nSoftware Engineer\nSummary\nBuilds reliable inventory services and carefully documents migration decisions.\nSkills\nPython, TypeScript, PostgreSQL, React\nEducation\nFictional Institute - Bachelor of Computing\nEmployment\nFictional Labs | Software Engineer | Jan 2022 - Dec 2024\nDeveloped a warehouse scheduler supporting 125 synthetic deliveries.\nProjects\nAtlas Ledger: Implemented event reconciliation for 250 synthetic records.\nResearch Portal: Built accessible search and exported complete annotated evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1044",
+        "CURRICULUM VITAE",
+        "Full Name: Specimen Learner 1044",
+        "Email: specimen1044@example.test",
+        "Location: Test City, India",
+        "Software Engineer",
+        "Summary",
+        "Builds reliable inventory services and carefully documents migration decisions.",
+        "Skills",
+        "Python, TypeScript, PostgreSQL, React",
+        "Education",
+        "Fictional Institute - Bachelor of Computing",
+        "Employment",
+        "Fictional Labs | Software Engineer | Jan 2022 - Dec 2024",
+        "Developed a warehouse scheduler supporting 125 synthetic deliveries.",
+        "Projects",
+        "Atlas Ledger: Implemented event reconciliation for 250 synthetic records.",
+        "Research Portal: Built accessible search and exported complete annotated evidence."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1044",
+        "email": "specimen1044@example.test"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1045",
+      "family": "resume",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1045.pdf",
+      "sha256": "07b50e7873b5ba3447e83a9ce0774f94c8f52ca1e2f78a950e8a31497f08a745",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1045\nCURRICULUM VITAE\nFull Name: Specimen Learner 1045\nEmail: specimen1045@example.test\nLocation: Test City, India\nSoftware Engineer\nSummary\nBuilds reliable inventory services and carefully documents migration decisions.\nSkills\nPython, TypeScript, PostgreSQL, React\nEducation\nFictional Institute - Bachelor of Computing\nEmployment\nFictional Labs | Software Engineer | Jan 2022 - Dec 2024\nDeveloped a warehouse scheduler supporting 125 synthetic deliveries.\nProjects\nAtlas Ledger: Implemented event reconciliation for 250 synthetic records.\nResearch Portal: Built accessible search and exported complete annotated evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1045",
+        "CURRICULUM VITAE",
+        "Full Name: Specimen Learner 1045",
+        "Email: specimen1045@example.test",
+        "Location: Test City, India",
+        "Software Engineer",
+        "Summary",
+        "Builds reliable inventory services and carefully documents migration decisions.",
+        "Skills",
+        "Python, TypeScript, PostgreSQL, React",
+        "Education",
+        "Fictional Institute - Bachelor of Computing",
+        "Employment",
+        "Fictional Labs | Software Engineer | Jan 2022 - Dec 2024",
+        "Developed a warehouse scheduler supporting 125 synthetic deliveries.",
+        "Projects",
+        "Atlas Ledger: Implemented event reconciliation for 250 synthetic records.",
+        "Research Portal: Built accessible search and exported complete annotated evidence."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1045",
+        "email": "specimen1045@example.test"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1046",
+      "family": "resume",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1046.pdf",
+      "sha256": "fadc51bba34405de23a08c7a6b54e00a476e922083b7521fe179c15aa1c61974",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1046\nCURRICULUM VITAE\nFull Name: Specimen Learner 1046\nEmail: specimen1046@example.test\nLocation: Test City, India\nSoftware Engineer\nSummary\nBuilds reliable inventory services and carefully documents migration decisions.\nSkills\nPython, TypeScript, PostgreSQL, React\nEducation\nFictional Institute - Bachelor of Computing\nEmployment\nFictional Labs | Software Engineer | Jan 2022 - Dec 2024\nDeveloped a warehouse scheduler supporting 125 synthetic deliveries.\nProjects\nAtlas Ledger: Implemented event reconciliation for 250 synthetic records.\nResearch Portal: Built accessible search and exported complete annotated evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1046",
+        "CURRICULUM VITAE",
+        "Full Name: Specimen Learner 1046",
+        "Email: specimen1046@example.test",
+        "Location: Test City, India",
+        "Software Engineer",
+        "Summary",
+        "Builds reliable inventory services and carefully documents migration decisions.",
+        "Skills",
+        "Python, TypeScript, PostgreSQL, React",
+        "Education",
+        "Fictional Institute - Bachelor of Computing",
+        "Employment",
+        "Fictional Labs | Software Engineer | Jan 2022 - Dec 2024",
+        "Developed a warehouse scheduler supporting 125 synthetic deliveries.",
+        "Projects",
+        "Atlas Ledger: Implemented event reconciliation for 250 synthetic records.",
+        "Research Portal: Built accessible search and exported complete annotated evidence."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1046",
+        "email": "specimen1046@example.test"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1047",
+      "family": "resume",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1047.docx",
+      "sha256": "f5bb880e522eb1aa300501bd7d0142c85d081b1c9ccdbd6c7a93b9f105cf5e72",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1047\nCURRICULUM VITAE\nFull Name: Specimen Learner 1047\nEmail: specimen1047@example.test\nLocation: Test City, India\nSoftware Engineer\nSummary\nBuilds reliable inventory services and carefully documents migration decisions.\nSkills\nPython, TypeScript, PostgreSQL, React\nEducation\nFictional Institute - Bachelor of Computing\nEmployment\nFictional Labs | Software Engineer | Jan 2022 - Dec 2024\nDeveloped a warehouse scheduler supporting 125 synthetic deliveries.\nProjects\nAtlas Ledger: Implemented event reconciliation for 250 synthetic records.\nResearch Portal: Built accessible search and exported complete annotated evidence.\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1047",
+        "CURRICULUM VITAE",
+        "Full Name: Specimen Learner 1047",
+        "Email: specimen1047@example.test",
+        "Location: Test City, India",
+        "Software Engineer",
+        "Summary",
+        "Builds reliable inventory services and carefully documents migration decisions.",
+        "Skills",
+        "Python, TypeScript, PostgreSQL, React",
+        "Education",
+        "Fictional Institute - Bachelor of Computing",
+        "Employment",
+        "Fictional Labs | Software Engineer | Jan 2022 - Dec 2024",
+        "Developed a warehouse scheduler supporting 125 synthetic deliveries.",
+        "Projects",
+        "Atlas Ledger: Implemented event reconciliation for 250 synthetic records.",
+        "Research Portal: Built accessible search and exported complete annotated evidence.",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1047",
+        "email": "specimen1047@example.test"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1048",
+      "family": "employment",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1048.docx",
+      "sha256": "2cf627255e795aacd1e2f43a3433d2a4144a37dce1d99cc138d428fe44905c5b",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1048\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Learner 1048\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1048",
+        "EMPLOYMENT CERTIFICATE",
+        "Employee Name: Specimen Learner 1048",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1048",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1049",
+      "family": "employment",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1049.pdf",
+      "sha256": "7034d4e8f918b2738d9a606ec4cae374f9d50c981b3fe721ae5d8e3b71d50e21",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1049\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Learner 1049\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1049",
+        "EMPLOYMENT CERTIFICATE",
+        "Employee Name: Specimen Learner 1049",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1049",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1050",
+      "family": "employment",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1050.png",
+      "sha256": "4ac7ab2d50e3b0adde9e71c37d8f21429e879bbe042cbfa02b6d2ea909d02a39",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1050\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Learner 1050\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1050",
+        "EMPLOYMENT CERTIFICATE",
+        "Employee Name: Specimen Learner 1050",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1050",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1051",
+      "family": "employment",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1051.jpg",
+      "sha256": "60d252a031a32dbb0b29b7580ab3d26bd6adcae6d8074aad50e849a651ba597c",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1051\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Learner 1051\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1051",
+        "EMPLOYMENT CERTIFICATE",
+        "Employee Name: Specimen Learner 1051",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1051",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1052",
+      "family": "employment",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1052.pdf",
+      "sha256": "9c5feac7e99c12170efc51e7bcb79954b488bdf4628feab49eb194090a59e574",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1052\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Learner 1052\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1052",
+        "EMPLOYMENT CERTIFICATE",
+        "Employee Name: Specimen Learner 1052",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1052",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1053",
+      "family": "employment",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1053.pdf",
+      "sha256": "338e08c06cb0e4c767600e4f514a20a0ae50e7da28f2d369ca856b62a6bff7d6",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1053\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Learner 1053\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1053",
+        "EMPLOYMENT CERTIFICATE",
+        "Employee Name: Specimen Learner 1053",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1053",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1054",
+      "family": "employment",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1054.pdf",
+      "sha256": "04ae756804c0b899f96e874ac11ac47f6aec74a6d732bfd36dc1b2c456213e03",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1054\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Learner 1054\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1054",
+        "EMPLOYMENT CERTIFICATE",
+        "Employee Name: Specimen Learner 1054",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1054",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1055",
+      "family": "employment",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1055.docx",
+      "sha256": "6dd7158b6c2785d47467550e56bb374cee3ee55424b555617be90157a2de9660",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1055\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen Learner 1055\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1055",
+        "EMPLOYMENT CERTIFICATE",
+        "Employee Name: Specimen Learner 1055",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation.",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1055",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1056",
+      "family": "internship",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1056.docx",
+      "sha256": "79bc81e77f1679a5ce1a16f4d456a3aa27db9dadc48e351ef953eb6cf6779ff3",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1056\nINTERNSHIP CERTIFICATE\nEmployee Name: Specimen Learner 1056\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1056",
+        "INTERNSHIP CERTIFICATE",
+        "Employee Name: Specimen Learner 1056",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1056",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1057",
+      "family": "internship",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1057.pdf",
+      "sha256": "00e6ee45befa2e5b81366e2e76b6b62aad57a2493de3c354b3e4eafd28c96c51",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1057\nINTERNSHIP CERTIFICATE\nEmployee Name: Specimen Learner 1057\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1057",
+        "INTERNSHIP CERTIFICATE",
+        "Employee Name: Specimen Learner 1057",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1057",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1058",
+      "family": "internship",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1058.png",
+      "sha256": "b7ab02c19592b8de93ca43cefb2bed97954bf0aefdd54def68c2fc592bade7dc",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1058\nINTERNSHIP CERTIFICATE\nEmployee Name: Specimen Learner 1058\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1058",
+        "INTERNSHIP CERTIFICATE",
+        "Employee Name: Specimen Learner 1058",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1058",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1059",
+      "family": "internship",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1059.jpg",
+      "sha256": "834e476d08aa7ccc3fc366d9cb33c146606d15b2293314389b00dd3edfb2caa7",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1059\nINTERNSHIP CERTIFICATE\nEmployee Name: Specimen Learner 1059\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1059",
+        "INTERNSHIP CERTIFICATE",
+        "Employee Name: Specimen Learner 1059",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1059",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1060",
+      "family": "internship",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1060.pdf",
+      "sha256": "651143d637328c2555ada79ab24df8b5ed151abc97d0ec05827d28fffd1c1ef3",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1060\nINTERNSHIP CERTIFICATE\nEmployee Name: Specimen Learner 1060\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1060",
+        "INTERNSHIP CERTIFICATE",
+        "Employee Name: Specimen Learner 1060",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1060",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1061",
+      "family": "internship",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1061.pdf",
+      "sha256": "3a77a7ecd3dff4491585047c00985bc7c8aed8d3a8114ee56fdebb3639deb0d6",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1061\nINTERNSHIP CERTIFICATE\nEmployee Name: Specimen Learner 1061\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1061",
+        "INTERNSHIP CERTIFICATE",
+        "Employee Name: Specimen Learner 1061",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1061",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1062",
+      "family": "internship",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1062.pdf",
+      "sha256": "2e92f8b0ec707b93e44a27fecc022f2735a9204354c3d858c06c3e54f7c4954e",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1062\nINTERNSHIP CERTIFICATE\nEmployee Name: Specimen Learner 1062\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1062",
+        "INTERNSHIP CERTIFICATE",
+        "Employee Name: Specimen Learner 1062",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation."
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1062",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1063",
+      "family": "internship",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1063.docx",
+      "sha256": "d2d8d6ee9723d5e5c799dcb140aaac468d0f77fcc733f428ca6eb9868f9ab925",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1063\nINTERNSHIP CERTIFICATE\nEmployee Name: Specimen Learner 1063\nOrganization: Fictional Labs\nDesignation: Data Engineer\nStart Date: 2023-02-01\nEnd Date: 2025-02-01\nBuilt data quality checks and wrote operational documentation.\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1063",
+        "INTERNSHIP CERTIFICATE",
+        "Employee Name: Specimen Learner 1063",
+        "Organization: Fictional Labs",
+        "Designation: Data Engineer",
+        "Start Date: 2023-02-01",
+        "End Date: 2025-02-01",
+        "Built data quality checks and wrote operational documentation.",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1063",
+        "organization": "Fictional Labs"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1064",
+      "family": "english",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1064.docx",
+      "sha256": "88bc9232f87f53bbf5d2fea7caea28884e20bce0719ca34d11b0f3e7c96c80a5",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1064\nIELTS TEST REPORT SPECIMEN\nCandidate Name: Specimen Learner 1064\nTest Date: 2025-09-17\nOverall Band: 7.0\nListening: 7.5\nReading: 7.0\nWriting: 6.5\nSpeaking: 7.0",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1064",
+        "IELTS TEST REPORT SPECIMEN",
+        "Candidate Name: Specimen Learner 1064",
+        "Test Date: 2025-09-17",
+        "Overall Band: 7.0",
+        "Listening: 7.5",
+        "Reading: 7.0",
+        "Writing: 6.5",
+        "Speaking: 7.0"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1064",
+        "overall": "7.0",
+        "writing": "6.5"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1065",
+      "family": "english",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1065.pdf",
+      "sha256": "c2bec3a7feab4f54e3266cd818d0cc0c21b1f1cc13bebcd1978be4a75d897122",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1065\nIELTS TEST REPORT SPECIMEN\nCandidate Name: Specimen Learner 1065\nTest Date: 2025-09-17\nOverall Band: 7.0\nListening: 7.5\nReading: 7.0\nWriting: 6.5\nSpeaking: 7.0",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1065",
+        "IELTS TEST REPORT SPECIMEN",
+        "Candidate Name: Specimen Learner 1065",
+        "Test Date: 2025-09-17",
+        "Overall Band: 7.0",
+        "Listening: 7.5",
+        "Reading: 7.0",
+        "Writing: 6.5",
+        "Speaking: 7.0"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1065",
+        "overall": "7.0",
+        "writing": "6.5"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1066",
+      "family": "english",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1066.png",
+      "sha256": "f3b8b16963113b6a0b57804a5b774e172f07679d3e0594e0ce1baba5258cca0c",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1066\nIELTS TEST REPORT SPECIMEN\nCandidate Name: Specimen Learner 1066\nTest Date: 2025-09-17\nOverall Band: 7.0\nListening: 7.5\nReading: 7.0\nWriting: 6.5\nSpeaking: 7.0",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1066",
+        "IELTS TEST REPORT SPECIMEN",
+        "Candidate Name: Specimen Learner 1066",
+        "Test Date: 2025-09-17",
+        "Overall Band: 7.0",
+        "Listening: 7.5",
+        "Reading: 7.0",
+        "Writing: 6.5",
+        "Speaking: 7.0"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1066",
+        "overall": "7.0",
+        "writing": "6.5"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1067",
+      "family": "english",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1067.jpg",
+      "sha256": "1c7c2cc46983fa2077f26d894a0ef87dd3cc469335d3ed9270cfaecc7b9a877a",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1067\nIELTS TEST REPORT SPECIMEN\nCandidate Name: Specimen Learner 1067\nTest Date: 2025-09-17\nOverall Band: 7.0\nListening: 7.5\nReading: 7.0\nWriting: 6.5\nSpeaking: 7.0",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1067",
+        "IELTS TEST REPORT SPECIMEN",
+        "Candidate Name: Specimen Learner 1067",
+        "Test Date: 2025-09-17",
+        "Overall Band: 7.0",
+        "Listening: 7.5",
+        "Reading: 7.0",
+        "Writing: 6.5",
+        "Speaking: 7.0"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1067",
+        "overall": "7.0",
+        "writing": "6.5"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1068",
+      "family": "english",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1068.pdf",
+      "sha256": "f387210c0f3074aecfbb323b1216e7be9f29318b53e92ea9edc18c100ac8bded",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1068\nIELTS TEST REPORT SPECIMEN\nCandidate Name: Specimen Learner 1068\nTest Date: 2025-09-17\nOverall Band: 7.0\nListening: 7.5\nReading: 7.0\nWriting: 6.5\nSpeaking: 7.0",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1068",
+        "IELTS TEST REPORT SPECIMEN",
+        "Candidate Name: Specimen Learner 1068",
+        "Test Date: 2025-09-17",
+        "Overall Band: 7.0",
+        "Listening: 7.5",
+        "Reading: 7.0",
+        "Writing: 6.5",
+        "Speaking: 7.0"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1068",
+        "overall": "7.0",
+        "writing": "6.5"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1069",
+      "family": "english",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1069.pdf",
+      "sha256": "cba9196fae2944fb9ae3a3908410652aefa9ffdf729b20644d3fd105a0e47eb9",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1069\nIELTS TEST REPORT SPECIMEN\nCandidate Name: Specimen Learner 1069\nTest Date: 2025-09-17\nOverall Band: 7.0\nListening: 7.5\nReading: 7.0\nWriting: 6.5\nSpeaking: 7.0",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1069",
+        "IELTS TEST REPORT SPECIMEN",
+        "Candidate Name: Specimen Learner 1069",
+        "Test Date: 2025-09-17",
+        "Overall Band: 7.0",
+        "Listening: 7.5",
+        "Reading: 7.0",
+        "Writing: 6.5",
+        "Speaking: 7.0"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1069",
+        "overall": "7.0",
+        "writing": "6.5"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1070",
+      "family": "english",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1070.pdf",
+      "sha256": "0ca4fe2977f6bd970d03bf8a0413c8b5d6078e7cea27a24f2d7a15819dbd6539",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1070\nIELTS TEST REPORT SPECIMEN\nCandidate Name: Specimen Learner 1070\nTest Date: 2025-09-17\nOverall Band: 7.0\nListening: 7.5\nReading: 7.0\nWriting: 6.5\nSpeaking: 7.0",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1070",
+        "IELTS TEST REPORT SPECIMEN",
+        "Candidate Name: Specimen Learner 1070",
+        "Test Date: 2025-09-17",
+        "Overall Band: 7.0",
+        "Listening: 7.5",
+        "Reading: 7.0",
+        "Writing: 6.5",
+        "Speaking: 7.0"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1070",
+        "overall": "7.0",
+        "writing": "6.5"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1071",
+      "family": "english",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1071.docx",
+      "sha256": "0af26d4a9b2a567a4286f7337066b6a7ee8b0e6055dce7a1b6f681870c4d46a1",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1071\nIELTS TEST REPORT SPECIMEN\nCandidate Name: Specimen Learner 1071\nTest Date: 2025-09-17\nOverall Band: 7.0\nListening: 7.5\nReading: 7.0\nWriting: 6.5\nSpeaking: 7.0\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1071",
+        "IELTS TEST REPORT SPECIMEN",
+        "Candidate Name: Specimen Learner 1071",
+        "Test Date: 2025-09-17",
+        "Overall Band: 7.0",
+        "Listening: 7.5",
+        "Reading: 7.0",
+        "Writing: 6.5",
+        "Speaking: 7.0",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1071",
+        "overall": "7.0",
+        "writing": "6.5"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1072",
+      "family": "passport",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1072.docx",
+      "sha256": "1f71ec9c8b869c0bce8ee071daae919b2bcad61211c538e81c8e90978b6df49f",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1072\nPASSPORT SPECIMEN NOT A TRAVEL DOCUMENT\nFull Name: Specimen Learner 1072\nPassport Number: T7654321\nNationality: UTO\nDate of Birth: 2000-02-14\nIssue Date: 2020-05-10\nExpiry Date: 2030-05-09",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1072",
+        "PASSPORT SPECIMEN NOT A TRAVEL DOCUMENT",
+        "Full Name: Specimen Learner 1072",
+        "Passport Number: T7654321",
+        "Nationality: UTO",
+        "Date of Birth: 2000-02-14",
+        "Issue Date: 2020-05-10",
+        "Expiry Date: 2030-05-09"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1072",
+        "passportNumber": "T7654321"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1073",
+      "family": "passport",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1073.pdf",
+      "sha256": "7cf8e8d7e2ba9a287e15fe406289781aa445e93bdeee6d8ebb54b018223005e8",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1073\nPASSPORT SPECIMEN NOT A TRAVEL DOCUMENT\nFull Name: Specimen Learner 1073\nPassport Number: T7654321\nNationality: UTO\nDate of Birth: 2000-02-14\nIssue Date: 2020-05-10\nExpiry Date: 2030-05-09",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1073",
+        "PASSPORT SPECIMEN NOT A TRAVEL DOCUMENT",
+        "Full Name: Specimen Learner 1073",
+        "Passport Number: T7654321",
+        "Nationality: UTO",
+        "Date of Birth: 2000-02-14",
+        "Issue Date: 2020-05-10",
+        "Expiry Date: 2030-05-09"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1073",
+        "passportNumber": "T7654321"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1074",
+      "family": "passport",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1074.png",
+      "sha256": "ec5dd1affa392801eb8abbeedf7e56d5ccd742fadee60ec06f9a6d3654ddba6b",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1074\nPASSPORT SPECIMEN NOT A TRAVEL DOCUMENT\nFull Name: Specimen Learner 1074\nPassport Number: T7654321\nNationality: UTO\nDate of Birth: 2000-02-14\nIssue Date: 2020-05-10\nExpiry Date: 2030-05-09",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1074",
+        "PASSPORT SPECIMEN NOT A TRAVEL DOCUMENT",
+        "Full Name: Specimen Learner 1074",
+        "Passport Number: T7654321",
+        "Nationality: UTO",
+        "Date of Birth: 2000-02-14",
+        "Issue Date: 2020-05-10",
+        "Expiry Date: 2030-05-09"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1074",
+        "passportNumber": "T7654321"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1075",
+      "family": "passport",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1075.jpg",
+      "sha256": "4c571513e5e1a3e00cafb16a0c8b96b473b9c1f6ad5a45b2446765db21955a75",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1075\nPASSPORT SPECIMEN NOT A TRAVEL DOCUMENT\nFull Name: Specimen Learner 1075\nPassport Number: T7654321\nNationality: UTO\nDate of Birth: 2000-02-14\nIssue Date: 2020-05-10\nExpiry Date: 2030-05-09",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1075",
+        "PASSPORT SPECIMEN NOT A TRAVEL DOCUMENT",
+        "Full Name: Specimen Learner 1075",
+        "Passport Number: T7654321",
+        "Nationality: UTO",
+        "Date of Birth: 2000-02-14",
+        "Issue Date: 2020-05-10",
+        "Expiry Date: 2030-05-09"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1075",
+        "passportNumber": "T7654321"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1076",
+      "family": "passport",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1076.pdf",
+      "sha256": "aa71e595cbedbd32d8ecca0ecb3c98a70e6567342ff31e031493ec07755613d7",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1076\nPASSPORT SPECIMEN NOT A TRAVEL DOCUMENT\nFull Name: Specimen Learner 1076\nPassport Number: T7654321\nNationality: UTO\nDate of Birth: 2000-02-14\nIssue Date: 2020-05-10\nExpiry Date: 2030-05-09",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1076",
+        "PASSPORT SPECIMEN NOT A TRAVEL DOCUMENT",
+        "Full Name: Specimen Learner 1076",
+        "Passport Number: T7654321",
+        "Nationality: UTO",
+        "Date of Birth: 2000-02-14",
+        "Issue Date: 2020-05-10",
+        "Expiry Date: 2030-05-09"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1076",
+        "passportNumber": "T7654321"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1077",
+      "family": "passport",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1077.pdf",
+      "sha256": "26856b6662a6a92afac8ed14e97c8627a887e6962812b622d9f4e6ea2730081a",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1077\nPASSPORT SPECIMEN NOT A TRAVEL DOCUMENT\nFull Name: Specimen Learner 1077\nPassport Number: T7654321\nNationality: UTO\nDate of Birth: 2000-02-14\nIssue Date: 2020-05-10\nExpiry Date: 2030-05-09",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1077",
+        "PASSPORT SPECIMEN NOT A TRAVEL DOCUMENT",
+        "Full Name: Specimen Learner 1077",
+        "Passport Number: T7654321",
+        "Nationality: UTO",
+        "Date of Birth: 2000-02-14",
+        "Issue Date: 2020-05-10",
+        "Expiry Date: 2030-05-09"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1077",
+        "passportNumber": "T7654321"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1078",
+      "family": "passport",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1078.pdf",
+      "sha256": "a1b74fbd73affd88c9b397314789a0d213d5a3e8d255bdf303abeee8865ff63e",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1078\nPASSPORT SPECIMEN NOT A TRAVEL DOCUMENT\nFull Name: Specimen Learner 1078\nPassport Number: T7654321\nNationality: UTO\nDate of Birth: 2000-02-14\nIssue Date: 2020-05-10\nExpiry Date: 2030-05-09",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1078",
+        "PASSPORT SPECIMEN NOT A TRAVEL DOCUMENT",
+        "Full Name: Specimen Learner 1078",
+        "Passport Number: T7654321",
+        "Nationality: UTO",
+        "Date of Birth: 2000-02-14",
+        "Issue Date: 2020-05-10",
+        "Expiry Date: 2030-05-09"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1078",
+        "passportNumber": "T7654321"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1079",
+      "family": "passport",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1079.docx",
+      "sha256": "e94c8082b477bbe4525ae4970e5dd92a38781b82bee97e92518d9f4b839b04a2",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1079\nPASSPORT SPECIMEN NOT A TRAVEL DOCUMENT\nFull Name: Specimen Learner 1079\nPassport Number: T7654321\nNationality: UTO\nDate of Birth: 2000-02-14\nIssue Date: 2020-05-10\nExpiry Date: 2030-05-09\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1079",
+        "PASSPORT SPECIMEN NOT A TRAVEL DOCUMENT",
+        "Full Name: Specimen Learner 1079",
+        "Passport Number: T7654321",
+        "Nationality: UTO",
+        "Date of Birth: 2000-02-14",
+        "Issue Date: 2020-05-10",
+        "Expiry Date: 2030-05-09",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1079",
+        "passportNumber": "T7654321"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1080",
+      "family": "bank",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1080.docx",
+      "sha256": "55d914e75ec7a54c920e21fd7ddd5eb0802827fc3ecfdd3fbf26bc558854231b",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1080\nBANK STATEMENT SPECIMEN\nAccount Holder: Specimen Learner 1080\nBank Name: Fictional Test Bank\nCurrency: INR\nStatement Start: 2025-01-01\nStatement End: 2025-01-31\nOpening Balance: 2400.00\nClosing Balance: 2715.50\nDate\nDescription\nDebit\nCredit\nBalance\n2025-01-05\nGrant\n0.00\n400.00\n2800.00\n2025-01-07\nSupplies\n84.50\n0.00\n2715.50",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1080",
+        "BANK STATEMENT SPECIMEN",
+        "Account Holder: Specimen Learner 1080",
+        "Bank Name: Fictional Test Bank",
+        "Currency: INR",
+        "Statement Start: 2025-01-01",
+        "Statement End: 2025-01-31",
+        "Opening Balance: 2400.00",
+        "Closing Balance: 2715.50",
+        "Date",
+        "Description",
+        "Debit",
+        "Credit",
+        "Balance",
+        "2025-01-05",
+        "Grant",
+        "0.00",
+        "400.00",
+        "2800.00",
+        "2025-01-07",
+        "Supplies",
+        "84.50",
+        "0.00",
+        "2715.50"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1080",
+        "openingBalance": "2400.00",
+        "closingBalance": "2715.50",
+        "currency": "INR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-01-05",
+          "Grant",
+          "0.00",
+          "400.00",
+          "2800.00"
+        ],
+        [
+          "2025-01-07",
+          "Supplies",
+          "84.50",
+          "0.00",
+          "2715.50"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1081",
+      "family": "bank",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1081.pdf",
+      "sha256": "d642efbf64073eb2ff82cbc63a873fa8f65710f7e530f72383d15a24a0b5cfc6",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1081\nBANK STATEMENT SPECIMEN\nAccount Holder: Specimen Learner 1081\nBank Name: Fictional Test Bank\nCurrency: INR\nStatement Start: 2025-01-01\nStatement End: 2025-01-31\nOpening Balance: 2400.00\nClosing Balance: 2715.50\nDate\nDescription\nDebit\nCredit\nBalance\n2025-01-05\nGrant\n0.00\n400.00\n2800.00\n2025-01-07\nSupplies\n84.50\n0.00\n2715.50",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1081",
+        "BANK STATEMENT SPECIMEN",
+        "Account Holder: Specimen Learner 1081",
+        "Bank Name: Fictional Test Bank",
+        "Currency: INR",
+        "Statement Start: 2025-01-01",
+        "Statement End: 2025-01-31",
+        "Opening Balance: 2400.00",
+        "Closing Balance: 2715.50",
+        "Date",
+        "Description",
+        "Debit",
+        "Credit",
+        "Balance",
+        "2025-01-05",
+        "Grant",
+        "0.00",
+        "400.00",
+        "2800.00",
+        "2025-01-07",
+        "Supplies",
+        "84.50",
+        "0.00",
+        "2715.50"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1081",
+        "openingBalance": "2400.00",
+        "closingBalance": "2715.50",
+        "currency": "INR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-01-05",
+          "Grant",
+          "0.00",
+          "400.00",
+          "2800.00"
+        ],
+        [
+          "2025-01-07",
+          "Supplies",
+          "84.50",
+          "0.00",
+          "2715.50"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1082",
+      "family": "bank",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1082.png",
+      "sha256": "f97a913c50180a6ab2e6873f00236f279b0921c32679d54d056561d679b251c1",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1082\nBANK STATEMENT SPECIMEN\nAccount Holder: Specimen Learner 1082\nBank Name: Fictional Test Bank\nCurrency: INR\nStatement Start: 2025-01-01\nStatement End: 2025-01-31\nOpening Balance: 2400.00\nClosing Balance: 2715.50\nDate\nDescription\nDebit\nCredit\nBalance\n2025-01-05\nGrant\n0.00\n400.00\n2800.00\n2025-01-07\nSupplies\n84.50\n0.00\n2715.50",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1082",
+        "BANK STATEMENT SPECIMEN",
+        "Account Holder: Specimen Learner 1082",
+        "Bank Name: Fictional Test Bank",
+        "Currency: INR",
+        "Statement Start: 2025-01-01",
+        "Statement End: 2025-01-31",
+        "Opening Balance: 2400.00",
+        "Closing Balance: 2715.50",
+        "Date",
+        "Description",
+        "Debit",
+        "Credit",
+        "Balance",
+        "2025-01-05",
+        "Grant",
+        "0.00",
+        "400.00",
+        "2800.00",
+        "2025-01-07",
+        "Supplies",
+        "84.50",
+        "0.00",
+        "2715.50"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1082",
+        "openingBalance": "2400.00",
+        "closingBalance": "2715.50",
+        "currency": "INR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-01-05",
+          "Grant",
+          "0.00",
+          "400.00",
+          "2800.00"
+        ],
+        [
+          "2025-01-07",
+          "Supplies",
+          "84.50",
+          "0.00",
+          "2715.50"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1083",
+      "family": "bank",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1083.jpg",
+      "sha256": "ee883bc239aa40e5a3e526abfbcf8446b403ab4a7692e7ffc6d365676c901b05",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1083\nBANK STATEMENT SPECIMEN\nAccount Holder: Specimen Learner 1083\nBank Name: Fictional Test Bank\nCurrency: INR\nStatement Start: 2025-01-01\nStatement End: 2025-01-31\nOpening Balance: 2400.00\nClosing Balance: 2715.50\nDate\nDescription\nDebit\nCredit\nBalance\n2025-01-05\nGrant\n0.00\n400.00\n2800.00\n2025-01-07\nSupplies\n84.50\n0.00\n2715.50",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1083",
+        "BANK STATEMENT SPECIMEN",
+        "Account Holder: Specimen Learner 1083",
+        "Bank Name: Fictional Test Bank",
+        "Currency: INR",
+        "Statement Start: 2025-01-01",
+        "Statement End: 2025-01-31",
+        "Opening Balance: 2400.00",
+        "Closing Balance: 2715.50",
+        "Date",
+        "Description",
+        "Debit",
+        "Credit",
+        "Balance",
+        "2025-01-05",
+        "Grant",
+        "0.00",
+        "400.00",
+        "2800.00",
+        "2025-01-07",
+        "Supplies",
+        "84.50",
+        "0.00",
+        "2715.50"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1083",
+        "openingBalance": "2400.00",
+        "closingBalance": "2715.50",
+        "currency": "INR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-01-05",
+          "Grant",
+          "0.00",
+          "400.00",
+          "2800.00"
+        ],
+        [
+          "2025-01-07",
+          "Supplies",
+          "84.50",
+          "0.00",
+          "2715.50"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1084",
+      "family": "bank",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1084.pdf",
+      "sha256": "f2b296918010f6e72ee4c49400170a63b442deca326c08f07b920677f3c016b5",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1084\nBANK STATEMENT SPECIMEN\nAccount Holder: Specimen Learner 1084\nBank Name: Fictional Test Bank\nCurrency: INR\nStatement Start: 2025-01-01\nStatement End: 2025-01-31\nOpening Balance: 2400.00\nClosing Balance: 2715.50\nDate\nDescription\nDebit\nCredit\nBalance\n2025-01-05\nGrant\n0.00\n400.00\n2800.00\n2025-01-07\nSupplies\n84.50\n0.00\n2715.50",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1084",
+        "BANK STATEMENT SPECIMEN",
+        "Account Holder: Specimen Learner 1084",
+        "Bank Name: Fictional Test Bank",
+        "Currency: INR",
+        "Statement Start: 2025-01-01",
+        "Statement End: 2025-01-31",
+        "Opening Balance: 2400.00",
+        "Closing Balance: 2715.50",
+        "Date",
+        "Description",
+        "Debit",
+        "Credit",
+        "Balance",
+        "2025-01-05",
+        "Grant",
+        "0.00",
+        "400.00",
+        "2800.00",
+        "2025-01-07",
+        "Supplies",
+        "84.50",
+        "0.00",
+        "2715.50"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1084",
+        "openingBalance": "2400.00",
+        "closingBalance": "2715.50",
+        "currency": "INR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-01-05",
+          "Grant",
+          "0.00",
+          "400.00",
+          "2800.00"
+        ],
+        [
+          "2025-01-07",
+          "Supplies",
+          "84.50",
+          "0.00",
+          "2715.50"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1085",
+      "family": "bank",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1085.pdf",
+      "sha256": "e7be1cd7ac398f931648dd6357d21b50a9e0ad0c9fff70884554919d1caf7939",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1085\nBANK STATEMENT SPECIMEN\nAccount Holder: Specimen Learner 1085\nBank Name: Fictional Test Bank\nCurrency: INR\nStatement Start: 2025-01-01\nStatement End: 2025-01-31\nOpening Balance: 2400.00\nClosing Balance: 2715.50\nDate\nDescription\nDebit\nCredit\nBalance\n2025-01-05\nGrant\n0.00\n400.00\n2800.00\n2025-01-07\nSupplies\n84.50\n0.00\n2715.50",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1085",
+        "BANK STATEMENT SPECIMEN",
+        "Account Holder: Specimen Learner 1085",
+        "Bank Name: Fictional Test Bank",
+        "Currency: INR",
+        "Statement Start: 2025-01-01",
+        "Statement End: 2025-01-31",
+        "Opening Balance: 2400.00",
+        "Closing Balance: 2715.50",
+        "Date",
+        "Description",
+        "Debit",
+        "Credit",
+        "Balance",
+        "2025-01-05",
+        "Grant",
+        "0.00",
+        "400.00",
+        "2800.00",
+        "2025-01-07",
+        "Supplies",
+        "84.50",
+        "0.00",
+        "2715.50"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1085",
+        "openingBalance": "2400.00",
+        "closingBalance": "2715.50",
+        "currency": "INR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-01-05",
+          "Grant",
+          "0.00",
+          "400.00",
+          "2800.00"
+        ],
+        [
+          "2025-01-07",
+          "Supplies",
+          "84.50",
+          "0.00",
+          "2715.50"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1086",
+      "family": "bank",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1086.pdf",
+      "sha256": "8fdc57e72133e6b1ed44a06b6bd22be60ba123eebd4348e233a5cf08cbaadb59",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1086\nBANK STATEMENT SPECIMEN\nAccount Holder: Specimen Learner 1086\nBank Name: Fictional Test Bank\nCurrency: INR\nStatement Start: 2025-01-01\nStatement End: 2025-01-31\nOpening Balance: 2400.00\nClosing Balance: 2715.50\nDate\nDescription\nDebit\nCredit\nBalance\n2025-01-05\nGrant\n0.00\n400.00\n2800.00\n2025-01-07\nSupplies\n84.50\n0.00\n2715.50",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1086",
+        "BANK STATEMENT SPECIMEN",
+        "Account Holder: Specimen Learner 1086",
+        "Bank Name: Fictional Test Bank",
+        "Currency: INR",
+        "Statement Start: 2025-01-01",
+        "Statement End: 2025-01-31",
+        "Opening Balance: 2400.00",
+        "Closing Balance: 2715.50",
+        "Date",
+        "Description",
+        "Debit",
+        "Credit",
+        "Balance",
+        "2025-01-05",
+        "Grant",
+        "0.00",
+        "400.00",
+        "2800.00",
+        "2025-01-07",
+        "Supplies",
+        "84.50",
+        "0.00",
+        "2715.50"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1086",
+        "openingBalance": "2400.00",
+        "closingBalance": "2715.50",
+        "currency": "INR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-01-05",
+          "Grant",
+          "0.00",
+          "400.00",
+          "2800.00"
+        ],
+        [
+          "2025-01-07",
+          "Supplies",
+          "84.50",
+          "0.00",
+          "2715.50"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1087",
+      "family": "bank",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1087.docx",
+      "sha256": "a43a6103aa8fdbc83bcfd6dcf60e2eac7f527bba21ef4a171e0bcbe86c9cb31b",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1087\nBANK STATEMENT SPECIMEN\nAccount Holder: Specimen Learner 1087\nBank Name: Fictional Test Bank\nCurrency: INR\nStatement Start: 2025-01-01\nStatement End: 2025-01-31\nOpening Balance: 2400.00\nClosing Balance: 2715.50\nDate\nDescription\nDebit\nCredit\nBalance\n2025-01-05\nGrant\n0.00\n400.00\n2800.00\n2025-01-07\nSupplies\n84.50\n0.00\n2715.50\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1087",
+        "BANK STATEMENT SPECIMEN",
+        "Account Holder: Specimen Learner 1087",
+        "Bank Name: Fictional Test Bank",
+        "Currency: INR",
+        "Statement Start: 2025-01-01",
+        "Statement End: 2025-01-31",
+        "Opening Balance: 2400.00",
+        "Closing Balance: 2715.50",
+        "Date",
+        "Description",
+        "Debit",
+        "Credit",
+        "Balance",
+        "2025-01-05",
+        "Grant",
+        "0.00",
+        "400.00",
+        "2800.00",
+        "2025-01-07",
+        "Supplies",
+        "84.50",
+        "0.00",
+        "2715.50",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1087",
+        "openingBalance": "2400.00",
+        "closingBalance": "2715.50",
+        "currency": "INR"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-01-05",
+          "Grant",
+          "0.00",
+          "400.00",
+          "2800.00"
+        ],
+        [
+          "2025-01-07",
+          "Supplies",
+          "84.50",
+          "0.00",
+          "2715.50"
+        ]
+      ],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1088",
+      "family": "loan",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1088.docx",
+      "sha256": "1fc454a877e8dec1b60830cc6618bcf628ac232a306b82bc36fe83363dea8ad7",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1088\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Learner 1088\nLender: Fictional Test Bank\nLoan Amount: 725000.00\nCurrency: INR\nSanction Date: 2025-06-03",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1088",
+        "EDUCATION LOAN SANCTION LETTER",
+        "Applicant Name: Specimen Learner 1088",
+        "Lender: Fictional Test Bank",
+        "Loan Amount: 725000.00",
+        "Currency: INR",
+        "Sanction Date: 2025-06-03"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1088",
+        "loanAmount": "725000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1089",
+      "family": "loan",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1089.pdf",
+      "sha256": "11bb7b059d0d955400978a64650e0a6c5b308119d8149b80f2eaf5f35d9791df",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1089\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Learner 1089\nLender: Fictional Test Bank\nLoan Amount: 725000.00\nCurrency: INR\nSanction Date: 2025-06-03",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1089",
+        "EDUCATION LOAN SANCTION LETTER",
+        "Applicant Name: Specimen Learner 1089",
+        "Lender: Fictional Test Bank",
+        "Loan Amount: 725000.00",
+        "Currency: INR",
+        "Sanction Date: 2025-06-03"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1089",
+        "loanAmount": "725000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1090",
+      "family": "loan",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1090.png",
+      "sha256": "57df03cae38fead48dee45400c96f8fd394e2eaa10f05cfa1bdb881475b9270a",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1090\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Learner 1090\nLender: Fictional Test Bank\nLoan Amount: 725000.00\nCurrency: INR\nSanction Date: 2025-06-03",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1090",
+        "EDUCATION LOAN SANCTION LETTER",
+        "Applicant Name: Specimen Learner 1090",
+        "Lender: Fictional Test Bank",
+        "Loan Amount: 725000.00",
+        "Currency: INR",
+        "Sanction Date: 2025-06-03"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1090",
+        "loanAmount": "725000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1091",
+      "family": "loan",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1091.jpg",
+      "sha256": "6841b018e023aa3b068b2bc209e2a6e46a51e34d6a0f923958a19cb6d2549eb5",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1091\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Learner 1091\nLender: Fictional Test Bank\nLoan Amount: 725000.00\nCurrency: INR\nSanction Date: 2025-06-03",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1091",
+        "EDUCATION LOAN SANCTION LETTER",
+        "Applicant Name: Specimen Learner 1091",
+        "Lender: Fictional Test Bank",
+        "Loan Amount: 725000.00",
+        "Currency: INR",
+        "Sanction Date: 2025-06-03"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1091",
+        "loanAmount": "725000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1092",
+      "family": "loan",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1092.pdf",
+      "sha256": "88557bdc184ee6766c81982a0adab5715a9b7e09485bf9b8be230205395cdf35",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1092\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Learner 1092\nLender: Fictional Test Bank\nLoan Amount: 725000.00\nCurrency: INR\nSanction Date: 2025-06-03",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1092",
+        "EDUCATION LOAN SANCTION LETTER",
+        "Applicant Name: Specimen Learner 1092",
+        "Lender: Fictional Test Bank",
+        "Loan Amount: 725000.00",
+        "Currency: INR",
+        "Sanction Date: 2025-06-03"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1092",
+        "loanAmount": "725000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1093",
+      "family": "loan",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1093.pdf",
+      "sha256": "ee2144fd6375b55d4616d9b9cb4aa26394552f284f5ca5c2a93b3ac31b541873",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1093\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Learner 1093\nLender: Fictional Test Bank\nLoan Amount: 725000.00\nCurrency: INR\nSanction Date: 2025-06-03",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1093",
+        "EDUCATION LOAN SANCTION LETTER",
+        "Applicant Name: Specimen Learner 1093",
+        "Lender: Fictional Test Bank",
+        "Loan Amount: 725000.00",
+        "Currency: INR",
+        "Sanction Date: 2025-06-03"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1093",
+        "loanAmount": "725000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1094",
+      "family": "loan",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1094.pdf",
+      "sha256": "678d51e88cc4d7b9f4f9e0939a8f095313a3b7a79f87b4b3469e1cbe83e7d39d",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1094\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Learner 1094\nLender: Fictional Test Bank\nLoan Amount: 725000.00\nCurrency: INR\nSanction Date: 2025-06-03",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1094",
+        "EDUCATION LOAN SANCTION LETTER",
+        "Applicant Name: Specimen Learner 1094",
+        "Lender: Fictional Test Bank",
+        "Loan Amount: 725000.00",
+        "Currency: INR",
+        "Sanction Date: 2025-06-03"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1094",
+        "loanAmount": "725000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1095",
+      "family": "loan",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1095.docx",
+      "sha256": "565c6367c4d352398a4b44db39d912778fca62373729dc981d9027e5b7311aa4",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1095\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen Learner 1095\nLender: Fictional Test Bank\nLoan Amount: 725000.00\nCurrency: INR\nSanction Date: 2025-06-03\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1095",
+        "EDUCATION LOAN SANCTION LETTER",
+        "Applicant Name: Specimen Learner 1095",
+        "Lender: Fictional Test Bank",
+        "Loan Amount: 725000.00",
+        "Currency: INR",
+        "Sanction Date: 2025-06-03",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1095",
+        "loanAmount": "725000.00",
+        "currency": "INR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1096",
+      "family": "scholarship",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1096.docx",
+      "sha256": "370b1bad0e4acd28a1c2d0e4865a3852e403bbdd70496e412a8630fd55fa337a",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1096\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Learner 1096\nScholarship Provider: Fictional Research Trust\nScholarship Amount: 3250.00\nCurrency: EUR",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1096",
+        "SCHOLARSHIP AWARD LETTER",
+        "Student Name: Specimen Learner 1096",
+        "Scholarship Provider: Fictional Research Trust",
+        "Scholarship Amount: 3250.00",
+        "Currency: EUR"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1096",
+        "scholarshipAmount": "3250.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1097",
+      "family": "scholarship",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1097.pdf",
+      "sha256": "2cd000a0248aa3806730ea8397f5eb50a910ff0a882e8723005b008d8a3d8721",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1097\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Learner 1097\nScholarship Provider: Fictional Research Trust\nScholarship Amount: 3250.00\nCurrency: EUR",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1097",
+        "SCHOLARSHIP AWARD LETTER",
+        "Student Name: Specimen Learner 1097",
+        "Scholarship Provider: Fictional Research Trust",
+        "Scholarship Amount: 3250.00",
+        "Currency: EUR"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1097",
+        "scholarshipAmount": "3250.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1098",
+      "family": "scholarship",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1098.png",
+      "sha256": "1e0ee65e17799cddf10e7b13741d37afec1ad582610068b7617a5c30b1609598",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1098\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Learner 1098\nScholarship Provider: Fictional Research Trust\nScholarship Amount: 3250.00\nCurrency: EUR",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1098",
+        "SCHOLARSHIP AWARD LETTER",
+        "Student Name: Specimen Learner 1098",
+        "Scholarship Provider: Fictional Research Trust",
+        "Scholarship Amount: 3250.00",
+        "Currency: EUR"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1098",
+        "scholarshipAmount": "3250.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1099",
+      "family": "scholarship",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1099.jpg",
+      "sha256": "cacbec85a61982d086c6820585ef5f730ba3f2e20420b9b445e626b8314c1c2d",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1099\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Learner 1099\nScholarship Provider: Fictional Research Trust\nScholarship Amount: 3250.00\nCurrency: EUR",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1099",
+        "SCHOLARSHIP AWARD LETTER",
+        "Student Name: Specimen Learner 1099",
+        "Scholarship Provider: Fictional Research Trust",
+        "Scholarship Amount: 3250.00",
+        "Currency: EUR"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1099",
+        "scholarshipAmount": "3250.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1100",
+      "family": "scholarship",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1100.pdf",
+      "sha256": "30b6458d34ccd9a8b4020b2e89e0c6a5a2d2ae20ab24e2b3f818edca61d63266",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1100\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Learner 1100\nScholarship Provider: Fictional Research Trust\nScholarship Amount: 3250.00\nCurrency: EUR",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1100",
+        "SCHOLARSHIP AWARD LETTER",
+        "Student Name: Specimen Learner 1100",
+        "Scholarship Provider: Fictional Research Trust",
+        "Scholarship Amount: 3250.00",
+        "Currency: EUR"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1100",
+        "scholarshipAmount": "3250.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1101",
+      "family": "scholarship",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1101.pdf",
+      "sha256": "43250148befbe01356de74e1698a94589fc1bd4e0d88cfdfcdf301bb72d591c0",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1101\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Learner 1101\nScholarship Provider: Fictional Research Trust\nScholarship Amount: 3250.00\nCurrency: EUR",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1101",
+        "SCHOLARSHIP AWARD LETTER",
+        "Student Name: Specimen Learner 1101",
+        "Scholarship Provider: Fictional Research Trust",
+        "Scholarship Amount: 3250.00",
+        "Currency: EUR"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1101",
+        "scholarshipAmount": "3250.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1102",
+      "family": "scholarship",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1102.pdf",
+      "sha256": "9a8bb303a94fbe2769d3182b5606edcfad78fc96def88a010da637902cf8e096",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1102\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Learner 1102\nScholarship Provider: Fictional Research Trust\nScholarship Amount: 3250.00\nCurrency: EUR",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1102",
+        "SCHOLARSHIP AWARD LETTER",
+        "Student Name: Specimen Learner 1102",
+        "Scholarship Provider: Fictional Research Trust",
+        "Scholarship Amount: 3250.00",
+        "Currency: EUR"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1102",
+        "scholarshipAmount": "3250.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1103",
+      "family": "scholarship",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1103.docx",
+      "sha256": "ee4476af2fe85265392891d38cca7b9e51243766f85d2dd0881139982313945f",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1103\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen Learner 1103\nScholarship Provider: Fictional Research Trust\nScholarship Amount: 3250.00\nCurrency: EUR\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1103",
+        "SCHOLARSHIP AWARD LETTER",
+        "Student Name: Specimen Learner 1103",
+        "Scholarship Provider: Fictional Research Trust",
+        "Scholarship Amount: 3250.00",
+        "Currency: EUR",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1103",
+        "scholarshipAmount": "3250.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1104",
+      "family": "offer",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1104.docx",
+      "sha256": "f8128f94c9f42451d94ad79598a65af5ec1dc4c3315dcb32f5669db03f1f4c41",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1104\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Learner 1104\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nCourse: Master of Applied Computing\nIntake: September 2027\nTuition Fee: 18250.00\nCurrency: GBP",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1104",
+        "UNIVERSITY OFFER LETTER",
+        "Student Name: Specimen Learner 1104",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Course: Master of Applied Computing",
+        "Intake: September 2027",
+        "Tuition Fee: 18250.00",
+        "Currency: GBP"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1104",
+        "course": "Master of Applied Computing",
+        "tuitionFee": "18250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1105",
+      "family": "offer",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1105.pdf",
+      "sha256": "de3c964510464909dd5222e397fee6318dcb6bf8e66695605ecb92d67671c2d7",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1105\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Learner 1105\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nCourse: Master of Applied Computing\nIntake: September 2027\nTuition Fee: 18250.00\nCurrency: GBP",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1105",
+        "UNIVERSITY OFFER LETTER",
+        "Student Name: Specimen Learner 1105",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Course: Master of Applied Computing",
+        "Intake: September 2027",
+        "Tuition Fee: 18250.00",
+        "Currency: GBP"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1105",
+        "course": "Master of Applied Computing",
+        "tuitionFee": "18250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1106",
+      "family": "offer",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1106.png",
+      "sha256": "3d89d29234f70de1bb97004bad0a71e3aba294cb4aa6a5ab0d948f7f5bf0b061",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1106\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Learner 1106\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nCourse: Master of Applied Computing\nIntake: September 2027\nTuition Fee: 18250.00\nCurrency: GBP",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1106",
+        "UNIVERSITY OFFER LETTER",
+        "Student Name: Specimen Learner 1106",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Course: Master of Applied Computing",
+        "Intake: September 2027",
+        "Tuition Fee: 18250.00",
+        "Currency: GBP"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1106",
+        "course": "Master of Applied Computing",
+        "tuitionFee": "18250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1107",
+      "family": "offer",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1107.jpg",
+      "sha256": "182cacf43396382bc30065b379408c458c76a32e052b1ad06a646d2d4b274e46",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1107\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Learner 1107\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nCourse: Master of Applied Computing\nIntake: September 2027\nTuition Fee: 18250.00\nCurrency: GBP",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1107",
+        "UNIVERSITY OFFER LETTER",
+        "Student Name: Specimen Learner 1107",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Course: Master of Applied Computing",
+        "Intake: September 2027",
+        "Tuition Fee: 18250.00",
+        "Currency: GBP"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1107",
+        "course": "Master of Applied Computing",
+        "tuitionFee": "18250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1108",
+      "family": "offer",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1108.pdf",
+      "sha256": "0ee7744d4225eff3c8cb754a9a1a337cf00f681069af647a2f24a3d3dffba64d",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1108\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Learner 1108\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nCourse: Master of Applied Computing\nIntake: September 2027\nTuition Fee: 18250.00\nCurrency: GBP",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1108",
+        "UNIVERSITY OFFER LETTER",
+        "Student Name: Specimen Learner 1108",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Course: Master of Applied Computing",
+        "Intake: September 2027",
+        "Tuition Fee: 18250.00",
+        "Currency: GBP"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1108",
+        "course": "Master of Applied Computing",
+        "tuitionFee": "18250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1109",
+      "family": "offer",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1109.pdf",
+      "sha256": "438cbd5db4acf1be2adcf21070dec3e1f9a7d692a6604e345a21f0a0f4de90e2",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1109\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Learner 1109\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nCourse: Master of Applied Computing\nIntake: September 2027\nTuition Fee: 18250.00\nCurrency: GBP",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1109",
+        "UNIVERSITY OFFER LETTER",
+        "Student Name: Specimen Learner 1109",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Course: Master of Applied Computing",
+        "Intake: September 2027",
+        "Tuition Fee: 18250.00",
+        "Currency: GBP"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1109",
+        "course": "Master of Applied Computing",
+        "tuitionFee": "18250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1110",
+      "family": "offer",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1110.pdf",
+      "sha256": "365f820aae892841ead4a1a49d565c44cb7ad2e27c5bf304ca32051163e47e16",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1110\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Learner 1110\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nCourse: Master of Applied Computing\nIntake: September 2027\nTuition Fee: 18250.00\nCurrency: GBP",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1110",
+        "UNIVERSITY OFFER LETTER",
+        "Student Name: Specimen Learner 1110",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Course: Master of Applied Computing",
+        "Intake: September 2027",
+        "Tuition Fee: 18250.00",
+        "Currency: GBP"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1110",
+        "course": "Master of Applied Computing",
+        "tuitionFee": "18250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1111",
+      "family": "offer",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1111.docx",
+      "sha256": "be29d81c4a3784a6d4c4e8fe9543adeae5858385f61bd9a441443d04bc0e4fd5",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1111\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen Learner 1111\nInstitution: Fictional Learning Centre\nUniversity: Fictional Institute of Science\nCourse: Master of Applied Computing\nIntake: September 2027\nTuition Fee: 18250.00\nCurrency: GBP\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1111",
+        "UNIVERSITY OFFER LETTER",
+        "Student Name: Specimen Learner 1111",
+        "Institution: Fictional Learning Centre",
+        "University: Fictional Institute of Science",
+        "Course: Master of Applied Computing",
+        "Intake: September 2027",
+        "Tuition Fee: 18250.00",
+        "Currency: GBP",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {
+        "fullName": "Specimen Learner 1111",
+        "course": "Master of Applied Computing",
+        "tuitionFee": "18250.00",
+        "currency": "GBP"
+      },
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1112",
+      "family": "unknown",
+      "format": "docx",
+      "layout": "sectioned-flow",
+      "split": "development",
+      "file": "specimen-1112.docx",
+      "sha256": "edd872076620440347f9aeccc87ce3e9f2129d446d0fc5e3605a5e12b4bae962",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1112\nFIELD OBSERVATION NOTE\nA specimen garden contains copper sculptures and a circular blue gate.\nMeasurements describe geometry, not academic qualifications or financial evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1112",
+        "FIELD OBSERVATION NOTE",
+        "A specimen garden contains copper sculptures and a circular blue gate.",
+        "Measurements describe geometry, not academic qualifications or financial evidence."
+      ],
+      "fields": {},
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1113",
+      "family": "unknown",
+      "format": "pdf",
+      "layout": "label-value-grid",
+      "split": "validation",
+      "file": "specimen-1113.pdf",
+      "sha256": "69d0bbb2db6f1aadb8c112b39477d9f456ae965382bac73bbdebb4f46da109c7",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1113\nFIELD OBSERVATION NOTE\nA specimen garden contains copper sculptures and a circular blue gate.\nMeasurements describe geometry, not academic qualifications or financial evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1113",
+        "FIELD OBSERVATION NOTE",
+        "A specimen garden contains copper sculptures and a circular blue gate.",
+        "Measurements describe geometry, not academic qualifications or financial evidence."
+      ],
+      "fields": {},
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1114",
+      "family": "unknown",
+      "format": "png",
+      "layout": "bordered-records",
+      "split": "held-out",
+      "file": "specimen-1114.png",
+      "sha256": "f042669fc3c0e921df761bf24e09e1d400fc06a40a153eaa5948644109c72804",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1114\nFIELD OBSERVATION NOTE\nA specimen garden contains copper sculptures and a circular blue gate.\nMeasurements describe geometry, not academic qualifications or financial evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1114",
+        "FIELD OBSERVATION NOTE",
+        "A specimen garden contains copper sculptures and a circular blue gate.",
+        "Measurements describe geometry, not academic qualifications or financial evidence."
+      ],
+      "fields": {},
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1115",
+      "family": "unknown",
+      "format": "jpeg",
+      "layout": "two-columns",
+      "split": "held-out",
+      "file": "specimen-1115.jpg",
+      "sha256": "8514c1d937243767a501e07d37add4145a65e7cc2203a26d5dd3f0d8b722a973",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1115\nFIELD OBSERVATION NOTE\nA specimen garden contains copper sculptures and a circular blue gate.\nMeasurements describe geometry, not academic qualifications or financial evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1115",
+        "FIELD OBSERVATION NOTE",
+        "A specimen garden contains copper sculptures and a circular blue gate.",
+        "Measurements describe geometry, not academic qualifications or financial evidence."
+      ],
+      "fields": {},
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1116",
+      "family": "unknown",
+      "format": "scanned-pdf",
+      "layout": "certificate-centred",
+      "split": "held-out",
+      "file": "specimen-1116.pdf",
+      "sha256": "e01c5f849a0cbd416a1c3b949888dac5fd203117e941b36276d45f4d0fdf7607",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1116\nFIELD OBSERVATION NOTE\nA specimen garden contains copper sculptures and a circular blue gate.\nMeasurements describe geometry, not academic qualifications or financial evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1116",
+        "FIELD OBSERVATION NOTE",
+        "A specimen garden contains copper sculptures and a circular blue gate.",
+        "Measurements describe geometry, not academic qualifications or financial evidence."
+      ],
+      "fields": {},
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1117",
+      "family": "unknown",
+      "format": "hybrid-pdf",
+      "layout": "multipage-repeated-header",
+      "split": "held-out",
+      "file": "specimen-1117.pdf",
+      "sha256": "707af1b61ec7d9a7547e0477c07653b64b1c6bb65e7a919e267dc30a7d14a447",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1117\nFIELD OBSERVATION NOTE\nA specimen garden contains copper sculptures and a circular blue gate.\nMeasurements describe geometry, not academic qualifications or financial evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1117",
+        "FIELD OBSERVATION NOTE",
+        "A specimen garden contains copper sculptures and a circular blue gate.",
+        "Measurements describe geometry, not academic qualifications or financial evidence."
+      ],
+      "fields": {},
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1118",
+      "family": "unknown",
+      "format": "pdf",
+      "layout": "stacked-labels",
+      "split": "held-out",
+      "file": "specimen-1118.pdf",
+      "sha256": "173ed9381765e23abbb29080fba39a1d185ba710ea7a6205dc467534eee6d65d",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1118\nFIELD OBSERVATION NOTE\nA specimen garden contains copper sculptures and a circular blue gate.\nMeasurements describe geometry, not academic qualifications or financial evidence.",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1118",
+        "FIELD OBSERVATION NOTE",
+        "A specimen garden contains copper sculptures and a circular blue gate.",
+        "Measurements describe geometry, not academic qualifications or financial evidence."
+      ],
+      "fields": {},
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    },
+    {
+      "id": "specimen-1119",
+      "family": "unknown",
+      "format": "docx",
+      "layout": "merged-nested-notes",
+      "split": "held-out",
+      "file": "specimen-1119.docx",
+      "sha256": "c14b5691f46c0f15198a6fd45847e91b484e3e7b6699daf38a60fa8de94731cc",
+      "text": "SPECIMEN - NOT VALID\nRecord reference: TEST-1119\nFIELD OBSERVATION NOTE\nA specimen garden contains copper sculptures and a circular blue gate.\nMeasurements describe geometry, not academic qualifications or financial evidence.\nSpecimen header annotation\nSpecimen footer annotation\nMerged evidence heading\nNested specimen\nTopic\nValidation\nFloating specimen text\nAdditional evidence\nनमूना शिक्षा और कार्य अनुभव",
+      "spans": [
+        "SPECIMEN - NOT VALID",
+        "Record reference: TEST-1119",
+        "FIELD OBSERVATION NOTE",
+        "A specimen garden contains copper sculptures and a circular blue gate.",
+        "Measurements describe geometry, not academic qualifications or financial evidence.",
+        "Specimen header annotation",
+        "Specimen footer annotation",
+        "Merged evidence heading",
+        "Nested specimen",
+        "Topic",
+        "Validation",
+        "Floating specimen text",
+        "Additional evidence",
+        "नमूना शिक्षा और कार्य अनुभव"
+      ],
+      "fields": {},
+      "cells": [],
+      "source": "new authored synthetic; no previous fixtures imported"
+    }
+  ]
+}

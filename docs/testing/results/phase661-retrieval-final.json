@@ -1,0 +1,701 @@
+{
+  "model": "e5-small:614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "modelInitMs": 8580.649899959099,
+  "queries": 150,
+  "sourceCount": 20,
+  "positiveIntentFamilies": 20,
+  "independentSyntheticNotRealWorld": true,
+  "routes": {
+    "keyword": {
+      "positiveQueries": 120,
+      "negativeQueries": 30,
+      "recallAt1": 0.5916666666666667,
+      "recallAt3": 0.6333333333333333,
+      "recallAt5": 0.6333333333333333,
+      "precisionAt5": 0.12666666666666668,
+      "mrr": 0.6125,
+      "insufficientEvidenceRate": 0.7666666666666667,
+      "negativeReturnedPassages": 7
+    },
+    "vector": {
+      "positiveQueries": 120,
+      "negativeQueries": 30,
+      "recallAt1": 0.95,
+      "recallAt3": 1.0,
+      "recallAt5": 1.0,
+      "precisionAt5": 0.2,
+      "mrr": 0.9736111111111111,
+      "insufficientEvidenceRate": 0.0,
+      "negativeReturnedPassages": 30
+    },
+    "hybrid": {
+      "positiveQueries": 120,
+      "negativeQueries": 30,
+      "recallAt1": 0.9333333333333333,
+      "recallAt3": 1.0,
+      "recallAt5": 1.0,
+      "precisionAt5": 0.2,
+      "mrr": 0.9666666666666667,
+      "insufficientEvidenceRate": 0.0,
+      "negativeReturnedPassages": 30
+    }
+  },
+  "byLanguage": {
+    "English": {
+      "keyword": {
+        "positiveQueries": 40,
+        "negativeQueries": 10,
+        "recallAt1": 0.925,
+        "recallAt3": 0.975,
+        "recallAt5": 0.975,
+        "precisionAt5": 0.195,
+        "mrr": 0.95,
+        "insufficientEvidenceRate": 0.4,
+        "negativeReturnedPassages": 6
+      },
+      "vector": {
+        "positiveQueries": 40,
+        "negativeQueries": 10,
+        "recallAt1": 0.975,
+        "recallAt3": 1.0,
+        "recallAt5": 1.0,
+        "precisionAt5": 0.2,
+        "mrr": 0.9875,
+        "insufficientEvidenceRate": 0.0,
+        "negativeReturnedPassages": 10
+      },
+      "hybrid": {
+        "positiveQueries": 40,
+        "negativeQueries": 10,
+        "recallAt1": 0.925,
+        "recallAt3": 1.0,
+        "recallAt5": 1.0,
+        "precisionAt5": 0.2,
+        "mrr": 0.9625,
+        "insufficientEvidenceRate": 0.0,
+        "negativeReturnedPassages": 10
+      }
+    },
+    "Hindi": {
+      "keyword": {
+        "positiveQueries": 40,
+        "negativeQueries": 10,
+        "recallAt1": 0.0,
+        "recallAt3": 0.0,
+        "recallAt5": 0.0,
+        "precisionAt5": 0.0,
+        "mrr": 0.0,
+        "insufficientEvidenceRate": 1.0,
+        "negativeReturnedPassages": 0
+      },
+      "vector": {
+        "positiveQueries": 40,
+        "negativeQueries": 10,
+        "recallAt1": 0.925,
+        "recallAt3": 1.0,
+        "recallAt5": 1.0,
+        "precisionAt5": 0.2,
+        "mrr": 0.9625,
+        "insufficientEvidenceRate": 0.0,
+        "negativeReturnedPassages": 10
+      },
+      "hybrid": {
+        "positiveQueries": 40,
+        "negativeQueries": 10,
+        "recallAt1": 0.925,
+        "recallAt3": 1.0,
+        "recallAt5": 1.0,
+        "precisionAt5": 0.2,
+        "mrr": 0.9625,
+        "insufficientEvidenceRate": 0.0,
+        "negativeReturnedPassages": 10
+      }
+    },
+    "Hinglish": {
+      "keyword": {
+        "positiveQueries": 40,
+        "negativeQueries": 10,
+        "recallAt1": 0.85,
+        "recallAt3": 0.925,
+        "recallAt5": 0.925,
+        "precisionAt5": 0.185,
+        "mrr": 0.8875,
+        "insufficientEvidenceRate": 0.9,
+        "negativeReturnedPassages": 1
+      },
+      "vector": {
+        "positiveQueries": 40,
+        "negativeQueries": 10,
+        "recallAt1": 0.95,
+        "recallAt3": 1.0,
+        "recallAt5": 1.0,
+        "precisionAt5": 0.2,
+        "mrr": 0.9708333333333334,
+        "insufficientEvidenceRate": 0.0,
+        "negativeReturnedPassages": 10
+      },
+      "hybrid": {
+        "positiveQueries": 40,
+        "negativeQueries": 10,
+        "recallAt1": 0.95,
+        "recallAt3": 1.0,
+        "recallAt5": 1.0,
+        "precisionAt5": 0.2,
+        "mrr": 0.975,
+        "insufficientEvidenceRate": 0.0,
+        "negativeReturnedPassages": 10
+      }
+    }
+  },
+  "failures": [
+    {
+      "index": 25,
+      "language": "English",
+      "intent": "research",
+      "gold": [
+        "research"
+      ],
+      "returned": [
+        "robotics",
+        "research",
+        "motivation",
+        "security",
+        "programme"
+      ],
+      "category": "missing-or-wrong-top1"
+    },
+    {
+      "index": 50,
+      "language": "Hindi",
+      "intent": "teaching",
+      "gold": [
+        "teaching"
+      ],
+      "returned": [
+        "degree",
+        "teaching",
+        "research",
+        "volunteer",
+        "intern"
+      ],
+      "category": "missing-or-wrong-top1"
+    },
+    {
+      "index": 102,
+      "language": "English",
+      "intent": "conflict-a",
+      "gold": [
+        "conflict-a"
+      ],
+      "returned": [
+        "conflict-b",
+        "conflict-a",
+        "security",
+        "intern",
+        "sql"
+      ],
+      "category": "missing-or-wrong-top1"
+    },
+    {
+      "index": 107,
+      "language": "Hinglish",
+      "intent": "conflict-a",
+      "gold": [
+        "conflict-a"
+      ],
+      "returned": [
+        "conflict-b",
+        "conflict-a",
+        "intern",
+        "engineer",
+        "sql"
+      ],
+      "category": "missing-or-wrong-top1"
+    },
+    {
+      "index": 109,
+      "language": "English",
+      "intent": "conflict-b",
+      "gold": [
+        "conflict-b"
+      ],
+      "returned": [
+        "conflict-a",
+        "conflict-b",
+        "rust",
+        "security",
+        "sql"
+      ],
+      "category": "missing-or-wrong-top1"
+    },
+    {
+      "index": 112,
+      "language": "Hinglish",
+      "intent": "conflict-b",
+      "gold": [
+        "conflict-b"
+      ],
+      "returned": [
+        "conflict-a",
+        "conflict-b",
+        "design",
+        "robotics",
+        "intern"
+      ],
+      "category": "missing-or-wrong-top1"
+    },
+    {
+      "index": 116,
+      "language": "Hindi",
+      "intent": "security",
+      "gold": [
+        "security"
+      ],
+      "returned": [
+        "award",
+        "security",
+        "commerce",
+        "motivation",
+        "robotics"
+      ],
+      "category": "missing-or-wrong-top1"
+    },
+    {
+      "index": 117,
+      "language": "Hindi",
+      "intent": "security",
+      "gold": [
+        "security"
+      ],
+      "returned": [
+        "degree",
+        "security",
+        "commerce",
+        "sql",
+        "robotics"
+      ],
+      "category": "missing-or-wrong-top1"
+    },
+    {
+      "index": 120,
+      "language": "English",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "conflict-b",
+        "motivation",
+        "conflict-a",
+        "water",
+        "robotics"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 121,
+      "language": "English",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "robotics",
+        "commerce",
+        "water",
+        "health",
+        "research"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 122,
+      "language": "English",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "conflict-a",
+        "award",
+        "conflict-b",
+        "intern",
+        "degree"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 123,
+      "language": "English",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "commerce",
+        "security",
+        "conflict-a",
+        "degree",
+        "conflict-b"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 124,
+      "language": "English",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "conflict-a",
+        "security",
+        "motivation",
+        "teaching",
+        "conflict-b"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 125,
+      "language": "English",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "conflict-a",
+        "conflict-b",
+        "motivation",
+        "commerce",
+        "security"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 126,
+      "language": "English",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "conflict-a",
+        "conflict-b",
+        "motivation",
+        "research",
+        "health"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 127,
+      "language": "English",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "security",
+        "conflict-b",
+        "destination",
+        "conflict-a",
+        "sql"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 128,
+      "language": "English",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "research",
+        "water",
+        "health",
+        "destination",
+        "intern"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 129,
+      "language": "English",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "destination",
+        "commerce",
+        "security",
+        "health",
+        "water"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 130,
+      "language": "Hindi",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "degree",
+        "water",
+        "volunteer",
+        "commerce",
+        "robotics"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 131,
+      "language": "Hindi",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "award",
+        "degree",
+        "commerce",
+        "water",
+        "security"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 132,
+      "language": "Hindi",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "award"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 133,
+      "language": "Hindi",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "commerce",
+        "degree",
+        "robotics",
+        "teaching",
+        "rust"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 134,
+      "language": "Hindi",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "degree",
+        "teaching",
+        "security",
+        "motivation",
+        "conflict-a"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 135,
+      "language": "Hindi",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "commerce",
+        "intern",
+        "degree",
+        "teaching",
+        "sql"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 136,
+      "language": "Hindi",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "research",
+        "engineer",
+        "health",
+        "conflict-a",
+        "degree"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 137,
+      "language": "Hindi",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "security",
+        "conflict-b",
+        "destination",
+        "conflict-a",
+        "degree"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 138,
+      "language": "Hindi",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "degree",
+        "award",
+        "commerce",
+        "security",
+        "intern"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 139,
+      "language": "Hindi",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "commerce",
+        "degree",
+        "water",
+        "intern",
+        "security"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 140,
+      "language": "Hinglish",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "degree",
+        "commerce",
+        "award",
+        "motivation",
+        "intern"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 141,
+      "language": "Hinglish",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "robotics",
+        "commerce",
+        "conflict-a",
+        "conflict-b",
+        "security"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 142,
+      "language": "Hinglish",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "award",
+        "intern",
+        "degree",
+        "teaching",
+        "motivation"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 143,
+      "language": "Hinglish",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "commerce",
+        "degree",
+        "conflict-a",
+        "robotics",
+        "security"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 144,
+      "language": "Hinglish",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "security",
+        "conflict-a",
+        "degree",
+        "motivation",
+        "award"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 145,
+      "language": "Hinglish",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "commerce",
+        "intern",
+        "sql",
+        "award",
+        "security"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 146,
+      "language": "Hinglish",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "degree",
+        "intern",
+        "security",
+        "research",
+        "motivation"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 147,
+      "language": "Hinglish",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "security",
+        "conflict-b",
+        "motivation",
+        "conflict-a",
+        "sql"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 148,
+      "language": "Hinglish",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "research",
+        "conflict-b",
+        "conflict-a",
+        "destination",
+        "water"
+      ],
+      "category": "negative-passage-return"
+    },
+    {
+      "index": 149,
+      "language": "Hinglish",
+      "intent": "insufficient-or-exact-route",
+      "gold": [],
+      "returned": [
+        "destination",
+        "motivation",
+        "commerce",
+        "programme",
+        "intern"
+      ],
+      "category": "negative-passage-return"
+    }
+  ],
+  "embeddingP50Ms": 19.721649994608015,
+  "embeddingP95Ms": 40.198299975600094,
+  "rssBytes": 800292864,
+  "citationIdsValid": true,
+  "manifestSha256": "ee65590fdc7f46401042d85e04df70f4084dffa529cbbe1bdb167bfce05e982c"
+}

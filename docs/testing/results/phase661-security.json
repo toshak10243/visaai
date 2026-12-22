@@ -1,0 +1,16 @@
+{
+  "checks": 37,
+  "passed": true,
+  "syntheticOnly": true,
+  "storage": "encrypted-byte-payloads",
+  "encryptedIndexBytes": 16557,
+  "chunks": 2,
+  "boundedConcurrency": {
+    "requests": 8,
+    "mode": "keyword",
+    "durationMs": 1116.3455000000004,
+    "notCapacityEvidence": true
+  },
+  "scannerEvidence": "isolated metadata fixtures only; separate live browser scan",
+  "generation": false
+}

@@ -1,8 +1,6 @@
 # DigiAbroad documentation index
 
-Updated 22 December 2026. Recover through [AGENTS](../AGENTS.md), [CURRENT_CONTEXT](../CURRENT_CONTEXT.md), [PRODUCT_MEMORY](../PRODUCT_MEMORY.md), [DEVELOPMENT_STATUS](../DEVELOPMENT_STATUS.md), [PENDING_TASKS](../PENDING_TASKS.md) and [ROADMAP](../ROADMAP.md).
-
-Inventory covers first-party tracked Markdown plus this explicit memory delivery. Detailed phase, architecture, design, operations, security, testing and research documents stay at their original paths. Dated reports are historical evidence, not current authorization/production readiness. JSON/CSV evidence, source extracts, images and private artifacts are outside a Markdown-only ZIP; those links require the repository. The archive is a sanitized derivative, not a replacement for originals.
+Updated22December2026: **126 first-party Markdown files**. Recover through [AGENTS](../AGENTS.md), [current context](../CURRENT_CONTEXT.md) and [Phase6.6.1 acceptance](planning/PHASE661_ACCEPTANCE.md). Historical reports remain dated evidence, not current production approval. JSON/CSV/code/assets require the repository; private artifacts and dependencies are excluded from the sanitized Markdown ZIP.
 
 ## Markdown inventory
 
@@ -10,7 +8,7 @@ Inventory covers first-party tracked Markdown plus this explicit memory delivery
 
 - [backend/README.md](../backend/README.md)
 
-### docs/INDEX.md
+### docs
 
 - [docs/INDEX.md](INDEX.md)
 
@@ -106,14 +104,20 @@ Inventory covers first-party tracked Markdown plus this explicit memory delivery
 - [docs/planning/PHASE5_ACCEPTANCE.md](planning/PHASE5_ACCEPTANCE.md)
 - [docs/planning/PHASE65_STABILIZATION_ACCEPTANCE.md](planning/PHASE65_STABILIZATION_ACCEPTANCE.md)
 - [docs/planning/PHASE65_UI_ACCEPTANCE.md](planning/PHASE65_UI_ACCEPTANCE.md)
+- [docs/planning/PHASE661_ACCEPTANCE.md](planning/PHASE661_ACCEPTANCE.md)
 - [docs/planning/PHASE66_ACCEPTANCE.md](planning/PHASE66_ACCEPTANCE.md)
 - [docs/planning/PHASE6_ACCEPTANCE.md](planning/PHASE6_ACCEPTANCE.md)
 - [docs/planning/PHASE6_AUDIT.md](planning/PHASE6_AUDIT.md)
+- [docs/planning/PHASE7_HANDOFF.md](planning/PHASE7_HANDOFF.md)
 - [docs/planning/PRODUCT_MEMORY.md](planning/PRODUCT_MEMORY.md)
 - [docs/planning/Preliminary_Eligibility_Engine.md](planning/Preliminary_Eligibility_Engine.md)
 - [docs/planning/ROADMAP.md](planning/ROADMAP.md)
 - [docs/planning/STAKEHOLDER_UPDATE_ACCEPTANCE.md](planning/STAKEHOLDER_UPDATE_ACCEPTANCE.md)
 - [docs/planning/University_Shortlisting.md](planning/University_Shortlisting.md)
+
+### docs/planning/requirements
+
+- [docs/planning/requirements/PHASE661_OWNER_REQUIREMENTS.md](planning/requirements/PHASE661_OWNER_REQUIREMENTS.md)
 - [docs/planning/requirements/PHASE66_OWNER_REQUIREMENTS.md](planning/requirements/PHASE66_OWNER_REQUIREMENTS.md)
 
 ### docs/security
@@ -130,12 +134,16 @@ Inventory covers first-party tracked Markdown plus this explicit memory delivery
 - [docs/testing/BUG_FIX_REGISTER.md](testing/BUG_FIX_REGISTER.md)
 - [docs/testing/DOCUMENT_PERFORMANCE_TESTING.md](testing/DOCUMENT_PERFORMANCE_TESTING.md)
 - [docs/testing/END_TO_END_TEST_REPORT.md](testing/END_TO_END_TEST_REPORT.md)
+- [docs/testing/INDEPENDENT_DOCUMENT_BENCHMARK.md](testing/INDEPENDENT_DOCUMENT_BENCHMARK.md)
+- [docs/testing/INDEPENDENT_RETRIEVAL_BENCHMARK.md](testing/INDEPENDENT_RETRIEVAL_BENCHMARK.md)
 - [docs/testing/OCR_ACCURACY_BENCHMARK.md](testing/OCR_ACCURACY_BENCHMARK.md)
 - [docs/testing/OCR_EXTRACTION_BENCHMARK.md](testing/OCR_EXTRACTION_BENCHMARK.md)
 - [docs/testing/OCR_PERFORMANCE_TESTING.md](testing/OCR_PERFORMANCE_TESTING.md)
 - [docs/testing/OWNER_ACCEPTANCE_CHECKLIST.md](testing/OWNER_ACCEPTANCE_CHECKLIST.md)
+- [docs/testing/OWNER_DOCUMENT_ACCEPTANCE.md](testing/OWNER_DOCUMENT_ACCEPTANCE.md)
 - [docs/testing/PERFORMANCE_BASELINE.md](testing/PERFORMANCE_BASELINE.md)
 - [docs/testing/PERFORMANCE_TESTING.md](testing/PERFORMANCE_TESTING.md)
+- [docs/testing/PHASE661_BUG_REGISTER.md](testing/PHASE661_BUG_REGISTER.md)
 - [docs/testing/PHASE66_TEST_MATRIX.md](testing/PHASE66_TEST_MATRIX.md)
 - [docs/testing/PROGRAMME_DETAIL_SPACING.md](testing/PROGRAMME_DETAIL_SPACING.md)
 - [docs/testing/RAG_RETRIEVAL_BENCHMARK.md](testing/RAG_RETRIEVAL_BENCHMARK.md)
@@ -152,6 +160,9 @@ Inventory covers first-party tracked Markdown plus this explicit memory delivery
 
 - [frontend/AGENTS.md](../frontend/AGENTS.md)
 - [frontend/README.md](../frontend/README.md)
+
+### frontend/public/branding/digiabroad
+
 - [frontend/public/branding/digiabroad/README.md](../frontend/public/branding/digiabroad/README.md)
 
 ### root

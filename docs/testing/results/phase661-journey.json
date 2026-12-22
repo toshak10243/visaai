@@ -1,0 +1,133 @@
+{
+  "completed": true,
+  "stage": "callback and restoration",
+  "checks": [
+    "real registration, unchecked marketing, actual OTP challenge consumption",
+    "all eight onboarding sections saved through browser, 100% information completion",
+    "actual image upload, clean ClamAV, native OCR, saved correction, explicit confirmation and reconciliation",
+    "preparation export contains current extraction and persisted correction",
+    "saved-profile recommendations, shortlist and side-by-side comparison",
+    "authenticated private-link resume upload follows clean scan and local extraction",
+    "isolated failed-scan fixture recovers through protected retry and real ClamAV",
+    "Phase66 actual DOCX upload/clean scan/native structure/review/explicit confirmation",
+    "Phase661 exact query avoids semantic retrieval; candidate support is explicitly unestablished",
+    "Phase66 real offline embeddings/encrypted index/hybrid citations/exact academic retrieval/missing evidence",
+    "Phase66 duplicate indexing idempotency and consent revocation erase protected index",
+    "Phase661 actual browser replacement/clean release/version history/deletion and obsolete knowledge denial",
+    "Phase66 actual scanned PDF ClamAV/OCR/confirmation without external generation",
+    "Phase66 populated text search and local knowledge controls responsive at phone/tablet/desktop widths",
+    "saved financial plan, declared funding, conservative visa assessment and private report",
+    "consent callback and logout/login retain portfolio and private shortlist"
+  ],
+  "errors": [],
+  "serverFailures": [],
+  "timings": [
+    {
+      "operation": "/profiles/portfolio",
+      "ms": 475.6077000000005
+    },
+    {
+      "operation": "/profiles/portfolio",
+      "ms": 32.67140000000654
+    },
+    {
+      "operation": "/documents/:id/extractions",
+      "ms": 20.449800000002142
+    },
+    {
+      "operation": "/documents/:id/extractions/:id",
+      "ms": 17.18640000000596
+    },
+    {
+      "operation": "/documents/:id/extractions/:id",
+      "ms": 32.71369999999297
+    },
+    {
+      "operation": "/documents/:id/knowledge",
+      "ms": 20.33690000002389
+    },
+    {
+      "operation": "/documents/:id/knowledge",
+      "ms": 20.836999999999534
+    },
+    {
+      "operation": "/documents/:id/knowledge/retrieve",
+      "ms": 87.31220000001485
+    },
+    {
+      "operation": "/documents/:id/knowledge/retrieve",
+      "ms": 20.713199999998324
+    },
+    {
+      "operation": "/knowledge/context",
+      "ms": 57.78570000000764
+    },
+    {
+      "operation": "/documents/:id/extractions/:id/canonical",
+      "ms": 16.525900000007823
+    },
+    {
+      "operation": "/documents/:id/knowledge/retrieve",
+      "ms": 25.927199999976438
+    },
+    {
+      "operation": "/documents/:id/extractions",
+      "ms": 14.190100000007078
+    },
+    {
+      "operation": "/documents/:id/knowledge/exact/:id/percentage",
+      "ms": 26.117900000012014
+    },
+    {
+      "operation": "/documents/:id/knowledge/index",
+      "ms": 23.31960000001709
+    },
+    {
+      "operation": "/documents/:id/knowledge/revoke",
+      "ms": 20.599099999992177
+    },
+    {
+      "operation": "/documents/:id/details",
+      "ms": 18.919900000008056
+    },
+    {
+      "operation": "/documents/:id/details",
+      "ms": 16.63969999999972
+    },
+    {
+      "operation": "/documents/:id/details",
+      "ms": 15.842299999989336
+    },
+    {
+      "operation": "/documents/:id/details",
+      "ms": 20.89770000000135
+    },
+    {
+      "operation": "/documents/:id/vault",
+      "ms": 23.203200000018114
+    },
+    {
+      "operation": "/documents/:id/extractions",
+      "ms": 122.96080000000075
+    },
+    {
+      "operation": "/documents/:id/extractions/:id",
+      "ms": 47.921000000002095
+    },
+    {
+      "operation": "/documents/:id/extractions/:id",
+      "ms": 45.79320000001462
+    },
+    {
+      "operation": "/profiles/portfolio",
+      "ms": 140.13939999998547
+    },
+    {
+      "operation": "/discovery/saved",
+      "ms": 26.271300000022165
+    }
+  ],
+  "syntheticOnly": true,
+  "externalGeneration": false,
+  "actualInboxDelivery": false
+}
