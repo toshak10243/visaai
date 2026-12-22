@@ -303,7 +303,7 @@ def decimal_value(value, locale=None):
 
 
 def classify(text, selected):
-    matches = {k: re.findall(v, text, re.I) for k, v in PATTERNS.items()}
+    matches = {k: re.findall(v.replace(' ', r'\s*'), text, re.I) for k, v in PATTERNS.items()}
     # Many CVs start with a person's name, not the word "resume". Require
     # several independent section headings rather than trusting upload type.
     resume_sections = set(x.lower() for x in re.findall(
@@ -466,20 +466,23 @@ def structured(pages, selected, extra_tables=None):
                     employment_sentence = {key:(value.strip(),line) for key,value in match.groupdict().items()}
                     break
             if employment_sentence:break
+    from .field_association import field_lines
+    associated_pages = [(page, list(field_lines(page, LABELS))) for page in pages]
     for key in GROUPS.get(group, []):
         candidates = []
-        pattern = re.compile(r"^\s*(?:" + LABELS[key] + r")\s*[:：]\s*(.+?)\s*$", re.I)
-        for page in pages:
-            for index, line in enumerate(page.lines):
+        label = LABELS[key].replace(r'\s+', r'\s*')
+        pattern = re.compile(r"^\s*(?:" + label + r")\s*[:：]\s*(.+?)\s*$", re.I)
+        for page, associated in associated_pages:
+            for index, line in enumerate(associated):
                 match = pattern.match(line.text)
                 if match:
                     candidates.append((match.group(1), line))
-                elif re.fullmatch(r"\s*(?:" + LABELS[key] + r")\s*[:：]?\s*", line.text, re.I):
+                elif re.fullmatch(r"\s*(?:" + label + r")\s*[:：]?\s*", line.text, re.I):
                     # Only an adjacent value on the same page is eligible. Never consume
                     # another label/table row or cross a page boundary as a value.
-                    if index + 1 >= len(page.lines):
+                    if index + 1 >= len(associated):
                         continue
-                    following = page.lines[index + 1]
+                    following = associated[index + 1]
                     value = following.text.strip()
                     if not value or len(value) > 250 or re.search(r"[:：|\t]", value):
                         continue

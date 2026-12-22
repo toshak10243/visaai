@@ -1,3 +1,4 @@
+const FRONTEND = process.env.ACCEPTANCE_FRONTEND_URL || "http://localhost:3000";
 // One real local browser student across existing phases. Synthetic-only; no SMTP or external AI.
 const {
   chromium,
@@ -69,7 +70,7 @@ async function main() {
       {
         method,
         headers: {
-          Origin: "http://localhost:3000",
+          Origin: FRONTEND,
           Authorization: "Bearer " + token,
         },
         data: body,
@@ -99,7 +100,7 @@ async function main() {
       .json()
       .catch(() => ({}));
     void health;
-    await page.goto("http://localhost:3000/register");
+    await page.goto(`${FRONTEND}/register`);
     for (const [name, value] of Object.entries({
       firstName: "Synthetic",
       lastName: "Journey",
@@ -191,7 +192,7 @@ async function main() {
       [owner],
     );
     stage = "onboarding";
-    await page.goto("http://localhost:3000/onboarding");
+    await page.goto(`${FRONTEND}/onboarding`);
     await page
       .getByRole("heading", { name: "Build your study profile" })
       .waitFor();
@@ -259,7 +260,7 @@ async function main() {
       "all eight onboarding sections saved through browser, 100% information completion",
     );
     stage = "academic upload and review";
-    await page.goto("http://localhost:3000/documents");
+    await page.goto(`${FRONTEND}/documents`);
     await page.locator("#vault-upload-type").selectOption("marksheet_12");
     await page.getByLabel(/^Automatically extract information/).uncheck();
     const image = await sharp(
@@ -325,7 +326,7 @@ async function main() {
     mark(
       "actual image upload, clean ClamAV, native OCR, saved correction, explicit confirmation and reconciliation",
     );
-    await page.goto("http://localhost:3000/documents/preparation");
+    await page.goto(`${FRONTEND}/documents/preparation`);
     const card = page.locator("article").filter({
       has: page.locator('a[href="/documents/' + academicId + '/review"]'),
     });
@@ -343,7 +344,7 @@ async function main() {
       "preparation export contains current extraction and persisted correction",
     );
     stage = "recommendations";
-    await page.goto("http://localhost:3000/universities");
+    await page.goto(`${FRONTEND}/universities`);
     await page
       .getByRole("button", {
         name: "Save preferences & find matches",
@@ -378,7 +379,7 @@ async function main() {
       "saved-profile recommendations, shortlist and side-by-side comparison",
     );
     stage = "private request and resume";
-    await page.goto("http://localhost:3000/support");
+    await page.goto(`${FRONTEND}/support`);
     const form = page.locator("form").filter({
       has: page.getByRole("heading", {
         name: "Request a private document upload link",
@@ -429,7 +430,7 @@ async function main() {
     );
     const resume = found.rows[0];
     assert(resume);
-    await page.goto("http://localhost:3000/documents/" + resume.id + "/review");
+    await page.goto(`${FRONTEND}/documents/` + resume.id + "/review");
     let recovered = false;
     for (let attempt = 0; attempt < 120; attempt++) {
       if (await page.locator("#ocr-fullName").count()) break;
@@ -475,7 +476,7 @@ async function main() {
 
     stage = "visa";
     if(process.env.PHASE66_JOURNEY==='true')await require('./phase66-journey-extension.cjs')({page,db,owner,call,mark,academicId});
-    await page.goto("http://localhost:3000/visa-preparation");
+    await page.goto(`${FRONTEND}/visa-preparation`);
     await page
       .getByRole("heading", {
         name: "Visa eligibility & financial assessment",
@@ -586,7 +587,7 @@ async function main() {
       "saved financial plan, declared funding, conservative visa assessment and private report",
     );
     stage = "callback and restoration";
-    await page.goto("http://localhost:3000/dashboard");
+    await page.goto(`${FRONTEND}/dashboard`);
     await page
       .getByRole("button", { name: "Talk to Expert", exact: true })
       .click();
@@ -594,7 +595,7 @@ async function main() {
       .getByRole("dialog", { name: "Talk to a DigiAbroad expert" })
       .waitFor();
     await page.keyboard.press("Escape");
-    await page.goto("http://localhost:3000/support");
+    await page.goto(`${FRONTEND}/support`);
     const cb = page.locator("#callback");
     await cb.locator("[name=phone]").fill("+919876543210");
     await cb.locator("[name=preferredTime]").fill("Tomorrow 14:00 IST");
@@ -608,7 +609,7 @@ async function main() {
         "Callback requested. Your preferred time is a request, not a confirmed appointment.",
       )
       .waitFor();
-    await page.goto("http://localhost:3000/settings/security");
+    await page.goto(`${FRONTEND}/settings/security`);
     await page.locator(".account-dropdown summary").click();
     await page
       .getByRole("navigation", { name: "Your account", exact: true })
@@ -639,7 +640,7 @@ async function main() {
       .screenshot({ path: dir + "/journey-last-state.png" })
       .catch(() => {});
     await fs.writeFile(
-      process.env.PHASE661_ACCEPTANCE==='true'?"docs/testing/results/phase661-journey.json":process.env.PHASE66_JOURNEY==='true'?"docs/testing/results/phase66-journey.json":"docs/testing/results/stabilization-journey.json",
+      process.env.PHASE662_ACCEPTANCE==='true'?"docs/testing/results/phase662-journey.json":process.env.PHASE661_ACCEPTANCE==='true'?"docs/testing/results/phase661-journey.json":process.env.PHASE66_JOURNEY==='true'?"docs/testing/results/phase66-journey.json":"docs/testing/results/stabilization-journey.json",
       JSON.stringify(
         {
           completed,

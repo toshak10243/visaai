@@ -1,5 +1,13 @@
 # Consolidated pending work
 
+## Phase 6.6.2 — 22 December 2026
+
+Current owner-authorized targeted OCR/retrieval correction from `85de2cf`; [acceptance](docs/planning/PHASE662_ACCEPTANCE.md), [defects](docs/testing/PHASE662_BUG_REGISTER.md), [document benchmark](docs/testing/FINAL_DOCUMENT_QUALITY_BENCHMARK.md), [retrieval benchmark](docs/testing/FINAL_RETRIEVAL_QUALITY_BENCHMARK.md). Demonstrated label/fragment/skew fixes and separate unverified support screening/search highlighting delivered. Exposed development fields328/344; new authored held-out618/624, tables264/324, classification107/120. New retrieval75/75 positives,53/75 negatives rejected;22 unsupported false acceptances remain. Do not call final accuracy acceptance complete. New20designs/120encodings and150translatedqueries are synthetic and now exposed; do not tune and relabel them independent.
+
+Phase7/8 not started. Unsupervised retrieval-to-claim generation is blocked by remaining support defects; any future phase needs explicit owner approval and manual confirmed structured inputs. All previous OCR/owner/legal/research/credential/shared-storage/staging/production gates stay open. No real documents accessed/indexed, paid calls, ledger reset, model downloads or pgvector installation. External generation and real indexing remain disabled; synthetic test mode restored off before delivery. Permanent identity/design/security unchanged.
+
+Port3000 belongs to another repository; preserve it. DigiAbroad review URL is **http://localhost:3001/documents**. Use `python scripts/acceptance-local.py status --frontend-port 3001` (start/restart/stop accept the same option). Optional offline worker uses `python scripts/knowledge-local.py status`. Check live health before promising availability. Final delivery SHA is in Git history, not a fabricated self-reference.
+
 ## Phase6.6.1 acceptance
 
 Review [weak extraction categories](docs/testing/INDEPENDENT_DOCUMENT_BENCHMARK.md), [negative-query failures](docs/testing/INDEPENDENT_RETRIEVAL_BENCHMARK.md) and [private owner checklist](docs/testing/OWNER_DOCUMENT_ACCEPTANCE.md). Unestablished-support metadata is not a solved answerability detector. Broader camera/Hindi/Word visual-layout/complex-table and exhaustive false-positive evidence remain limited. Full future profile/preferences/motivation context composition needs Phase7 authority. Real indexing stays off; pgvector/host/legal and every previous gate remain open.

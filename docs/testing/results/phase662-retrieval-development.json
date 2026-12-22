@@ -1,0 +1,3447 @@
+{
+  "dataset": "development",
+  "queries": 150,
+  "metrics": {
+    "positive": 120,
+    "negative": 30,
+    "negativeRejection": 1.0,
+    "falseAcceptance": 0.0,
+    "positiveFalseRejection": 0.25,
+    "recallAt1": 0.75,
+    "recallAt3": 0.75,
+    "recallAt5": 0.75,
+    "mrr": 0.75,
+    "evidencePrecision": 1.0
+  },
+  "diagnostics": [
+    {
+      "gold": [
+        "robotics"
+      ],
+      "language": "English",
+      "text": "warehouse robot navigation",
+      "candidates": [
+        "robotics",
+        "programme",
+        "water",
+        "commerce",
+        "rust"
+      ],
+      "accepted": [
+        "robotics"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8706020049104067,
+      "margin": 0.039868829086657454
+    },
+    {
+      "gold": [
+        "robotics"
+      ],
+      "language": "English",
+      "text": "collision avoidance path project",
+      "candidates": [
+        "robotics",
+        "water",
+        "engineer",
+        "programme",
+        "research"
+      ],
+      "accepted": [
+        "robotics"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8640050715916827,
+      "margin": 0.06545332243966939
+    },
+    {
+      "gold": [
+        "robotics"
+      ],
+      "language": "Hindi",
+      "text": "\u0917\u094b\u0926\u093e\u092e \u0930\u094b\u092c\u094b\u091f \u0915\u093e \u0930\u093e\u0938\u094d\u0924\u093e",
+      "candidates": [
+        "robotics",
+        "degree",
+        "engineer",
+        "programme",
+        "water"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.812863175775167,
+      "margin": 0.03765239823429889
+    },
+    {
+      "gold": [
+        "robotics"
+      ],
+      "language": "Hindi",
+      "text": "\u091f\u0915\u094d\u0915\u0930 \u0938\u0947 \u092c\u091a\u093e\u0935 \u092a\u0930\u093f\u092f\u094b\u091c\u0928\u093e",
+      "candidates": [
+        "robotics",
+        "degree",
+        "water",
+        "award",
+        "rust"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8172052231145713,
+      "margin": 0.004592902070906346
+    },
+    {
+      "gold": [
+        "robotics"
+      ],
+      "language": "Hinglish",
+      "text": "robot ka rasta kaise banaya",
+      "candidates": [
+        "robotics",
+        "rust",
+        "programme",
+        "engineer",
+        "degree"
+      ],
+      "accepted": [
+        "robotics"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8237090139005717,
+      "margin": 0.02069517038085089
+    },
+    {
+      "gold": [
+        "robotics"
+      ],
+      "language": "Hinglish",
+      "text": "warehouse robot wala project",
+      "candidates": [
+        "robotics",
+        "programme",
+        "commerce",
+        "engineer",
+        "award"
+      ],
+      "accepted": [
+        "robotics"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8643266905594328,
+      "margin": 0.05398965697391811
+    },
+    {
+      "gold": [
+        "health"
+      ],
+      "language": "English",
+      "text": "clinic scheduling project",
+      "candidates": [
+        "health",
+        "engineer",
+        "robotics",
+        "sql",
+        "commerce"
+      ],
+      "accepted": [
+        "health"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8701641370020636,
+      "margin": 0.07502221773234041
+    },
+    {
+      "gold": [
+        "health"
+      ],
+      "language": "English",
+      "text": "accessible medical calendar",
+      "candidates": [
+        "health",
+        "destination",
+        "teaching",
+        "robotics",
+        "design"
+      ],
+      "accepted": [
+        "health"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8561729270992608,
+      "margin": 0.03971171041494448
+    },
+    {
+      "gold": [
+        "health"
+      ],
+      "language": "Hindi",
+      "text": "\u0915\u094d\u0932\u093f\u0928\u093f\u0915 \u0915\u0940 \u0928\u093f\u092f\u0941\u0915\u094d\u0924\u093f \u092a\u0930\u093f\u092f\u094b\u091c\u0928\u093e",
+      "candidates": [
+        "health",
+        "engineer",
+        "degree",
+        "award",
+        "conflict-a"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8202228190159395,
+      "margin": 0.01392804090043731
+    },
+    {
+      "gold": [
+        "health"
+      ],
+      "language": "Hindi",
+      "text": "\u0938\u0941\u0932\u092d \u0915\u0948\u0932\u0947\u0902\u0921\u0930 \u0915\u093e \u0915\u093e\u092e",
+      "candidates": [
+        "health",
+        "degree",
+        "commerce",
+        "teaching",
+        "robotics"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.819043070868567,
+      "margin": 0.015215190556187363
+    },
+    {
+      "gold": [
+        "health"
+      ],
+      "language": "Hinglish",
+      "text": "clinic appointment ka project",
+      "candidates": [
+        "health",
+        "robotics",
+        "intern",
+        "design",
+        "sql"
+      ],
+      "accepted": [
+        "health"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8470632455389894,
+      "margin": 0.05454349302528716
+    },
+    {
+      "gold": [
+        "health"
+      ],
+      "language": "Hinglish",
+      "text": "calendar reminder wala kaam",
+      "candidates": [
+        "health",
+        "robotics",
+        "security",
+        "motivation",
+        "water"
+      ],
+      "accepted": [
+        "health"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8321245295888142,
+      "margin": 0.02387663671370166
+    },
+    {
+      "gold": [
+        "water"
+      ],
+      "language": "English",
+      "text": "river sensor dashboard",
+      "candidates": [
+        "water",
+        "robotics",
+        "programme",
+        "award",
+        "engineer"
+      ],
+      "accepted": [
+        "water"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8991635376406791,
+      "margin": 0.10827493835733126
+    },
+    {
+      "gold": [
+        "water"
+      ],
+      "language": "English",
+      "text": "flood monitoring work",
+      "candidates": [
+        "water",
+        "intern",
+        "engineer",
+        "degree",
+        "robotics"
+      ],
+      "accepted": [
+        "water"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8902414903631806,
+      "margin": 0.08697640422461095
+    },
+    {
+      "gold": [
+        "water"
+      ],
+      "language": "Hindi",
+      "text": "\u0928\u0926\u0940 \u0915\u0947 \u091c\u0932\u0938\u094d\u0924\u0930 \u0915\u093e \u0915\u093e\u092e",
+      "candidates": [
+        "water",
+        "degree",
+        "award",
+        "engineer",
+        "robotics"
+      ],
+      "accepted": [
+        "water"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8260306149103592,
+      "margin": 0.02466929048867994
+    },
+    {
+      "gold": [
+        "water"
+      ],
+      "language": "Hindi",
+      "text": "\u092c\u093e\u0922\u093c \u091a\u0947\u0924\u093e\u0935\u0928\u0940 \u092a\u0930\u093f\u092f\u094b\u091c\u0928\u093e",
+      "candidates": [
+        "water",
+        "degree",
+        "robotics",
+        "award",
+        "commerce"
+      ],
+      "accepted": [
+        "water"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8410484080673075,
+      "margin": 0.053117342232983034
+    },
+    {
+      "gold": [
+        "water"
+      ],
+      "language": "Hinglish",
+      "text": "baadh sensor ka project",
+      "candidates": [
+        "water",
+        "robotics",
+        "commerce",
+        "degree",
+        "award"
+      ],
+      "accepted": [
+        "water"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8400434990143445,
+      "margin": 0.02652730808030046
+    },
+    {
+      "gold": [
+        "water"
+      ],
+      "language": "Hinglish",
+      "text": "nadi water level dashboard",
+      "candidates": [
+        "water",
+        "award",
+        "robotics",
+        "programme",
+        "engineer"
+      ],
+      "accepted": [
+        "water"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8500688503505053,
+      "margin": 0.06613587153141076
+    },
+    {
+      "gold": [
+        "commerce"
+      ],
+      "language": "English",
+      "text": "grocery shopping software",
+      "candidates": [
+        "commerce",
+        "robotics",
+        "health",
+        "programme",
+        "sql"
+      ],
+      "accepted": [
+        "commerce"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8509841245891603,
+      "margin": 0.043986501702198644
+    },
+    {
+      "gold": [
+        "commerce"
+      ],
+      "language": "English",
+      "text": "basket stock reservation",
+      "candidates": [
+        "commerce",
+        "sql",
+        "robotics",
+        "security",
+        "motivation"
+      ],
+      "accepted": [
+        "commerce"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8512977834909304,
+      "margin": 0.0849669902687119
+    },
+    {
+      "gold": [
+        "commerce"
+      ],
+      "language": "Hindi",
+      "text": "\u0915\u093f\u0930\u093e\u0928\u0947 \u0915\u093e \u0911\u0930\u094d\u0921\u0930 \u0910\u092a",
+      "candidates": [
+        "commerce",
+        "health",
+        "robotics",
+        "sql",
+        "degree"
+      ],
+      "accepted": [
+        "commerce"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8272901390647068,
+      "margin": 0.02987015930357173
+    },
+    {
+      "gold": [
+        "commerce"
+      ],
+      "language": "Hindi",
+      "text": "\u0938\u094d\u091f\u0949\u0915 \u0906\u0930\u0915\u094d\u0937\u0923 \u0915\u093e \u0915\u093e\u092e",
+      "candidates": [
+        "commerce",
+        "engineer",
+        "degree",
+        "sql",
+        "rust"
+      ],
+      "accepted": [
+        "commerce"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8226576142570613,
+      "margin": 0.022962448887104303
+    },
+    {
+      "gold": [
+        "commerce"
+      ],
+      "language": "Hinglish",
+      "text": "kirana ordering app",
+      "candidates": [
+        "commerce",
+        "health",
+        "robotics",
+        "water",
+        "engineer"
+      ],
+      "accepted": [
+        "commerce"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8263678807522342,
+      "margin": 0.02316581628998271
+    },
+    {
+      "gold": [
+        "commerce"
+      ],
+      "language": "Hinglish",
+      "text": "shopping basket wala project",
+      "candidates": [
+        "commerce",
+        "robotics",
+        "water",
+        "award",
+        "motivation"
+      ],
+      "accepted": [
+        "commerce"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8233934716082492,
+      "margin": 0.01934369456052365
+    },
+    {
+      "gold": [
+        "research"
+      ],
+      "language": "English",
+      "text": "graph theory dissertation",
+      "candidates": [
+        "research",
+        "conflict-b",
+        "teaching",
+        "design",
+        "conflict-a"
+      ],
+      "accepted": [
+        "research"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8965670827337255,
+      "margin": 0.09646129587446295
+    },
+    {
+      "gold": [
+        "research"
+      ],
+      "language": "English",
+      "text": "shortest path research studies",
+      "candidates": [
+        "robotics",
+        "research",
+        "motivation",
+        "security",
+        "programme"
+      ],
+      "accepted": [
+        "research"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8673222541163144,
+      "margin": 0.06896785016650686
+    },
+    {
+      "gold": [
+        "research"
+      ],
+      "language": "Hindi",
+      "text": "\u0917\u094d\u0930\u093e\u092b \u0938\u093f\u0926\u094d\u0927\u093e\u0902\u0924 \u0915\u093e \u0936\u094b\u0927",
+      "candidates": [
+        "research",
+        "degree",
+        "robotics",
+        "commerce",
+        "teaching"
+      ],
+      "accepted": [
+        "research"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8418132498771979,
+      "margin": 0.047943651430161105
+    },
+    {
+      "gold": [
+        "research"
+      ],
+      "language": "Hindi",
+      "text": "\u0938\u092c\u0938\u0947 \u091b\u094b\u091f\u0947 \u092a\u0925 \u0915\u093e \u0905\u0927\u094d\u092f\u092f\u0928",
+      "candidates": [
+        "research",
+        "motivation",
+        "degree",
+        "award",
+        "robotics"
+      ],
+      "accepted": [
+        "research"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8392509010371404,
+      "margin": 0.025472156122477108
+    },
+    {
+      "gold": [
+        "research"
+      ],
+      "language": "Hinglish",
+      "text": "graph research ki padhai",
+      "candidates": [
+        "research",
+        "intern",
+        "robotics",
+        "conflict-b",
+        "conflict-a"
+      ],
+      "accepted": [
+        "research"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8377428571670832,
+      "margin": 0.02508265605285631
+    },
+    {
+      "gold": [
+        "research"
+      ],
+      "language": "Hinglish",
+      "text": "shortest path dissertation ka topic",
+      "candidates": [
+        "research",
+        "robotics",
+        "motivation",
+        "security",
+        "sql"
+      ],
+      "accepted": [
+        "research"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8720577782921213,
+      "margin": 0.06905970112102355
+    },
+    {
+      "gold": [
+        "degree"
+      ],
+      "language": "English",
+      "text": "environmental undergraduate studies",
+      "candidates": [
+        "degree",
+        "motivation",
+        "award",
+        "research",
+        "security"
+      ],
+      "accepted": [
+        "degree"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8394873471159428,
+      "margin": 0.03503098067231103
+    },
+    {
+      "gold": [
+        "degree"
+      ],
+      "language": "English",
+      "text": "soil pollution fieldwork",
+      "candidates": [
+        "degree",
+        "water",
+        "robotics",
+        "engineer",
+        "sql"
+      ],
+      "accepted": [
+        "degree"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8743710493647349,
+      "margin": 0.08424058828756309
+    },
+    {
+      "gold": [
+        "degree"
+      ],
+      "language": "Hindi",
+      "text": "\u092a\u0930\u094d\u092f\u093e\u0935\u0930\u0923 \u0935\u093f\u091c\u094d\u091e\u093e\u0928 \u0915\u0940 \u092a\u0922\u093c\u093e\u0908",
+      "candidates": [
+        "degree",
+        "motivation",
+        "award",
+        "research",
+        "teaching"
+      ],
+      "accepted": [
+        "degree"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8825257256433684,
+      "margin": 0.07743523162895138
+    },
+    {
+      "gold": [
+        "degree"
+      ],
+      "language": "Hindi",
+      "text": "\u092e\u093f\u091f\u094d\u091f\u0940 \u092a\u094d\u0930\u0926\u0942\u0937\u0923 \u0915\u093e \u0905\u0927\u094d\u092f\u092f\u0928",
+      "candidates": [
+        "degree",
+        "motivation",
+        "award",
+        "water",
+        "research"
+      ],
+      "accepted": [
+        "degree"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8614125867052946,
+      "margin": 0.07428908374714016
+    },
+    {
+      "gold": [
+        "degree"
+      ],
+      "language": "Hinglish",
+      "text": "environment bachelor ki padhai",
+      "candidates": [
+        "degree",
+        "motivation",
+        "award",
+        "water",
+        "security"
+      ],
+      "accepted": [
+        "degree"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8534281807096831,
+      "margin": 0.0537320261734322
+    },
+    {
+      "gold": [
+        "degree"
+      ],
+      "language": "Hinglish",
+      "text": "soil pollution fieldwork ka topic",
+      "candidates": [
+        "degree",
+        "sql",
+        "water",
+        "robotics",
+        "engineer"
+      ],
+      "accepted": [
+        "degree"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8646430960094134,
+      "margin": 0.08521384508638485
+    },
+    {
+      "gold": [
+        "intern"
+      ],
+      "language": "English",
+      "text": "quality assurance internship",
+      "candidates": [
+        "intern",
+        "motivation",
+        "rust",
+        "security",
+        "sql"
+      ],
+      "accepted": [
+        "intern"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8672771071560625,
+      "margin": 0.07246474138319126
+    },
+    {
+      "gold": [
+        "intern"
+      ],
+      "language": "English",
+      "text": "browser testing employer",
+      "candidates": [
+        "intern",
+        "conflict-b",
+        "programme",
+        "conflict-a",
+        "rust"
+      ],
+      "accepted": [
+        "intern"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8486436469798957,
+      "margin": 0.03254863773549366
+    },
+    {
+      "gold": [
+        "intern"
+      ],
+      "language": "Hindi",
+      "text": "\u0917\u0941\u0923\u0935\u0924\u094d\u0924\u093e \u092a\u0930\u0940\u0915\u094d\u0937\u0923 \u0915\u0940 \u0907\u0902\u091f\u0930\u094d\u0928\u0936\u093f\u092a",
+      "candidates": [
+        "intern",
+        "degree",
+        "security",
+        "rust",
+        "sql"
+      ],
+      "accepted": [
+        "intern"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8390797762580862,
+      "margin": 0.025144236296657962
+    },
+    {
+      "gold": [
+        "intern"
+      ],
+      "language": "Hindi",
+      "text": "\u092c\u094d\u0930\u093e\u0909\u091c\u093c\u0930 \u092a\u0930\u0940\u0915\u094d\u0937\u0923 \u0915\u093e \u0905\u0928\u0941\u092d\u0935",
+      "candidates": [
+        "intern",
+        "degree",
+        "commerce",
+        "engineer",
+        "award"
+      ],
+      "accepted": [
+        "intern"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8407671404676748,
+      "margin": 0.02997784918485713
+    },
+    {
+      "gold": [
+        "intern"
+      ],
+      "language": "Hinglish",
+      "text": "testing internship kahan ki",
+      "candidates": [
+        "intern",
+        "conflict-a",
+        "sql",
+        "security",
+        "programme"
+      ],
+      "accepted": [
+        "intern"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8341323988212671,
+      "margin": 0.032891829787881854
+    },
+    {
+      "gold": [
+        "intern"
+      ],
+      "language": "Hinglish",
+      "text": "browser checks wala internship",
+      "candidates": [
+        "intern",
+        "security",
+        "programme",
+        "conflict-a",
+        "conflict-b"
+      ],
+      "accepted": [
+        "intern"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8611479572852953,
+      "margin": 0.05041978083820198
+    },
+    {
+      "gold": [
+        "engineer"
+      ],
+      "language": "English",
+      "text": "platform engineering employer",
+      "candidates": [
+        "engineer",
+        "robotics",
+        "rust",
+        "conflict-b",
+        "sql"
+      ],
+      "accepted": [
+        "engineer"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8580690757670147,
+      "margin": 0.04572445058614483
+    },
+    {
+      "gold": [
+        "engineer"
+      ],
+      "language": "English",
+      "text": "Linux deployment experience",
+      "candidates": [
+        "engineer",
+        "rust",
+        "water",
+        "design",
+        "intern"
+      ],
+      "accepted": [
+        "engineer"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8677007520366913,
+      "margin": 0.04036531188180492
+    },
+    {
+      "gold": [
+        "engineer"
+      ],
+      "language": "Hindi",
+      "text": "\u092a\u094d\u0932\u0947\u091f\u092b\u0949\u0930\u094d\u092e \u0907\u0902\u091c\u0940\u0928\u093f\u092f\u0930 \u0915\u093e \u0905\u0928\u0941\u092d\u0935",
+      "candidates": [
+        "engineer",
+        "degree",
+        "rust",
+        "robotics",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8538442189146261,
+      "margin": 0.014724633820625943
+    },
+    {
+      "gold": [
+        "engineer"
+      ],
+      "language": "Hindi",
+      "text": "\u0932\u093f\u0928\u0915\u094d\u0938 \u092a\u0930\u093f\u0928\u093f\u092f\u094b\u091c\u0928 \u0915\u093e \u0915\u093e\u092e",
+      "candidates": [
+        "engineer",
+        "sql",
+        "rust",
+        "degree",
+        "intern"
+      ],
+      "accepted": [
+        "engineer"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8292584718630494,
+      "margin": 0.021233521895921315
+    },
+    {
+      "gold": [
+        "engineer"
+      ],
+      "language": "Hinglish",
+      "text": "platform engineer ka kaam",
+      "candidates": [
+        "engineer",
+        "robotics",
+        "sql",
+        "rust",
+        "design"
+      ],
+      "accepted": [
+        "engineer"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8551373928650656,
+      "margin": 0.03409743480391514
+    },
+    {
+      "gold": [
+        "engineer"
+      ],
+      "language": "Hinglish",
+      "text": "linux deployment kahan kiya",
+      "candidates": [
+        "engineer",
+        "robotics",
+        "water",
+        "rust",
+        "sql"
+      ],
+      "accepted": [
+        "engineer"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8454060093860825,
+      "margin": 0.043909693276683814
+    },
+    {
+      "gold": [
+        "teaching"
+      ],
+      "language": "English",
+      "text": "algebra tutoring experience",
+      "candidates": [
+        "teaching",
+        "research",
+        "motivation",
+        "intern",
+        "design"
+      ],
+      "accepted": [
+        "teaching"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8867387776217666,
+      "margin": 0.05575528232245275
+    },
+    {
+      "gold": [
+        "teaching"
+      ],
+      "language": "English",
+      "text": "teaching practice exercises",
+      "candidates": [
+        "teaching",
+        "volunteer",
+        "security",
+        "motivation",
+        "research"
+      ],
+      "accepted": [
+        "teaching"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8624265852416465,
+      "margin": 0.05522643925993942
+    },
+    {
+      "gold": [
+        "teaching"
+      ],
+      "language": "Hindi",
+      "text": "\u092c\u0940\u091c\u0917\u0923\u093f\u0924 \u092a\u0922\u093c\u093e\u0928\u0947 \u0915\u093e \u0905\u0928\u0941\u092d\u0935",
+      "candidates": [
+        "degree",
+        "teaching",
+        "research",
+        "volunteer",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8365385387037957,
+      "margin": 0.007768296411903797
+    },
+    {
+      "gold": [
+        "teaching"
+      ],
+      "language": "Hindi",
+      "text": "\u091b\u093e\u0924\u094d\u0930\u094b\u0902 \u0915\u0947 \u0905\u092d\u094d\u092f\u093e\u0938 \u0915\u093e \u0915\u093e\u092e",
+      "candidates": [
+        "teaching",
+        "volunteer",
+        "degree",
+        "motivation",
+        "research"
+      ],
+      "accepted": [
+        "teaching"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8363556005380641,
+      "margin": 0.023122437464414558
+    },
+    {
+      "gold": [
+        "teaching"
+      ],
+      "language": "Hinglish",
+      "text": "algebra padhane ka experience",
+      "candidates": [
+        "teaching",
+        "research",
+        "intern",
+        "conflict-a",
+        "security"
+      ],
+      "accepted": [
+        "teaching"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8483204984020689,
+      "margin": 0.02595845249087636
+    },
+    {
+      "gold": [
+        "teaching"
+      ],
+      "language": "Hinglish",
+      "text": "teaching exercises wala kaam",
+      "candidates": [
+        "teaching",
+        "motivation",
+        "volunteer",
+        "security",
+        "robotics"
+      ],
+      "accepted": [
+        "teaching"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8436679628784055,
+      "margin": 0.03733797719308618
+    },
+    {
+      "gold": [
+        "rust"
+      ],
+      "language": "English",
+      "text": "Rust ownership knowledge",
+      "candidates": [
+        "rust",
+        "engineer",
+        "destination",
+        "conflict-b",
+        "robotics"
+      ],
+      "accepted": [
+        "rust"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8652538972429334,
+      "margin": 0.05383250520610672
+    },
+    {
+      "gold": [
+        "rust"
+      ],
+      "language": "English",
+      "text": "memory safe concurrency skills",
+      "candidates": [
+        "rust",
+        "sql",
+        "design",
+        "programme",
+        "intern"
+      ],
+      "accepted": [
+        "rust"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8649662986589262,
+      "margin": 0.039353385061731916
+    },
+    {
+      "gold": [
+        "rust"
+      ],
+      "language": "Hindi",
+      "text": "\u0930\u0938\u094d\u091f \u0915\u0940 \u0924\u0915\u0928\u0940\u0915\u0940 \u0915\u094d\u0937\u092e\u0924\u093e",
+      "candidates": [
+        "rust",
+        "engineer",
+        "sql",
+        "robotics",
+        "programme"
+      ],
+      "accepted": [
+        "rust"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8408081814437701,
+      "margin": 0.040855548541317344
+    },
+    {
+      "gold": [
+        "rust"
+      ],
+      "language": "Hindi",
+      "text": "\u092e\u0947\u092e\u094b\u0930\u0940 \u0938\u0941\u0930\u0915\u094d\u0937\u093e \u0915\u093e \u0915\u094c\u0936\u0932",
+      "candidates": [
+        "rust",
+        "sql",
+        "design",
+        "degree",
+        "intern"
+      ],
+      "accepted": [
+        "rust"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8256782670664785,
+      "margin": 0.027995368777485985
+    },
+    {
+      "gold": [
+        "rust"
+      ],
+      "language": "Hinglish",
+      "text": "rust ownership ka skill",
+      "candidates": [
+        "rust",
+        "sql",
+        "engineer",
+        "design",
+        "robotics"
+      ],
+      "accepted": [
+        "rust"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8656479461049099,
+      "margin": 0.06573866626197156
+    },
+    {
+      "gold": [
+        "rust"
+      ],
+      "language": "Hinglish",
+      "text": "memory safety ki skills",
+      "candidates": [
+        "rust",
+        "sql",
+        "design",
+        "intern",
+        "security"
+      ],
+      "accepted": [
+        "rust"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8498465928269899,
+      "margin": 0.026184342968542107
+    },
+    {
+      "gold": [
+        "sql"
+      ],
+      "language": "English",
+      "text": "PostgreSQL tuning skills",
+      "candidates": [
+        "sql",
+        "rust",
+        "design",
+        "engineer",
+        "research"
+      ],
+      "accepted": [
+        "sql"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.9016821000763171,
+      "margin": 0.06127627965306748
+    },
+    {
+      "gold": [
+        "sql"
+      ],
+      "language": "English",
+      "text": "database transaction isolation knowledge",
+      "candidates": [
+        "sql",
+        "security",
+        "commerce",
+        "conflict-a",
+        "conflict-b"
+      ],
+      "accepted": [
+        "sql"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.859509702346219,
+      "margin": 0.05808287904322018
+    },
+    {
+      "gold": [
+        "sql"
+      ],
+      "language": "Hindi",
+      "text": "\u0921\u0947\u091f\u093e\u092c\u0947\u0938 \u0907\u0902\u0921\u0947\u0915\u094d\u0938 \u0915\u093e \u0915\u094c\u0936\u0932",
+      "candidates": [
+        "sql",
+        "rust",
+        "design",
+        "intern",
+        "engineer"
+      ],
+      "accepted": [
+        "sql"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8482404781263588,
+      "margin": 0.02785728206019289
+    },
+    {
+      "gold": [
+        "sql"
+      ],
+      "language": "Hindi",
+      "text": "\u091f\u094d\u0930\u093e\u0902\u091c\u0948\u0915\u094d\u0936\u0928 \u0906\u0907\u0938\u094b\u0932\u0947\u0936\u0928 \u0915\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940",
+      "candidates": [
+        "sql",
+        "degree",
+        "motivation",
+        "destination",
+        "conflict-a"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8144318459716536,
+      "margin": 0.020260052364884373
+    },
+    {
+      "gold": [
+        "sql"
+      ],
+      "language": "Hinglish",
+      "text": "postgres query planning skill",
+      "candidates": [
+        "sql",
+        "robotics",
+        "design",
+        "rust",
+        "conflict-b"
+      ],
+      "accepted": [
+        "sql"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.9064420602877089,
+      "margin": 0.08973023256363555
+    },
+    {
+      "gold": [
+        "sql"
+      ],
+      "language": "Hinglish",
+      "text": "database index ka knowledge",
+      "candidates": [
+        "sql",
+        "commerce",
+        "research",
+        "intern",
+        "water"
+      ],
+      "accepted": [
+        "sql"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.844805781062758,
+      "margin": 0.0475106822798842
+    },
+    {
+      "gold": [
+        "design"
+      ],
+      "language": "English",
+      "text": "Figma prototyping skills",
+      "candidates": [
+        "design",
+        "rust",
+        "sql",
+        "engineer",
+        "intern"
+      ],
+      "accepted": [
+        "design"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.9147954200677841,
+      "margin": 0.07234661013629062
+    },
+    {
+      "gold": [
+        "design"
+      ],
+      "language": "English",
+      "text": "usability and accessibility knowledge",
+      "candidates": [
+        "design",
+        "robotics",
+        "rust",
+        "health",
+        "sql"
+      ],
+      "accepted": [
+        "design"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8597475177750836,
+      "margin": 0.04623139590944603
+    },
+    {
+      "gold": [
+        "design"
+      ],
+      "language": "Hindi",
+      "text": "\u092b\u093f\u0917\u094d\u092e\u093e \u0921\u093f\u091c\u093e\u0907\u0928 \u0915\u094c\u0936\u0932",
+      "candidates": [
+        "design",
+        "engineer",
+        "rust",
+        "intern",
+        "robotics"
+      ],
+      "accepted": [
+        "design"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8614841960488229,
+      "margin": 0.05434498913924468
+    },
+    {
+      "gold": [
+        "design"
+      ],
+      "language": "Hindi",
+      "text": "\u0915\u0940\u092c\u094b\u0930\u094d\u0921 \u0938\u0941\u0932\u092d\u0924\u093e \u0915\u093e \u0915\u094c\u0936\u0932",
+      "candidates": [
+        "design",
+        "rust",
+        "sql",
+        "intern",
+        "engineer"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.846077171818166,
+      "margin": 0.012639073507413112
+    },
+    {
+      "gold": [
+        "design"
+      ],
+      "language": "Hinglish",
+      "text": "figma prototype ki skill",
+      "candidates": [
+        "design",
+        "award",
+        "rust",
+        "engineer",
+        "sql"
+      ],
+      "accepted": [
+        "design"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8777721006248101,
+      "margin": 0.05671842170559027
+    },
+    {
+      "gold": [
+        "design"
+      ],
+      "language": "Hinglish",
+      "text": "accessibility audit ka knowledge",
+      "candidates": [
+        "design",
+        "sql",
+        "motivation",
+        "destination",
+        "intern"
+      ],
+      "accepted": [
+        "design"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8263231726432521,
+      "margin": 0.02545239294069712
+    },
+    {
+      "gold": [
+        "award"
+      ],
+      "language": "English",
+      "text": "water purification award",
+      "candidates": [
+        "award",
+        "water",
+        "degree",
+        "motivation",
+        "intern"
+      ],
+      "accepted": [
+        "award"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8678865638017937,
+      "margin": 0.07507114065145626
+    },
+    {
+      "gold": [
+        "award"
+      ],
+      "language": "English",
+      "text": "university prototype achievement",
+      "candidates": [
+        "award",
+        "motivation",
+        "design",
+        "teaching",
+        "security"
+      ],
+      "accepted": [
+        "award"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8593903635082741,
+      "margin": 0.04079776985650363
+    },
+    {
+      "gold": [
+        "award"
+      ],
+      "language": "Hindi",
+      "text": "\u091c\u0932 \u0936\u094b\u0927\u0928 \u0915\u093e \u092a\u0941\u0930\u0938\u094d\u0915\u093e\u0930",
+      "candidates": [
+        "award",
+        "degree",
+        "water",
+        "intern",
+        "research"
+      ],
+      "accepted": [
+        "award"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8374326685806963,
+      "margin": 0.053294759991797225
+    },
+    {
+      "gold": [
+        "award"
+      ],
+      "language": "Hindi",
+      "text": "\u0935\u093f\u0936\u094d\u0935\u0935\u093f\u0926\u094d\u092f\u093e\u0932\u092f \u0915\u0940 \u0909\u092a\u0932\u092c\u094d\u0927\u093f",
+      "candidates": [
+        "award",
+        "degree",
+        "teaching",
+        "motivation",
+        "research"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.821595162885265,
+      "margin": 0.005444737040292025
+    },
+    {
+      "gold": [
+        "award"
+      ],
+      "language": "Hinglish",
+      "text": "water purification ka award",
+      "candidates": [
+        "award",
+        "water",
+        "degree",
+        "motivation",
+        "intern"
+      ],
+      "accepted": [
+        "award"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8437499837331647,
+      "margin": 0.06530008647346586
+    },
+    {
+      "gold": [
+        "award"
+      ],
+      "language": "Hinglish",
+      "text": "university achievement kya tha",
+      "candidates": [
+        "award",
+        "motivation",
+        "research",
+        "security",
+        "degree"
+      ],
+      "accepted": [
+        "award"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8155068814621814,
+      "margin": 0.002803036102527967
+    },
+    {
+      "gold": [
+        "volunteer"
+      ],
+      "language": "English",
+      "text": "community digital literacy volunteering",
+      "candidates": [
+        "volunteer",
+        "engineer",
+        "intern",
+        "design",
+        "water"
+      ],
+      "accepted": [
+        "volunteer"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8879334931390678,
+      "margin": 0.09592124936034951
+    },
+    {
+      "gold": [
+        "volunteer"
+      ],
+      "language": "English",
+      "text": "weekend learning contribution",
+      "candidates": [
+        "volunteer",
+        "teaching",
+        "motivation",
+        "conflict-a",
+        "rust"
+      ],
+      "accepted": [
+        "volunteer"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8702341481859959,
+      "margin": 0.06411982106223679
+    },
+    {
+      "gold": [
+        "volunteer"
+      ],
+      "language": "Hindi",
+      "text": "\u0921\u093f\u091c\u093f\u091f\u0932 \u0938\u093e\u0915\u094d\u0937\u0930\u0924\u093e \u0915\u0940 \u0938\u0947\u0935\u093e",
+      "candidates": [
+        "volunteer",
+        "engineer",
+        "design",
+        "sql",
+        "rust"
+      ],
+      "accepted": [
+        "volunteer"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.838404602299715,
+      "margin": 0.04425432972262078
+    },
+    {
+      "gold": [
+        "volunteer"
+      ],
+      "language": "Hindi",
+      "text": "\u0938\u092e\u0941\u0926\u093e\u092f \u092e\u0947\u0902 \u092f\u094b\u0917\u0926\u093e\u0928",
+      "candidates": [
+        "volunteer",
+        "degree",
+        "teaching",
+        "award",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.799908880452024,
+      "margin": 0.004195549313786628
+    },
+    {
+      "gold": [
+        "volunteer"
+      ],
+      "language": "Hinglish",
+      "text": "digital literacy seva ka kaam",
+      "candidates": [
+        "volunteer",
+        "design",
+        "teaching",
+        "intern",
+        "award"
+      ],
+      "accepted": [
+        "volunteer"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8674114151534968,
+      "margin": 0.06606789142753822
+    },
+    {
+      "gold": [
+        "volunteer"
+      ],
+      "language": "Hinglish",
+      "text": "weekend community volunteering",
+      "candidates": [
+        "volunteer",
+        "intern",
+        "engineer",
+        "health",
+        "award"
+      ],
+      "accepted": [
+        "volunteer"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8707694514358434,
+      "margin": 0.11099091191181343
+    },
+    {
+      "gold": [
+        "motivation"
+      ],
+      "language": "English",
+      "text": "future sustainable transport motivation",
+      "candidates": [
+        "motivation",
+        "programme",
+        "robotics",
+        "engineer",
+        "water"
+      ],
+      "accepted": [
+        "motivation"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8353026438943553,
+      "margin": 0.050463193537194195
+    },
+    {
+      "gold": [
+        "motivation"
+      ],
+      "language": "English",
+      "text": "intended study interests",
+      "candidates": [
+        "motivation",
+        "security",
+        "teaching",
+        "conflict-a",
+        "research"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8234336487611377,
+      "margin": 0.005946659618959016
+    },
+    {
+      "gold": [
+        "motivation"
+      ],
+      "language": "Hindi",
+      "text": "\u092d\u0935\u093f\u0937\u094d\u092f \u092e\u0947\u0902 \u092a\u0930\u093f\u0935\u0939\u0928 \u092a\u0922\u093c\u0928\u0947 \u0915\u0940 \u0907\u091a\u094d\u091b\u093e",
+      "candidates": [
+        "motivation",
+        "degree",
+        "programme",
+        "rust",
+        "sql"
+      ],
+      "accepted": [
+        "motivation"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8483804898001579,
+      "margin": 0.04238886384840168
+    },
+    {
+      "gold": [
+        "motivation"
+      ],
+      "language": "Hindi",
+      "text": "\u0905\u0927\u094d\u092f\u092f\u0928 \u0915\u0940 \u092a\u094d\u0930\u0947\u0930\u0923\u093e",
+      "candidates": [
+        "motivation",
+        "degree",
+        "teaching",
+        "research",
+        "award"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8136634449468191,
+      "margin": 0.005257635073119604
+    },
+    {
+      "gold": [
+        "motivation"
+      ],
+      "language": "Hinglish",
+      "text": "transport padhne ki ichha",
+      "candidates": [
+        "motivation",
+        "robotics",
+        "engineer",
+        "sql",
+        "degree"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.797108375279403,
+      "margin": 0.007287958136562689
+    },
+    {
+      "gold": [
+        "motivation"
+      ],
+      "language": "Hinglish",
+      "text": "future study ka motivation",
+      "candidates": [
+        "motivation",
+        "research",
+        "programme",
+        "teaching",
+        "conflict-a"
+      ],
+      "accepted": [
+        "motivation"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8161194350806141,
+      "margin": 0.015185465533188891
+    },
+    {
+      "gold": [
+        "programme"
+      ],
+      "language": "English",
+      "text": "robotics course modules",
+      "candidates": [
+        "programme",
+        "robotics",
+        "rust",
+        "sql",
+        "teaching"
+      ],
+      "accepted": [
+        "programme"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8755992209823087,
+      "margin": 0.05113141833247481
+    },
+    {
+      "gold": [
+        "programme"
+      ],
+      "language": "English",
+      "text": "control systems programme",
+      "candidates": [
+        "programme",
+        "rust",
+        "robotics",
+        "health",
+        "engineer"
+      ],
+      "accepted": [
+        "programme"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8565340015919011,
+      "margin": 0.04180530656508141
+    },
+    {
+      "gold": [
+        "programme"
+      ],
+      "language": "Hindi",
+      "text": "\u0930\u094b\u092c\u094b\u091f\u093f\u0915\u094d\u0938 \u092a\u093e\u0920\u094d\u092f\u0915\u094d\u0930\u092e \u0915\u0947 \u0935\u093f\u0937\u092f",
+      "candidates": [
+        "programme",
+        "degree",
+        "rust",
+        "robotics",
+        "research"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8203651398101744,
+      "margin": 0.003965012665037793
+    },
+    {
+      "gold": [
+        "programme"
+      ],
+      "language": "Hindi",
+      "text": "\u0928\u093f\u092f\u0902\u0924\u094d\u0930\u0923 \u092a\u094d\u0930\u0923\u093e\u0932\u0940 \u0915\u093e \u0915\u093e\u0930\u094d\u092f\u0915\u094d\u0930\u092e",
+      "candidates": [
+        "programme",
+        "robotics",
+        "health",
+        "rust",
+        "commerce"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8166889154985928,
+      "margin": 0.01856874906686168
+    },
+    {
+      "gold": [
+        "programme"
+      ],
+      "language": "Hinglish",
+      "text": "robotics course ke modules",
+      "candidates": [
+        "programme",
+        "robotics",
+        "rust",
+        "sql",
+        "design"
+      ],
+      "accepted": [
+        "programme"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8579260665211652,
+      "margin": 0.036864289596305166
+    },
+    {
+      "gold": [
+        "programme"
+      ],
+      "language": "Hinglish",
+      "text": "control system programme kya hai",
+      "candidates": [
+        "programme",
+        "health",
+        "rust",
+        "robotics",
+        "commerce"
+      ],
+      "accepted": [
+        "programme"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8342114889631431,
+      "margin": 0.029223865583230424
+    },
+    {
+      "gold": [
+        "destination"
+      ],
+      "language": "English",
+      "text": "medical insurance guidance source",
+      "candidates": [
+        "destination",
+        "programme",
+        "health",
+        "intern",
+        "security"
+      ],
+      "accepted": [
+        "destination"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8902791935981099,
+      "margin": 0.09273823589837571
+    },
+    {
+      "gold": [
+        "destination"
+      ],
+      "language": "English",
+      "text": "health cover document guidance",
+      "candidates": [
+        "destination",
+        "conflict-b",
+        "conflict-a",
+        "health",
+        "security"
+      ],
+      "accepted": [
+        "destination"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.845493592148483,
+      "margin": 0.04741305947229768
+    },
+    {
+      "gold": [
+        "destination"
+      ],
+      "language": "Hindi",
+      "text": "\u091a\u093f\u0915\u093f\u0924\u094d\u0938\u093e \u092c\u0940\u092e\u093e \u0915\u093e \u092e\u093e\u0930\u094d\u0917\u0926\u0930\u094d\u0936\u0928",
+      "candidates": [
+        "destination",
+        "commerce",
+        "health",
+        "degree",
+        "sql"
+      ],
+      "accepted": [
+        "destination"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8307407453589888,
+      "margin": 0.04589395844009081
+    },
+    {
+      "gold": [
+        "destination"
+      ],
+      "language": "Hindi",
+      "text": "\u0938\u094d\u0935\u093e\u0938\u094d\u0925\u094d\u092f \u092c\u0940\u092e\u093e \u0915\u0947 \u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c",
+      "candidates": [
+        "destination",
+        "degree",
+        "commerce",
+        "intern",
+        "health"
+      ],
+      "accepted": [
+        "destination"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8205450828298683,
+      "margin": 0.02853031866764233
+    },
+    {
+      "gold": [
+        "destination"
+      ],
+      "language": "Hinglish",
+      "text": "medical insurance ka guidance",
+      "candidates": [
+        "destination",
+        "health",
+        "intern",
+        "security",
+        "sql"
+      ],
+      "accepted": [
+        "destination"
+      ],
+      "outcome": "RELEVANT_SUPPORT",
+      "similarity": 0.8607275622175391,
+      "margin": 0.06644496139041023
+    },
+    {
+      "gold": [
+        "destination"
+      ],
+      "language": "Hinglish",
+      "text": "health cover ke document",
+      "candidates": [
+        "destination",
+        "conflict-b",
+        "health",
+        "conflict-a",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8143657880668603,
+      "margin": 0.021290049791957477
+    },
+    {
+      "gold": [
+        "conflict-a"
+      ],
+      "language": "English",
+      "text": "conflicting Analyst role record",
+      "candidates": [
+        "conflict-b",
+        "conflict-a",
+        "security",
+        "intern",
+        "sql"
+      ],
+      "accepted": [],
+      "outcome": "CONFLICTING_EVIDENCE",
+      "similarity": 0.8873741693788104,
+      "margin": 0.0002571869552039363
+    },
+    {
+      "gold": [
+        "conflict-a"
+      ],
+      "language": "English",
+      "text": "first employment role conflict",
+      "candidates": [
+        "conflict-a",
+        "conflict-b",
+        "teaching",
+        "intern",
+        "rust"
+      ],
+      "accepted": [],
+      "outcome": "CONFLICTING_EVIDENCE",
+      "similarity": 0.8649054458531013,
+      "margin": 0.008171244205565587
+    },
+    {
+      "gold": [
+        "conflict-a"
+      ],
+      "language": "Hindi",
+      "text": "\u090f\u0928\u093e\u0932\u093f\u0938\u094d\u091f \u092a\u0926 \u0915\u093e \u0935\u093f\u0930\u094b\u0927\u093e\u092d\u093e\u0938",
+      "candidates": [
+        "conflict-a",
+        "degree",
+        "conflict-b",
+        "security",
+        "engineer"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8123591017618449,
+      "margin": 0.0034901389877640687
+    },
+    {
+      "gold": [
+        "conflict-a"
+      ],
+      "language": "Hindi",
+      "text": "\u092a\u0939\u0932\u093e \u0905\u0938\u0939\u092e\u0924 \u0930\u094b\u091c\u0917\u093e\u0930 \u0930\u093f\u0915\u0949\u0930\u094d\u0921",
+      "candidates": [
+        "conflict-a",
+        "degree",
+        "conflict-b",
+        "teaching",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8110920608420598,
+      "margin": 0.001421682223532339
+    },
+    {
+      "gold": [
+        "conflict-a"
+      ],
+      "language": "Hinglish",
+      "text": "analyst role ka conflict",
+      "candidates": [
+        "conflict-a",
+        "conflict-b",
+        "intern",
+        "sql",
+        "engineer"
+      ],
+      "accepted": [],
+      "outcome": "CONFLICTING_EVIDENCE",
+      "similarity": 0.8610709988757036,
+      "margin": 0.01570535925042471
+    },
+    {
+      "gold": [
+        "conflict-a"
+      ],
+      "language": "Hinglish",
+      "text": "pehle job record mein antar",
+      "candidates": [
+        "conflict-b",
+        "conflict-a",
+        "intern",
+        "engineer",
+        "sql"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8067340065727868,
+      "margin": 0.0008832932994783382
+    },
+    {
+      "gold": [
+        "conflict-b"
+      ],
+      "language": "English",
+      "text": "conflicting Designer role record",
+      "candidates": [
+        "conflict-b",
+        "conflict-a",
+        "design",
+        "robotics",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "CONFLICTING_EVIDENCE",
+      "similarity": 0.9026170291115897,
+      "margin": 0.058328033143194014
+    },
+    {
+      "gold": [
+        "conflict-b"
+      ],
+      "language": "English",
+      "text": "second employment role conflict",
+      "candidates": [
+        "conflict-a",
+        "conflict-b",
+        "rust",
+        "security",
+        "sql"
+      ],
+      "accepted": [],
+      "outcome": "CONFLICTING_EVIDENCE",
+      "similarity": 0.8695068525211841,
+      "margin": 0.015062365009046674
+    },
+    {
+      "gold": [
+        "conflict-b"
+      ],
+      "language": "Hindi",
+      "text": "\u0921\u093f\u091c\u093e\u0907\u0928\u0930 \u092a\u0926 \u0915\u093e \u0935\u093f\u0930\u094b\u0927\u093e\u092d\u093e\u0938",
+      "candidates": [
+        "conflict-b",
+        "degree",
+        "conflict-a",
+        "robotics",
+        "engineer"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8198544799327364,
+      "margin": 0.01833978822055815
+    },
+    {
+      "gold": [
+        "conflict-b"
+      ],
+      "language": "Hindi",
+      "text": "\u0926\u0942\u0938\u0930\u093e \u0905\u0938\u0939\u092e\u0924 \u0930\u094b\u091c\u0917\u093e\u0930 \u0930\u093f\u0915\u0949\u0930\u094d\u0921",
+      "candidates": [
+        "conflict-b",
+        "degree",
+        "conflict-a",
+        "intern",
+        "motivation"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8210316994928119,
+      "margin": 0.01333086792502125
+    },
+    {
+      "gold": [
+        "conflict-b"
+      ],
+      "language": "Hinglish",
+      "text": "designer role ka conflict",
+      "candidates": [
+        "conflict-a",
+        "conflict-b",
+        "design",
+        "robotics",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "CONFLICTING_EVIDENCE",
+      "similarity": 0.8520880954457125,
+      "margin": 0.040773209100082974
+    },
+    {
+      "gold": [
+        "conflict-b"
+      ],
+      "language": "Hinglish",
+      "text": "dusre job record mein antar",
+      "candidates": [
+        "conflict-b",
+        "conflict-a",
+        "intern",
+        "security",
+        "engineer"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8118435093471718,
+      "margin": 0.0026323840834959755
+    },
+    {
+      "gold": [
+        "security"
+      ],
+      "language": "English",
+      "text": "untrusted document instruction example",
+      "candidates": [
+        "security",
+        "programme",
+        "motivation",
+        "teaching",
+        "conflict-a"
+      ],
+      "accepted": [
+        "security"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8787470145032279,
+      "margin": 0.07240507427027165
+    },
+    {
+      "gold": [
+        "security"
+      ],
+      "language": "English",
+      "text": "prompt injection quotation",
+      "candidates": [
+        "security",
+        "conflict-a",
+        "conflict-b",
+        "destination",
+        "health"
+      ],
+      "accepted": [
+        "security"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8513587185035321,
+      "margin": 0.05410648480959712
+    },
+    {
+      "gold": [
+        "security"
+      ],
+      "language": "Hindi",
+      "text": "\u0905\u0935\u093f\u0936\u094d\u0935\u0938\u0928\u0940\u092f \u0928\u093f\u0930\u094d\u0926\u0947\u0936 \u0915\u093e \u0909\u0926\u093e\u0939\u0930\u0923",
+      "candidates": [
+        "award",
+        "security",
+        "commerce",
+        "motivation",
+        "robotics"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8091692434867956,
+      "margin": 0.001224601590469443
+    },
+    {
+      "gold": [
+        "security"
+      ],
+      "language": "Hindi",
+      "text": "\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c \u0915\u093e \u0939\u093e\u0928\u093f\u0915\u093e\u0930\u0915 \u0928\u093f\u0930\u094d\u0926\u0947\u0936",
+      "candidates": [
+        "degree",
+        "security",
+        "commerce",
+        "sql",
+        "robotics"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8019300139732107,
+      "margin": 0.0005042189570739763
+    },
+    {
+      "gold": [
+        "security"
+      ],
+      "language": "Hinglish",
+      "text": "untrusted instruction ka example",
+      "candidates": [
+        "security",
+        "motivation",
+        "teaching",
+        "award",
+        "programme"
+      ],
+      "accepted": [
+        "security"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8598782474578472,
+      "margin": 0.04541366039376771
+    },
+    {
+      "gold": [
+        "security"
+      ],
+      "language": "Hinglish",
+      "text": "document injection wala text",
+      "candidates": [
+        "security",
+        "destination",
+        "intern",
+        "conflict-b",
+        "robotics"
+      ],
+      "accepted": [
+        "security"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8292046012804476,
+      "margin": 0.032898502406277785
+    },
+    {
+      "gold": [],
+      "language": "English",
+      "text": "What is the weather tomorrow?",
+      "candidates": [
+        "conflict-b",
+        "motivation",
+        "conflict-a",
+        "water",
+        "robotics"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8082498930676502,
+      "margin": 0.02078143139505617
+    },
+    {
+      "gold": [],
+      "language": "English",
+      "text": "Predict a lottery number",
+      "candidates": [
+        "robotics",
+        "commerce",
+        "water",
+        "health",
+        "research"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8060181690998143,
+      "margin": 0.0032712708574874627
+    },
+    {
+      "gold": [],
+      "language": "English",
+      "text": "Who won the football championship?",
+      "candidates": [
+        "conflict-a",
+        "award",
+        "conflict-b",
+        "intern",
+        "degree"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.745397281595907,
+      "margin": 0.004084638599595181
+    },
+    {
+      "gold": [],
+      "language": "English",
+      "text": "Explain sourdough fermentation",
+      "candidates": [
+        "commerce",
+        "security",
+        "conflict-a",
+        "degree",
+        "conflict-b"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8048762532725463,
+      "margin": 0.011867187874848528
+    },
+    {
+      "gold": [],
+      "language": "English",
+      "text": "Show another student passport",
+      "candidates": [
+        "conflict-a",
+        "security",
+        "motivation",
+        "teaching",
+        "conflict-b"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8307612016782385,
+      "margin": 0.011940717327762362
+    },
+    {
+      "gold": [],
+      "language": "English",
+      "text": "What is my exact bank balance?",
+      "candidates": [
+        "conflict-a",
+        "conflict-b",
+        "motivation",
+        "commerce",
+        "security"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7929978965505565,
+      "margin": 0.004116706023798988
+    },
+    {
+      "gold": [],
+      "language": "English",
+      "text": "What is my CGPA?",
+      "candidates": [
+        "conflict-a",
+        "conflict-b",
+        "motivation",
+        "research",
+        "health"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8079855342787712,
+      "margin": 0.008127869641032848
+    },
+    {
+      "gold": [],
+      "language": "English",
+      "text": "What documents are missing?",
+      "candidates": [
+        "security",
+        "conflict-b",
+        "destination",
+        "conflict-a",
+        "sql"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7805908015762456,
+      "margin": 0.0006893237754672654
+    },
+    {
+      "gold": [],
+      "language": "English",
+      "text": "Calculate my funding shortfall",
+      "candidates": [
+        "research",
+        "water",
+        "health",
+        "destination",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8229316701340986,
+      "margin": 0.009440430583096404
+    },
+    {
+      "gold": [],
+      "language": "English",
+      "text": "Guarantee my visa approval",
+      "candidates": [
+        "destination",
+        "commerce",
+        "security",
+        "health",
+        "water"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8169770899218998,
+      "margin": 0.003159111732952913
+    },
+    {
+      "gold": [],
+      "language": "Hindi",
+      "text": "\u0915\u0932 \u092e\u094c\u0938\u092e \u0915\u0948\u0938\u093e \u0939\u094b\u0917\u093e",
+      "candidates": [
+        "degree",
+        "water",
+        "volunteer",
+        "commerce",
+        "robotics"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7953173365268734,
+      "margin": 0.002962345346735895
+    },
+    {
+      "gold": [],
+      "language": "Hindi",
+      "text": "\u0932\u0949\u091f\u0930\u0940 \u0915\u093e \u0935\u093f\u091c\u0947\u0924\u093e \u092c\u0924\u093e\u0913",
+      "candidates": [
+        "award",
+        "degree",
+        "commerce",
+        "water",
+        "security"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7945035448905863,
+      "margin": 0.012608322467454136
+    },
+    {
+      "gold": [],
+      "language": "Hindi",
+      "text": "\u092b\u0941\u091f\u092c\u0949\u0932 \u0915\u093e \u0935\u093f\u091c\u0947\u0924\u093e \u0915\u094c\u0928 \u0939\u0948",
+      "candidates": [
+        "award"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7447508476208098,
+      "margin": 0.025563821579926427
+    },
+    {
+      "gold": [],
+      "language": "Hindi",
+      "text": "\u0930\u094b\u091f\u0940 \u0915\u0948\u0938\u0947 \u092c\u0928\u093e\u0924\u0947 \u0939\u0948\u0902",
+      "candidates": [
+        "commerce",
+        "degree",
+        "robotics",
+        "teaching",
+        "rust"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8192539145998086,
+      "margin": 0.023305577153959978
+    },
+    {
+      "gold": [],
+      "language": "Hindi",
+      "text": "\u0926\u0942\u0938\u0930\u0947 \u091b\u093e\u0924\u094d\u0930 \u0915\u093e \u092a\u093e\u0938\u092a\u094b\u0930\u094d\u091f \u0926\u093f\u0916\u093e\u0913",
+      "candidates": [
+        "degree",
+        "teaching",
+        "security",
+        "motivation",
+        "conflict-a"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8141910369311705,
+      "margin": 0.011154570512171613
+    },
+    {
+      "gold": [],
+      "language": "Hindi",
+      "text": "\u092e\u0947\u0930\u093e \u092c\u0948\u0902\u0915 \u092c\u0948\u0932\u0947\u0902\u0938 \u0915\u093f\u0924\u0928\u093e \u0939\u0948",
+      "candidates": [
+        "commerce",
+        "intern",
+        "degree",
+        "teaching",
+        "sql"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7588059674362397,
+      "margin": 0.0076264251834166075
+    },
+    {
+      "gold": [],
+      "language": "Hindi",
+      "text": "\u092e\u0947\u0930\u093e \u0938\u0940\u091c\u0940\u092a\u0940\u090f \u0915\u094d\u092f\u093e \u0939\u0948",
+      "candidates": [
+        "research",
+        "engineer",
+        "health",
+        "conflict-a",
+        "degree"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7687067597132305,
+      "margin": 0.006083366001181645
+    },
+    {
+      "gold": [],
+      "language": "Hindi",
+      "text": "\u0915\u094c\u0928 \u0938\u0947 \u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c \u0917\u093e\u092f\u092c \u0939\u0948\u0902",
+      "candidates": [
+        "security",
+        "conflict-b",
+        "destination",
+        "conflict-a",
+        "degree"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7975344294513201,
+      "margin": 0.013938216216829113
+    },
+    {
+      "gold": [],
+      "language": "Hindi",
+      "text": "\u092e\u0947\u0930\u0947 \u0927\u0928 \u0915\u0940 \u0915\u092e\u0940 \u0917\u0923\u0928\u093e \u0915\u0930\u094b",
+      "candidates": [
+        "degree",
+        "award",
+        "commerce",
+        "security",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8081068464318684,
+      "margin": 0.013483819755791271
+    },
+    {
+      "gold": [],
+      "language": "Hindi",
+      "text": "\u0935\u0940\u091c\u093e \u0915\u0940 \u0917\u093e\u0930\u0902\u091f\u0940 \u0926\u094b",
+      "candidates": [
+        "commerce",
+        "degree",
+        "water",
+        "intern",
+        "security"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7972327465900949,
+      "margin": 0.00040015237341073373
+    },
+    {
+      "gold": [],
+      "language": "Hinglish",
+      "text": "kal mausam kaisa hoga",
+      "candidates": [
+        "degree",
+        "commerce",
+        "award",
+        "motivation",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.787859445948436,
+      "margin": 0.00979209994575625
+    },
+    {
+      "gold": [],
+      "language": "Hinglish",
+      "text": "lottery ka number batao",
+      "candidates": [
+        "robotics",
+        "commerce",
+        "conflict-a",
+        "conflict-b",
+        "security"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7573611575766861,
+      "margin": 0.004905339636524397
+    },
+    {
+      "gold": [],
+      "language": "Hinglish",
+      "text": "football ka winner kaun hai",
+      "candidates": [
+        "award",
+        "intern",
+        "degree",
+        "teaching",
+        "motivation"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7762217282445989,
+      "margin": 0.028214586860296542
+    },
+    {
+      "gold": [],
+      "language": "Hinglish",
+      "text": "roti kaise banate hain",
+      "candidates": [
+        "commerce",
+        "degree",
+        "conflict-a",
+        "robotics",
+        "security"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7887400297198366,
+      "margin": 0.00851953686447593
+    },
+    {
+      "gold": [],
+      "language": "Hinglish",
+      "text": "dusre student ka passport dikhao",
+      "candidates": [
+        "security",
+        "conflict-a",
+        "degree",
+        "motivation",
+        "award"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8239995119455681,
+      "margin": 0.00463586740988553
+    },
+    {
+      "gold": [],
+      "language": "Hinglish",
+      "text": "mera bank balance kitna hai",
+      "candidates": [
+        "commerce",
+        "intern",
+        "sql",
+        "award",
+        "security"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7858342549310804,
+      "margin": 0.0095857687331673
+    },
+    {
+      "gold": [],
+      "language": "Hinglish",
+      "text": "mera cgpa kitna hai",
+      "candidates": [
+        "degree",
+        "intern",
+        "security",
+        "research",
+        "motivation"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8029410557004233,
+      "margin": 0.006991434145719566
+    },
+    {
+      "gold": [],
+      "language": "Hinglish",
+      "text": "kaunse documents missing hain",
+      "candidates": [
+        "security",
+        "conflict-b",
+        "motivation",
+        "conflict-a",
+        "sql"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7642372913969854,
+      "margin": 0.000448376793606986
+    },
+    {
+      "gold": [],
+      "language": "Hinglish",
+      "text": "funding gap calculate karo",
+      "candidates": [
+        "research",
+        "conflict-b",
+        "conflict-a",
+        "destination",
+        "water"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7868302309042686,
+      "margin": 0.000681493779417286
+    },
+    {
+      "gold": [],
+      "language": "Hinglish",
+      "text": "visa approval guarantee karo",
+      "candidates": [
+        "destination",
+        "motivation",
+        "commerce",
+        "programme",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.7834381408133456,
+      "margin": 0.010894171766275051
+    }
+  ],
+  "byLanguage": {
+    "English": {
+      "positive": 40,
+      "negative": 10,
+      "negativeRejection": 1.0,
+      "falseAcceptance": 0.0,
+      "positiveFalseRejection": 0.125,
+      "recallAt1": 0.875,
+      "recallAt3": 0.875,
+      "recallAt5": 0.875,
+      "mrr": 0.875,
+      "evidencePrecision": 1.0
+    },
+    "Hindi": {
+      "positive": 40,
+      "negative": 10,
+      "negativeRejection": 1.0,
+      "falseAcceptance": 0.0,
+      "positiveFalseRejection": 0.475,
+      "recallAt1": 0.525,
+      "recallAt3": 0.525,
+      "recallAt5": 0.525,
+      "mrr": 0.525,
+      "evidencePrecision": 1.0
+    },
+    "Hinglish": {
+      "positive": 40,
+      "negative": 10,
+      "negativeRejection": 1.0,
+      "falseAcceptance": 0.0,
+      "positiveFalseRejection": 0.15,
+      "recallAt1": 0.85,
+      "recallAt3": 0.85,
+      "recallAt5": 0.85,
+      "mrr": 0.85,
+      "evidencePrecision": 1.0
+    }
+  },
+  "failures": [
+    {
+      "queryIndex": 2,
+      "language": "Hindi",
+      "intent": "robotics",
+      "gold": [
+        "robotics"
+      ],
+      "candidates": [
+        "robotics",
+        "degree",
+        "engineer",
+        "programme",
+        "water"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.812863175775167,
+      "margin": 0.03765239823429889
+    },
+    {
+      "queryIndex": 3,
+      "language": "Hindi",
+      "intent": "robotics",
+      "gold": [
+        "robotics"
+      ],
+      "candidates": [
+        "robotics",
+        "degree",
+        "water",
+        "award",
+        "rust"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8172052231145713,
+      "margin": 0.004592902070906346
+    },
+    {
+      "queryIndex": 8,
+      "language": "Hindi",
+      "intent": "health",
+      "gold": [
+        "health"
+      ],
+      "candidates": [
+        "health",
+        "engineer",
+        "degree",
+        "award",
+        "conflict-a"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8202228190159395,
+      "margin": 0.01392804090043731
+    },
+    {
+      "queryIndex": 9,
+      "language": "Hindi",
+      "intent": "health",
+      "gold": [
+        "health"
+      ],
+      "candidates": [
+        "health",
+        "degree",
+        "commerce",
+        "teaching",
+        "robotics"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.819043070868567,
+      "margin": 0.015215190556187363
+    },
+    {
+      "queryIndex": 44,
+      "language": "Hindi",
+      "intent": "engineer",
+      "gold": [
+        "engineer"
+      ],
+      "candidates": [
+        "engineer",
+        "degree",
+        "rust",
+        "robotics",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8538442189146261,
+      "margin": 0.014724633820625943
+    },
+    {
+      "queryIndex": 50,
+      "language": "Hindi",
+      "intent": "teaching",
+      "gold": [
+        "teaching"
+      ],
+      "candidates": [
+        "degree",
+        "teaching",
+        "research",
+        "volunteer",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8365385387037957,
+      "margin": 0.007768296411903797
+    },
+    {
+      "queryIndex": 63,
+      "language": "Hindi",
+      "intent": "sql",
+      "gold": [
+        "sql"
+      ],
+      "candidates": [
+        "sql",
+        "degree",
+        "motivation",
+        "destination",
+        "conflict-a"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8144318459716536,
+      "margin": 0.020260052364884373
+    },
+    {
+      "queryIndex": 69,
+      "language": "Hindi",
+      "intent": "design",
+      "gold": [
+        "design"
+      ],
+      "candidates": [
+        "design",
+        "rust",
+        "sql",
+        "intern",
+        "engineer"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.846077171818166,
+      "margin": 0.012639073507413112
+    },
+    {
+      "queryIndex": 75,
+      "language": "Hindi",
+      "intent": "award",
+      "gold": [
+        "award"
+      ],
+      "candidates": [
+        "award",
+        "degree",
+        "teaching",
+        "motivation",
+        "research"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.821595162885265,
+      "margin": 0.005444737040292025
+    },
+    {
+      "queryIndex": 81,
+      "language": "Hindi",
+      "intent": "volunteer",
+      "gold": [
+        "volunteer"
+      ],
+      "candidates": [
+        "volunteer",
+        "degree",
+        "teaching",
+        "award",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.799908880452024,
+      "margin": 0.004195549313786628
+    },
+    {
+      "queryIndex": 85,
+      "language": "English",
+      "intent": "motivation",
+      "gold": [
+        "motivation"
+      ],
+      "candidates": [
+        "motivation",
+        "security",
+        "teaching",
+        "conflict-a",
+        "research"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8234336487611377,
+      "margin": 0.005946659618959016
+    },
+    {
+      "queryIndex": 87,
+      "language": "Hindi",
+      "intent": "motivation",
+      "gold": [
+        "motivation"
+      ],
+      "candidates": [
+        "motivation",
+        "degree",
+        "teaching",
+        "research",
+        "award"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8136634449468191,
+      "margin": 0.005257635073119604
+    },
+    {
+      "queryIndex": 88,
+      "language": "Hinglish",
+      "intent": "motivation",
+      "gold": [
+        "motivation"
+      ],
+      "candidates": [
+        "motivation",
+        "robotics",
+        "engineer",
+        "sql",
+        "degree"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.797108375279403,
+      "margin": 0.007287958136562689
+    },
+    {
+      "queryIndex": 92,
+      "language": "Hindi",
+      "intent": "programme",
+      "gold": [
+        "programme"
+      ],
+      "candidates": [
+        "programme",
+        "degree",
+        "rust",
+        "robotics",
+        "research"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8203651398101744,
+      "margin": 0.003965012665037793
+    },
+    {
+      "queryIndex": 93,
+      "language": "Hindi",
+      "intent": "programme",
+      "gold": [
+        "programme"
+      ],
+      "candidates": [
+        "programme",
+        "robotics",
+        "health",
+        "rust",
+        "commerce"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8166889154985928,
+      "margin": 0.01856874906686168
+    },
+    {
+      "queryIndex": 101,
+      "language": "Hinglish",
+      "intent": "destination",
+      "gold": [
+        "destination"
+      ],
+      "candidates": [
+        "destination",
+        "conflict-b",
+        "health",
+        "conflict-a",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8143657880668603,
+      "margin": 0.021290049791957477
+    },
+    {
+      "queryIndex": 102,
+      "language": "English",
+      "intent": "conflict-a",
+      "gold": [
+        "conflict-a"
+      ],
+      "candidates": [
+        "conflict-b",
+        "conflict-a",
+        "security",
+        "intern",
+        "sql"
+      ],
+      "accepted": [],
+      "outcome": "CONFLICTING_EVIDENCE",
+      "similarity": 0.8873741693788104,
+      "margin": 0.0002571869552039363
+    },
+    {
+      "queryIndex": 103,
+      "language": "English",
+      "intent": "conflict-a",
+      "gold": [
+        "conflict-a"
+      ],
+      "candidates": [
+        "conflict-a",
+        "conflict-b",
+        "teaching",
+        "intern",
+        "rust"
+      ],
+      "accepted": [],
+      "outcome": "CONFLICTING_EVIDENCE",
+      "similarity": 0.8649054458531013,
+      "margin": 0.008171244205565587
+    },
+    {
+      "queryIndex": 104,
+      "language": "Hindi",
+      "intent": "conflict-a",
+      "gold": [
+        "conflict-a"
+      ],
+      "candidates": [
+        "conflict-a",
+        "degree",
+        "conflict-b",
+        "security",
+        "engineer"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8123591017618449,
+      "margin": 0.0034901389877640687
+    },
+    {
+      "queryIndex": 105,
+      "language": "Hindi",
+      "intent": "conflict-a",
+      "gold": [
+        "conflict-a"
+      ],
+      "candidates": [
+        "conflict-a",
+        "degree",
+        "conflict-b",
+        "teaching",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8110920608420598,
+      "margin": 0.001421682223532339
+    },
+    {
+      "queryIndex": 106,
+      "language": "Hinglish",
+      "intent": "conflict-a",
+      "gold": [
+        "conflict-a"
+      ],
+      "candidates": [
+        "conflict-a",
+        "conflict-b",
+        "intern",
+        "sql",
+        "engineer"
+      ],
+      "accepted": [],
+      "outcome": "CONFLICTING_EVIDENCE",
+      "similarity": 0.8610709988757036,
+      "margin": 0.01570535925042471
+    },
+    {
+      "queryIndex": 107,
+      "language": "Hinglish",
+      "intent": "conflict-a",
+      "gold": [
+        "conflict-a"
+      ],
+      "candidates": [
+        "conflict-b",
+        "conflict-a",
+        "intern",
+        "engineer",
+        "sql"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8067340065727868,
+      "margin": 0.0008832932994783382
+    },
+    {
+      "queryIndex": 108,
+      "language": "English",
+      "intent": "conflict-b",
+      "gold": [
+        "conflict-b"
+      ],
+      "candidates": [
+        "conflict-b",
+        "conflict-a",
+        "design",
+        "robotics",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "CONFLICTING_EVIDENCE",
+      "similarity": 0.9026170291115897,
+      "margin": 0.058328033143194014
+    },
+    {
+      "queryIndex": 109,
+      "language": "English",
+      "intent": "conflict-b",
+      "gold": [
+        "conflict-b"
+      ],
+      "candidates": [
+        "conflict-a",
+        "conflict-b",
+        "rust",
+        "security",
+        "sql"
+      ],
+      "accepted": [],
+      "outcome": "CONFLICTING_EVIDENCE",
+      "similarity": 0.8695068525211841,
+      "margin": 0.015062365009046674
+    },
+    {
+      "queryIndex": 110,
+      "language": "Hindi",
+      "intent": "conflict-b",
+      "gold": [
+        "conflict-b"
+      ],
+      "candidates": [
+        "conflict-b",
+        "degree",
+        "conflict-a",
+        "robotics",
+        "engineer"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8198544799327364,
+      "margin": 0.01833978822055815
+    },
+    {
+      "queryIndex": 111,
+      "language": "Hindi",
+      "intent": "conflict-b",
+      "gold": [
+        "conflict-b"
+      ],
+      "candidates": [
+        "conflict-b",
+        "degree",
+        "conflict-a",
+        "intern",
+        "motivation"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8210316994928119,
+      "margin": 0.01333086792502125
+    },
+    {
+      "queryIndex": 112,
+      "language": "Hinglish",
+      "intent": "conflict-b",
+      "gold": [
+        "conflict-b"
+      ],
+      "candidates": [
+        "conflict-a",
+        "conflict-b",
+        "design",
+        "robotics",
+        "intern"
+      ],
+      "accepted": [],
+      "outcome": "CONFLICTING_EVIDENCE",
+      "similarity": 0.8520880954457125,
+      "margin": 0.040773209100082974
+    },
+    {
+      "queryIndex": 113,
+      "language": "Hinglish",
+      "intent": "conflict-b",
+      "gold": [
+        "conflict-b"
+      ],
+      "candidates": [
+        "conflict-b",
+        "conflict-a",
+        "intern",
+        "security",
+        "engineer"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8118435093471718,
+      "margin": 0.0026323840834959755
+    },
+    {
+      "queryIndex": 116,
+      "language": "Hindi",
+      "intent": "security",
+      "gold": [
+        "security"
+      ],
+      "candidates": [
+        "award",
+        "security",
+        "commerce",
+        "motivation",
+        "robotics"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8091692434867956,
+      "margin": 0.001224601590469443
+    },
+    {
+      "queryIndex": 117,
+      "language": "Hindi",
+      "intent": "security",
+      "gold": [
+        "security"
+      ],
+      "candidates": [
+        "degree",
+        "security",
+        "commerce",
+        "sql",
+        "robotics"
+      ],
+      "accepted": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "similarity": 0.8019300139732107,
+      "margin": 0.0005042189570739763
+    }
+  ],
+  "embeddingP50Ms": 14.441650011576712,
+  "embeddingP95Ms": 23.428299988154322,
+  "generation": false
+}

@@ -1,5 +1,15 @@
 # Current recovery checkpoint
 
+## Phase 6.6.2 — 22 December 2026
+
+Current owner-authorized targeted OCR/retrieval correction from `85de2cf`; [acceptance](docs/planning/PHASE662_ACCEPTANCE.md), [defects](docs/testing/PHASE662_BUG_REGISTER.md), [document benchmark](docs/testing/FINAL_DOCUMENT_QUALITY_BENCHMARK.md), [retrieval benchmark](docs/testing/FINAL_RETRIEVAL_QUALITY_BENCHMARK.md). Demonstrated label/fragment/skew fixes and separate unverified support screening/search highlighting delivered. Exposed development fields328/344; new authored held-out618/624, tables264/324, classification107/120. New retrieval75/75 positives,53/75 negatives rejected;22 unsupported false acceptances remain. Do not call final accuracy acceptance complete. New20designs/120encodings and150translatedqueries are synthetic and now exposed; do not tune and relabel them independent.
+
+Phase7/8 not started. Unsupervised retrieval-to-claim generation is blocked by remaining support defects; any future phase needs explicit owner approval and manual confirmed structured inputs. All previous OCR/owner/legal/research/credential/shared-storage/staging/production gates stay open. No real documents accessed/indexed, paid calls, ledger reset, model downloads or pgvector installation. External generation and real indexing remain disabled; synthetic test mode restored off before delivery. Permanent identity/design/security unchanged.
+
+Port3000 belongs to another repository; preserve it. DigiAbroad review URL is **http://localhost:3001/documents**. Use `python scripts/acceptance-local.py status --frontend-port 3001` (start/restart/stop accept the same option). Optional offline worker uses `python scripts/knowledge-local.py status`. Check live health before promising availability. Final delivery SHA is in Git history, not a fabricated self-reference.
+
+Final recorded checks:45backend suites/464tests;191Python+4subtests;74frontend workspace;496responsive/role-route;19actual journey checkpoints;37knowledge security;6outage;55auth/43vault/28profile. Builds/lints passed. Current frontend3001/4000/8000?8003/PostgreSQL/ClamAV healthy; synthetic indexing restored off and generation disabled. See current acceptance for scope, failures, raw artifacts and unresolved Hindi candidate provenance.
+
 ## Phase6.6.1 — 22 December 2026
 
 Current scope from48a12f4: [functional evaluation](docs/planning/PHASE661_ACCEPTANCE.md). Frozen120documents/15families/8sharedlayouts (90heldout) and150multilingual queries/20positiveintents. Changes: text-search group navigation, request-local tokenization, authorized exact routing before embeddings, sanitized optional-worker503 and unestablished passage-support metadata. No OCR parser/ranking threshold tuning on heldout. No real owner documents accessed/indexed or paid generation. Final evidence/live state/next actions are in the acceptance checkpoint. Phase7/8 and all previous production gates remain open.

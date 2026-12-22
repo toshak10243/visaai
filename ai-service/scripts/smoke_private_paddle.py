@@ -50,7 +50,7 @@ def main():
         )
     (
         Path(__file__).resolve().parents[2]
-        / ("docs/testing/results/phase661-paddle.json" if '--phase661' in sys.argv else "docs/testing/results/phase42-private-paddle-http.json")
+        / ("docs/testing/results/phase662-paddle.json" if '--phase662' in sys.argv else "docs/testing/results/phase661-paddle.json" if '--phase661' in sys.argv else "docs/testing/results/phase42-private-paddle-http.json")
     ).write_text(
         json.dumps(
             {

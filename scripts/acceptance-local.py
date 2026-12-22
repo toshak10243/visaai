@@ -7,7 +7,7 @@ import httpx,psutil
 from dotenv import dotenv_values
 
 def main():
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('action',choices=['start','status','stop','restart']);args=parser.parse_args()
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('action',choices=['start','status','stop','restart']);parser.add_argument('--frontend-port',type=int,choices=[3000,3001],default=3000);args=parser.parse_args();frontend_port=args.frontend_port
  env={**os.environ,**{k:v for k,v in dotenv_values(ROOT/'.env').items() if v is not None}}
  runtime=ROOT/'.local-tools/acceptance-runtime';runtime.mkdir(parents=True,exist_ok=True)
  state=runtime/'processes.json';owned=json.loads(state.read_text()) if state.exists() else []
@@ -31,7 +31,7 @@ def main():
    except psutil.NoSuchProcess:pass
    watchstate.unlink()
   # User authorizes repository app restart; verify cwd/entry before stopping any PID.
-  for port,folder,marker in [(3000,'frontend','next'),(4000,'backend','dist/main')]:
+  for port,folder,marker in [(frontend_port,'frontend','next'),(4000,'backend','dist/main')]:
    for p in listeners(port):
     if not app_process(p,folder,marker):raise RuntimeError('Unrelated process owns app port')
     for child in p.children(recursive=True):child.terminate()
@@ -47,13 +47,13 @@ def main():
   env['LOCAL_OCR_ACCEPTANCE']='true';run([sys.executable,str(ROOT/'scripts/ocr-local.py'),'start','--acceptance'])
   for port,folder,command,marker in [
     (4000,'backend',['node','dist/main.js'],'dist/main'),
-    (3000,'frontend',['node','node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port','3000'],'next')]:
+    (frontend_port,'frontend',['node','node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port',str(frontend_port)],'next')]:
    processes=listeners(port)
    if processes:
     if any(not app_process(p,folder,marker) for p in processes):raise RuntimeError('Unexpected app port owner')
     if port==4000 and any(p.environ().get('LOCAL_OCR_ACCEPTANCE')!='true' for p in processes):raise RuntimeError('Existing backend not in acceptance mode; use restart')
     continue
-   childenv={**env,'LOCAL_OCR_ACCEPTANCE':'true','OCR_AI_LIVE_APPROVED':'false','OCR_AI_FALLBACK_ENABLED':'false','OCR_AI_TEST_OWNER_IDS':'','GEMINI_API_KEY':'','OPENAI_API_KEY':'','ANTHROPIC_API_KEY':'','INTERVIEW_AI_ENABLED':'false','DOCUMENT_ALLOW_UNSCANNED_DEVELOPMENT':'false'}
+   childenv={**env,'FRONTEND_URL':f'http://localhost:{frontend_port}','KNOWLEDGE_SYNTHETIC_ENABLED':os.environ.get('KNOWLEDGE_SYNTHETIC_ENABLED','false'),'LOCAL_OCR_ACCEPTANCE':'true','OCR_AI_LIVE_APPROVED':'false','OCR_AI_FALLBACK_ENABLED':'false','OCR_AI_TEST_OWNER_IDS':'','GEMINI_API_KEY':'','OPENAI_API_KEY':'','ANTHROPIC_API_KEY':'','INTERVIEW_AI_ENABLED':'false','DOCUMENT_ALLOW_UNSCANNED_DEVELOPMENT':'false'}
    log=(runtime/f'{folder}.log').open('ab')
    try:p=subprocess.Popen(command,cwd=ROOT/folder,env=childenv,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
    finally:log.close()
@@ -70,11 +70,11 @@ def main():
     watcher=subprocess.Popen([sys.executable,str(ROOT/'scripts/scanner-watch.py'),'run'],cwd=ROOT,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
    watchstate.write_text(json.dumps({'pid':watcher.pid,'created':psutil.Process(watcher.pid).create_time()}))
   for _ in range(30):
-   if listeners(3000) and listeners(4000):break
+   if listeners(frontend_port) and listeners(4000):break
    time.sleep(1)
  def http_status():
   status=[]
-  for port,route in [(3000,'/login'),(4000,'/api/v1/auth/policies'),(8000,'/api/v1/documents/capabilities'),(8001,'/api/v1/documents/capabilities'),(8002,'/api/v1/documents/capabilities')]:
+  for port,route in [(frontend_port,'/login'),(4000,'/api/v1/auth/policies'),(8000,'/api/v1/documents/capabilities'),(8001,'/api/v1/documents/capabilities'),(8002,'/api/v1/documents/capabilities')]:
    try:
     r=httpx.get(f'http://127.0.0.1:{port}{route}',headers={'X-Service-Key':env.get('OCR_SERVICE_KEY','')} if port>=8000 else {},timeout=8,trust_env=False)
     status.append({'port':port,'httpStatus':r.status_code,'healthy':r.status_code==200})
@@ -99,7 +99,7 @@ def main():
  backend=listeners(4000)
  workers=[p for port in (8000,8001,8002) for p in listeners(port)]
  disabled=bool(backend) and len(workers)>=3 and all(p.environ().get('LOCAL_OCR_ACCEPTANCE')=='true' and not p.environ().get('GEMINI_API_KEY') and not p.environ().get('OPENAI_API_KEY') for p in backend+workers) and all(p.environ().get('OCR_AI_LIVE_APPROVED')=='false' and not p.environ().get('OCR_AI_TEST_OWNER_IDS') for p in backend)
- print(json.dumps({'services':status,'clamav':'PONG','externalGenerationDisabled':disabled,'url':'http://localhost:3000/documents','database':'SELECT 1 passed'}))
+ print(json.dumps({'services':status,'clamav':'PONG','externalGenerationDisabled':disabled,'url':f'http://localhost:{frontend_port}/documents','database':'SELECT 1 passed'}))
  if not disabled or not all(s['healthy'] for s in status):raise RuntimeError('Readiness check incomplete')
 
 if __name__=='__main__':

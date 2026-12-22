@@ -180,3 +180,18 @@ export function evidenceContext(
     })),
   };
 }
+
+// Compute only on already authorized decrypted chunks; no global private cache.
+export function semanticSupport(chunks: Chunk[], vector?: number[]) {
+  if (!vector) return undefined;
+  const scores = chunks
+    .filter((c) => c.vector?.length === vector.length)
+    .map((c) => ({
+      id: c.id,
+      score: c.vector!.reduce((sum, n, i) => sum + n * vector[i], 0),
+    }))
+    .sort((a, b) => b.score - a.score);
+  return scores.length > 1
+    ? { ...scores[0], margin: scores[0].score - scores[1].score }
+    : undefined;
+}

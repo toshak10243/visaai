@@ -1,5 +1,11 @@
 # Local security regression
 
+## Phase 6.6.2 checkpoint — 22 December 2026
+
+Read [current acceptance](../planning/PHASE662_ACCEPTANCE.md) for scoped results and unresolved defects. Current DigiAbroad URL is http://localhost:3001/documents because3000 belongs to another repository. Use `python scripts/acceptance-local.py status --frontend-port 3001`. Keep real indexing and external generation disabled; no new owner-document authorization or real sample was exercised. All prior gates remain open.
+
+Separate support outcomes are unverified heuristics, not entailment or factual confidence. New retrieval heldout rejects53/75negatives but accepts22unsupported queries; positives75/75, while old development rejects30/120valid queries. New OCR fields618/624 coexist with264/324ordered table cells and107/120classification. Future consumers require explicit confirmed facts and manual support checks; no Phase7/8 or final accuracy/production approval. Observed timings do not establish controlled per-stage speedups, peak RAM reductions or capacity. Historical reports below stay unchanged.
+
 17 December 2026. Authorized localhost/synthetic scope, baseline `9377bf6`. This is not penetration-test certification.
 
 Executed isolated PostgreSQL auth suite: 55 checks covering hashed OTP limits/replay, encrypted mail, session rotation/reuse/multi-device expiry, consent, invitations/admin restrictions and reset concurrency. Isolated vault suite: 43 checks for encryption/integrity, ownership, version/replacement preservation, quota races and fenced jobs. Its parser/transport fixtures are distinct from the 34 actual live ClamAV checks, including safe EICAR handling. No real malware or owner-data mutation was used.

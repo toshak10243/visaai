@@ -166,12 +166,12 @@ def distance(a,b):
     return row[-1]
 
 
-def evaluate(label):
+def evaluate(label, phase='phase661'):
     from app.document_intelligence.pipeline import analyze
     from app.core.config import settings
     settings.OCR_SECONDARY_ENABLED=False
     corpus=generate();records=[];proc=psutil.Process()
-    target=ROOT/f'docs/testing/results/phase661-documents-{label}.json'
+    target=ROOT/f'docs/testing/results/{phase}-documents-{label}.json'
     for case in corpus['cases']:
         data=(STORE/case['file']).read_bytes();assert hashlib.sha256(data).hexdigest()==case['sha256']
         samples=[];stop=threading.Event()
@@ -203,12 +203,12 @@ def evaluate(label):
         finally:stop.set();thread.join()
         row.update(durationMs=round((time.perf_counter()-start)*1000,2),cpuSeconds=round(time.process_time()-cpu,3),sampledPeakRssBytes=max(samples or [proc.memory_info().rss]));records.append(row)
         target.write_text(json.dumps(dict(manifestSha256=hashlib.sha256((STORE/'manifest.json').read_bytes()).hexdigest(),syntheticOnly=True,
-            baselineHead='48a12f4',secondaryEnabled=False,records=records),indent=2)+'\n')
+            baselineHead='85de2cf' if phase=='phase662' else '48a12f4',secondaryEnabled=False,records=records),indent=2)+'\n')
         print(case['id'],case['format'],row['status'],round(row['durationMs']),flush=True)
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['freeze','baseline','final']);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['freeze','baseline','final']);p.add_argument('--phase',default='phase661',choices=['phase661','phase662']);a=p.parse_args()
     if a.action=='freeze':
         c=generate();print(json.dumps(dict(documents=len(c['cases']),layouts=c['layoutRecipes'],splits=dict(collections.Counter(x['split'] for x in c['cases'])),manifestSha256=hashlib.sha256((STORE/'manifest.json').read_bytes()).hexdigest())))
-    else:evaluate(a.action)
+    else:evaluate(a.action,a.phase)

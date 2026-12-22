@@ -1,6 +1,8 @@
 # DigiAbroad documentation index
 
-Updated22December2026: **126 first-party Markdown files**. Recover through [AGENTS](../AGENTS.md), [current context](../CURRENT_CONTEXT.md) and [Phase6.6.1 acceptance](planning/PHASE661_ACCEPTANCE.md). Historical reports remain dated evidence, not current production approval. JSON/CSV/code/assets require the repository; private artifacts and dependencies are excluded from the sanitized Markdown ZIP.
+Updated 22 December 2026: **130 first-party Markdown files**. Recover through [AGENTS](../AGENTS.md), [current context](../CURRENT_CONTEXT.md) and [Phase 6.6.2 acceptance](planning/PHASE662_ACCEPTANCE.md). Historical evidence is preserved, not current production approval. JSON/CSV/code/assets require the repository; private artifacts and dependencies are excluded from the sanitized Markdown ZIP.
+
+Latest: [document benchmark](testing/FINAL_DOCUMENT_QUALITY_BENCHMARK.md), [retrieval benchmark](testing/FINAL_RETRIEVAL_QUALITY_BENCHMARK.md), [defect register](testing/PHASE662_BUG_REGISTER.md). Quality targets remain partly unmet. Phase7/8 are not authorized; real indexing/external generation remain disabled.
 
 ## Markdown inventory
 
@@ -105,6 +107,7 @@ Updated22December2026: **126 first-party Markdown files**. Recover through [AGEN
 - [docs/planning/PHASE65_STABILIZATION_ACCEPTANCE.md](planning/PHASE65_STABILIZATION_ACCEPTANCE.md)
 - [docs/planning/PHASE65_UI_ACCEPTANCE.md](planning/PHASE65_UI_ACCEPTANCE.md)
 - [docs/planning/PHASE661_ACCEPTANCE.md](planning/PHASE661_ACCEPTANCE.md)
+- [docs/planning/PHASE662_ACCEPTANCE.md](planning/PHASE662_ACCEPTANCE.md)
 - [docs/planning/PHASE66_ACCEPTANCE.md](planning/PHASE66_ACCEPTANCE.md)
 - [docs/planning/PHASE6_ACCEPTANCE.md](planning/PHASE6_ACCEPTANCE.md)
 - [docs/planning/PHASE6_AUDIT.md](planning/PHASE6_AUDIT.md)
@@ -134,6 +137,8 @@ Updated22December2026: **126 first-party Markdown files**. Recover through [AGEN
 - [docs/testing/BUG_FIX_REGISTER.md](testing/BUG_FIX_REGISTER.md)
 - [docs/testing/DOCUMENT_PERFORMANCE_TESTING.md](testing/DOCUMENT_PERFORMANCE_TESTING.md)
 - [docs/testing/END_TO_END_TEST_REPORT.md](testing/END_TO_END_TEST_REPORT.md)
+- [docs/testing/FINAL_DOCUMENT_QUALITY_BENCHMARK.md](testing/FINAL_DOCUMENT_QUALITY_BENCHMARK.md)
+- [docs/testing/FINAL_RETRIEVAL_QUALITY_BENCHMARK.md](testing/FINAL_RETRIEVAL_QUALITY_BENCHMARK.md)
 - [docs/testing/INDEPENDENT_DOCUMENT_BENCHMARK.md](testing/INDEPENDENT_DOCUMENT_BENCHMARK.md)
 - [docs/testing/INDEPENDENT_RETRIEVAL_BENCHMARK.md](testing/INDEPENDENT_RETRIEVAL_BENCHMARK.md)
 - [docs/testing/OCR_ACCURACY_BENCHMARK.md](testing/OCR_ACCURACY_BENCHMARK.md)
@@ -144,6 +149,7 @@ Updated22December2026: **126 first-party Markdown files**. Recover through [AGEN
 - [docs/testing/PERFORMANCE_BASELINE.md](testing/PERFORMANCE_BASELINE.md)
 - [docs/testing/PERFORMANCE_TESTING.md](testing/PERFORMANCE_TESTING.md)
 - [docs/testing/PHASE661_BUG_REGISTER.md](testing/PHASE661_BUG_REGISTER.md)
+- [docs/testing/PHASE662_BUG_REGISTER.md](testing/PHASE662_BUG_REGISTER.md)
 - [docs/testing/PHASE66_TEST_MATRIX.md](testing/PHASE66_TEST_MATRIX.md)
 - [docs/testing/PROGRAMME_DETAIL_SPACING.md](testing/PROGRAMME_DETAIL_SPACING.md)
 - [docs/testing/RAG_RETRIEVAL_BENCHMARK.md](testing/RAG_RETRIEVAL_BENCHMARK.md)

@@ -16,6 +16,16 @@ def quality_and_prepare(image):
 
 
 def group_ocr_rows(lines):
+    import statistics
+    slopes=[]
+    for item in lines:
+        box=item.get('bbox')
+        if box and len(box)==4:
+            dx=box[1][0]-box[0][0];dy=box[1][1]-box[0][1]
+            height=max(p[1] for p in box)-min(p[1] for p in box)
+            if dx>max(60,height*2) and abs(dy/dx)<.15:
+                slopes.append(dy/dx)
+    slope=statistics.median(slopes) if len(slopes)>=3 else 0
     # Do not merge different vertical text lines into a fictitious horizontal table row.
     boxed = [x for x in lines if x.get("bbox")]
     if (
@@ -31,7 +41,7 @@ def group_ocr_rows(lines):
     rows = []
     for item in lines:
         box = item.get("bbox")
-        y = sum(p[1] for p in box) / len(box) if box else None
+        y = sum(p[1]-slope*p[0] for p in box) / len(box) if box else None
         h = max(p[1] for p in box) - min(p[1] for p in box) if box else 0
         target = next(
             (

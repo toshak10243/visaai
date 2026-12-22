@@ -17,3 +17,7 @@ Current 22 December 2026. See [product decisions](../../PRODUCT_MEMORY.md) and [
 - Relevant email notifications and accessible expert support required; queue tests are not inbox acceptance, 24/7 wording is not proven SLA.
 - Preserve historical failures, ledgers, reports, deferred gates. No new paid generation. Phase 7 awaits explicit master prompt.
 - Update repository memory after meaningful sessions so development survives fresh chats; never put secrets/private artifacts into memory/Git/archive.
+
+## Phase 6.6.2 — targeted correction authority, 22 December 2026
+
+See [acceptance](../planning/PHASE662_ACCEPTANCE.md) and [defect register](../testing/PHASE662_BUG_REGISTER.md). Preserve original evidence/history; field parsing views can split known labelled fragments, and sloped row grouping uses original-coordinate projection. Retrieval support is a separate unverified heuristic; semantic backoff stays partial, exact facts use deterministic services. No broad architecture/engine replacement or new infrastructure. Old and new exposed heldouts must not become independent claims after tuning. New tables/classification and unsupported-query false acceptances remain local quality issues, not externally blocked work. No real access/indexing or paid calls; previous ledgers/gates preserved. Port3000 is unrelated; explicit3001 testing preserves ownership guard. Phase7/8 still require approval, no generation implemented.

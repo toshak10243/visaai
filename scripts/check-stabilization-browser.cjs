@@ -1,3 +1,4 @@
+const FRONTEND = process.env.ACCEPTANCE_FRONTEND_URL || "http://localhost:3000";
 // Local synthetic-only UI inventory. Screenshots remain ignored; no owner accounts or provider calls.
 const {
   chromium,
@@ -112,7 +113,7 @@ async function main() {
     failures = [],
     accessibility = [],
     interactions = [];
-  const phase = process.env.PHASE661_ACCEPTANCE==='true'?"phase661":process.env.PHASE66_JOURNEY==='true'?"phase66":"stabilization";
+  const phase = process.env.PHASE662_ACCEPTANCE==='true'?"phase662":process.env.PHASE661_ACCEPTANCE==='true'?"phase661":process.env.PHASE66_JOURNEY==='true'?"phase66":"stabilization";
   await fs.mkdir(".local-tools/browser-evidence/ui65-" + phase, {
     recursive: true,
   });
@@ -155,7 +156,7 @@ async function main() {
             path: new URL(r.url()).pathname,
           });
       });
-      await page.goto("http://localhost:3000/login");
+      await page.goto(`${FRONTEND}/login`);
       await page.locator("#login-email").fill(email);
       await page.locator("#login-password").fill(password);
       await page
@@ -175,7 +176,7 @@ async function main() {
             ].includes(r),
           )
         : routes) {
-        await page.goto("http://localhost:3000" + route);
+        await page.goto(FRONTEND + route);
         await page.locator(".workspace-content").waitFor();
         await page.waitForTimeout(250);
         if (route === "/admin/accounts") {
@@ -282,7 +283,7 @@ async function main() {
           interactions.push(name);
         };
         await page.setViewportSize({ width: 1440, height: 1000 });
-        await page.goto("http://localhost:3000/dashboard");
+        await page.goto(`${FRONTEND}/dashboard`);
         const collapse = page.getByRole("button", {
           name: "Toggle sidebar compact mode",
           exact: true,
@@ -332,7 +333,7 @@ async function main() {
           await account.evaluate((e) => document.activeElement === e),
           "Account Escape restores focus",
         );
-        await page.goto("http://localhost:3000/universities");
+        await page.goto(`${FRONTEND}/universities`);
         await page
           .getByRole("button", { name: "Search & filters", exact: true })
           .click();
@@ -373,7 +374,7 @@ async function main() {
       "/privacy",
     ]) {
       if (route === "/forgot-username") continue; // This is an API flow, not an implemented page.
-      await guest.goto("http://localhost:3000" + route);
+      await guest.goto(FRONTEND + route);
       await guest.waitForTimeout(150);
       for (const width of widths) {
         await guest.setViewportSize({ width, height: 1000 });

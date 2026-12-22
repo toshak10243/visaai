@@ -1,3 +1,4 @@
+const FRONTEND = process.env.ACCEPTANCE_FRONTEND_URL || "http://localhost:3000";
 // Invoked only by the explicit Phase 6.6 synthetic browser workflow.
 const assert = require("assert/strict");
 const { execFileSync } = require("child_process");
@@ -13,6 +14,7 @@ module.exports = async ({ page, db, owner, call, mark, academicId }) => {
           JSON.stringify([
             path.resolve("ai-service/.packages"),
             path.resolve("ai-service/tests"),
+            path.resolve("ai-service/scripts"),
           ]) +
           `;from docx import Document;from intelligence_fixtures import image_fixture
 text=${JSON.stringify("SPECIMEN RESUME\nFull Name: Synthetic Journey\nSoftware Developer\nSummary\nBuilds backend services for solar projects.\nSkills\nPython, React, PostgreSQL\nProjects\nSolarFlow: Built a Python customer management backend." + extra)}
@@ -24,22 +26,28 @@ if ${JSON.stringify(kind)}=='docx':
  out=io.BytesIO();d.save(out);sys.stdout.buffer.write(out.getvalue())
 else:
  from PIL import Image
- im=Image.open(io.BytesIO(image_fixture(text)));out=io.BytesIO();im.convert('RGB').save(out,format='PDF');sys.stdout.buffer.write(out.getvalue())`,
+ im=Image.open(io.BytesIO(image_fixture(text)));out=io.BytesIO();im.convert('RGB').save(out,format='JPEG' if ${JSON.stringify(kind)}=='jpeg' else 'PDF')
+ if ${JSON.stringify(kind)}=='hybrid':
+  import pypdfium2 as pdfium
+  from benchmark_phase661_documents import native_pdf
+  scanned=pdfium.PdfDocument(out.getvalue());native=pdfium.PdfDocument(native_pdf(text.splitlines(),[],0));native.import_pages(scanned);out=io.BytesIO();native.save(out)
+ sys.stdout.buffer.write(out.getvalue())`,
       ],
       { maxBuffer: 10 * 1024 * 1024 },
     );
   async function upload(kind) {
-    await page.goto("http://localhost:3000/documents");
+    const fileName = kind === 'docx' ? 'SPECIMEN-phase66.docx' : `SPECIMEN-phase66-${kind}.${kind==='jpeg'?'jpg':'pdf'}`;
+    await page.goto(`${FRONTEND}/documents`);
     await page.locator("#vault-upload-type").selectOption("resume");
     await page.getByLabel(/^Automatically extract information/).check();
     await page
       .locator("#vault-file-input")
       .setInputFiles({
-        name: `SPECIMEN-phase66.${kind === "docx" ? "docx" : "pdf"}`,
+        name: fileName,
         mimeType:
           kind === "docx"
             ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            : "application/pdf",
+            : kind === "jpeg" ? "image/jpeg" : "application/pdf",
         buffer: generated(kind),
       });
     await page
@@ -50,14 +58,14 @@ else:
       doc = (
         await db.query(
           'SELECT id FROM documents WHERE "userId"=$1 AND "originalFileName"=$2 ORDER BY "createdAt" DESC LIMIT 1',
-          [owner, `SPECIMEN-phase66.${kind === "docx" ? "docx" : "pdf"}`],
+          [owner, fileName],
         )
       ).rows[0];
       if (doc) break;
       await sleep(1000);
     }
     assert(doc, "Synthetic upload persisted");
-    await page.goto(`http://localhost:3000/documents/${doc.id}/review`);
+    await page.goto(`${FRONTEND}/documents/${doc.id}/review`);
     await page.locator("#ocr-fullName").waitFor({ timeout: 180000 });
     const history = await call("GET", `/documents/${doc.id}/extractions`);
     const row = history[0];
@@ -71,6 +79,7 @@ else:
     if (kind === "docx")
       assert(result.data.rawText.includes("Synthetic footer content"));
     else assert(result.data.pages.some((p) => p.method !== "pdf-text"));
+    if (kind === 'hybrid') assert(result.data.pages.some(p => p.method === 'pdf-text'));
     await page
       .getByRole("button", { name: "Confirm information", exact: true })
       .click();
@@ -91,6 +100,12 @@ else:
     .getByRole("status")
     .filter({ hasText: "1 matching page" })
     .waitFor();
+  if (process.env.PHASE662_ACCEPTANCE === 'true') {
+    await page.getByText('Word logical content', {exact:false}).first().click();
+    assert(await page.locator('mark').filter({hasText:'footer'}).count() > 0);
+    await page.getByLabel('Find text in this extraction').fill(' footer ');
+    assert(await page.locator('mark').filter({hasText:'footer'}).count() > 0);
+  }
   await page
     .getByRole("checkbox", { name: /Allow this confirmed specimen/ })
     .check();
@@ -140,6 +155,15 @@ else:
       (e) => e.versionId && e.resultId && e.trust === "untrusted-source-data",
     ),
   );
+  if (process.env.PHASE662_ACCEPTANCE === 'true') {
+    const unsupported = await call('POST', `/documents/${native.doc}/knowledge/retrieve`, {
+      query: 'tomorrow weather forecast', mode:'hybrid', purpose:'future-interview'
+    });
+    assert.equal(unsupported.status, 'INSUFFICIENT_EVIDENCE');
+    assert.equal(unsupported.evidence.length, 0);
+    assert.equal(unsupported.support.factualVerification, false);
+    mark('Phase662 irrelevant semantic query abstains without evidence');
+  }
   const multi = await call("POST", "/knowledge/context", {
     documents: [native.doc],
     query: "Python backend",
@@ -199,7 +223,7 @@ else:
   );
   if(process.env.PHASE661_ACCEPTANCE==='true') {
     const before=await call('GET',`/documents/${native.doc}/details`);
-    await page.goto('http://localhost:3000/documents');
+    await page.goto(`${FRONTEND}/documents`);
     const row=page.getByRole('row').filter({hasText:'SPECIMEN-phase66.docx'});
     await row.getByRole('button',{name:/Open details/}).click();
     await page.getByLabel('Choose replacement document').setInputFiles({name:'SPECIMEN-replacement.docx',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',buffer:generated('docx','\nAdditional specimen replacement evidence')});
@@ -221,6 +245,12 @@ else:
   mark(
     "Phase66 actual scanned PDF ClamAV/OCR/confirmation without external generation",
   );
+  if (process.env.PHASE662_ACCEPTANCE === 'true') {
+    await upload('jpeg');
+    mark('Phase662 actual JPEG upload/clean scan/OCR/review/explicit confirmation');
+    await upload('hybrid');
+    mark('Phase662 actual mixed PDF upload/clean scan/OCR/review/explicit confirmation');
+  }
   for (const width of process.env.PHASE661_ACCEPTANCE==='true'?[360,390,430,768,1024,1280,1440,1920]:[390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     assert(await page.locator("#extracted-content-query").isVisible());

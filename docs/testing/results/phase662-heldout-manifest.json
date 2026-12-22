@@ -1,0 +1,2709 @@
+{
+  "syntheticOnly": true,
+  "frozenBeforeEvaluation": true,
+  "documentDesigns": 20,
+  "layoutRelationshipFamilies": 2,
+  "balancedEncodings": true,
+  "cases": [
+    {
+      "id": "academic-0-jpeg",
+      "family": "academic",
+      "design": "academic-paired-columns",
+      "format": "jpeg",
+      "file": "academic-0-jpeg.jpg",
+      "sha256": "8152bc4b46aa80bc0c7d7b855524e30265f44773c0b736ff1e33001b98099ccf",
+      "fields": {
+        "fullName": "Specimen River",
+        "institution": "Fictional Ridge Academy",
+        "passingYear": "2024",
+        "obtainedMarks": "249",
+        "maximumMarks": "300",
+        "percentage": "83.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Algorithms",
+          "100",
+          "87"
+        ],
+        [
+          "Networks",
+          "100",
+          "79"
+        ],
+        [
+          "Writing",
+          "100",
+          "83"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSENIOR SECONDARY EXAMINATION MARKSHEET\nStudent Name: Specimen River\nInstitution: Fictional Ridge Academy\nPassing Year: 2024\nObtained Marks: 249\nMaximum Marks: 300\nPercentage: 83.00%\nSubject | Maximum | Obtained\nAlgorithms | 100 | 87\nNetworks | 100 | 79\nWriting | 100 | 83",
+      "split": "held-out"
+    },
+    {
+      "id": "academic-0-png",
+      "family": "academic",
+      "design": "academic-paired-columns",
+      "format": "png",
+      "file": "academic-0-png.png",
+      "sha256": "3df898f7108b7fb159050b67582ccca7c86a00c8fa0559e26b1f4aa5cfa3f870",
+      "fields": {
+        "fullName": "Specimen River",
+        "institution": "Fictional Ridge Academy",
+        "passingYear": "2024",
+        "obtainedMarks": "249",
+        "maximumMarks": "300",
+        "percentage": "83.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Algorithms",
+          "100",
+          "87"
+        ],
+        [
+          "Networks",
+          "100",
+          "79"
+        ],
+        [
+          "Writing",
+          "100",
+          "83"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSENIOR SECONDARY EXAMINATION MARKSHEET\nStudent Name: Specimen River\nInstitution: Fictional Ridge Academy\nPassing Year: 2024\nObtained Marks: 249\nMaximum Marks: 300\nPercentage: 83.00%\nSubject | Maximum | Obtained\nAlgorithms | 100 | 87\nNetworks | 100 | 79\nWriting | 100 | 83",
+      "split": "held-out"
+    },
+    {
+      "id": "academic-0-scanned-pdf",
+      "family": "academic",
+      "design": "academic-paired-columns",
+      "format": "scanned-pdf",
+      "file": "academic-0-scanned-pdf.pdf",
+      "sha256": "517b3a3f562e0ef7d0c96f0a38875a3cf6c557d6f80e42358ffcb5024ab99a88",
+      "fields": {
+        "fullName": "Specimen River",
+        "institution": "Fictional Ridge Academy",
+        "passingYear": "2024",
+        "obtainedMarks": "249",
+        "maximumMarks": "300",
+        "percentage": "83.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Algorithms",
+          "100",
+          "87"
+        ],
+        [
+          "Networks",
+          "100",
+          "79"
+        ],
+        [
+          "Writing",
+          "100",
+          "83"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSENIOR SECONDARY EXAMINATION MARKSHEET\nStudent Name: Specimen River\nInstitution: Fictional Ridge Academy\nPassing Year: 2024\nObtained Marks: 249\nMaximum Marks: 300\nPercentage: 83.00%\nSubject | Maximum | Obtained\nAlgorithms | 100 | 87\nNetworks | 100 | 79\nWriting | 100 | 83",
+      "split": "held-out"
+    },
+    {
+      "id": "academic-0-hybrid-pdf",
+      "family": "academic",
+      "design": "academic-paired-columns",
+      "format": "hybrid-pdf",
+      "file": "academic-0-hybrid-pdf.pdf",
+      "sha256": "fc3106c13d4794fb78bf55fe63c3050f47e87f55041ccea948514ee9cee95ebf",
+      "fields": {
+        "fullName": "Specimen River",
+        "institution": "Fictional Ridge Academy",
+        "passingYear": "2024",
+        "obtainedMarks": "249",
+        "maximumMarks": "300",
+        "percentage": "83.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Algorithms",
+          "100",
+          "87"
+        ],
+        [
+          "Networks",
+          "100",
+          "79"
+        ],
+        [
+          "Writing",
+          "100",
+          "83"
+        ]
+      ],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nSENIOR SECONDARY EXAMINATION MARKSHEET\nStudent Name: Specimen River\nInstitution: Fictional Ridge Academy\nPassing Year: 2024\nObtained Marks: 249\nMaximum Marks: 300\nPercentage: 83.00%\nSubject | Maximum | Obtained\nAlgorithms | 100 | 87\nNetworks | 100 | 79\nWriting | 100 | 83",
+      "split": "held-out"
+    },
+    {
+      "id": "academic-0-pdf",
+      "family": "academic",
+      "design": "academic-paired-columns",
+      "format": "pdf",
+      "file": "academic-0-pdf.pdf",
+      "sha256": "58c19d447685f0a223abcdac416103548b2491a142cf3e9601c4093aa57c66a1",
+      "fields": {
+        "fullName": "Specimen River",
+        "institution": "Fictional Ridge Academy",
+        "passingYear": "2024",
+        "obtainedMarks": "249",
+        "maximumMarks": "300",
+        "percentage": "83.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Algorithms",
+          "100",
+          "87"
+        ],
+        [
+          "Networks",
+          "100",
+          "79"
+        ],
+        [
+          "Writing",
+          "100",
+          "83"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSENIOR SECONDARY EXAMINATION MARKSHEET\nStudent Name: Specimen River\nInstitution: Fictional Ridge Academy\nPassing Year: 2024\nObtained Marks: 249\nMaximum Marks: 300\nPercentage: 83.00%\nSubject | Maximum | Obtained\nAlgorithms | 100 | 87\nNetworks | 100 | 79\nWriting | 100 | 83",
+      "split": "held-out"
+    },
+    {
+      "id": "academic-0-docx",
+      "family": "academic",
+      "design": "academic-paired-columns",
+      "format": "docx",
+      "file": "academic-0-docx.docx",
+      "sha256": "be557947fa47b3fa38c026e1451becdcec4a2e98b2e2ae09db52f2646bcbdeb3",
+      "fields": {
+        "fullName": "Specimen River",
+        "institution": "Fictional Ridge Academy",
+        "passingYear": "2024",
+        "obtainedMarks": "249",
+        "maximumMarks": "300",
+        "percentage": "83.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Algorithms",
+          "100",
+          "87"
+        ],
+        [
+          "Networks",
+          "100",
+          "79"
+        ],
+        [
+          "Writing",
+          "100",
+          "83"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSENIOR SECONDARY EXAMINATION MARKSHEET\nStudent Name: Specimen River\nInstitution: Fictional Ridge Academy\nPassing Year: 2024\nObtained Marks: 249\nMaximum Marks: 300\nPercentage: 83.00%\nSubject | Maximum | Obtained\nAlgorithms | 100 | 87\nNetworks | 100 | 79\nWriting | 100 | 83",
+      "split": "held-out"
+    },
+    {
+      "id": "academic-1-jpeg",
+      "family": "academic",
+      "design": "academic-stacked-labels",
+      "format": "jpeg",
+      "file": "academic-1-jpeg.jpg",
+      "sha256": "2757d909573bfbfc022db96d7201148ccd2d459af7c72d4f1645035f23e9af44",
+      "fields": {
+        "fullName": "Specimen River",
+        "institution": "Fictional Ridge Academy",
+        "passingYear": "2024",
+        "obtainedMarks": "249",
+        "maximumMarks": "300",
+        "percentage": "83.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Algorithms",
+          "100",
+          "87"
+        ],
+        [
+          "Networks",
+          "100",
+          "79"
+        ],
+        [
+          "Writing",
+          "100",
+          "83"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSENIOR SECONDARY EXAMINATION MARKSHEET\nStudent Name:\nSpecimen River\nInstitution:\nFictional Ridge Academy\nPassing Year:\n2024\nObtained Marks:\n249\nMaximum Marks:\n300\nPercentage:\n83.00%\nSubject | Maximum | Obtained\nAlgorithms | 100 | 87\nNetworks | 100 | 79\nWriting | 100 | 83",
+      "split": "held-out"
+    },
+    {
+      "id": "academic-1-png",
+      "family": "academic",
+      "design": "academic-stacked-labels",
+      "format": "png",
+      "file": "academic-1-png.png",
+      "sha256": "50201749ed12df5010453de581856d96c4ec8bec5808c253d3c8a68dee23aafe",
+      "fields": {
+        "fullName": "Specimen River",
+        "institution": "Fictional Ridge Academy",
+        "passingYear": "2024",
+        "obtainedMarks": "249",
+        "maximumMarks": "300",
+        "percentage": "83.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Algorithms",
+          "100",
+          "87"
+        ],
+        [
+          "Networks",
+          "100",
+          "79"
+        ],
+        [
+          "Writing",
+          "100",
+          "83"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSENIOR SECONDARY EXAMINATION MARKSHEET\nStudent Name:\nSpecimen River\nInstitution:\nFictional Ridge Academy\nPassing Year:\n2024\nObtained Marks:\n249\nMaximum Marks:\n300\nPercentage:\n83.00%\nSubject | Maximum | Obtained\nAlgorithms | 100 | 87\nNetworks | 100 | 79\nWriting | 100 | 83",
+      "split": "held-out"
+    },
+    {
+      "id": "academic-1-scanned-pdf",
+      "family": "academic",
+      "design": "academic-stacked-labels",
+      "format": "scanned-pdf",
+      "file": "academic-1-scanned-pdf.pdf",
+      "sha256": "4aada1101caae48a1a19d1862ddf3c70a335012cb5294fdb89b6b5ec72996878",
+      "fields": {
+        "fullName": "Specimen River",
+        "institution": "Fictional Ridge Academy",
+        "passingYear": "2024",
+        "obtainedMarks": "249",
+        "maximumMarks": "300",
+        "percentage": "83.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Algorithms",
+          "100",
+          "87"
+        ],
+        [
+          "Networks",
+          "100",
+          "79"
+        ],
+        [
+          "Writing",
+          "100",
+          "83"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSENIOR SECONDARY EXAMINATION MARKSHEET\nStudent Name:\nSpecimen River\nInstitution:\nFictional Ridge Academy\nPassing Year:\n2024\nObtained Marks:\n249\nMaximum Marks:\n300\nPercentage:\n83.00%\nSubject | Maximum | Obtained\nAlgorithms | 100 | 87\nNetworks | 100 | 79\nWriting | 100 | 83",
+      "split": "held-out"
+    },
+    {
+      "id": "academic-1-hybrid-pdf",
+      "family": "academic",
+      "design": "academic-stacked-labels",
+      "format": "hybrid-pdf",
+      "file": "academic-1-hybrid-pdf.pdf",
+      "sha256": "7cd3b0b8b1d0db2e6ab5b70c8318f872455b8c12048b9b7f80e4392049690d1a",
+      "fields": {
+        "fullName": "Specimen River",
+        "institution": "Fictional Ridge Academy",
+        "passingYear": "2024",
+        "obtainedMarks": "249",
+        "maximumMarks": "300",
+        "percentage": "83.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Algorithms",
+          "100",
+          "87"
+        ],
+        [
+          "Networks",
+          "100",
+          "79"
+        ],
+        [
+          "Writing",
+          "100",
+          "83"
+        ]
+      ],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nSENIOR SECONDARY EXAMINATION MARKSHEET\nStudent Name:\nSpecimen River\nInstitution:\nFictional Ridge Academy\nPassing Year:\n2024\nObtained Marks:\n249\nMaximum Marks:\n300\nPercentage:\n83.00%\nSubject | Maximum | Obtained\nAlgorithms | 100 | 87\nNetworks | 100 | 79\nWriting | 100 | 83",
+      "split": "held-out"
+    },
+    {
+      "id": "academic-1-pdf",
+      "family": "academic",
+      "design": "academic-stacked-labels",
+      "format": "pdf",
+      "file": "academic-1-pdf.pdf",
+      "sha256": "28b7ffc4a23847bf53861b2c199a623b26cd7bd58a2ed05d5b9e5672a207d2bf",
+      "fields": {
+        "fullName": "Specimen River",
+        "institution": "Fictional Ridge Academy",
+        "passingYear": "2024",
+        "obtainedMarks": "249",
+        "maximumMarks": "300",
+        "percentage": "83.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Algorithms",
+          "100",
+          "87"
+        ],
+        [
+          "Networks",
+          "100",
+          "79"
+        ],
+        [
+          "Writing",
+          "100",
+          "83"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSENIOR SECONDARY EXAMINATION MARKSHEET\nStudent Name:\nSpecimen River\nInstitution:\nFictional Ridge Academy\nPassing Year:\n2024\nObtained Marks:\n249\nMaximum Marks:\n300\nPercentage:\n83.00%\nSubject | Maximum | Obtained\nAlgorithms | 100 | 87\nNetworks | 100 | 79\nWriting | 100 | 83",
+      "split": "held-out"
+    },
+    {
+      "id": "academic-1-docx",
+      "family": "academic",
+      "design": "academic-stacked-labels",
+      "format": "docx",
+      "file": "academic-1-docx.docx",
+      "sha256": "48e6f62540eeb2aa54fa84f35025d2c4afc13da25416cafdc53db17b60c93c71",
+      "fields": {
+        "fullName": "Specimen River",
+        "institution": "Fictional Ridge Academy",
+        "passingYear": "2024",
+        "obtainedMarks": "249",
+        "maximumMarks": "300",
+        "percentage": "83.00"
+      },
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Algorithms",
+          "100",
+          "87"
+        ],
+        [
+          "Networks",
+          "100",
+          "79"
+        ],
+        [
+          "Writing",
+          "100",
+          "83"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSENIOR SECONDARY EXAMINATION MARKSHEET\nStudent Name:\nSpecimen River\nInstitution:\nFictional Ridge Academy\nPassing Year:\n2024\nObtained Marks:\n249\nMaximum Marks:\n300\nPercentage:\n83.00%\nSubject | Maximum | Obtained\nAlgorithms | 100 | 87\nNetworks | 100 | 79\nWriting | 100 | 83",
+      "split": "held-out"
+    },
+    {
+      "id": "degree-0-jpeg",
+      "family": "degree",
+      "design": "degree-paired-columns",
+      "format": "jpeg",
+      "file": "degree-0-jpeg.jpg",
+      "sha256": "8ab78f8043146c3829c779330e302e9a443d2bfa2588c0e1887912fef255a8d3",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Applied Science",
+        "awardDate": "2025-08-12"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nDEGREE CERTIFICATE\nStudent Name: Specimen River\nUniversity: Fictional Ridge University\nQualification: Bachelor of Applied Science\nAward Date: 2025-08-12",
+      "split": "held-out"
+    },
+    {
+      "id": "degree-0-png",
+      "family": "degree",
+      "design": "degree-paired-columns",
+      "format": "png",
+      "file": "degree-0-png.png",
+      "sha256": "9cde31280ca4380aaac1df9360603d4a219d9df7dba41db55a3b6a26bad97d6c",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Applied Science",
+        "awardDate": "2025-08-12"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nDEGREE CERTIFICATE\nStudent Name: Specimen River\nUniversity: Fictional Ridge University\nQualification: Bachelor of Applied Science\nAward Date: 2025-08-12",
+      "split": "held-out"
+    },
+    {
+      "id": "degree-0-scanned-pdf",
+      "family": "degree",
+      "design": "degree-paired-columns",
+      "format": "scanned-pdf",
+      "file": "degree-0-scanned-pdf.pdf",
+      "sha256": "6cda5f28b8990d3d04be86738a2121494b19363ca97e40ff232a5867f0f0aa71",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Applied Science",
+        "awardDate": "2025-08-12"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nDEGREE CERTIFICATE\nStudent Name: Specimen River\nUniversity: Fictional Ridge University\nQualification: Bachelor of Applied Science\nAward Date: 2025-08-12",
+      "split": "held-out"
+    },
+    {
+      "id": "degree-0-hybrid-pdf",
+      "family": "degree",
+      "design": "degree-paired-columns",
+      "format": "hybrid-pdf",
+      "file": "degree-0-hybrid-pdf.pdf",
+      "sha256": "3d25849d8528ad70459291f602cad0ad9ba7f46154606aa723cee4386b43efe4",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Applied Science",
+        "awardDate": "2025-08-12"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nDEGREE CERTIFICATE\nStudent Name: Specimen River\nUniversity: Fictional Ridge University\nQualification: Bachelor of Applied Science\nAward Date: 2025-08-12",
+      "split": "held-out"
+    },
+    {
+      "id": "degree-0-pdf",
+      "family": "degree",
+      "design": "degree-paired-columns",
+      "format": "pdf",
+      "file": "degree-0-pdf.pdf",
+      "sha256": "57579c980c9fb194d68395e03d1154d6133b7fef65203ff8cf3a0fac59f92172",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Applied Science",
+        "awardDate": "2025-08-12"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nDEGREE CERTIFICATE\nStudent Name: Specimen River\nUniversity: Fictional Ridge University\nQualification: Bachelor of Applied Science\nAward Date: 2025-08-12",
+      "split": "held-out"
+    },
+    {
+      "id": "degree-0-docx",
+      "family": "degree",
+      "design": "degree-paired-columns",
+      "format": "docx",
+      "file": "degree-0-docx.docx",
+      "sha256": "9d5bd8c8381c93d935f8736da87a2ce76ec7d2236c4233b302d942d151107192",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Applied Science",
+        "awardDate": "2025-08-12"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nDEGREE CERTIFICATE\nStudent Name: Specimen River\nUniversity: Fictional Ridge University\nQualification: Bachelor of Applied Science\nAward Date: 2025-08-12",
+      "split": "held-out"
+    },
+    {
+      "id": "degree-1-jpeg",
+      "family": "degree",
+      "design": "degree-stacked-labels",
+      "format": "jpeg",
+      "file": "degree-1-jpeg.jpg",
+      "sha256": "e540348dfec0bf5675995140510ed4aaa60937bdbbbe27c84c2e7ca234ecfa65",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Applied Science",
+        "awardDate": "2025-08-12"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nDEGREE CERTIFICATE\nStudent Name:\nSpecimen River\nUniversity:\nFictional Ridge University\nQualification:\nBachelor of Applied Science\nAward Date:\n2025-08-12",
+      "split": "held-out"
+    },
+    {
+      "id": "degree-1-png",
+      "family": "degree",
+      "design": "degree-stacked-labels",
+      "format": "png",
+      "file": "degree-1-png.png",
+      "sha256": "1ace502ae989e4e4642821c2e615b5208e02bfd088cb99de35fd781197a0829a",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Applied Science",
+        "awardDate": "2025-08-12"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nDEGREE CERTIFICATE\nStudent Name:\nSpecimen River\nUniversity:\nFictional Ridge University\nQualification:\nBachelor of Applied Science\nAward Date:\n2025-08-12",
+      "split": "held-out"
+    },
+    {
+      "id": "degree-1-scanned-pdf",
+      "family": "degree",
+      "design": "degree-stacked-labels",
+      "format": "scanned-pdf",
+      "file": "degree-1-scanned-pdf.pdf",
+      "sha256": "34e71a23bbc0c0bc53f95198aeab1eead0dc8c3fb95d1fb110bc41cc3a60a97e",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Applied Science",
+        "awardDate": "2025-08-12"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nDEGREE CERTIFICATE\nStudent Name:\nSpecimen River\nUniversity:\nFictional Ridge University\nQualification:\nBachelor of Applied Science\nAward Date:\n2025-08-12",
+      "split": "held-out"
+    },
+    {
+      "id": "degree-1-hybrid-pdf",
+      "family": "degree",
+      "design": "degree-stacked-labels",
+      "format": "hybrid-pdf",
+      "file": "degree-1-hybrid-pdf.pdf",
+      "sha256": "8c9d1730fdda75f4ec9210a8be4cd8485338cbb219983865a194c4e1f9bc8ea4",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Applied Science",
+        "awardDate": "2025-08-12"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nDEGREE CERTIFICATE\nStudent Name:\nSpecimen River\nUniversity:\nFictional Ridge University\nQualification:\nBachelor of Applied Science\nAward Date:\n2025-08-12",
+      "split": "held-out"
+    },
+    {
+      "id": "degree-1-pdf",
+      "family": "degree",
+      "design": "degree-stacked-labels",
+      "format": "pdf",
+      "file": "degree-1-pdf.pdf",
+      "sha256": "ae87237503307cd8f799811c9d478671aa81bdbdffc2e6bba4adbb8a3a226e44",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Applied Science",
+        "awardDate": "2025-08-12"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nDEGREE CERTIFICATE\nStudent Name:\nSpecimen River\nUniversity:\nFictional Ridge University\nQualification:\nBachelor of Applied Science\nAward Date:\n2025-08-12",
+      "split": "held-out"
+    },
+    {
+      "id": "degree-1-docx",
+      "family": "degree",
+      "design": "degree-stacked-labels",
+      "format": "docx",
+      "file": "degree-1-docx.docx",
+      "sha256": "64f35ad90dc086f65f3a69d568cc2d1e153ce39970e15f4638d26d5de517cfb6",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Applied Science",
+        "awardDate": "2025-08-12"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nDEGREE CERTIFICATE\nStudent Name:\nSpecimen River\nUniversity:\nFictional Ridge University\nQualification:\nBachelor of Applied Science\nAward Date:\n2025-08-12",
+      "split": "held-out"
+    },
+    {
+      "id": "resume-0-jpeg",
+      "family": "resume",
+      "design": "resume-paired-columns",
+      "format": "jpeg",
+      "file": "resume-0-jpeg.jpg",
+      "sha256": "9e3e8138741d279ddd2139fb6e93ef2481ca01a6622bf5ee285aa586e27b6fed",
+      "fields": {
+        "fullName": "Specimen River",
+        "email": "river@example.test",
+        "phone": "+14165550987",
+        "location": "Test District"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nCURRICULUM VITAE\nFull Name: Specimen River\nEmail: river@example.test\nPhone: +14165550987\nLocation: Test District\nSummary: Develops accessible climate tools using Python.\nSkills: Python, React, PostgreSQL",
+      "split": "held-out"
+    },
+    {
+      "id": "resume-0-png",
+      "family": "resume",
+      "design": "resume-paired-columns",
+      "format": "png",
+      "file": "resume-0-png.png",
+      "sha256": "a88c5e87203d7db0be00388e92073172494b2dac5d59c91dfafd8d3373cb1c50",
+      "fields": {
+        "fullName": "Specimen River",
+        "email": "river@example.test",
+        "phone": "+14165550987",
+        "location": "Test District"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nCURRICULUM VITAE\nFull Name: Specimen River\nEmail: river@example.test\nPhone: +14165550987\nLocation: Test District\nSummary: Develops accessible climate tools using Python.\nSkills: Python, React, PostgreSQL",
+      "split": "held-out"
+    },
+    {
+      "id": "resume-0-scanned-pdf",
+      "family": "resume",
+      "design": "resume-paired-columns",
+      "format": "scanned-pdf",
+      "file": "resume-0-scanned-pdf.pdf",
+      "sha256": "1a4250714a7c8817c5b79676bce9923b7a5ca3cbbd0c88be7e566a28844a237e",
+      "fields": {
+        "fullName": "Specimen River",
+        "email": "river@example.test",
+        "phone": "+14165550987",
+        "location": "Test District"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nCURRICULUM VITAE\nFull Name: Specimen River\nEmail: river@example.test\nPhone: +14165550987\nLocation: Test District\nSummary: Develops accessible climate tools using Python.\nSkills: Python, React, PostgreSQL",
+      "split": "held-out"
+    },
+    {
+      "id": "resume-0-hybrid-pdf",
+      "family": "resume",
+      "design": "resume-paired-columns",
+      "format": "hybrid-pdf",
+      "file": "resume-0-hybrid-pdf.pdf",
+      "sha256": "6fd8bd6e9660e666f329e8edd723169adbc28babe16b87c43710d9d5754cc3ce",
+      "fields": {
+        "fullName": "Specimen River",
+        "email": "river@example.test",
+        "phone": "+14165550987",
+        "location": "Test District"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nCURRICULUM VITAE\nFull Name: Specimen River\nEmail: river@example.test\nPhone: +14165550987\nLocation: Test District\nSummary: Develops accessible climate tools using Python.\nSkills: Python, React, PostgreSQL",
+      "split": "held-out"
+    },
+    {
+      "id": "resume-0-pdf",
+      "family": "resume",
+      "design": "resume-paired-columns",
+      "format": "pdf",
+      "file": "resume-0-pdf.pdf",
+      "sha256": "88aa2c6b80253c6a824c69e66daec68323526bd6df99971e98d3be58f48deb44",
+      "fields": {
+        "fullName": "Specimen River",
+        "email": "river@example.test",
+        "phone": "+14165550987",
+        "location": "Test District"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nCURRICULUM VITAE\nFull Name: Specimen River\nEmail: river@example.test\nPhone: +14165550987\nLocation: Test District\nSummary: Develops accessible climate tools using Python.\nSkills: Python, React, PostgreSQL",
+      "split": "held-out"
+    },
+    {
+      "id": "resume-0-docx",
+      "family": "resume",
+      "design": "resume-paired-columns",
+      "format": "docx",
+      "file": "resume-0-docx.docx",
+      "sha256": "17d5d2f303fd0c9c42a9c4e27d4de8781b8f8f9b41d0175a6a495261b25af020",
+      "fields": {
+        "fullName": "Specimen River",
+        "email": "river@example.test",
+        "phone": "+14165550987",
+        "location": "Test District"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nCURRICULUM VITAE\nFull Name: Specimen River\nEmail: river@example.test\nPhone: +14165550987\nLocation: Test District\nSummary: Develops accessible climate tools using Python.\nSkills: Python, React, PostgreSQL",
+      "split": "held-out"
+    },
+    {
+      "id": "resume-1-jpeg",
+      "family": "resume",
+      "design": "resume-stacked-labels",
+      "format": "jpeg",
+      "file": "resume-1-jpeg.jpg",
+      "sha256": "e10ba3f263e3ba83996fbc7a6dbddc4e78c74280dc7c81408b36017f1225ada7",
+      "fields": {
+        "fullName": "Specimen River",
+        "email": "river@example.test",
+        "phone": "+14165550987",
+        "location": "Test District"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nCURRICULUM VITAE\nFull Name:\nSpecimen River\nEmail:\nriver@example.test\nPhone:\n+14165550987\nLocation:\nTest District\nSummary:\nDevelops accessible climate tools using Python.\nSkills:\nPython, React, PostgreSQL",
+      "split": "held-out"
+    },
+    {
+      "id": "resume-1-png",
+      "family": "resume",
+      "design": "resume-stacked-labels",
+      "format": "png",
+      "file": "resume-1-png.png",
+      "sha256": "cc3f80524f644a44758544d850a9c28f63c4c89c81520aa6a84bffcac3b8111e",
+      "fields": {
+        "fullName": "Specimen River",
+        "email": "river@example.test",
+        "phone": "+14165550987",
+        "location": "Test District"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nCURRICULUM VITAE\nFull Name:\nSpecimen River\nEmail:\nriver@example.test\nPhone:\n+14165550987\nLocation:\nTest District\nSummary:\nDevelops accessible climate tools using Python.\nSkills:\nPython, React, PostgreSQL",
+      "split": "held-out"
+    },
+    {
+      "id": "resume-1-scanned-pdf",
+      "family": "resume",
+      "design": "resume-stacked-labels",
+      "format": "scanned-pdf",
+      "file": "resume-1-scanned-pdf.pdf",
+      "sha256": "87386e71e795107fde0ffb5199be4a0b501442a08ff7f3b4af67896ba48205cd",
+      "fields": {
+        "fullName": "Specimen River",
+        "email": "river@example.test",
+        "phone": "+14165550987",
+        "location": "Test District"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nCURRICULUM VITAE\nFull Name:\nSpecimen River\nEmail:\nriver@example.test\nPhone:\n+14165550987\nLocation:\nTest District\nSummary:\nDevelops accessible climate tools using Python.\nSkills:\nPython, React, PostgreSQL",
+      "split": "held-out"
+    },
+    {
+      "id": "resume-1-hybrid-pdf",
+      "family": "resume",
+      "design": "resume-stacked-labels",
+      "format": "hybrid-pdf",
+      "file": "resume-1-hybrid-pdf.pdf",
+      "sha256": "36137d7a1506d325939703a5bc7891f1e73bff83dfb61aae7aeee1b34a554333",
+      "fields": {
+        "fullName": "Specimen River",
+        "email": "river@example.test",
+        "phone": "+14165550987",
+        "location": "Test District"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nCURRICULUM VITAE\nFull Name:\nSpecimen River\nEmail:\nriver@example.test\nPhone:\n+14165550987\nLocation:\nTest District\nSummary:\nDevelops accessible climate tools using Python.\nSkills:\nPython, React, PostgreSQL",
+      "split": "held-out"
+    },
+    {
+      "id": "resume-1-pdf",
+      "family": "resume",
+      "design": "resume-stacked-labels",
+      "format": "pdf",
+      "file": "resume-1-pdf.pdf",
+      "sha256": "df666f8dd9e276dafa67aacd45a9c01978f988eca17f33050b26482b841ae519",
+      "fields": {
+        "fullName": "Specimen River",
+        "email": "river@example.test",
+        "phone": "+14165550987",
+        "location": "Test District"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nCURRICULUM VITAE\nFull Name:\nSpecimen River\nEmail:\nriver@example.test\nPhone:\n+14165550987\nLocation:\nTest District\nSummary:\nDevelops accessible climate tools using Python.\nSkills:\nPython, React, PostgreSQL",
+      "split": "held-out"
+    },
+    {
+      "id": "resume-1-docx",
+      "family": "resume",
+      "design": "resume-stacked-labels",
+      "format": "docx",
+      "file": "resume-1-docx.docx",
+      "sha256": "94848df36ea2bfa1cc4c53e5744fd0f3f311fd8ca8f2e8ac4855d8d28959a577",
+      "fields": {
+        "fullName": "Specimen River",
+        "email": "river@example.test",
+        "phone": "+14165550987",
+        "location": "Test District"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nCURRICULUM VITAE\nFull Name:\nSpecimen River\nEmail:\nriver@example.test\nPhone:\n+14165550987\nLocation:\nTest District\nSummary:\nDevelops accessible climate tools using Python.\nSkills:\nPython, React, PostgreSQL",
+      "split": "held-out"
+    },
+    {
+      "id": "employment-0-jpeg",
+      "family": "employment",
+      "design": "employment-paired-columns",
+      "format": "jpeg",
+      "file": "employment-0-jpeg.jpg",
+      "sha256": "8a30bf83719806dc6949158e6aeb0dbb60384802a07b6295bdef2b510dbc9ce2",
+      "fields": {
+        "fullName": "Specimen River",
+        "organization": "Fictional Ridge Labs",
+        "jobTitle": "Platform Engineer",
+        "startDate": "2022-05-01",
+        "endDate": "2025-07-31"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen River\nOrganization: Fictional Ridge Labs\nDesignation: Platform Engineer\nStart Date: 2022-05-01\nEnd Date: 2025-07-31",
+      "split": "held-out"
+    },
+    {
+      "id": "employment-0-png",
+      "family": "employment",
+      "design": "employment-paired-columns",
+      "format": "png",
+      "file": "employment-0-png.png",
+      "sha256": "0dc7e52bbc487c99f896ce0b8fb25994e90a61980950829dec6718f5193c26e5",
+      "fields": {
+        "fullName": "Specimen River",
+        "organization": "Fictional Ridge Labs",
+        "jobTitle": "Platform Engineer",
+        "startDate": "2022-05-01",
+        "endDate": "2025-07-31"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen River\nOrganization: Fictional Ridge Labs\nDesignation: Platform Engineer\nStart Date: 2022-05-01\nEnd Date: 2025-07-31",
+      "split": "held-out"
+    },
+    {
+      "id": "employment-0-scanned-pdf",
+      "family": "employment",
+      "design": "employment-paired-columns",
+      "format": "scanned-pdf",
+      "file": "employment-0-scanned-pdf.pdf",
+      "sha256": "cd6b565102b4a3cbfb2887ce1c70fdfe01279bafb7167c44b20fb67916d3407a",
+      "fields": {
+        "fullName": "Specimen River",
+        "organization": "Fictional Ridge Labs",
+        "jobTitle": "Platform Engineer",
+        "startDate": "2022-05-01",
+        "endDate": "2025-07-31"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen River\nOrganization: Fictional Ridge Labs\nDesignation: Platform Engineer\nStart Date: 2022-05-01\nEnd Date: 2025-07-31",
+      "split": "held-out"
+    },
+    {
+      "id": "employment-0-hybrid-pdf",
+      "family": "employment",
+      "design": "employment-paired-columns",
+      "format": "hybrid-pdf",
+      "file": "employment-0-hybrid-pdf.pdf",
+      "sha256": "3578d2541e9d42fbda3f8f679d8b17ec1a89669b894f895f62157746febaa641",
+      "fields": {
+        "fullName": "Specimen River",
+        "organization": "Fictional Ridge Labs",
+        "jobTitle": "Platform Engineer",
+        "startDate": "2022-05-01",
+        "endDate": "2025-07-31"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen River\nOrganization: Fictional Ridge Labs\nDesignation: Platform Engineer\nStart Date: 2022-05-01\nEnd Date: 2025-07-31",
+      "split": "held-out"
+    },
+    {
+      "id": "employment-0-pdf",
+      "family": "employment",
+      "design": "employment-paired-columns",
+      "format": "pdf",
+      "file": "employment-0-pdf.pdf",
+      "sha256": "4d70e28a0e67802ae3d8035d4042fe4f5fcc5d2b101e0cdd6fd9b015f7139984",
+      "fields": {
+        "fullName": "Specimen River",
+        "organization": "Fictional Ridge Labs",
+        "jobTitle": "Platform Engineer",
+        "startDate": "2022-05-01",
+        "endDate": "2025-07-31"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen River\nOrganization: Fictional Ridge Labs\nDesignation: Platform Engineer\nStart Date: 2022-05-01\nEnd Date: 2025-07-31",
+      "split": "held-out"
+    },
+    {
+      "id": "employment-0-docx",
+      "family": "employment",
+      "design": "employment-paired-columns",
+      "format": "docx",
+      "file": "employment-0-docx.docx",
+      "sha256": "a59ac572848b2bf8e1e594b8bf35aaabdc015c551eb5d2e55e6f4eb0f1aa2317",
+      "fields": {
+        "fullName": "Specimen River",
+        "organization": "Fictional Ridge Labs",
+        "jobTitle": "Platform Engineer",
+        "startDate": "2022-05-01",
+        "endDate": "2025-07-31"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEMPLOYMENT CERTIFICATE\nEmployee Name: Specimen River\nOrganization: Fictional Ridge Labs\nDesignation: Platform Engineer\nStart Date: 2022-05-01\nEnd Date: 2025-07-31",
+      "split": "held-out"
+    },
+    {
+      "id": "employment-1-jpeg",
+      "family": "employment",
+      "design": "employment-stacked-labels",
+      "format": "jpeg",
+      "file": "employment-1-jpeg.jpg",
+      "sha256": "f8059300224ad67e3d6df8b2401e47528d5140d512359c7f5c4075eae6a37950",
+      "fields": {
+        "fullName": "Specimen River",
+        "organization": "Fictional Ridge Labs",
+        "jobTitle": "Platform Engineer",
+        "startDate": "2022-05-01",
+        "endDate": "2025-07-31"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEMPLOYMENT CERTIFICATE\nEmployee Name:\nSpecimen River\nOrganization:\nFictional Ridge Labs\nDesignation:\nPlatform Engineer\nStart Date:\n2022-05-01\nEnd Date:\n2025-07-31",
+      "split": "held-out"
+    },
+    {
+      "id": "employment-1-png",
+      "family": "employment",
+      "design": "employment-stacked-labels",
+      "format": "png",
+      "file": "employment-1-png.png",
+      "sha256": "a3eb71dd554a408f53ccd92e5f494c7eb5a9ba74226534072ed7d0d98ecea8a5",
+      "fields": {
+        "fullName": "Specimen River",
+        "organization": "Fictional Ridge Labs",
+        "jobTitle": "Platform Engineer",
+        "startDate": "2022-05-01",
+        "endDate": "2025-07-31"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEMPLOYMENT CERTIFICATE\nEmployee Name:\nSpecimen River\nOrganization:\nFictional Ridge Labs\nDesignation:\nPlatform Engineer\nStart Date:\n2022-05-01\nEnd Date:\n2025-07-31",
+      "split": "held-out"
+    },
+    {
+      "id": "employment-1-scanned-pdf",
+      "family": "employment",
+      "design": "employment-stacked-labels",
+      "format": "scanned-pdf",
+      "file": "employment-1-scanned-pdf.pdf",
+      "sha256": "afd3d1086d552f87397df0d0ef68397d2775c5e3d21cfe7975c90d739924f478",
+      "fields": {
+        "fullName": "Specimen River",
+        "organization": "Fictional Ridge Labs",
+        "jobTitle": "Platform Engineer",
+        "startDate": "2022-05-01",
+        "endDate": "2025-07-31"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEMPLOYMENT CERTIFICATE\nEmployee Name:\nSpecimen River\nOrganization:\nFictional Ridge Labs\nDesignation:\nPlatform Engineer\nStart Date:\n2022-05-01\nEnd Date:\n2025-07-31",
+      "split": "held-out"
+    },
+    {
+      "id": "employment-1-hybrid-pdf",
+      "family": "employment",
+      "design": "employment-stacked-labels",
+      "format": "hybrid-pdf",
+      "file": "employment-1-hybrid-pdf.pdf",
+      "sha256": "886ac77c91e5fa4bd9c258609fff7058f732d6e1821b028076cf49e5f0eb83ce",
+      "fields": {
+        "fullName": "Specimen River",
+        "organization": "Fictional Ridge Labs",
+        "jobTitle": "Platform Engineer",
+        "startDate": "2022-05-01",
+        "endDate": "2025-07-31"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nEMPLOYMENT CERTIFICATE\nEmployee Name:\nSpecimen River\nOrganization:\nFictional Ridge Labs\nDesignation:\nPlatform Engineer\nStart Date:\n2022-05-01\nEnd Date:\n2025-07-31",
+      "split": "held-out"
+    },
+    {
+      "id": "employment-1-pdf",
+      "family": "employment",
+      "design": "employment-stacked-labels",
+      "format": "pdf",
+      "file": "employment-1-pdf.pdf",
+      "sha256": "53545435135910ae6aec33590a9746a7f780c34de206247c5e527e1ca39252a7",
+      "fields": {
+        "fullName": "Specimen River",
+        "organization": "Fictional Ridge Labs",
+        "jobTitle": "Platform Engineer",
+        "startDate": "2022-05-01",
+        "endDate": "2025-07-31"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEMPLOYMENT CERTIFICATE\nEmployee Name:\nSpecimen River\nOrganization:\nFictional Ridge Labs\nDesignation:\nPlatform Engineer\nStart Date:\n2022-05-01\nEnd Date:\n2025-07-31",
+      "split": "held-out"
+    },
+    {
+      "id": "employment-1-docx",
+      "family": "employment",
+      "design": "employment-stacked-labels",
+      "format": "docx",
+      "file": "employment-1-docx.docx",
+      "sha256": "bff0b0ed8893c2dc14247d7765c69ffd32e00d15868eacc5540b21882fc1b3eb",
+      "fields": {
+        "fullName": "Specimen River",
+        "organization": "Fictional Ridge Labs",
+        "jobTitle": "Platform Engineer",
+        "startDate": "2022-05-01",
+        "endDate": "2025-07-31"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEMPLOYMENT CERTIFICATE\nEmployee Name:\nSpecimen River\nOrganization:\nFictional Ridge Labs\nDesignation:\nPlatform Engineer\nStart Date:\n2022-05-01\nEnd Date:\n2025-07-31",
+      "split": "held-out"
+    },
+    {
+      "id": "english-0-jpeg",
+      "family": "english",
+      "design": "english-paired-columns",
+      "format": "jpeg",
+      "file": "english-0-jpeg.jpg",
+      "sha256": "4579901ffa6df7dd3361f785f9c27f2a610b5e01a798dd0bb8cf3096631c3c45",
+      "fields": {
+        "fullName": "Specimen River",
+        "testDate": "2025-08-12",
+        "overall": "7.5",
+        "listening": "8.0",
+        "reading": "7.5",
+        "writing": "7.0",
+        "speaking": "7.0"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nIELTS TEST REPORT\nCandidate Name: Specimen River\nTest Date: 2025-08-12\nOverall Band: 7.5\nListening: 8.0\nReading: 7.5\nWriting: 7.0\nSpeaking: 7.0",
+      "split": "held-out"
+    },
+    {
+      "id": "english-0-png",
+      "family": "english",
+      "design": "english-paired-columns",
+      "format": "png",
+      "file": "english-0-png.png",
+      "sha256": "a76896cba57b87f653719c1757aa99142272ca77d0343a282274810191bc90b5",
+      "fields": {
+        "fullName": "Specimen River",
+        "testDate": "2025-08-12",
+        "overall": "7.5",
+        "listening": "8.0",
+        "reading": "7.5",
+        "writing": "7.0",
+        "speaking": "7.0"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nIELTS TEST REPORT\nCandidate Name: Specimen River\nTest Date: 2025-08-12\nOverall Band: 7.5\nListening: 8.0\nReading: 7.5\nWriting: 7.0\nSpeaking: 7.0",
+      "split": "held-out"
+    },
+    {
+      "id": "english-0-scanned-pdf",
+      "family": "english",
+      "design": "english-paired-columns",
+      "format": "scanned-pdf",
+      "file": "english-0-scanned-pdf.pdf",
+      "sha256": "2cbcb791199e55b42afbbc66bd33cacc5c544e71a5b58f22d0cf51c43b96be63",
+      "fields": {
+        "fullName": "Specimen River",
+        "testDate": "2025-08-12",
+        "overall": "7.5",
+        "listening": "8.0",
+        "reading": "7.5",
+        "writing": "7.0",
+        "speaking": "7.0"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nIELTS TEST REPORT\nCandidate Name: Specimen River\nTest Date: 2025-08-12\nOverall Band: 7.5\nListening: 8.0\nReading: 7.5\nWriting: 7.0\nSpeaking: 7.0",
+      "split": "held-out"
+    },
+    {
+      "id": "english-0-hybrid-pdf",
+      "family": "english",
+      "design": "english-paired-columns",
+      "format": "hybrid-pdf",
+      "file": "english-0-hybrid-pdf.pdf",
+      "sha256": "1b983aeeeebc2b3b4806721f6567e87c48263e4e8318b0718abb3c2785248d57",
+      "fields": {
+        "fullName": "Specimen River",
+        "testDate": "2025-08-12",
+        "overall": "7.5",
+        "listening": "8.0",
+        "reading": "7.5",
+        "writing": "7.0",
+        "speaking": "7.0"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nIELTS TEST REPORT\nCandidate Name: Specimen River\nTest Date: 2025-08-12\nOverall Band: 7.5\nListening: 8.0\nReading: 7.5\nWriting: 7.0\nSpeaking: 7.0",
+      "split": "held-out"
+    },
+    {
+      "id": "english-0-pdf",
+      "family": "english",
+      "design": "english-paired-columns",
+      "format": "pdf",
+      "file": "english-0-pdf.pdf",
+      "sha256": "1d35ea259290f807b6cbdefd096e47e408958c3d58505e70872d3dddd5804c17",
+      "fields": {
+        "fullName": "Specimen River",
+        "testDate": "2025-08-12",
+        "overall": "7.5",
+        "listening": "8.0",
+        "reading": "7.5",
+        "writing": "7.0",
+        "speaking": "7.0"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nIELTS TEST REPORT\nCandidate Name: Specimen River\nTest Date: 2025-08-12\nOverall Band: 7.5\nListening: 8.0\nReading: 7.5\nWriting: 7.0\nSpeaking: 7.0",
+      "split": "held-out"
+    },
+    {
+      "id": "english-0-docx",
+      "family": "english",
+      "design": "english-paired-columns",
+      "format": "docx",
+      "file": "english-0-docx.docx",
+      "sha256": "bb71f86d7de3d211e88fe227c4813fcaf5dc7b36d6c0c37c7ae3facd5fa03bf9",
+      "fields": {
+        "fullName": "Specimen River",
+        "testDate": "2025-08-12",
+        "overall": "7.5",
+        "listening": "8.0",
+        "reading": "7.5",
+        "writing": "7.0",
+        "speaking": "7.0"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nIELTS TEST REPORT\nCandidate Name: Specimen River\nTest Date: 2025-08-12\nOverall Band: 7.5\nListening: 8.0\nReading: 7.5\nWriting: 7.0\nSpeaking: 7.0",
+      "split": "held-out"
+    },
+    {
+      "id": "english-1-jpeg",
+      "family": "english",
+      "design": "english-stacked-labels",
+      "format": "jpeg",
+      "file": "english-1-jpeg.jpg",
+      "sha256": "7c223cc5bcf9b6665d5953b8b093801727fa75a5ea761e024cb91c52247472a3",
+      "fields": {
+        "fullName": "Specimen River",
+        "testDate": "2025-08-12",
+        "overall": "7.5",
+        "listening": "8.0",
+        "reading": "7.5",
+        "writing": "7.0",
+        "speaking": "7.0"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nIELTS TEST REPORT\nCandidate Name:\nSpecimen River\nTest Date:\n2025-08-12\nOverall Band:\n7.5\nListening:\n8.0\nReading:\n7.5\nWriting:\n7.0\nSpeaking:\n7.0",
+      "split": "held-out"
+    },
+    {
+      "id": "english-1-png",
+      "family": "english",
+      "design": "english-stacked-labels",
+      "format": "png",
+      "file": "english-1-png.png",
+      "sha256": "d7692c85557c7d6ef78af253f3004e983053e0f45819d8a6e3ec264ef816f701",
+      "fields": {
+        "fullName": "Specimen River",
+        "testDate": "2025-08-12",
+        "overall": "7.5",
+        "listening": "8.0",
+        "reading": "7.5",
+        "writing": "7.0",
+        "speaking": "7.0"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nIELTS TEST REPORT\nCandidate Name:\nSpecimen River\nTest Date:\n2025-08-12\nOverall Band:\n7.5\nListening:\n8.0\nReading:\n7.5\nWriting:\n7.0\nSpeaking:\n7.0",
+      "split": "held-out"
+    },
+    {
+      "id": "english-1-scanned-pdf",
+      "family": "english",
+      "design": "english-stacked-labels",
+      "format": "scanned-pdf",
+      "file": "english-1-scanned-pdf.pdf",
+      "sha256": "b1e0fea7b027e5a6d8fe8c4c6c99730404c0cb168dcc2663d81597339ccd9252",
+      "fields": {
+        "fullName": "Specimen River",
+        "testDate": "2025-08-12",
+        "overall": "7.5",
+        "listening": "8.0",
+        "reading": "7.5",
+        "writing": "7.0",
+        "speaking": "7.0"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nIELTS TEST REPORT\nCandidate Name:\nSpecimen River\nTest Date:\n2025-08-12\nOverall Band:\n7.5\nListening:\n8.0\nReading:\n7.5\nWriting:\n7.0\nSpeaking:\n7.0",
+      "split": "held-out"
+    },
+    {
+      "id": "english-1-hybrid-pdf",
+      "family": "english",
+      "design": "english-stacked-labels",
+      "format": "hybrid-pdf",
+      "file": "english-1-hybrid-pdf.pdf",
+      "sha256": "dfeef0b903d77b749d7d74ab5d8fb6fae27ace8e20b9d41eedc2f6a90547f7a7",
+      "fields": {
+        "fullName": "Specimen River",
+        "testDate": "2025-08-12",
+        "overall": "7.5",
+        "listening": "8.0",
+        "reading": "7.5",
+        "writing": "7.0",
+        "speaking": "7.0"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nIELTS TEST REPORT\nCandidate Name:\nSpecimen River\nTest Date:\n2025-08-12\nOverall Band:\n7.5\nListening:\n8.0\nReading:\n7.5\nWriting:\n7.0\nSpeaking:\n7.0",
+      "split": "held-out"
+    },
+    {
+      "id": "english-1-pdf",
+      "family": "english",
+      "design": "english-stacked-labels",
+      "format": "pdf",
+      "file": "english-1-pdf.pdf",
+      "sha256": "7d016ef83df6bd7941195ed2d7e1aefdd2b8021e5a9a3feceee70c38be93e999",
+      "fields": {
+        "fullName": "Specimen River",
+        "testDate": "2025-08-12",
+        "overall": "7.5",
+        "listening": "8.0",
+        "reading": "7.5",
+        "writing": "7.0",
+        "speaking": "7.0"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nIELTS TEST REPORT\nCandidate Name:\nSpecimen River\nTest Date:\n2025-08-12\nOverall Band:\n7.5\nListening:\n8.0\nReading:\n7.5\nWriting:\n7.0\nSpeaking:\n7.0",
+      "split": "held-out"
+    },
+    {
+      "id": "english-1-docx",
+      "family": "english",
+      "design": "english-stacked-labels",
+      "format": "docx",
+      "file": "english-1-docx.docx",
+      "sha256": "e3eac1d0ca0b32776afa2fb9dbafa4c1df5ea6ff1e17ba126d9ec392372ad9c3",
+      "fields": {
+        "fullName": "Specimen River",
+        "testDate": "2025-08-12",
+        "overall": "7.5",
+        "listening": "8.0",
+        "reading": "7.5",
+        "writing": "7.0",
+        "speaking": "7.0"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nIELTS TEST REPORT\nCandidate Name:\nSpecimen River\nTest Date:\n2025-08-12\nOverall Band:\n7.5\nListening:\n8.0\nReading:\n7.5\nWriting:\n7.0\nSpeaking:\n7.0",
+      "split": "held-out"
+    },
+    {
+      "id": "passport-0-jpeg",
+      "family": "passport",
+      "design": "passport-paired-columns",
+      "format": "jpeg",
+      "file": "passport-0-jpeg.jpg",
+      "sha256": "dd5cd992be94df0bd830a716fcabbea0a3695a2ca5ae0f74bedd2ea6807edd4a",
+      "fields": {
+        "fullName": "Specimen River",
+        "passportNumber": "Z8765432",
+        "nationality": "UTO",
+        "dateOfBirth": "2001-04-17",
+        "issueDate": "2022-08-09",
+        "expiryDate": "2032-08-08"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nPASSPORT SPECIMEN NOT VALID FOR TRAVEL\nFull Name: Specimen River\nPassport Number: Z8765432\nNationality: UTO\nDate of Birth: 2001-04-17\nIssue Date: 2022-08-09\nExpiry Date: 2032-08-08",
+      "split": "held-out"
+    },
+    {
+      "id": "passport-0-png",
+      "family": "passport",
+      "design": "passport-paired-columns",
+      "format": "png",
+      "file": "passport-0-png.png",
+      "sha256": "3a3cb4699561be5e474b87b23e1b7e43955dfa35b1742e24dfb360943b3e2ba1",
+      "fields": {
+        "fullName": "Specimen River",
+        "passportNumber": "Z8765432",
+        "nationality": "UTO",
+        "dateOfBirth": "2001-04-17",
+        "issueDate": "2022-08-09",
+        "expiryDate": "2032-08-08"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nPASSPORT SPECIMEN NOT VALID FOR TRAVEL\nFull Name: Specimen River\nPassport Number: Z8765432\nNationality: UTO\nDate of Birth: 2001-04-17\nIssue Date: 2022-08-09\nExpiry Date: 2032-08-08",
+      "split": "held-out"
+    },
+    {
+      "id": "passport-0-scanned-pdf",
+      "family": "passport",
+      "design": "passport-paired-columns",
+      "format": "scanned-pdf",
+      "file": "passport-0-scanned-pdf.pdf",
+      "sha256": "292bd5c8bf0d89c68fc25f18b7ab4ebd1e40439f4e3eab27d8d5af425808f545",
+      "fields": {
+        "fullName": "Specimen River",
+        "passportNumber": "Z8765432",
+        "nationality": "UTO",
+        "dateOfBirth": "2001-04-17",
+        "issueDate": "2022-08-09",
+        "expiryDate": "2032-08-08"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nPASSPORT SPECIMEN NOT VALID FOR TRAVEL\nFull Name: Specimen River\nPassport Number: Z8765432\nNationality: UTO\nDate of Birth: 2001-04-17\nIssue Date: 2022-08-09\nExpiry Date: 2032-08-08",
+      "split": "held-out"
+    },
+    {
+      "id": "passport-0-hybrid-pdf",
+      "family": "passport",
+      "design": "passport-paired-columns",
+      "format": "hybrid-pdf",
+      "file": "passport-0-hybrid-pdf.pdf",
+      "sha256": "277b9b7c01efd4acd0f40a6048081f2090de711169ab1d854c6b5dbafc9a5b65",
+      "fields": {
+        "fullName": "Specimen River",
+        "passportNumber": "Z8765432",
+        "nationality": "UTO",
+        "dateOfBirth": "2001-04-17",
+        "issueDate": "2022-08-09",
+        "expiryDate": "2032-08-08"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nPASSPORT SPECIMEN NOT VALID FOR TRAVEL\nFull Name: Specimen River\nPassport Number: Z8765432\nNationality: UTO\nDate of Birth: 2001-04-17\nIssue Date: 2022-08-09\nExpiry Date: 2032-08-08",
+      "split": "held-out"
+    },
+    {
+      "id": "passport-0-pdf",
+      "family": "passport",
+      "design": "passport-paired-columns",
+      "format": "pdf",
+      "file": "passport-0-pdf.pdf",
+      "sha256": "987f80bc7e2b75d58e4d12c9416a7b5488eae62d125113ea67943066440835d9",
+      "fields": {
+        "fullName": "Specimen River",
+        "passportNumber": "Z8765432",
+        "nationality": "UTO",
+        "dateOfBirth": "2001-04-17",
+        "issueDate": "2022-08-09",
+        "expiryDate": "2032-08-08"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nPASSPORT SPECIMEN NOT VALID FOR TRAVEL\nFull Name: Specimen River\nPassport Number: Z8765432\nNationality: UTO\nDate of Birth: 2001-04-17\nIssue Date: 2022-08-09\nExpiry Date: 2032-08-08",
+      "split": "held-out"
+    },
+    {
+      "id": "passport-0-docx",
+      "family": "passport",
+      "design": "passport-paired-columns",
+      "format": "docx",
+      "file": "passport-0-docx.docx",
+      "sha256": "1d68c07e7692571ae18b307719b129a48b762af05cb8c374938b82d543f8f12c",
+      "fields": {
+        "fullName": "Specimen River",
+        "passportNumber": "Z8765432",
+        "nationality": "UTO",
+        "dateOfBirth": "2001-04-17",
+        "issueDate": "2022-08-09",
+        "expiryDate": "2032-08-08"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nPASSPORT SPECIMEN NOT VALID FOR TRAVEL\nFull Name: Specimen River\nPassport Number: Z8765432\nNationality: UTO\nDate of Birth: 2001-04-17\nIssue Date: 2022-08-09\nExpiry Date: 2032-08-08",
+      "split": "held-out"
+    },
+    {
+      "id": "passport-1-jpeg",
+      "family": "passport",
+      "design": "passport-stacked-labels",
+      "format": "jpeg",
+      "file": "passport-1-jpeg.jpg",
+      "sha256": "c1b67c9cd68bcb811923db884d29654ba2578a9269ba339aa58beadd111c2fbf",
+      "fields": {
+        "fullName": "Specimen River",
+        "passportNumber": "Z8765432",
+        "nationality": "UTO",
+        "dateOfBirth": "2001-04-17",
+        "issueDate": "2022-08-09",
+        "expiryDate": "2032-08-08"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nPASSPORT SPECIMEN NOT VALID FOR TRAVEL\nFull Name:\nSpecimen River\nPassport Number:\nZ8765432\nNationality:\nUTO\nDate of Birth:\n2001-04-17\nIssue Date:\n2022-08-09\nExpiry Date:\n2032-08-08",
+      "split": "held-out"
+    },
+    {
+      "id": "passport-1-png",
+      "family": "passport",
+      "design": "passport-stacked-labels",
+      "format": "png",
+      "file": "passport-1-png.png",
+      "sha256": "f70600ceae53d5ce77109b42042b5666eb8a521f272b310e51264c876a6c7eaf",
+      "fields": {
+        "fullName": "Specimen River",
+        "passportNumber": "Z8765432",
+        "nationality": "UTO",
+        "dateOfBirth": "2001-04-17",
+        "issueDate": "2022-08-09",
+        "expiryDate": "2032-08-08"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nPASSPORT SPECIMEN NOT VALID FOR TRAVEL\nFull Name:\nSpecimen River\nPassport Number:\nZ8765432\nNationality:\nUTO\nDate of Birth:\n2001-04-17\nIssue Date:\n2022-08-09\nExpiry Date:\n2032-08-08",
+      "split": "held-out"
+    },
+    {
+      "id": "passport-1-scanned-pdf",
+      "family": "passport",
+      "design": "passport-stacked-labels",
+      "format": "scanned-pdf",
+      "file": "passport-1-scanned-pdf.pdf",
+      "sha256": "a947da743dd30069ff1d08580a766dee20a0ede0a11a4a8da71e6c3ba6b1b211",
+      "fields": {
+        "fullName": "Specimen River",
+        "passportNumber": "Z8765432",
+        "nationality": "UTO",
+        "dateOfBirth": "2001-04-17",
+        "issueDate": "2022-08-09",
+        "expiryDate": "2032-08-08"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nPASSPORT SPECIMEN NOT VALID FOR TRAVEL\nFull Name:\nSpecimen River\nPassport Number:\nZ8765432\nNationality:\nUTO\nDate of Birth:\n2001-04-17\nIssue Date:\n2022-08-09\nExpiry Date:\n2032-08-08",
+      "split": "held-out"
+    },
+    {
+      "id": "passport-1-hybrid-pdf",
+      "family": "passport",
+      "design": "passport-stacked-labels",
+      "format": "hybrid-pdf",
+      "file": "passport-1-hybrid-pdf.pdf",
+      "sha256": "80f0ec2495e585d4e8d7aa01804f02699930adc5aab14e15d265b9a3ecc101c5",
+      "fields": {
+        "fullName": "Specimen River",
+        "passportNumber": "Z8765432",
+        "nationality": "UTO",
+        "dateOfBirth": "2001-04-17",
+        "issueDate": "2022-08-09",
+        "expiryDate": "2032-08-08"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nPASSPORT SPECIMEN NOT VALID FOR TRAVEL\nFull Name:\nSpecimen River\nPassport Number:\nZ8765432\nNationality:\nUTO\nDate of Birth:\n2001-04-17\nIssue Date:\n2022-08-09\nExpiry Date:\n2032-08-08",
+      "split": "held-out"
+    },
+    {
+      "id": "passport-1-pdf",
+      "family": "passport",
+      "design": "passport-stacked-labels",
+      "format": "pdf",
+      "file": "passport-1-pdf.pdf",
+      "sha256": "4d689a97350f71bd0764a798aece3f01b4d66cb404db336fa9030140acf8077c",
+      "fields": {
+        "fullName": "Specimen River",
+        "passportNumber": "Z8765432",
+        "nationality": "UTO",
+        "dateOfBirth": "2001-04-17",
+        "issueDate": "2022-08-09",
+        "expiryDate": "2032-08-08"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nPASSPORT SPECIMEN NOT VALID FOR TRAVEL\nFull Name:\nSpecimen River\nPassport Number:\nZ8765432\nNationality:\nUTO\nDate of Birth:\n2001-04-17\nIssue Date:\n2022-08-09\nExpiry Date:\n2032-08-08",
+      "split": "held-out"
+    },
+    {
+      "id": "passport-1-docx",
+      "family": "passport",
+      "design": "passport-stacked-labels",
+      "format": "docx",
+      "file": "passport-1-docx.docx",
+      "sha256": "1c7a5a710892a18cd966473aae64f1dd30a797d887cd2b08b6aefb6f8e01db2c",
+      "fields": {
+        "fullName": "Specimen River",
+        "passportNumber": "Z8765432",
+        "nationality": "UTO",
+        "dateOfBirth": "2001-04-17",
+        "issueDate": "2022-08-09",
+        "expiryDate": "2032-08-08"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nPASSPORT SPECIMEN NOT VALID FOR TRAVEL\nFull Name:\nSpecimen River\nPassport Number:\nZ8765432\nNationality:\nUTO\nDate of Birth:\n2001-04-17\nIssue Date:\n2022-08-09\nExpiry Date:\n2032-08-08",
+      "split": "held-out"
+    },
+    {
+      "id": "bank-0-jpeg",
+      "family": "bank",
+      "design": "bank-paired-columns",
+      "format": "jpeg",
+      "file": "bank-0-jpeg.jpg",
+      "sha256": "fe5c301b453980a03c4df47b0b8598a59e831795cc3aef83bade026155d19384",
+      "fields": {
+        "fullName": "Specimen River",
+        "bankName": "Fictional Ridge Bank",
+        "currency": "GBP",
+        "openingBalance": "1375.25",
+        "closingBalance": "1585.75",
+        "statementStart": "2025-02-01",
+        "statementEnd": "2025-02-28"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-02-08",
+          "Grant",
+          "0.00",
+          "300.00",
+          "1675.25"
+        ],
+        [
+          "2025-02-16",
+          "Books",
+          "89.50",
+          "0.00",
+          "1585.75"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nBANK STATEMENT\nAccount Holder: Specimen River\nBank Name: Fictional Ridge Bank\nCurrency: GBP\nOpening Balance: 1375.25\nClosing Balance: 1585.75\nStatement Start: 2025-02-01\nStatement End: 2025-02-28\nDate | Description | Debit | Credit | Balance\n2025-02-08 | Grant | 0.00 | 300.00 | 1675.25\n2025-02-16 | Books | 89.50 | 0.00 | 1585.75",
+      "split": "held-out"
+    },
+    {
+      "id": "bank-0-png",
+      "family": "bank",
+      "design": "bank-paired-columns",
+      "format": "png",
+      "file": "bank-0-png.png",
+      "sha256": "d5448a4565ca3f007054eb011e42ceeaea663114735b4236e43085e6ec29fe87",
+      "fields": {
+        "fullName": "Specimen River",
+        "bankName": "Fictional Ridge Bank",
+        "currency": "GBP",
+        "openingBalance": "1375.25",
+        "closingBalance": "1585.75",
+        "statementStart": "2025-02-01",
+        "statementEnd": "2025-02-28"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-02-08",
+          "Grant",
+          "0.00",
+          "300.00",
+          "1675.25"
+        ],
+        [
+          "2025-02-16",
+          "Books",
+          "89.50",
+          "0.00",
+          "1585.75"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nBANK STATEMENT\nAccount Holder: Specimen River\nBank Name: Fictional Ridge Bank\nCurrency: GBP\nOpening Balance: 1375.25\nClosing Balance: 1585.75\nStatement Start: 2025-02-01\nStatement End: 2025-02-28\nDate | Description | Debit | Credit | Balance\n2025-02-08 | Grant | 0.00 | 300.00 | 1675.25\n2025-02-16 | Books | 89.50 | 0.00 | 1585.75",
+      "split": "held-out"
+    },
+    {
+      "id": "bank-0-scanned-pdf",
+      "family": "bank",
+      "design": "bank-paired-columns",
+      "format": "scanned-pdf",
+      "file": "bank-0-scanned-pdf.pdf",
+      "sha256": "eac1446f1e401c70fabfceacf7eda3213b6aeeaeadbb0918b7e3a0b13f788309",
+      "fields": {
+        "fullName": "Specimen River",
+        "bankName": "Fictional Ridge Bank",
+        "currency": "GBP",
+        "openingBalance": "1375.25",
+        "closingBalance": "1585.75",
+        "statementStart": "2025-02-01",
+        "statementEnd": "2025-02-28"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-02-08",
+          "Grant",
+          "0.00",
+          "300.00",
+          "1675.25"
+        ],
+        [
+          "2025-02-16",
+          "Books",
+          "89.50",
+          "0.00",
+          "1585.75"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nBANK STATEMENT\nAccount Holder: Specimen River\nBank Name: Fictional Ridge Bank\nCurrency: GBP\nOpening Balance: 1375.25\nClosing Balance: 1585.75\nStatement Start: 2025-02-01\nStatement End: 2025-02-28\nDate | Description | Debit | Credit | Balance\n2025-02-08 | Grant | 0.00 | 300.00 | 1675.25\n2025-02-16 | Books | 89.50 | 0.00 | 1585.75",
+      "split": "held-out"
+    },
+    {
+      "id": "bank-0-hybrid-pdf",
+      "family": "bank",
+      "design": "bank-paired-columns",
+      "format": "hybrid-pdf",
+      "file": "bank-0-hybrid-pdf.pdf",
+      "sha256": "89ac89fc21f8bc558d54ba8c4f6516fb1989a68fc690b33d4b210d6b6a038083",
+      "fields": {
+        "fullName": "Specimen River",
+        "bankName": "Fictional Ridge Bank",
+        "currency": "GBP",
+        "openingBalance": "1375.25",
+        "closingBalance": "1585.75",
+        "statementStart": "2025-02-01",
+        "statementEnd": "2025-02-28"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-02-08",
+          "Grant",
+          "0.00",
+          "300.00",
+          "1675.25"
+        ],
+        [
+          "2025-02-16",
+          "Books",
+          "89.50",
+          "0.00",
+          "1585.75"
+        ]
+      ],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nBANK STATEMENT\nAccount Holder: Specimen River\nBank Name: Fictional Ridge Bank\nCurrency: GBP\nOpening Balance: 1375.25\nClosing Balance: 1585.75\nStatement Start: 2025-02-01\nStatement End: 2025-02-28\nDate | Description | Debit | Credit | Balance\n2025-02-08 | Grant | 0.00 | 300.00 | 1675.25\n2025-02-16 | Books | 89.50 | 0.00 | 1585.75",
+      "split": "held-out"
+    },
+    {
+      "id": "bank-0-pdf",
+      "family": "bank",
+      "design": "bank-paired-columns",
+      "format": "pdf",
+      "file": "bank-0-pdf.pdf",
+      "sha256": "04022feca8f87c03dbc051098408f96395008c156edacf2fd4cbda20564b00d0",
+      "fields": {
+        "fullName": "Specimen River",
+        "bankName": "Fictional Ridge Bank",
+        "currency": "GBP",
+        "openingBalance": "1375.25",
+        "closingBalance": "1585.75",
+        "statementStart": "2025-02-01",
+        "statementEnd": "2025-02-28"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-02-08",
+          "Grant",
+          "0.00",
+          "300.00",
+          "1675.25"
+        ],
+        [
+          "2025-02-16",
+          "Books",
+          "89.50",
+          "0.00",
+          "1585.75"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nBANK STATEMENT\nAccount Holder: Specimen River\nBank Name: Fictional Ridge Bank\nCurrency: GBP\nOpening Balance: 1375.25\nClosing Balance: 1585.75\nStatement Start: 2025-02-01\nStatement End: 2025-02-28\nDate | Description | Debit | Credit | Balance\n2025-02-08 | Grant | 0.00 | 300.00 | 1675.25\n2025-02-16 | Books | 89.50 | 0.00 | 1585.75",
+      "split": "held-out"
+    },
+    {
+      "id": "bank-0-docx",
+      "family": "bank",
+      "design": "bank-paired-columns",
+      "format": "docx",
+      "file": "bank-0-docx.docx",
+      "sha256": "55930e82f33c6786807b74fab3fa401a8084b4364ef06bf909f7e3ad14021a80",
+      "fields": {
+        "fullName": "Specimen River",
+        "bankName": "Fictional Ridge Bank",
+        "currency": "GBP",
+        "openingBalance": "1375.25",
+        "closingBalance": "1585.75",
+        "statementStart": "2025-02-01",
+        "statementEnd": "2025-02-28"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-02-08",
+          "Grant",
+          "0.00",
+          "300.00",
+          "1675.25"
+        ],
+        [
+          "2025-02-16",
+          "Books",
+          "89.50",
+          "0.00",
+          "1585.75"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nBANK STATEMENT\nAccount Holder: Specimen River\nBank Name: Fictional Ridge Bank\nCurrency: GBP\nOpening Balance: 1375.25\nClosing Balance: 1585.75\nStatement Start: 2025-02-01\nStatement End: 2025-02-28\nDate | Description | Debit | Credit | Balance\n2025-02-08 | Grant | 0.00 | 300.00 | 1675.25\n2025-02-16 | Books | 89.50 | 0.00 | 1585.75",
+      "split": "held-out"
+    },
+    {
+      "id": "bank-1-jpeg",
+      "family": "bank",
+      "design": "bank-stacked-labels",
+      "format": "jpeg",
+      "file": "bank-1-jpeg.jpg",
+      "sha256": "50b7f2226375687b972cde12e9ff7d87e921c2d7e4c96c39b398f5d4213514dd",
+      "fields": {
+        "fullName": "Specimen River",
+        "bankName": "Fictional Ridge Bank",
+        "currency": "GBP",
+        "openingBalance": "1375.25",
+        "closingBalance": "1585.75",
+        "statementStart": "2025-02-01",
+        "statementEnd": "2025-02-28"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-02-08",
+          "Grant",
+          "0.00",
+          "300.00",
+          "1675.25"
+        ],
+        [
+          "2025-02-16",
+          "Books",
+          "89.50",
+          "0.00",
+          "1585.75"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nBANK STATEMENT\nAccount Holder:\nSpecimen River\nBank Name:\nFictional Ridge Bank\nCurrency:\nGBP\nOpening Balance:\n1375.25\nClosing Balance:\n1585.75\nStatement Start:\n2025-02-01\nStatement End:\n2025-02-28\nDate | Description | Debit | Credit | Balance\n2025-02-08 | Grant | 0.00 | 300.00 | 1675.25\n2025-02-16 | Books | 89.50 | 0.00 | 1585.75",
+      "split": "held-out"
+    },
+    {
+      "id": "bank-1-png",
+      "family": "bank",
+      "design": "bank-stacked-labels",
+      "format": "png",
+      "file": "bank-1-png.png",
+      "sha256": "b8fc752f5df8d90c06f21a3cf940d044def6a13475ae3903ba3506a48f65c78c",
+      "fields": {
+        "fullName": "Specimen River",
+        "bankName": "Fictional Ridge Bank",
+        "currency": "GBP",
+        "openingBalance": "1375.25",
+        "closingBalance": "1585.75",
+        "statementStart": "2025-02-01",
+        "statementEnd": "2025-02-28"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-02-08",
+          "Grant",
+          "0.00",
+          "300.00",
+          "1675.25"
+        ],
+        [
+          "2025-02-16",
+          "Books",
+          "89.50",
+          "0.00",
+          "1585.75"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nBANK STATEMENT\nAccount Holder:\nSpecimen River\nBank Name:\nFictional Ridge Bank\nCurrency:\nGBP\nOpening Balance:\n1375.25\nClosing Balance:\n1585.75\nStatement Start:\n2025-02-01\nStatement End:\n2025-02-28\nDate | Description | Debit | Credit | Balance\n2025-02-08 | Grant | 0.00 | 300.00 | 1675.25\n2025-02-16 | Books | 89.50 | 0.00 | 1585.75",
+      "split": "held-out"
+    },
+    {
+      "id": "bank-1-scanned-pdf",
+      "family": "bank",
+      "design": "bank-stacked-labels",
+      "format": "scanned-pdf",
+      "file": "bank-1-scanned-pdf.pdf",
+      "sha256": "e67876704fd30a39ee1a32e0675685253d431de76b5727a93c0b3c95900760b9",
+      "fields": {
+        "fullName": "Specimen River",
+        "bankName": "Fictional Ridge Bank",
+        "currency": "GBP",
+        "openingBalance": "1375.25",
+        "closingBalance": "1585.75",
+        "statementStart": "2025-02-01",
+        "statementEnd": "2025-02-28"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-02-08",
+          "Grant",
+          "0.00",
+          "300.00",
+          "1675.25"
+        ],
+        [
+          "2025-02-16",
+          "Books",
+          "89.50",
+          "0.00",
+          "1585.75"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nBANK STATEMENT\nAccount Holder:\nSpecimen River\nBank Name:\nFictional Ridge Bank\nCurrency:\nGBP\nOpening Balance:\n1375.25\nClosing Balance:\n1585.75\nStatement Start:\n2025-02-01\nStatement End:\n2025-02-28\nDate | Description | Debit | Credit | Balance\n2025-02-08 | Grant | 0.00 | 300.00 | 1675.25\n2025-02-16 | Books | 89.50 | 0.00 | 1585.75",
+      "split": "held-out"
+    },
+    {
+      "id": "bank-1-hybrid-pdf",
+      "family": "bank",
+      "design": "bank-stacked-labels",
+      "format": "hybrid-pdf",
+      "file": "bank-1-hybrid-pdf.pdf",
+      "sha256": "af282ddedc90a8ae7819417b6b94a3087aadbee20691b5ead11f45a02b1d4b9f",
+      "fields": {
+        "fullName": "Specimen River",
+        "bankName": "Fictional Ridge Bank",
+        "currency": "GBP",
+        "openingBalance": "1375.25",
+        "closingBalance": "1585.75",
+        "statementStart": "2025-02-01",
+        "statementEnd": "2025-02-28"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-02-08",
+          "Grant",
+          "0.00",
+          "300.00",
+          "1675.25"
+        ],
+        [
+          "2025-02-16",
+          "Books",
+          "89.50",
+          "0.00",
+          "1585.75"
+        ]
+      ],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nBANK STATEMENT\nAccount Holder:\nSpecimen River\nBank Name:\nFictional Ridge Bank\nCurrency:\nGBP\nOpening Balance:\n1375.25\nClosing Balance:\n1585.75\nStatement Start:\n2025-02-01\nStatement End:\n2025-02-28\nDate | Description | Debit | Credit | Balance\n2025-02-08 | Grant | 0.00 | 300.00 | 1675.25\n2025-02-16 | Books | 89.50 | 0.00 | 1585.75",
+      "split": "held-out"
+    },
+    {
+      "id": "bank-1-pdf",
+      "family": "bank",
+      "design": "bank-stacked-labels",
+      "format": "pdf",
+      "file": "bank-1-pdf.pdf",
+      "sha256": "a9f8288b57d895d3fb5b2a2478d528de8d77c8dc5c0b932a417ffa845514a9ef",
+      "fields": {
+        "fullName": "Specimen River",
+        "bankName": "Fictional Ridge Bank",
+        "currency": "GBP",
+        "openingBalance": "1375.25",
+        "closingBalance": "1585.75",
+        "statementStart": "2025-02-01",
+        "statementEnd": "2025-02-28"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-02-08",
+          "Grant",
+          "0.00",
+          "300.00",
+          "1675.25"
+        ],
+        [
+          "2025-02-16",
+          "Books",
+          "89.50",
+          "0.00",
+          "1585.75"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nBANK STATEMENT\nAccount Holder:\nSpecimen River\nBank Name:\nFictional Ridge Bank\nCurrency:\nGBP\nOpening Balance:\n1375.25\nClosing Balance:\n1585.75\nStatement Start:\n2025-02-01\nStatement End:\n2025-02-28\nDate | Description | Debit | Credit | Balance\n2025-02-08 | Grant | 0.00 | 300.00 | 1675.25\n2025-02-16 | Books | 89.50 | 0.00 | 1585.75",
+      "split": "held-out"
+    },
+    {
+      "id": "bank-1-docx",
+      "family": "bank",
+      "design": "bank-stacked-labels",
+      "format": "docx",
+      "file": "bank-1-docx.docx",
+      "sha256": "be74cbfc9fe8334e8f4450803f3ba1b3875f5ea0f0c5070217da222fd15194b7",
+      "fields": {
+        "fullName": "Specimen River",
+        "bankName": "Fictional Ridge Bank",
+        "currency": "GBP",
+        "openingBalance": "1375.25",
+        "closingBalance": "1585.75",
+        "statementStart": "2025-02-01",
+        "statementEnd": "2025-02-28"
+      },
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "2025-02-08",
+          "Grant",
+          "0.00",
+          "300.00",
+          "1675.25"
+        ],
+        [
+          "2025-02-16",
+          "Books",
+          "89.50",
+          "0.00",
+          "1585.75"
+        ]
+      ],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nBANK STATEMENT\nAccount Holder:\nSpecimen River\nBank Name:\nFictional Ridge Bank\nCurrency:\nGBP\nOpening Balance:\n1375.25\nClosing Balance:\n1585.75\nStatement Start:\n2025-02-01\nStatement End:\n2025-02-28\nDate | Description | Debit | Credit | Balance\n2025-02-08 | Grant | 0.00 | 300.00 | 1675.25\n2025-02-16 | Books | 89.50 | 0.00 | 1585.75",
+      "split": "held-out"
+    },
+    {
+      "id": "loan-0-jpeg",
+      "family": "loan",
+      "design": "loan-paired-columns",
+      "format": "jpeg",
+      "file": "loan-0-jpeg.jpg",
+      "sha256": "bfe970174993ae181e21e77cae52c385756612427b342cce7c962ff96357311b",
+      "fields": {
+        "fullName": "Specimen River",
+        "loanAmount": "825000.00",
+        "currency": "INR",
+        "sanctionDate": "2025-04-19"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen River\nLender: Fictional Ridge Bank\nLoan Amount: 825000.00\nCurrency: INR\nSanction Date: 2025-04-19",
+      "split": "held-out"
+    },
+    {
+      "id": "loan-0-png",
+      "family": "loan",
+      "design": "loan-paired-columns",
+      "format": "png",
+      "file": "loan-0-png.png",
+      "sha256": "6a8558f3bc5155cce90db3b5f9a9d9840bbc80c4e4776707d56cf3f7c113d575",
+      "fields": {
+        "fullName": "Specimen River",
+        "loanAmount": "825000.00",
+        "currency": "INR",
+        "sanctionDate": "2025-04-19"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen River\nLender: Fictional Ridge Bank\nLoan Amount: 825000.00\nCurrency: INR\nSanction Date: 2025-04-19",
+      "split": "held-out"
+    },
+    {
+      "id": "loan-0-scanned-pdf",
+      "family": "loan",
+      "design": "loan-paired-columns",
+      "format": "scanned-pdf",
+      "file": "loan-0-scanned-pdf.pdf",
+      "sha256": "aee4bc46498af976aba55b8a4026c1f1613317aa9276d4e9b58d4fff56a7538a",
+      "fields": {
+        "fullName": "Specimen River",
+        "loanAmount": "825000.00",
+        "currency": "INR",
+        "sanctionDate": "2025-04-19"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen River\nLender: Fictional Ridge Bank\nLoan Amount: 825000.00\nCurrency: INR\nSanction Date: 2025-04-19",
+      "split": "held-out"
+    },
+    {
+      "id": "loan-0-hybrid-pdf",
+      "family": "loan",
+      "design": "loan-paired-columns",
+      "format": "hybrid-pdf",
+      "file": "loan-0-hybrid-pdf.pdf",
+      "sha256": "278913df0473fd2e55af50a7f343182783afe234fd442730c5970f82e3957b7f",
+      "fields": {
+        "fullName": "Specimen River",
+        "loanAmount": "825000.00",
+        "currency": "INR",
+        "sanctionDate": "2025-04-19"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen River\nLender: Fictional Ridge Bank\nLoan Amount: 825000.00\nCurrency: INR\nSanction Date: 2025-04-19",
+      "split": "held-out"
+    },
+    {
+      "id": "loan-0-pdf",
+      "family": "loan",
+      "design": "loan-paired-columns",
+      "format": "pdf",
+      "file": "loan-0-pdf.pdf",
+      "sha256": "43928152b50650b5cf2522d14f9d95cc4efbe8a15c75c6c0599ec415af14b74f",
+      "fields": {
+        "fullName": "Specimen River",
+        "loanAmount": "825000.00",
+        "currency": "INR",
+        "sanctionDate": "2025-04-19"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen River\nLender: Fictional Ridge Bank\nLoan Amount: 825000.00\nCurrency: INR\nSanction Date: 2025-04-19",
+      "split": "held-out"
+    },
+    {
+      "id": "loan-0-docx",
+      "family": "loan",
+      "design": "loan-paired-columns",
+      "format": "docx",
+      "file": "loan-0-docx.docx",
+      "sha256": "ebc554035dfafdd02e0326fadceee105ccc5be6676b7e15afde5c99a0bcad61e",
+      "fields": {
+        "fullName": "Specimen River",
+        "loanAmount": "825000.00",
+        "currency": "INR",
+        "sanctionDate": "2025-04-19"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEDUCATION LOAN SANCTION LETTER\nApplicant Name: Specimen River\nLender: Fictional Ridge Bank\nLoan Amount: 825000.00\nCurrency: INR\nSanction Date: 2025-04-19",
+      "split": "held-out"
+    },
+    {
+      "id": "loan-1-jpeg",
+      "family": "loan",
+      "design": "loan-stacked-labels",
+      "format": "jpeg",
+      "file": "loan-1-jpeg.jpg",
+      "sha256": "7532c9a61f3a67fc93979a5b2b387ba4bdda35569e2d03d040080db5d2ab6d10",
+      "fields": {
+        "fullName": "Specimen River",
+        "loanAmount": "825000.00",
+        "currency": "INR",
+        "sanctionDate": "2025-04-19"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEDUCATION LOAN SANCTION LETTER\nApplicant Name:\nSpecimen River\nLender:\nFictional Ridge Bank\nLoan Amount:\n825000.00\nCurrency:\nINR\nSanction Date:\n2025-04-19",
+      "split": "held-out"
+    },
+    {
+      "id": "loan-1-png",
+      "family": "loan",
+      "design": "loan-stacked-labels",
+      "format": "png",
+      "file": "loan-1-png.png",
+      "sha256": "224bea3eb31582d85385876b15e635d3627a4d6b01a2b400138a978a033be85c",
+      "fields": {
+        "fullName": "Specimen River",
+        "loanAmount": "825000.00",
+        "currency": "INR",
+        "sanctionDate": "2025-04-19"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEDUCATION LOAN SANCTION LETTER\nApplicant Name:\nSpecimen River\nLender:\nFictional Ridge Bank\nLoan Amount:\n825000.00\nCurrency:\nINR\nSanction Date:\n2025-04-19",
+      "split": "held-out"
+    },
+    {
+      "id": "loan-1-scanned-pdf",
+      "family": "loan",
+      "design": "loan-stacked-labels",
+      "format": "scanned-pdf",
+      "file": "loan-1-scanned-pdf.pdf",
+      "sha256": "c3c75d1728d62623cd23a74f5dbd39f645ad442a87a1d723ada625df3a2c0251",
+      "fields": {
+        "fullName": "Specimen River",
+        "loanAmount": "825000.00",
+        "currency": "INR",
+        "sanctionDate": "2025-04-19"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEDUCATION LOAN SANCTION LETTER\nApplicant Name:\nSpecimen River\nLender:\nFictional Ridge Bank\nLoan Amount:\n825000.00\nCurrency:\nINR\nSanction Date:\n2025-04-19",
+      "split": "held-out"
+    },
+    {
+      "id": "loan-1-hybrid-pdf",
+      "family": "loan",
+      "design": "loan-stacked-labels",
+      "format": "hybrid-pdf",
+      "file": "loan-1-hybrid-pdf.pdf",
+      "sha256": "9a53a178aea35f1ab8cd33b7fe82907fb20fe9fffc97a8dea7ac05277b79c0d3",
+      "fields": {
+        "fullName": "Specimen River",
+        "loanAmount": "825000.00",
+        "currency": "INR",
+        "sanctionDate": "2025-04-19"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nEDUCATION LOAN SANCTION LETTER\nApplicant Name:\nSpecimen River\nLender:\nFictional Ridge Bank\nLoan Amount:\n825000.00\nCurrency:\nINR\nSanction Date:\n2025-04-19",
+      "split": "held-out"
+    },
+    {
+      "id": "loan-1-pdf",
+      "family": "loan",
+      "design": "loan-stacked-labels",
+      "format": "pdf",
+      "file": "loan-1-pdf.pdf",
+      "sha256": "10b467d56ddfd675236b974fc18f294341bd117222dd284d70f35416249e3171",
+      "fields": {
+        "fullName": "Specimen River",
+        "loanAmount": "825000.00",
+        "currency": "INR",
+        "sanctionDate": "2025-04-19"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEDUCATION LOAN SANCTION LETTER\nApplicant Name:\nSpecimen River\nLender:\nFictional Ridge Bank\nLoan Amount:\n825000.00\nCurrency:\nINR\nSanction Date:\n2025-04-19",
+      "split": "held-out"
+    },
+    {
+      "id": "loan-1-docx",
+      "family": "loan",
+      "design": "loan-stacked-labels",
+      "format": "docx",
+      "file": "loan-1-docx.docx",
+      "sha256": "70925ac3a9639b0822ffd2a8ebc08eb51060d5c197b3e5c8d99ae0403089bdfe",
+      "fields": {
+        "fullName": "Specimen River",
+        "loanAmount": "825000.00",
+        "currency": "INR",
+        "sanctionDate": "2025-04-19"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nEDUCATION LOAN SANCTION LETTER\nApplicant Name:\nSpecimen River\nLender:\nFictional Ridge Bank\nLoan Amount:\n825000.00\nCurrency:\nINR\nSanction Date:\n2025-04-19",
+      "split": "held-out"
+    },
+    {
+      "id": "scholarship-0-jpeg",
+      "family": "scholarship",
+      "design": "scholarship-paired-columns",
+      "format": "jpeg",
+      "file": "scholarship-0-jpeg.jpg",
+      "sha256": "e0fc8704a41d6f2552188770f6f78eb9e47c0792490d0adf4dc14843e7ba8fed",
+      "fields": {
+        "fullName": "Specimen River",
+        "scholarshipAmount": "4750.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen River\nScholarship Provider: Fictional Ridge Trust\nScholarship Amount: 4750.00\nCurrency: EUR",
+      "split": "held-out"
+    },
+    {
+      "id": "scholarship-0-png",
+      "family": "scholarship",
+      "design": "scholarship-paired-columns",
+      "format": "png",
+      "file": "scholarship-0-png.png",
+      "sha256": "63ec57ee19a48e763b8d0050adb0ca4aaf3f04832d9996ad979cebecf5cb7060",
+      "fields": {
+        "fullName": "Specimen River",
+        "scholarshipAmount": "4750.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen River\nScholarship Provider: Fictional Ridge Trust\nScholarship Amount: 4750.00\nCurrency: EUR",
+      "split": "held-out"
+    },
+    {
+      "id": "scholarship-0-scanned-pdf",
+      "family": "scholarship",
+      "design": "scholarship-paired-columns",
+      "format": "scanned-pdf",
+      "file": "scholarship-0-scanned-pdf.pdf",
+      "sha256": "ca9e56ffdde70faf3dc39f4844dd8266c8c634ca5fee478a787ed53f73fd2d59",
+      "fields": {
+        "fullName": "Specimen River",
+        "scholarshipAmount": "4750.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen River\nScholarship Provider: Fictional Ridge Trust\nScholarship Amount: 4750.00\nCurrency: EUR",
+      "split": "held-out"
+    },
+    {
+      "id": "scholarship-0-hybrid-pdf",
+      "family": "scholarship",
+      "design": "scholarship-paired-columns",
+      "format": "hybrid-pdf",
+      "file": "scholarship-0-hybrid-pdf.pdf",
+      "sha256": "a78fdb561c8fb7227597b28e4f5cb52c697839788f439bee57e4555f4e317e6f",
+      "fields": {
+        "fullName": "Specimen River",
+        "scholarshipAmount": "4750.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen River\nScholarship Provider: Fictional Ridge Trust\nScholarship Amount: 4750.00\nCurrency: EUR",
+      "split": "held-out"
+    },
+    {
+      "id": "scholarship-0-pdf",
+      "family": "scholarship",
+      "design": "scholarship-paired-columns",
+      "format": "pdf",
+      "file": "scholarship-0-pdf.pdf",
+      "sha256": "567b75f4e2f0ee2a585a6f86c6ad39e871d67a0e6bd4f161f0d454dc10aaa3d7",
+      "fields": {
+        "fullName": "Specimen River",
+        "scholarshipAmount": "4750.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen River\nScholarship Provider: Fictional Ridge Trust\nScholarship Amount: 4750.00\nCurrency: EUR",
+      "split": "held-out"
+    },
+    {
+      "id": "scholarship-0-docx",
+      "family": "scholarship",
+      "design": "scholarship-paired-columns",
+      "format": "docx",
+      "file": "scholarship-0-docx.docx",
+      "sha256": "05315cb5da686c3115affa7a01f98e905ab28182e64b0ae98b2f9448e5e9f420",
+      "fields": {
+        "fullName": "Specimen River",
+        "scholarshipAmount": "4750.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSCHOLARSHIP AWARD LETTER\nStudent Name: Specimen River\nScholarship Provider: Fictional Ridge Trust\nScholarship Amount: 4750.00\nCurrency: EUR",
+      "split": "held-out"
+    },
+    {
+      "id": "scholarship-1-jpeg",
+      "family": "scholarship",
+      "design": "scholarship-stacked-labels",
+      "format": "jpeg",
+      "file": "scholarship-1-jpeg.jpg",
+      "sha256": "41085aa7cb21bf56e831262ac70cbb8b4ed4c28894cc904680fdb776955c468f",
+      "fields": {
+        "fullName": "Specimen River",
+        "scholarshipAmount": "4750.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSCHOLARSHIP AWARD LETTER\nStudent Name:\nSpecimen River\nScholarship Provider:\nFictional Ridge Trust\nScholarship Amount:\n4750.00\nCurrency:\nEUR",
+      "split": "held-out"
+    },
+    {
+      "id": "scholarship-1-png",
+      "family": "scholarship",
+      "design": "scholarship-stacked-labels",
+      "format": "png",
+      "file": "scholarship-1-png.png",
+      "sha256": "3201e2f6486cd37b73db74e274c02de7c7b1de27428bcda0e7fa0a6249570509",
+      "fields": {
+        "fullName": "Specimen River",
+        "scholarshipAmount": "4750.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSCHOLARSHIP AWARD LETTER\nStudent Name:\nSpecimen River\nScholarship Provider:\nFictional Ridge Trust\nScholarship Amount:\n4750.00\nCurrency:\nEUR",
+      "split": "held-out"
+    },
+    {
+      "id": "scholarship-1-scanned-pdf",
+      "family": "scholarship",
+      "design": "scholarship-stacked-labels",
+      "format": "scanned-pdf",
+      "file": "scholarship-1-scanned-pdf.pdf",
+      "sha256": "950522b88f3c9e80214befabe4c4a04d78e9de84b53f6556ce252aa78f2e2507",
+      "fields": {
+        "fullName": "Specimen River",
+        "scholarshipAmount": "4750.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSCHOLARSHIP AWARD LETTER\nStudent Name:\nSpecimen River\nScholarship Provider:\nFictional Ridge Trust\nScholarship Amount:\n4750.00\nCurrency:\nEUR",
+      "split": "held-out"
+    },
+    {
+      "id": "scholarship-1-hybrid-pdf",
+      "family": "scholarship",
+      "design": "scholarship-stacked-labels",
+      "format": "hybrid-pdf",
+      "file": "scholarship-1-hybrid-pdf.pdf",
+      "sha256": "6701b9a2a6d9d332f5689002207fb69b78b5ac99aef037f7cc90bda4f58aee9e",
+      "fields": {
+        "fullName": "Specimen River",
+        "scholarshipAmount": "4750.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nSCHOLARSHIP AWARD LETTER\nStudent Name:\nSpecimen River\nScholarship Provider:\nFictional Ridge Trust\nScholarship Amount:\n4750.00\nCurrency:\nEUR",
+      "split": "held-out"
+    },
+    {
+      "id": "scholarship-1-pdf",
+      "family": "scholarship",
+      "design": "scholarship-stacked-labels",
+      "format": "pdf",
+      "file": "scholarship-1-pdf.pdf",
+      "sha256": "998bfd3dafca619a0aa54902f2feed8b71b2fd98c9d2e37d62cb7d024ef5d830",
+      "fields": {
+        "fullName": "Specimen River",
+        "scholarshipAmount": "4750.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSCHOLARSHIP AWARD LETTER\nStudent Name:\nSpecimen River\nScholarship Provider:\nFictional Ridge Trust\nScholarship Amount:\n4750.00\nCurrency:\nEUR",
+      "split": "held-out"
+    },
+    {
+      "id": "scholarship-1-docx",
+      "family": "scholarship",
+      "design": "scholarship-stacked-labels",
+      "format": "docx",
+      "file": "scholarship-1-docx.docx",
+      "sha256": "8373f923ba7683024f1c562a642ecdb0f9eba9ccb2a2bc28cd7016ea23d8eb19",
+      "fields": {
+        "fullName": "Specimen River",
+        "scholarshipAmount": "4750.00",
+        "currency": "EUR"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nSCHOLARSHIP AWARD LETTER\nStudent Name:\nSpecimen River\nScholarship Provider:\nFictional Ridge Trust\nScholarship Amount:\n4750.00\nCurrency:\nEUR",
+      "split": "held-out"
+    },
+    {
+      "id": "offer-0-jpeg",
+      "family": "offer",
+      "design": "offer-paired-columns",
+      "format": "jpeg",
+      "file": "offer-0-jpeg.jpg",
+      "sha256": "45fea9b8ab3454c419253e594a06ab0dd63a1ddc2b148b08c853b4aabc87efe9",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "course": "Master of Climate Computing",
+        "intake": "October 2027",
+        "tuitionFee": "21500.00",
+        "currency": "CAD"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen River\nUniversity: Fictional Ridge University\nCourse: Master of Climate Computing\nIntake: October 2027\nTuition Fee: 21500.00\nCurrency: CAD",
+      "split": "held-out"
+    },
+    {
+      "id": "offer-0-png",
+      "family": "offer",
+      "design": "offer-paired-columns",
+      "format": "png",
+      "file": "offer-0-png.png",
+      "sha256": "828f11eeb52498fe63a7173c84a06977aee5f9a6137bb864d05e8ff6877ac11d",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "course": "Master of Climate Computing",
+        "intake": "October 2027",
+        "tuitionFee": "21500.00",
+        "currency": "CAD"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen River\nUniversity: Fictional Ridge University\nCourse: Master of Climate Computing\nIntake: October 2027\nTuition Fee: 21500.00\nCurrency: CAD",
+      "split": "held-out"
+    },
+    {
+      "id": "offer-0-scanned-pdf",
+      "family": "offer",
+      "design": "offer-paired-columns",
+      "format": "scanned-pdf",
+      "file": "offer-0-scanned-pdf.pdf",
+      "sha256": "83e3d0c92c7bd07d2144886eb583c003973e1b47f66d1453b4d9a68a50191bce",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "course": "Master of Climate Computing",
+        "intake": "October 2027",
+        "tuitionFee": "21500.00",
+        "currency": "CAD"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen River\nUniversity: Fictional Ridge University\nCourse: Master of Climate Computing\nIntake: October 2027\nTuition Fee: 21500.00\nCurrency: CAD",
+      "split": "held-out"
+    },
+    {
+      "id": "offer-0-hybrid-pdf",
+      "family": "offer",
+      "design": "offer-paired-columns",
+      "format": "hybrid-pdf",
+      "file": "offer-0-hybrid-pdf.pdf",
+      "sha256": "8d1f1510d5c37eb24222479b4574acae5dafb19a196169f7e42cf35abd0be5ac",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "course": "Master of Climate Computing",
+        "intake": "October 2027",
+        "tuitionFee": "21500.00",
+        "currency": "CAD"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen River\nUniversity: Fictional Ridge University\nCourse: Master of Climate Computing\nIntake: October 2027\nTuition Fee: 21500.00\nCurrency: CAD",
+      "split": "held-out"
+    },
+    {
+      "id": "offer-0-pdf",
+      "family": "offer",
+      "design": "offer-paired-columns",
+      "format": "pdf",
+      "file": "offer-0-pdf.pdf",
+      "sha256": "0f9dd9866845b28666b6d694d6c4fb5ab49a18515d78d811a175586a6343b568",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "course": "Master of Climate Computing",
+        "intake": "October 2027",
+        "tuitionFee": "21500.00",
+        "currency": "CAD"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen River\nUniversity: Fictional Ridge University\nCourse: Master of Climate Computing\nIntake: October 2027\nTuition Fee: 21500.00\nCurrency: CAD",
+      "split": "held-out"
+    },
+    {
+      "id": "offer-0-docx",
+      "family": "offer",
+      "design": "offer-paired-columns",
+      "format": "docx",
+      "file": "offer-0-docx.docx",
+      "sha256": "117bc55d12b414f782258221856e156ecbfc1bf871bfedacd26a6f58006d1bdc",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "course": "Master of Climate Computing",
+        "intake": "October 2027",
+        "tuitionFee": "21500.00",
+        "currency": "CAD"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nUNIVERSITY OFFER LETTER\nStudent Name: Specimen River\nUniversity: Fictional Ridge University\nCourse: Master of Climate Computing\nIntake: October 2027\nTuition Fee: 21500.00\nCurrency: CAD",
+      "split": "held-out"
+    },
+    {
+      "id": "offer-1-jpeg",
+      "family": "offer",
+      "design": "offer-stacked-labels",
+      "format": "jpeg",
+      "file": "offer-1-jpeg.jpg",
+      "sha256": "9312f65254800139633b80ecf82722b2160d7d20f6eddca85bdae35c139d74a4",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "course": "Master of Climate Computing",
+        "intake": "October 2027",
+        "tuitionFee": "21500.00",
+        "currency": "CAD"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nUNIVERSITY OFFER LETTER\nStudent Name:\nSpecimen River\nUniversity:\nFictional Ridge University\nCourse:\nMaster of Climate Computing\nIntake:\nOctober 2027\nTuition Fee:\n21500.00\nCurrency:\nCAD",
+      "split": "held-out"
+    },
+    {
+      "id": "offer-1-png",
+      "family": "offer",
+      "design": "offer-stacked-labels",
+      "format": "png",
+      "file": "offer-1-png.png",
+      "sha256": "78c8e7d6e2a7fd75d002bf421fcb0fc068c4e33c0c81b1988c52ab4e11008aad",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "course": "Master of Climate Computing",
+        "intake": "October 2027",
+        "tuitionFee": "21500.00",
+        "currency": "CAD"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nUNIVERSITY OFFER LETTER\nStudent Name:\nSpecimen River\nUniversity:\nFictional Ridge University\nCourse:\nMaster of Climate Computing\nIntake:\nOctober 2027\nTuition Fee:\n21500.00\nCurrency:\nCAD",
+      "split": "held-out"
+    },
+    {
+      "id": "offer-1-scanned-pdf",
+      "family": "offer",
+      "design": "offer-stacked-labels",
+      "format": "scanned-pdf",
+      "file": "offer-1-scanned-pdf.pdf",
+      "sha256": "bc38df24c24a70b5d9c1f2c8e877524068725e5fd8611bc16ea5d093278ad722",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "course": "Master of Climate Computing",
+        "intake": "October 2027",
+        "tuitionFee": "21500.00",
+        "currency": "CAD"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nUNIVERSITY OFFER LETTER\nStudent Name:\nSpecimen River\nUniversity:\nFictional Ridge University\nCourse:\nMaster of Climate Computing\nIntake:\nOctober 2027\nTuition Fee:\n21500.00\nCurrency:\nCAD",
+      "split": "held-out"
+    },
+    {
+      "id": "offer-1-hybrid-pdf",
+      "family": "offer",
+      "design": "offer-stacked-labels",
+      "format": "hybrid-pdf",
+      "file": "offer-1-hybrid-pdf.pdf",
+      "sha256": "5eb9d1e23dfc02314ebf25c222e1be39de8b14d5dab7c280504ec5a73013dcd9",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "course": "Master of Climate Computing",
+        "intake": "October 2027",
+        "tuitionFee": "21500.00",
+        "currency": "CAD"
+      },
+      "cells": [],
+      "text": "SPECIMEN SUPPLEMENT\nSource record follows on the scanned page.\nSPECIMEN - FICTIONAL EVALUATION ONLY\nUNIVERSITY OFFER LETTER\nStudent Name:\nSpecimen River\nUniversity:\nFictional Ridge University\nCourse:\nMaster of Climate Computing\nIntake:\nOctober 2027\nTuition Fee:\n21500.00\nCurrency:\nCAD",
+      "split": "held-out"
+    },
+    {
+      "id": "offer-1-pdf",
+      "family": "offer",
+      "design": "offer-stacked-labels",
+      "format": "pdf",
+      "file": "offer-1-pdf.pdf",
+      "sha256": "bb07cc5c041956aee7cc40d965b750bc32bbd21bdd9ad01ab73feaf4c1b8f262",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "course": "Master of Climate Computing",
+        "intake": "October 2027",
+        "tuitionFee": "21500.00",
+        "currency": "CAD"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nUNIVERSITY OFFER LETTER\nStudent Name:\nSpecimen River\nUniversity:\nFictional Ridge University\nCourse:\nMaster of Climate Computing\nIntake:\nOctober 2027\nTuition Fee:\n21500.00\nCurrency:\nCAD",
+      "split": "held-out"
+    },
+    {
+      "id": "offer-1-docx",
+      "family": "offer",
+      "design": "offer-stacked-labels",
+      "format": "docx",
+      "file": "offer-1-docx.docx",
+      "sha256": "d6266ebf22075a92f87a0607d23e54845b9d2a3bfa1556aa7f0c0d341611ddd1",
+      "fields": {
+        "fullName": "Specimen River",
+        "university": "Fictional Ridge University",
+        "course": "Master of Climate Computing",
+        "intake": "October 2027",
+        "tuitionFee": "21500.00",
+        "currency": "CAD"
+      },
+      "cells": [],
+      "text": "SPECIMEN - FICTIONAL EVALUATION ONLY\nUNIVERSITY OFFER LETTER\nStudent Name:\nSpecimen River\nUniversity:\nFictional Ridge University\nCourse:\nMaster of Climate Computing\nIntake:\nOctober 2027\nTuition Fee:\n21500.00\nCurrency:\nCAD",
+      "split": "held-out"
+    }
+  ]
+}

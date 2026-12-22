@@ -13,10 +13,12 @@ import { PrivateFileSecurity } from "./private-file-security";
 import { assertConsultantAccess } from "../consultants/consultant-access";
 import { User } from "../users/entities/user.entity";
 import { knowledgeRoute } from "./knowledge.routing";
+import { assessSupport } from "./knowledge.support";
 import {
   KNOWLEDGE_MODEL,
   knowledgeChunks,
   retrieveChunks,
+  semanticSupport,
   validateVectors,
   evidenceContext,
   Chunk,
@@ -445,7 +447,15 @@ export class KnowledgeService {
           KNOWLEDGE_MODEL,
         ],
       );
-      if (!index) return { status: "INSUFFICIENT_EVIDENCE", items: [] };
+      if (!index)
+        return {
+          status: "INSUFFICIENT_EVIDENCE",
+          ...evidenceContext(body.purpose, []),
+          support: {
+            outcome: "SOURCE_UNAVAILABLE",
+            factualVerification: false,
+          },
+        };
       const chunks = this.open(
         index.payload,
         index.id,
@@ -453,23 +463,37 @@ export class KnowledgeService {
       ) as Chunk[];
       if (!Array.isArray(chunks) || chunks.length > 160)
         throw new ServiceUnavailableException("Protected index invalid");
-      const items = retrieveChunks(chunks, body.query, body.mode, vector).map(
-        (c) => ({
-          ...c,
-          documentId: id,
-          versionId: r.version_id,
-          resultId: r.result_id,
-          reviewRevision: r.review_revision,
-          reviewStatus: r.review_status,
-          domain: "student-private",
-          sourceFreshness: "CURRENT_VERSION",
-          model: index.model,
-        }),
+      const assessment = assessSupport(
+        body.query,
+        retrieveChunks(chunks, body.query, body.mode, vector),
+        semanticSupport(chunks, vector),
       );
+      const items = assessment.accepted.map((c) => ({
+        ...c,
+        documentId: id,
+        versionId: r.version_id,
+        resultId: r.result_id,
+        reviewRevision: r.review_revision,
+        reviewStatus: r.review_status,
+        domain: "student-private",
+        sourceFreshness: "CURRENT_VERSION",
+        model: index.model,
+        claimKind: /wish|aspir|motivat|career objective|इच्छा|प्रेरणा/i.test(
+          c.text + " " + c.section,
+        )
+          ? "student-aspiration"
+          : "confirmed-document-statement",
+      }));
       await this.audit(m, u, id, "knowledge.retrieved");
       return {
         status: items.length ? "EVIDENCE" : "INSUFFICIENT_EVIDENCE",
         ...evidenceContext(body.purpose, items),
+        support: {
+          outcome: assessment.outcome,
+          candidateCount: assessment.candidateCount,
+          reason: assessment.reason,
+          factualVerification: false,
+        },
       };
     });
   }
@@ -506,8 +530,10 @@ export class KnowledgeService {
         ? undefined
         : (await this.embed([body.query], true))[0];
     const evidence: any[] = [];
+    const outcomes: string[] = [];
     for (const id of ids) {
       const result = await this.retrieve(u, id, body, shared);
+      if ("support" in result) outcomes.push(result.support.outcome);
       if ("evidence" in result) evidence.push(...result.evidence);
     }
     return this.db.transaction(async (m) => {
@@ -526,8 +552,22 @@ export class KnowledgeService {
         .sort((a, b) => b.relevance - a.relevance)
         .slice(0, 5);
       return {
-        status: bounded.length ? "EVIDENCE" : "INSUFFICIENT_EVIDENCE",
-        ...evidenceContext(body.purpose, bounded),
+        status:
+          bounded.length && !outcomes.includes("CONFLICTING_EVIDENCE")
+            ? "EVIDENCE"
+            : "INSUFFICIENT_EVIDENCE",
+        ...evidenceContext(
+          body.purpose,
+          outcomes.includes("CONFLICTING_EVIDENCE") ? [] : bounded,
+        ),
+        support: {
+          outcome: outcomes.includes("CONFLICTING_EVIDENCE")
+            ? "CONFLICTING_EVIDENCE"
+            : bounded.length
+              ? "PARTIAL_SUPPORT"
+              : "INSUFFICIENT_EVIDENCE",
+          factualVerification: false,
+        },
       };
     });
   }

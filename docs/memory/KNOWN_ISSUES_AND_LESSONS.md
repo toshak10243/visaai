@@ -29,3 +29,9 @@ Native Word omitted header/footer tables/textboxes and truncated long-line evide
 | Historical context mixed stale holds/fonts | Current root authority/recovery order; preserve dated reports and link canonical detail |
 
 No new OCR/test performance claimed by this documentation session. Avoid personal expected values/sample filenames/private IDs/screenshots in lessons. Approved public support contacts are business data.
+
+## Phase 6.6.2 — targeted correction authority, 22 December 2026
+
+See [acceptance](../planning/PHASE662_ACCEPTANCE.md) and [defect register](../testing/PHASE662_BUG_REGISTER.md). Preserve original evidence/history; field parsing views can split known labelled fragments, and sloped row grouping uses original-coordinate projection. Retrieval support is a separate unverified heuristic; semantic backoff stays partial, exact facts use deterministic services. No broad architecture/engine replacement or new infrastructure. Old and new exposed heldouts must not become independent claims after tuning. New tables/classification and unsupported-query false acceptances remain local quality issues, not externally blocked work. No real access/indexing or paid calls; previous ledgers/gates preserved. Port3000 is unrelated; explicit3001 testing preserves ownership guard. Phase7/8 still require approval, no generation implemented.
+
+A support filter that rejects irrelevant queries but also rejects valid paraphrases is not solved quality. Report both. Scalar accuracy, numeric recognition, ordered table association, classification and missing-warning detection need separate denominators. Completion RSS must never be presented as peak RAM. Initial failed runs do not count as passes.

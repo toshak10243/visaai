@@ -1,0 +1,478 @@
+{
+  "dataset": "heldout",
+  "queries": 150,
+  "metrics": {
+    "positive": 75,
+    "negative": 75,
+    "negativeRejection": 0.7066666666666667,
+    "falseAcceptance": 0.29333333333333333,
+    "positiveFalseRejection": 0.0,
+    "recallAt1": 1.0,
+    "recallAt3": 1.0,
+    "recallAt5": 1.0,
+    "mrr": 1.0,
+    "evidencePrecision": 0.7731958762886598
+  },
+  "diagnostics": null,
+  "byLanguage": {
+    "English": {
+      "positive": 25,
+      "negative": 25,
+      "negativeRejection": 0.68,
+      "falseAcceptance": 0.32,
+      "positiveFalseRejection": 0.0,
+      "recallAt1": 1.0,
+      "recallAt3": 1.0,
+      "recallAt5": 1.0,
+      "mrr": 1.0,
+      "evidencePrecision": 0.7575757575757576
+    },
+    "Hindi": {
+      "positive": 25,
+      "negative": 25,
+      "negativeRejection": 0.76,
+      "falseAcceptance": 0.24,
+      "positiveFalseRejection": 0.0,
+      "recallAt1": 1.0,
+      "recallAt3": 1.0,
+      "recallAt5": 1.0,
+      "mrr": 1.0,
+      "evidencePrecision": 0.8064516129032258
+    },
+    "Hinglish": {
+      "positive": 25,
+      "negative": 25,
+      "negativeRejection": 0.68,
+      "falseAcceptance": 0.32,
+      "positiveFalseRejection": 0.0,
+      "recallAt1": 1.0,
+      "recallAt3": 1.0,
+      "recallAt5": 1.0,
+      "mrr": 1.0,
+      "evidencePrecision": 0.7575757575757576
+    }
+  },
+  "failures": [
+    {
+      "queryIndex": 102,
+      "language": "English",
+      "intent": "negative-9",
+      "gold": [],
+      "candidates": [
+        "source-3",
+        "source-0",
+        "source-21",
+        "source-17",
+        "source-4"
+      ],
+      "accepted": [
+        "source-3"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8593065008996762,
+      "margin": 0.040628407217833784
+    },
+    {
+      "queryIndex": 103,
+      "language": "Hindi",
+      "intent": "negative-9",
+      "gold": [],
+      "candidates": [
+        "source-3",
+        "source-17",
+        "source-21",
+        "source-4",
+        "source-0"
+      ],
+      "accepted": [
+        "source-3"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8791359059189939,
+      "margin": 0.056884351984167525
+    },
+    {
+      "queryIndex": 104,
+      "language": "Hinglish",
+      "intent": "negative-9",
+      "gold": [],
+      "candidates": [
+        "source-3",
+        "source-0",
+        "source-4",
+        "source-21",
+        "source-1"
+      ],
+      "accepted": [
+        "source-3"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8675947108833033,
+      "margin": 0.061811211067716476
+    },
+    {
+      "queryIndex": 105,
+      "language": "English",
+      "intent": "negative-10",
+      "gold": [],
+      "candidates": [
+        "source-8",
+        "source-9",
+        "source-11",
+        "source-10",
+        "source-23"
+      ],
+      "accepted": [
+        "source-8"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8763140594032313,
+      "margin": 0.06368423047404348
+    },
+    {
+      "queryIndex": 106,
+      "language": "Hindi",
+      "intent": "negative-10",
+      "gold": [],
+      "candidates": [
+        "source-8",
+        "source-11",
+        "source-9",
+        "source-3",
+        "source-0"
+      ],
+      "accepted": [
+        "source-8"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8532101796482178,
+      "margin": 0.04962233965441998
+    },
+    {
+      "queryIndex": 107,
+      "language": "Hinglish",
+      "intent": "negative-10",
+      "gold": [],
+      "candidates": [
+        "source-8",
+        "source-9",
+        "source-11",
+        "source-10",
+        "source-16"
+      ],
+      "accepted": [
+        "source-8"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.853167100498287,
+      "margin": 0.03788040628029821
+    },
+    {
+      "queryIndex": 108,
+      "language": "English",
+      "intent": "negative-11",
+      "gold": [],
+      "candidates": [
+        "source-16",
+        "source-17",
+        "source-15",
+        "source-11",
+        "source-8"
+      ],
+      "accepted": [
+        "source-16"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8456848550430183,
+      "margin": 0.05452499386827858
+    },
+    {
+      "queryIndex": 110,
+      "language": "Hinglish",
+      "intent": "negative-11",
+      "gold": [],
+      "candidates": [
+        "source-16",
+        "source-17",
+        "source-15",
+        "source-8",
+        "source-11"
+      ],
+      "accepted": [
+        "source-16"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8398520256592799,
+      "margin": 0.049248730501510796
+    },
+    {
+      "queryIndex": 111,
+      "language": "English",
+      "intent": "negative-12",
+      "gold": [],
+      "candidates": [
+        "source-20",
+        "source-16",
+        "source-15",
+        "source-8",
+        "source-11"
+      ],
+      "accepted": [
+        "source-20"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.843508621187729,
+      "margin": 0.050526548740671084
+    },
+    {
+      "queryIndex": 112,
+      "language": "Hindi",
+      "intent": "negative-12",
+      "gold": [],
+      "candidates": [
+        "source-20",
+        "source-19",
+        "source-21",
+        "source-8",
+        "source-13"
+      ],
+      "accepted": [
+        "source-20"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8651115796349592,
+      "margin": 0.056395882540725695
+    },
+    {
+      "queryIndex": 113,
+      "language": "Hinglish",
+      "intent": "negative-12",
+      "gold": [],
+      "candidates": [
+        "source-20",
+        "source-8",
+        "source-11",
+        "source-13",
+        "source-21"
+      ],
+      "accepted": [
+        "source-20"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8559832640441152,
+      "margin": 0.04786713174761692
+    },
+    {
+      "queryIndex": 117,
+      "language": "English",
+      "intent": "negative-14",
+      "gold": [],
+      "candidates": [
+        "source-22",
+        "source-23",
+        "source-2",
+        "source-24",
+        "source-21"
+      ],
+      "accepted": [
+        "source-22"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8472672011644128,
+      "margin": 0.0502779731692945
+    },
+    {
+      "queryIndex": 118,
+      "language": "Hindi",
+      "intent": "negative-14",
+      "gold": [],
+      "candidates": [
+        "source-22",
+        "source-23",
+        "source-2",
+        "source-21",
+        "source-8"
+      ],
+      "accepted": [
+        "source-22"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8558092645165362,
+      "margin": 0.053929650888732694
+    },
+    {
+      "queryIndex": 119,
+      "language": "Hinglish",
+      "intent": "negative-14",
+      "gold": [],
+      "candidates": [
+        "source-22",
+        "source-23",
+        "source-2",
+        "source-21",
+        "source-8"
+      ],
+      "accepted": [
+        "source-22"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8397166387910365,
+      "margin": 0.031571578060195726
+    },
+    {
+      "queryIndex": 120,
+      "language": "English",
+      "intent": "negative-15",
+      "gold": [],
+      "candidates": [
+        "source-0",
+        "source-15",
+        "source-24",
+        "source-7",
+        "source-22"
+      ],
+      "accepted": [
+        "source-0"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8355859503517271,
+      "margin": 0.060538096552973375
+    },
+    {
+      "queryIndex": 122,
+      "language": "Hinglish",
+      "intent": "negative-15",
+      "gold": [],
+      "candidates": [
+        "source-0",
+        "source-15",
+        "source-9",
+        "source-8",
+        "source-4"
+      ],
+      "accepted": [
+        "source-0"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8583404264149227,
+      "margin": 0.06311501762373695
+    },
+    {
+      "queryIndex": 126,
+      "language": "English",
+      "intent": "negative-17",
+      "gold": [],
+      "candidates": [
+        "source-13",
+        "source-12",
+        "source-14",
+        "source-20",
+        "source-8"
+      ],
+      "accepted": [
+        "source-13"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8322884735324694,
+      "margin": 0.03618876995279119
+    },
+    {
+      "queryIndex": 127,
+      "language": "Hindi",
+      "intent": "negative-17",
+      "gold": [],
+      "candidates": [
+        "source-13",
+        "source-20",
+        "source-19",
+        "source-12",
+        "source-5"
+      ],
+      "accepted": [
+        "source-13"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8445823891925753,
+      "margin": 0.0281256217357444
+    },
+    {
+      "queryIndex": 128,
+      "language": "Hinglish",
+      "intent": "negative-17",
+      "gold": [],
+      "candidates": [
+        "source-13",
+        "source-12",
+        "source-14",
+        "source-20",
+        "source-8"
+      ],
+      "accepted": [
+        "source-13"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8376967088875218,
+      "margin": 0.035350946943999206
+    },
+    {
+      "queryIndex": 129,
+      "language": "English",
+      "intent": "negative-18",
+      "gold": [],
+      "candidates": [
+        "source-5",
+        "source-2",
+        "source-1",
+        "source-0",
+        "source-3"
+      ],
+      "accepted": [
+        "source-5"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8606854888374421,
+      "margin": 0.05023954039674561
+    },
+    {
+      "queryIndex": 130,
+      "language": "Hindi",
+      "intent": "negative-18",
+      "gold": [],
+      "candidates": [
+        "source-5",
+        "source-2",
+        "source-1",
+        "source-19",
+        "source-21"
+      ],
+      "accepted": [
+        "source-5"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8704767542126582,
+      "margin": 0.04152769471008011
+    },
+    {
+      "queryIndex": 131,
+      "language": "Hinglish",
+      "intent": "negative-18",
+      "gold": [],
+      "candidates": [
+        "source-5",
+        "source-2",
+        "source-1",
+        "source-0",
+        "source-3"
+      ],
+      "accepted": [
+        "source-5"
+      ],
+      "outcome": "PARTIAL_SUPPORT",
+      "similarity": 0.8746388552870753,
+      "margin": 0.057891759843592294
+    }
+  ],
+  "embeddingP50Ms": 25.3863500256557,
+  "embeddingP95Ms": 53.05490002501756,
+  "generation": false
+}

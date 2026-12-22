@@ -381,7 +381,7 @@ const ok = (v) => {
       generation: false,
     };
     fs.writeFileSync(
-      path.join(__dirname, process.env.PHASE661_ACCEPTANCE==='true'?"../../docs/testing/results/phase661-security.json":"../../docs/testing/results/phase66-security.json"),
+      path.join(__dirname, process.env.PHASE662_ACCEPTANCE==='true'?"../../docs/testing/results/phase662-security.json":process.env.PHASE661_ACCEPTANCE==='true'?"../../docs/testing/results/phase661-security.json":"../../docs/testing/results/phase66-security.json"),
       JSON.stringify(report, null, 2) + "\n",
     );
     console.log(JSON.stringify(report));

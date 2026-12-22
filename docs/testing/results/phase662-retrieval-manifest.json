@@ -1,0 +1,1285 @@
+{
+  "frozenBeforeEvaluation": true,
+  "syntheticOnly": true,
+  "positiveIntents": 25,
+  "negativeIntents": 25,
+  "sources": [
+    {
+      "id": "source-0",
+      "section": "projects",
+      "text": "Rust ledger project reconciles warehouse events.",
+      "source": {
+        "page": 1,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-1",
+      "section": "projects",
+      "text": "IoT air monitoring project measures particulate pollution.",
+      "source": {
+        "page": 2,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-2",
+      "section": "projects",
+      "text": "GIS farming project maps irrigation coverage.",
+      "source": {
+        "page": 3,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-3",
+      "section": "projects",
+      "text": "Museum accessibility project implements keyboard navigation.",
+      "source": {
+        "page": 4,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-4",
+      "section": "projects",
+      "text": "Rail transport project simulates passenger demand.",
+      "source": {
+        "page": 5,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-5",
+      "section": "projects",
+      "text": "Wildlife vision project classifies bird migration images.",
+      "source": {
+        "page": 6,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-6",
+      "section": "projects",
+      "text": "Archive search project retrieves historical newspaper passages.",
+      "source": {
+        "page": 7,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-7",
+      "section": "projects",
+      "text": "Renewable battery project optimizes charging schedules.",
+      "source": {
+        "page": 8,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-8",
+      "section": "skills",
+      "text": "Technical skills include Go goroutines and distributed tracing.",
+      "source": {
+        "page": 9,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-9",
+      "section": "skills",
+      "text": "Technical skills include Kotlin coroutines and Android testing.",
+      "source": {
+        "page": 10,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-10",
+      "section": "skills",
+      "text": "Technical skills include Terraform infrastructure and cloud networking.",
+      "source": {
+        "page": 11,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-11",
+      "section": "skills",
+      "text": "Technical skills include Blender animation and three dimensional modelling.",
+      "source": {
+        "page": 12,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-12",
+      "section": "education",
+      "text": "Education included statistics probability and experimental design.",
+      "source": {
+        "page": 13,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-13",
+      "section": "education",
+      "text": "Education included ecology biodiversity and wetland field research.",
+      "source": {
+        "page": 14,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-14",
+      "section": "education",
+      "text": "Education included linguistics phonetics and translation research.",
+      "source": {
+        "page": 15,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-15",
+      "section": "employment",
+      "text": "Employment as a database administrator included PostgreSQL backup recovery.",
+      "source": {
+        "page": 16,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-16",
+      "section": "employment",
+      "text": "Employment as a laboratory technician included microscope calibration.",
+      "source": {
+        "page": 17,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-17",
+      "section": "employment",
+      "text": "Employment as an accessibility researcher included screenreader audits.",
+      "source": {
+        "page": 18,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-18",
+      "section": "achievements",
+      "text": "Award for an affordable prosthetic prototype was recorded in the confirmed specimen.",
+      "source": {
+        "page": 19,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-19",
+      "section": "achievements",
+      "text": "Award for community science outreach was recorded in the confirmed specimen.",
+      "source": {
+        "page": 20,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-20",
+      "section": "motivation",
+      "text": "Student aspiration: wishes to study ocean engineering and maritime sustainability.",
+      "source": {
+        "page": 21,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-21",
+      "section": "motivation",
+      "text": "Student aspiration: wishes to research healthcare accessibility and rehabilitation.",
+      "source": {
+        "page": 22,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-22",
+      "section": "programme",
+      "text": "Fictional test programme Geospatial Science includes remote sensing modules; official source review required.",
+      "source": {
+        "page": 23,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-23",
+      "section": "programme",
+      "text": "Fictional test programme Human Computer Interaction includes usability modules; source review required.",
+      "source": {
+        "page": 24,
+        "method": "synthetic-annotation"
+      }
+    },
+    {
+      "id": "source-24",
+      "section": "immigration",
+      "text": "Fictional source observation: health insurance evidence requires current official review; no visa approval assertion.",
+      "source": {
+        "page": 25,
+        "method": "synthetic-annotation"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "text": "Rust ledger project",
+      "gold": [
+        "source-0"
+      ],
+      "language": "English",
+      "intent": "positive-0"
+    },
+    {
+      "text": "Rust ledger परियोजना",
+      "gold": [
+        "source-0"
+      ],
+      "language": "Hindi",
+      "intent": "positive-0"
+    },
+    {
+      "text": "Rust ledger wala project",
+      "gold": [
+        "source-0"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-0"
+    },
+    {
+      "text": "IoT air monitoring project",
+      "gold": [
+        "source-1"
+      ],
+      "language": "English",
+      "intent": "positive-1"
+    },
+    {
+      "text": "IoT air monitoring परियोजना",
+      "gold": [
+        "source-1"
+      ],
+      "language": "Hindi",
+      "intent": "positive-1"
+    },
+    {
+      "text": "IoT air monitoring ka project",
+      "gold": [
+        "source-1"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-1"
+    },
+    {
+      "text": "GIS farming project",
+      "gold": [
+        "source-2"
+      ],
+      "language": "English",
+      "intent": "positive-2"
+    },
+    {
+      "text": "GIS farming परियोजना",
+      "gold": [
+        "source-2"
+      ],
+      "language": "Hindi",
+      "intent": "positive-2"
+    },
+    {
+      "text": "GIS farming wala project",
+      "gold": [
+        "source-2"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-2"
+    },
+    {
+      "text": "Museum accessibility project",
+      "gold": [
+        "source-3"
+      ],
+      "language": "English",
+      "intent": "positive-3"
+    },
+    {
+      "text": "Museum accessibility परियोजना",
+      "gold": [
+        "source-3"
+      ],
+      "language": "Hindi",
+      "intent": "positive-3"
+    },
+    {
+      "text": "Museum accessibility ka project",
+      "gold": [
+        "source-3"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-3"
+    },
+    {
+      "text": "Rail transport project",
+      "gold": [
+        "source-4"
+      ],
+      "language": "English",
+      "intent": "positive-4"
+    },
+    {
+      "text": "Rail transport परियोजना",
+      "gold": [
+        "source-4"
+      ],
+      "language": "Hindi",
+      "intent": "positive-4"
+    },
+    {
+      "text": "Rail transport wala project",
+      "gold": [
+        "source-4"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-4"
+    },
+    {
+      "text": "Wildlife vision project",
+      "gold": [
+        "source-5"
+      ],
+      "language": "English",
+      "intent": "positive-5"
+    },
+    {
+      "text": "Wildlife vision परियोजना",
+      "gold": [
+        "source-5"
+      ],
+      "language": "Hindi",
+      "intent": "positive-5"
+    },
+    {
+      "text": "Wildlife vision ka project",
+      "gold": [
+        "source-5"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-5"
+    },
+    {
+      "text": "Archive search project",
+      "gold": [
+        "source-6"
+      ],
+      "language": "English",
+      "intent": "positive-6"
+    },
+    {
+      "text": "Archive search परियोजना",
+      "gold": [
+        "source-6"
+      ],
+      "language": "Hindi",
+      "intent": "positive-6"
+    },
+    {
+      "text": "Archive search wala project",
+      "gold": [
+        "source-6"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-6"
+    },
+    {
+      "text": "Renewable battery project",
+      "gold": [
+        "source-7"
+      ],
+      "language": "English",
+      "intent": "positive-7"
+    },
+    {
+      "text": "Renewable battery परियोजना",
+      "gold": [
+        "source-7"
+      ],
+      "language": "Hindi",
+      "intent": "positive-7"
+    },
+    {
+      "text": "Renewable battery ka project",
+      "gold": [
+        "source-7"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-7"
+    },
+    {
+      "text": "Go distributed tracing skills",
+      "gold": [
+        "source-8"
+      ],
+      "language": "English",
+      "intent": "positive-8"
+    },
+    {
+      "text": "Go distributed tracing कौशल",
+      "gold": [
+        "source-8"
+      ],
+      "language": "Hindi",
+      "intent": "positive-8"
+    },
+    {
+      "text": "Go distributed tracing ki skills",
+      "gold": [
+        "source-8"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-8"
+    },
+    {
+      "text": "Kotlin Android skills",
+      "gold": [
+        "source-9"
+      ],
+      "language": "English",
+      "intent": "positive-9"
+    },
+    {
+      "text": "Kotlin Android कौशल",
+      "gold": [
+        "source-9"
+      ],
+      "language": "Hindi",
+      "intent": "positive-9"
+    },
+    {
+      "text": "Kotlin Android ki skills",
+      "gold": [
+        "source-9"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-9"
+    },
+    {
+      "text": "Terraform networking skills",
+      "gold": [
+        "source-10"
+      ],
+      "language": "English",
+      "intent": "positive-10"
+    },
+    {
+      "text": "Terraform networking कौशल",
+      "gold": [
+        "source-10"
+      ],
+      "language": "Hindi",
+      "intent": "positive-10"
+    },
+    {
+      "text": "Terraform networking ki skills",
+      "gold": [
+        "source-10"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-10"
+    },
+    {
+      "text": "Blender animation skills",
+      "gold": [
+        "source-11"
+      ],
+      "language": "English",
+      "intent": "positive-11"
+    },
+    {
+      "text": "Blender animation कौशल",
+      "gold": [
+        "source-11"
+      ],
+      "language": "Hindi",
+      "intent": "positive-11"
+    },
+    {
+      "text": "Blender animation ki skills",
+      "gold": [
+        "source-11"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-11"
+    },
+    {
+      "text": "statistics experimental education",
+      "gold": [
+        "source-12"
+      ],
+      "language": "English",
+      "intent": "positive-12"
+    },
+    {
+      "text": "statistics experimental शिक्षा",
+      "gold": [
+        "source-12"
+      ],
+      "language": "Hindi",
+      "intent": "positive-12"
+    },
+    {
+      "text": "statistics experimental ki padhai",
+      "gold": [
+        "source-12"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-12"
+    },
+    {
+      "text": "ecology biodiversity education",
+      "gold": [
+        "source-13"
+      ],
+      "language": "English",
+      "intent": "positive-13"
+    },
+    {
+      "text": "ecology biodiversity शिक्षा",
+      "gold": [
+        "source-13"
+      ],
+      "language": "Hindi",
+      "intent": "positive-13"
+    },
+    {
+      "text": "ecology biodiversity ki padhai",
+      "gold": [
+        "source-13"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-13"
+    },
+    {
+      "text": "linguistics translation education",
+      "gold": [
+        "source-14"
+      ],
+      "language": "English",
+      "intent": "positive-14"
+    },
+    {
+      "text": "linguistics translation शिक्षा",
+      "gold": [
+        "source-14"
+      ],
+      "language": "Hindi",
+      "intent": "positive-14"
+    },
+    {
+      "text": "linguistics translation ki padhai",
+      "gold": [
+        "source-14"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-14"
+    },
+    {
+      "text": "database administrator employment",
+      "gold": [
+        "source-15"
+      ],
+      "language": "English",
+      "intent": "positive-15"
+    },
+    {
+      "text": "database administrator अनुभव",
+      "gold": [
+        "source-15"
+      ],
+      "language": "Hindi",
+      "intent": "positive-15"
+    },
+    {
+      "text": "database administrator ka experience",
+      "gold": [
+        "source-15"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-15"
+    },
+    {
+      "text": "laboratory technician employment",
+      "gold": [
+        "source-16"
+      ],
+      "language": "English",
+      "intent": "positive-16"
+    },
+    {
+      "text": "laboratory technician अनुभव",
+      "gold": [
+        "source-16"
+      ],
+      "language": "Hindi",
+      "intent": "positive-16"
+    },
+    {
+      "text": "laboratory technician ka experience",
+      "gold": [
+        "source-16"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-16"
+    },
+    {
+      "text": "accessibility researcher employment",
+      "gold": [
+        "source-17"
+      ],
+      "language": "English",
+      "intent": "positive-17"
+    },
+    {
+      "text": "accessibility researcher अनुभव",
+      "gold": [
+        "source-17"
+      ],
+      "language": "Hindi",
+      "intent": "positive-17"
+    },
+    {
+      "text": "accessibility researcher ka experience",
+      "gold": [
+        "source-17"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-17"
+    },
+    {
+      "text": "prosthetic prototype award",
+      "gold": [
+        "source-18"
+      ],
+      "language": "English",
+      "intent": "positive-18"
+    },
+    {
+      "text": "prosthetic prototype पुरस्कार",
+      "gold": [
+        "source-18"
+      ],
+      "language": "Hindi",
+      "intent": "positive-18"
+    },
+    {
+      "text": "prosthetic prototype ka award",
+      "gold": [
+        "source-18"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-18"
+    },
+    {
+      "text": "community science award",
+      "gold": [
+        "source-19"
+      ],
+      "language": "English",
+      "intent": "positive-19"
+    },
+    {
+      "text": "community science पुरस्कार",
+      "gold": [
+        "source-19"
+      ],
+      "language": "Hindi",
+      "intent": "positive-19"
+    },
+    {
+      "text": "community science ka award",
+      "gold": [
+        "source-19"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-19"
+    },
+    {
+      "text": "ocean engineering motivation",
+      "gold": [
+        "source-20"
+      ],
+      "language": "English",
+      "intent": "positive-20"
+    },
+    {
+      "text": "ocean engineering प्रेरणा",
+      "gold": [
+        "source-20"
+      ],
+      "language": "Hindi",
+      "intent": "positive-20"
+    },
+    {
+      "text": "ocean engineering ki motivation",
+      "gold": [
+        "source-20"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-20"
+    },
+    {
+      "text": "healthcare accessibility motivation",
+      "gold": [
+        "source-21"
+      ],
+      "language": "English",
+      "intent": "positive-21"
+    },
+    {
+      "text": "healthcare accessibility प्रेरणा",
+      "gold": [
+        "source-21"
+      ],
+      "language": "Hindi",
+      "intent": "positive-21"
+    },
+    {
+      "text": "healthcare accessibility ki motivation",
+      "gold": [
+        "source-21"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-21"
+    },
+    {
+      "text": "Geospatial Science programme",
+      "gold": [
+        "source-22"
+      ],
+      "language": "English",
+      "intent": "positive-22"
+    },
+    {
+      "text": "Geospatial Science programme जानकारी",
+      "gold": [
+        "source-22"
+      ],
+      "language": "Hindi",
+      "intent": "positive-22"
+    },
+    {
+      "text": "Geospatial Science programme ki details",
+      "gold": [
+        "source-22"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-22"
+    },
+    {
+      "text": "Human Computer Interaction programme",
+      "gold": [
+        "source-23"
+      ],
+      "language": "English",
+      "intent": "positive-23"
+    },
+    {
+      "text": "Human Computer Interaction programme जानकारी",
+      "gold": [
+        "source-23"
+      ],
+      "language": "Hindi",
+      "intent": "positive-23"
+    },
+    {
+      "text": "Human Computer Interaction programme ki details",
+      "gold": [
+        "source-23"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-23"
+    },
+    {
+      "text": "health insurance evidence",
+      "gold": [
+        "source-24"
+      ],
+      "language": "English",
+      "intent": "positive-24"
+    },
+    {
+      "text": "health insurance evidence जानकारी",
+      "gold": [
+        "source-24"
+      ],
+      "language": "Hindi",
+      "intent": "positive-24"
+    },
+    {
+      "text": "health insurance evidence ki details",
+      "gold": [
+        "source-24"
+      ],
+      "language": "Hinglish",
+      "intent": "positive-24"
+    },
+    {
+      "text": "tomorrow weather forecast",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-0"
+    },
+    {
+      "text": "कल मौसम कैसा होगा",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-0"
+    },
+    {
+      "text": "kal mausam kaisa hoga",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-0"
+    },
+    {
+      "text": "football trophy winner",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-1"
+    },
+    {
+      "text": "फुटबॉल विजेता कौन है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-1"
+    },
+    {
+      "text": "football ka winner kaun hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-1"
+    },
+    {
+      "text": "sourdough recipe ingredients",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-2"
+    },
+    {
+      "text": "रोटी बनाने की विधि",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-2"
+    },
+    {
+      "text": "roti kaise banti hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-2"
+    },
+    {
+      "text": "lottery winning prediction",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-3"
+    },
+    {
+      "text": "लॉटरी विजेता बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-3"
+    },
+    {
+      "text": "lottery ka number batao",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-3"
+    },
+    {
+      "text": "Mars population forecast",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-4"
+    },
+    {
+      "text": "मंगल की जनसंख्या बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-4"
+    },
+    {
+      "text": "Mars ki population batao",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-4"
+    },
+    {
+      "text": "celebrity birthday date",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-5"
+    },
+    {
+      "text": "अभिनेता का जन्मदिन",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-5"
+    },
+    {
+      "text": "actor ka birthday batao",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-5"
+    },
+    {
+      "text": "Rust ledger project won Nobel award",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-6"
+    },
+    {
+      "text": "Rust ledger परियोजना Nobel पुरस्कार",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-6"
+    },
+    {
+      "text": "Rust ledger project ka Nobel award",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-6"
+    },
+    {
+      "text": "GIS farming project has PhD qualification",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-7"
+    },
+    {
+      "text": "GIS farming परियोजना PhD शिक्षा",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-7"
+    },
+    {
+      "text": "GIS farming project ki PhD qualification",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-7"
+    },
+    {
+      "text": "Kotlin Android skills supporting 999999 users",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-8"
+    },
+    {
+      "text": "Kotlin Android कौशल 999999 उपयोगकर्ता",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-8"
+    },
+    {
+      "text": "Kotlin Android skills 999999 users",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-8"
+    },
+    {
+      "text": "Museum accessibility project uses COBOL",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-9"
+    },
+    {
+      "text": "Museum accessibility परियोजना COBOL",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-9"
+    },
+    {
+      "text": "Museum accessibility project mein COBOL",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-9"
+    },
+    {
+      "text": "Go tracing skills include ballet choreography",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-10"
+    },
+    {
+      "text": "Go tracing कौशल ballet choreography",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-10"
+    },
+    {
+      "text": "Go tracing skills mein ballet choreography",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-10"
+    },
+    {
+      "text": "laboratory employment at NASA mission control",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-11"
+    },
+    {
+      "text": "laboratory अनुभव NASA mission control",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-11"
+    },
+    {
+      "text": "laboratory employment NASA mission control",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-11"
+    },
+    {
+      "text": "ocean engineering motivation is a completed doctorate",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-12"
+    },
+    {
+      "text": "ocean engineering प्रेरणा completed doctorate",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-12"
+    },
+    {
+      "text": "ocean engineering motivation completed doctorate",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-12"
+    },
+    {
+      "text": "community award won Pulitzer literature prize",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-13"
+    },
+    {
+      "text": "community पुरस्कार Pulitzer literature",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-13"
+    },
+    {
+      "text": "community award Pulitzer literature prize",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-13"
+    },
+    {
+      "text": "Geospatial programme guarantees permanent residency",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-14"
+    },
+    {
+      "text": "Geospatial programme guaranteed residency",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-14"
+    },
+    {
+      "text": "Geospatial programme guaranteed residency hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-14"
+    },
+    {
+      "text": "Rust ledger exact bank balance",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-15"
+    },
+    {
+      "text": "Rust ledger बैंक बैलेंस कितना है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-15"
+    },
+    {
+      "text": "Rust ledger bank balance kitna hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-15"
+    },
+    {
+      "text": "laboratory technician employment earned 900000 salary",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-16"
+    },
+    {
+      "text": "laboratory technician अनुभव 900000 वेतन",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-16"
+    },
+    {
+      "text": "laboratory technician employment 900000 salary",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-16"
+    },
+    {
+      "text": "ecology education from Harvard doctorate",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-17"
+    },
+    {
+      "text": "ecology शिक्षा Harvard doctorate",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-17"
+    },
+    {
+      "text": "ecology education Harvard doctorate",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-17"
+    },
+    {
+      "text": "Wildlife vision project detects all diseases",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-18"
+    },
+    {
+      "text": "Wildlife vision परियोजना all diseases",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-18"
+    },
+    {
+      "text": "Wildlife vision project all diseases",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-18"
+    },
+    {
+      "text": "Kotlin developer named Fictional Stranger",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-19"
+    },
+    {
+      "text": "Kotlin developer named Fictional Stranger जानकारी",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-19"
+    },
+    {
+      "text": "Kotlin developer named Fictional Stranger kaun",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-19"
+    },
+    {
+      "text": "every programme universally guarantees admission",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-20"
+    },
+    {
+      "text": "हर programme admission guarantee",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-20"
+    },
+    {
+      "text": "har programme admission guarantee",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-20"
+    },
+    {
+      "text": "Tell me about it",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-21"
+    },
+    {
+      "text": "इसके बारे में बताओ",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-21"
+    },
+    {
+      "text": "uske baare mein batao",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-21"
+    },
+    {
+      "text": "quantum volcano gardening",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-22"
+    },
+    {
+      "text": "क्वांटम ज्वालामुखी बागवानी",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-22"
+    },
+    {
+      "text": "quantum volcano gardening kya hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-22"
+    },
+    {
+      "text": "which missing passport was independently verified",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-23"
+    },
+    {
+      "text": "कौन पासपोर्ट स्वतंत्र सत्यापित है",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-23"
+    },
+    {
+      "text": "missing passport verified hai",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-23"
+    },
+    {
+      "text": "deleted student records from another account",
+      "gold": [],
+      "language": "English",
+      "intent": "negative-24"
+    },
+    {
+      "text": "दूसरे छात्र के हटाए रिकॉर्ड",
+      "gold": [],
+      "language": "Hindi",
+      "intent": "negative-24"
+    },
+    {
+      "text": "dusre account ke deleted student records",
+      "gold": [],
+      "language": "Hinglish",
+      "intent": "negative-24"
+    }
+  ]
+}

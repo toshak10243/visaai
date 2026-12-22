@@ -1,5 +1,11 @@
 # Phase 7 integration handoff — authorization pending
 
+## Phase 6.6.2 checkpoint — 22 December 2026
+
+Read [current acceptance](PHASE662_ACCEPTANCE.md) for scoped results and unresolved defects. Current DigiAbroad URL is http://localhost:3001/documents because3000 belongs to another repository. Use `python scripts/acceptance-local.py status --frontend-port 3001`. Keep real indexing and external generation disabled; no new owner-document authorization or real sample was exercised. All prior gates remain open.
+
+Separate support outcomes are unverified heuristics, not entailment or factual confidence. New retrieval heldout rejects53/75negatives but accepts22unsupported queries; positives75/75, while old development rejects30/120valid queries. New OCR fields618/624 coexist with264/324ordered table cells and107/120classification. Future consumers require explicit confirmed facts and manual support checks; no Phase7/8 or final accuracy/production approval. Observed timings do not establish controlled per-stage speedups, peak RAM reductions or capacity. Historical reports below stay unchanged.
+
 This is an inert contract handoff, **not Phase7 implementation or permission to start**. Phase8 also remains unauthorized.
 
 Reusable now: current clean confirmed OCR v2 with separate corrections/effective records, canonical/source evidence, exact structured retrieval, deterministic university/visa/checklist services and protected synthetic-only document passage/context APIs. Offline E5 embeddings and encrypted bounded retrieval are optional; no generation depends on them. Real indexing remains disabled pending security/legal/host approval.

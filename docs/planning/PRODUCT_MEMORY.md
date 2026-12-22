@@ -1,3 +1,5 @@
+> Latest authority: [Phase 6.6.2](PHASE662_ACCEPTANCE.md), targeted delivery with remaining support/table/classification acceptance gaps. Phase7/8 unauthorized; current local frontend3001, real indexing/generation disabled.
+
 > Current recovery entry point (22 December 2026): [root PRODUCT_MEMORY](../../PRODUCT_MEMORY.md), [current context](../../CURRENT_CONTEXT.md) and [agent protocol](../../AGENTS.md). Detailed dated history below is preserved; later root authority supersedes obsolete holds/fonts/scope. Historical evidence is not newly verified.
 
 # DigiAbroad — persistent product requirements and decisions

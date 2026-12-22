@@ -131,7 +131,7 @@ export function ExtractedContentSearch({
   const groups = useRef<(HTMLDetailsElement | null)[]>([]);
   const selected = query.trim()
     ? pages.filter((p) =>
-        p.text.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
+        p.text.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
       )
     : pages;
   function navigate(offset: number) {
@@ -220,7 +220,23 @@ export function ExtractedContentSearch({
             tabIndex={0}
             aria-label={`Complete extracted content ${p.number}`}
           >
-            {p.text}
+            {query.trim()
+              ? p.text
+                  .split(
+                    new RegExp(
+                      `(${query.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`,
+                      "gi",
+                    ),
+                  )
+                  .map((part, index) =>
+                    part.toLocaleLowerCase() ===
+                    query.trim().toLocaleLowerCase() ? (
+                      <mark key={index}>{part}</mark>
+                    ) : (
+                      part
+                    ),
+                  )
+              : p.text}
           </pre>
         </details>
       ))}
