@@ -1,5 +1,9 @@
 # Session and delivery history
 
+## 22 December 2026 - Phase6.6.4 (resumed after owner pause)
+
+Baseline fb27410. Exhaustive106scalar/113cell/22numeric/2classification/20query audit, geometry/field fixes,24record frozen corpus,36claim multilingual corpus, four real offline component comparisons, conservative support/polarity/scoped relationship safeguards. Backend full491tests plus subsequent12test provenance suite; Python205+4subtests, frontend74checks,496responsive checks. The Python elapsed wall time spans the pause and is not capacity evidence. Exposed regression and final delivery commit are documented in [acceptance](../planning/PHASE664_ACCEPTANCE.md). No real document, paid request, ledger reset, automatic confirmation/index activation or Phase7/8. Final accuracy acceptance stays open.
+
 ## 22 December 2026 — Phase6.6.1
 
 Continues48a12f4: frozen120document/150query evaluation, targeted search/routing/tokenization/transport/support-contract fixes. No private owner sample opened/indexed, paid generation, privileged extension or usage-ledger reset. [Acceptance](../planning/PHASE661_ACCEPTANCE.md) records actual tests/failures/limits/final runtime. All earlier gates and Phase7/8 holds preserved. Final delivery hash is discoverable in Git history, avoiding a self-referential report hash.

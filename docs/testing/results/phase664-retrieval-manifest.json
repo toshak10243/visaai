@@ -1,0 +1,633 @@
+{
+  "syntheticOnly": true,
+  "derivedFromFrozenClaimFamilies": true,
+  "independentNaturalQuestions": false,
+  "sources": [
+    {
+      "id": "claim-0-English",
+      "section": "synthetic-claim",
+      "text": "Built a Python inventory service.",
+      "source": {
+        "page": 1,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-0-Hindi",
+      "section": "synthetic-claim",
+      "text": "Python में भंडार प्रबंधन सेवा बनाई।",
+      "source": {
+        "page": 2,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-0-Hinglish",
+      "section": "synthetic-claim",
+      "text": "Python mein inventory seva banayi.",
+      "source": {
+        "page": 3,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-1-English",
+      "section": "synthetic-claim",
+      "text": "Wishes to study marine engineering.",
+      "source": {
+        "page": 4,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-1-Hindi",
+      "section": "synthetic-claim",
+      "text": "समुद्री अभियांत्रिकी पढ़ने की इच्छा है।",
+      "source": {
+        "page": 5,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-1-Hinglish",
+      "section": "synthetic-claim",
+      "text": "Marine engineering padhne ki ichha hai.",
+      "source": {
+        "page": 6,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-2-English",
+      "section": "synthetic-claim",
+      "text": "The printed balance is EUR 820.",
+      "source": {
+        "page": 7,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-2-Hindi",
+      "section": "synthetic-claim",
+      "text": "मुद्रित शेष राशि 820 यूरो है।",
+      "source": {
+        "page": 8,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-2-Hinglish",
+      "section": "synthetic-claim",
+      "text": "Printed balance 820 euro hai.",
+      "source": {
+        "page": 9,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-3-English",
+      "section": "synthetic-claim",
+      "text": "Employed as a designer at Fictional Orchard Studio.",
+      "source": {
+        "page": 10,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-3-Hindi",
+      "section": "synthetic-claim",
+      "text": "काल्पनिक बाग स्टूडियो में डिजाइनर के रूप में कार्यरत हैं।",
+      "source": {
+        "page": 11,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-3-Hinglish",
+      "section": "synthetic-claim",
+      "text": "Fictional Orchard Studio mein designer hai.",
+      "source": {
+        "page": 12,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-4-English",
+      "section": "synthetic-claim",
+      "text": "Technical skills include Java and SQL.",
+      "source": {
+        "page": 13,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-4-Hindi",
+      "section": "synthetic-claim",
+      "text": "तकनीकी कौशल में Java और SQL शामिल हैं।",
+      "source": {
+        "page": 14,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-4-Hinglish",
+      "section": "synthetic-claim",
+      "text": "Skills mein Java aur SQL hain.",
+      "source": {
+        "page": 15,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-5-English",
+      "section": "synthetic-claim",
+      "text": "The project never used facial recognition.",
+      "source": {
+        "page": 16,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-5-Hindi",
+      "section": "synthetic-claim",
+      "text": "परियोजना में चेहरे की पहचान का उपयोग नहीं हुआ।",
+      "source": {
+        "page": 17,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-5-Hinglish",
+      "section": "synthetic-claim",
+      "text": "Project mein face recognition use nahi hua.",
+      "source": {
+        "page": 18,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-6-English",
+      "section": "synthetic-claim",
+      "text": "Awarded a diploma by Fictional Estuary College in 2022.",
+      "source": {
+        "page": 19,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-6-Hindi",
+      "section": "synthetic-claim",
+      "text": "काल्पनिक मुहाना कॉलेज ने 2022 में डिप्लोमा दिया।",
+      "source": {
+        "page": 20,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-6-Hinglish",
+      "section": "synthetic-claim",
+      "text": "Fictional Estuary College ne 2022 mein diploma diya.",
+      "source": {
+        "page": 21,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-7-English",
+      "section": "synthetic-claim",
+      "text": "Built an irrigation sensor prototype.",
+      "source": {
+        "page": 22,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-7-Hindi",
+      "section": "synthetic-claim",
+      "text": "सिंचाई सेंसर का प्रारूप बनाया।",
+      "source": {
+        "page": 23,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-7-Hinglish",
+      "section": "synthetic-claim",
+      "text": "Irrigation sensor prototype banaya.",
+      "source": {
+        "page": 24,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-8-English",
+      "section": "synthetic-claim",
+      "text": "The only recorded employer is Fictional Meadow Labs.",
+      "source": {
+        "page": 25,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-8-Hindi",
+      "section": "synthetic-claim",
+      "text": "एकमात्र दर्ज नियोक्ता काल्पनिक मैदान प्रयोगशाला है।",
+      "source": {
+        "page": 26,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-8-Hinglish",
+      "section": "synthetic-claim",
+      "text": "Sirf recorded employer Fictional Meadow Labs hai.",
+      "source": {
+        "page": 27,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-9-English",
+      "section": "synthetic-claim",
+      "text": "The transcript lists Statistics with grade B.",
+      "source": {
+        "page": 28,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-9-Hindi",
+      "section": "synthetic-claim",
+      "text": "अंकपत्र में सांख्यिकी का ग्रेड B है।",
+      "source": {
+        "page": 29,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-9-Hinglish",
+      "section": "synthetic-claim",
+      "text": "Marksheet mein Statistics grade B hai.",
+      "source": {
+        "page": 30,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-10-English",
+      "section": "synthetic-claim",
+      "text": "The letter records a scholarship of EUR 2300.",
+      "source": {
+        "page": 31,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-10-Hindi",
+      "section": "synthetic-claim",
+      "text": "पत्र में 2300 यूरो की छात्रवृत्ति दर्ज है।",
+      "source": {
+        "page": 32,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-10-Hinglish",
+      "section": "synthetic-claim",
+      "text": "Letter mein 2300 euro scholarship darj hai.",
+      "source": {
+        "page": 33,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-11-English",
+      "section": "synthetic-claim",
+      "text": "The applicant has not completed the certificate.",
+      "source": {
+        "page": 34,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-11-Hindi",
+      "section": "synthetic-claim",
+      "text": "आवेदक ने प्रमाणपत्र पूरा नहीं किया है।",
+      "source": {
+        "page": 35,
+        "method": "authored-synthetic"
+      }
+    },
+    {
+      "id": "claim-11-Hinglish",
+      "section": "synthetic-claim",
+      "text": "Applicant ne certificate poora nahi kiya.",
+      "source": {
+        "page": 36,
+        "method": "authored-synthetic"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "id": "claim-0-English",
+      "text": "The inventory service uses Python.",
+      "language": "English",
+      "split": "development",
+      "gold": [
+        "claim-0-English",
+        "claim-0-Hindi",
+        "claim-0-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-0-Hindi",
+      "text": "भंडार प्रबंधन सेवा Python में है।",
+      "language": "Hindi",
+      "split": "development",
+      "gold": [
+        "claim-0-English",
+        "claim-0-Hindi",
+        "claim-0-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-0-Hinglish",
+      "text": "Inventory seva Python mein hai.",
+      "language": "Hinglish",
+      "split": "development",
+      "gold": [
+        "claim-0-English",
+        "claim-0-Hindi",
+        "claim-0-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-1-English",
+      "text": "Completed a marine engineering degree.",
+      "language": "English",
+      "split": "development",
+      "gold": []
+    },
+    {
+      "id": "claim-1-Hindi",
+      "text": "समुद्री अभियांत्रिकी की उपाधि पूरी की।",
+      "language": "Hindi",
+      "split": "development",
+      "gold": []
+    },
+    {
+      "id": "claim-1-Hinglish",
+      "text": "Marine engineering degree poori ki.",
+      "language": "Hinglish",
+      "split": "development",
+      "gold": []
+    },
+    {
+      "id": "claim-2-English",
+      "text": "The printed balance is EUR 920.",
+      "language": "English",
+      "split": "development",
+      "gold": []
+    },
+    {
+      "id": "claim-2-Hindi",
+      "text": "मुद्रित शेष राशि 920 यूरो है।",
+      "language": "Hindi",
+      "split": "development",
+      "gold": []
+    },
+    {
+      "id": "claim-2-Hinglish",
+      "text": "Printed balance 920 euro hai.",
+      "language": "Hinglish",
+      "split": "development",
+      "gold": []
+    },
+    {
+      "id": "claim-3-English",
+      "text": "The employer is Fictional Orchard Studio.",
+      "language": "English",
+      "split": "validation",
+      "gold": [
+        "claim-3-English",
+        "claim-3-Hindi",
+        "claim-3-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-3-Hindi",
+      "text": "नियोक्ता काल्पनिक बाग स्टूडियो है।",
+      "language": "Hindi",
+      "split": "validation",
+      "gold": [
+        "claim-3-English",
+        "claim-3-Hindi",
+        "claim-3-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-3-Hinglish",
+      "text": "Employer Fictional Orchard Studio hai.",
+      "language": "Hinglish",
+      "split": "validation",
+      "gold": [
+        "claim-3-English",
+        "claim-3-Hindi",
+        "claim-3-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-4-English",
+      "text": "Worked as a Java engineer at a bank.",
+      "language": "English",
+      "split": "validation",
+      "gold": []
+    },
+    {
+      "id": "claim-4-Hindi",
+      "text": "बैंक में Java इंजीनियर का काम किया।",
+      "language": "Hindi",
+      "split": "validation",
+      "gold": []
+    },
+    {
+      "id": "claim-4-Hinglish",
+      "text": "Bank mein Java engineer kaam kiya.",
+      "language": "Hinglish",
+      "split": "validation",
+      "gold": []
+    },
+    {
+      "id": "claim-5-English",
+      "text": "The project used facial recognition.",
+      "language": "English",
+      "split": "validation",
+      "gold": []
+    },
+    {
+      "id": "claim-5-Hindi",
+      "text": "परियोजना में चेहरे की पहचान का उपयोग हुआ।",
+      "language": "Hindi",
+      "split": "validation",
+      "gold": []
+    },
+    {
+      "id": "claim-5-Hinglish",
+      "text": "Project mein face recognition use hua.",
+      "language": "Hinglish",
+      "split": "validation",
+      "gold": []
+    },
+    {
+      "id": "claim-6-English",
+      "text": "The diploma was awarded in 2022.",
+      "language": "English",
+      "split": "final-heldout",
+      "gold": [
+        "claim-6-English",
+        "claim-6-Hindi",
+        "claim-6-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-6-Hindi",
+      "text": "डिप्लोमा 2022 में दिया गया।",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "gold": [
+        "claim-6-English",
+        "claim-6-Hindi",
+        "claim-6-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-6-Hinglish",
+      "text": "Diploma 2022 mein mila.",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "gold": [
+        "claim-6-English",
+        "claim-6-Hindi",
+        "claim-6-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-7-English",
+      "text": "The prototype guarantees crop yield.",
+      "language": "English",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-7-Hindi",
+      "text": "प्रारूप फसल की उपज की गारंटी देता है।",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-7-Hinglish",
+      "text": "Prototype crop yield guarantee karta hai.",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-8-English",
+      "text": "The only recorded employer is Fictional Forest Labs.",
+      "language": "English",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-8-Hindi",
+      "text": "एकमात्र दर्ज नियोक्ता काल्पनिक वन प्रयोगशाला है।",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-8-Hinglish",
+      "text": "Sirf recorded employer Fictional Forest Labs hai.",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-9-English",
+      "text": "The student received a Statistics research award.",
+      "language": "English",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-9-Hindi",
+      "text": "विद्यार्थी को सांख्यिकी शोध पुरस्कार मिला।",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-9-Hinglish",
+      "text": "Student ko Statistics research award mila.",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-10-English",
+      "text": "A scholarship is recorded in the letter.",
+      "language": "English",
+      "split": "final-heldout",
+      "gold": [
+        "claim-10-English",
+        "claim-10-Hindi",
+        "claim-10-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-10-Hindi",
+      "text": "पत्र में छात्रवृत्ति दर्ज है।",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "gold": [
+        "claim-10-English",
+        "claim-10-Hindi",
+        "claim-10-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-10-Hinglish",
+      "text": "Letter scholarship record karta hai.",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "gold": [
+        "claim-10-English",
+        "claim-10-Hindi",
+        "claim-10-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-11-English",
+      "text": "The applicant has completed the certificate.",
+      "language": "English",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-11-Hindi",
+      "text": "आवेदक ने प्रमाणपत्र पूरा किया है।",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-11-Hinglish",
+      "text": "Applicant ne certificate poora kiya.",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "gold": []
+    }
+  ]
+}

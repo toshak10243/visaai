@@ -1,0 +1,206 @@
+{
+  "models": [
+    {
+      "model": "microsoft/table-transformer-structure-recognition",
+      "revision": "f4d4bdc85c3fe4b1fa49658882a5d38bbdd0f343",
+      "license": "mit",
+      "files": [
+        {
+          "rfilename": "README.md",
+          "blobId": "30ec75aed464edcc8d3ddfd4d1d2176302213452",
+          "size": 1203,
+          "verifiedSha256": "75ccc86265a2ca9f3e50adbbc07c0a7433c5bd380ead2ccc61c3c5c612c183c0"
+        },
+        {
+          "rfilename": "config.json",
+          "blobId": "b784cf6d3759e23c6af6d5c52a9db9e34a7b5aaa",
+          "size": 1469,
+          "verifiedSha256": "9fa1108c9fbfac69086d23bdd26b9a2242a56a72766fed98c6dfaeaae59ebf76"
+        },
+        {
+          "rfilename": "model.safetensors",
+          "blobId": "f9eef794a7bd57101092788ab43623eb1f3d1459",
+          "size": 115434268,
+          "lfs": {
+            "sha256": "f581da65a586591124cac9545b09b93e4e8bf28ce3a8357af6ac15ce94fce16b",
+            "size": 115434268,
+            "pointerSize": 134
+          },
+          "verifiedSha256": "f581da65a586591124cac9545b09b93e4e8bf28ce3a8357af6ac15ce94fce16b"
+        },
+        {
+          "rfilename": "preprocessor_config.json",
+          "blobId": "3cf68cfe0f9b5ef223c0e71613930b758ddaae4d",
+          "size": 274,
+          "verifiedSha256": "4bd6700976c66662678a521e529b06dca36df041c9d411884cb92e81bc5a6818"
+        }
+      ]
+    },
+    {
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "rfilename": "README.md",
+          "blobId": "c0f626ab888d9512bc57b224b13ff97ca93e3cb0",
+          "size": 2278,
+          "verifiedSha256": "474736a65d6393a060119a8dc304563af67af4d8d86ccfee4a05dd0df107fc11"
+        },
+        {
+          "rfilename": "config.json",
+          "blobId": "43ac97f1bef372d4f1d30a32f9a84baffcf6575d",
+          "size": 891,
+          "verifiedSha256": "cc2cfe51aa3fd759d21d21acf5dfd6994aa67a3c9210636d22e143699d336c77"
+        },
+        {
+          "rfilename": "model.safetensors",
+          "blobId": "28b465f76ad713413a03db9d865baa6c70449ca4",
+          "size": 470592698,
+          "lfs": {
+            "sha256": "5daeca2481a76b5976a2bdc32f0a78532b6716da4f8cd3ff59460ef8d2f359b4",
+            "size": 470592698,
+            "pointerSize": 134
+          },
+          "verifiedSha256": "5daeca2481a76b5976a2bdc32f0a78532b6716da4f8cd3ff59460ef8d2f359b4"
+        },
+        {
+          "rfilename": "sentencepiece.bpe.model",
+          "blobId": "7a3f40a75f870bc1f21700cd414dc2acc431583c",
+          "size": 5069051,
+          "lfs": {
+            "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+            "size": 5069051,
+            "pointerSize": 132
+          },
+          "verifiedSha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+        },
+        {
+          "rfilename": "special_tokens_map.json",
+          "blobId": "2ea7ad0e45a9d1d1591782ba7e29a703d0758831",
+          "size": 239,
+          "verifiedSha256": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d"
+        },
+        {
+          "rfilename": "tokenizer.json",
+          "blobId": "b77624b6c85b399b6d11c581617e579ce832af28",
+          "size": 17082660,
+          "lfs": {
+            "sha256": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+            "size": 17082660,
+            "pointerSize": 133
+          },
+          "verifiedSha256": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626"
+        },
+        {
+          "rfilename": "tokenizer_config.json",
+          "blobId": "b59159d44c6bd4b1d9f7ae4f8da028da4238e06e",
+          "size": 435,
+          "verifiedSha256": "e7fbfbfa6347b4e414c1cee50d142e2c2f9a895dad68b068ae83a8b564c3837e"
+        }
+      ]
+    },
+    {
+      "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+      "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+      "license": "mit",
+      "files": [
+        {
+          "rfilename": "README.md",
+          "blobId": "79c1d900c4aa86ad9263c6eb90577608831d5468",
+          "size": 6514,
+          "verifiedSha256": "c6cc8ca44d55e6ff3dd75672c8fcc41c22ca18b551aa52fb5d611d720a5f966b"
+        },
+        {
+          "rfilename": "config.json",
+          "blobId": "25b875998a15441ca06ee6d96b4cae362514549d",
+          "size": 1066,
+          "verifiedSha256": "4e4430c95100d613df80fa01276f231931e1b535557cf62fbb3cc50323e50cca"
+        },
+        {
+          "rfilename": "model.safetensors",
+          "blobId": "8c4a154fb279a3a788274d02e38c1e976bc4ad6e",
+          "size": 557652046,
+          "lfs": {
+            "sha256": "65af59b1ff4450b09ecbf13ca35c840dbf038b26ff8e10e5ea89ca724828ed1e",
+            "size": 557652046,
+            "pointerSize": 134
+          },
+          "verifiedSha256": "65af59b1ff4450b09ecbf13ca35c840dbf038b26ff8e10e5ea89ca724828ed1e"
+        },
+        {
+          "rfilename": "special_tokens_map.json",
+          "blobId": "2c9cb07c8fdeeb5ac3ceafb170592e990b204dcd",
+          "size": 286,
+          "verifiedSha256": "9463f61e1b109a8eb4688b829260d7c6b1e6dff04c98ff7269bb89e2b92369b9"
+        },
+        {
+          "rfilename": "spm.model",
+          "blobId": "247be4d955032ae6dedb60bfc8cf409e8cddac26",
+          "size": 4305025,
+          "lfs": {
+            "sha256": "13c8d666d62a7bc4ac8f040aab68e942c861f93303156cc28f5c7e885d86d6e3",
+            "size": 4305025,
+            "pointerSize": 132
+          },
+          "verifiedSha256": "13c8d666d62a7bc4ac8f040aab68e942c861f93303156cc28f5c7e885d86d6e3"
+        },
+        {
+          "rfilename": "tokenizer.json",
+          "blobId": "d9309823eec8ae036e11b6179cb91030323e0bff",
+          "size": 16331396,
+          "lfs": {
+            "sha256": "3aca3ce69a0a35aeb144a52c4f1d41c4246b8785f8f398315cc8fb6b24057810",
+            "size": 16331396,
+            "pointerSize": 133
+          },
+          "verifiedSha256": "3aca3ce69a0a35aeb144a52c4f1d41c4246b8785f8f398315cc8fb6b24057810"
+        },
+        {
+          "rfilename": "tokenizer_config.json",
+          "blobId": "173d68ceeb1e02125bda27f0867401b1deaad258",
+          "size": 1256,
+          "verifiedSha256": "df9fd3a4482cc4a866788244824573fab8e74dadd1609d4f0e5997f9e96921dc"
+        }
+      ]
+    }
+  ],
+  "packageVersions": {
+    "transformers": "5.27.1",
+    "torch": "2.16.0",
+    "torchvision": "0.29.2",
+    "timm": "1.0.32",
+    "safetensors": "0.8.0",
+    "sentencepiece": "0.2.3"
+  },
+  "host": {
+    "logicalCpu": 8,
+    "ramBytes": 16889188352,
+    "availableRamBytes": 3691687936,
+    "freeDiskBytes": 38522396672
+  },
+  "weightsDownloaded": true,
+  "executionPlan": {
+    "environment": "isolated Python3.13 Windows x64 CPU wheels",
+    "trustRemoteCode": false,
+    "unverifiedPickle": false,
+    "sequential": true,
+    "estimatedProcessMemoryMiB": [
+      1200,
+      2000
+    ],
+    "processCapMiB": 2560,
+    "expectedCost": "CPU time and local disk only; no inference API",
+    "offlineRuntime": true,
+    "estimatedDiskGiB": 4,
+    "commercialLicenseAssessment": "MIT/Apache2 permit commercial use subject to their terms; no legal certification",
+    "onnx": "Publisher reranker/NLI list ONNX; selected experiment uses official safetensors to avoid trusting third-party conversions. Table Transformer CPU via stock Transformers/timm."
+  },
+  "documentation": [
+    "https://github.com/microsoft/table-transformer",
+    "https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+    "https://www.paddleocr.ai/latest/en/version3.x/pipeline_usage/PP-StructureV3.html",
+    "https://docling-project.github.io/docling/getting_started/installation/"
+  ]
+}

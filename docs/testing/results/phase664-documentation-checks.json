@@ -1,0 +1,34 @@
+{
+  "createdMarkdown": [
+    "docs/planning/PHASE664_ACCEPTANCE.md",
+    "docs/testing/EVIDENCE_ENTAILMENT_EVALUATION.md",
+    "docs/testing/LOCAL_DOCUMENT_MODEL_COMPARISON.md",
+    "docs/testing/MULTILINGUAL_RETRIEVAL_COMPARISON.md",
+    "docs/testing/PHASE664_FAILURE_AUDIT.md",
+    "docs/testing/TABLE_MODEL_COMPARISON.md"
+  ],
+  "updatedMarkdown": [
+    "AGENTS.md",
+    "CURRENT_CONTEXT.md",
+    "DEVELOPMENT_STATUS.md",
+    "PENDING_TASKS.md",
+    "PRODUCT_MEMORY.md",
+    "ROADMAP.md",
+    "docs/INDEX.md",
+    "docs/memory/ARCHITECTURE_DECISIONS.md",
+    "docs/memory/KNOWN_ISSUES_AND_LESSONS.md",
+    "docs/memory/OWNER_PREFERENCES.md",
+    "docs/memory/SESSION_HISTORY.md",
+    "docs/planning/PHASE7_HANDOFF.md",
+    "docs/planning/PRODUCT_MEMORY.md",
+    "docs/testing/CONTROLLED_PERFORMANCE_REPORT.md",
+    "docs/testing/FINAL_OCR_ACCURACY_REPORT.md",
+    "docs/testing/FINAL_RAG_EVIDENCE_REPORT.md",
+    "docs/testing/FINAL_TABLE_RECONSTRUCTION_REPORT.md",
+    "docs/testing/OWNER_DOCUMENT_ACCEPTANCE.md",
+    "docs/testing/RETRIEVAL_FALSE_ACCEPTANCE_ANALYSIS.md"
+  ],
+  "newRelativeLinkFailures": [],
+  "knownSecretPatternMatches": [],
+  "scope": "Changed first-party files only; not a security certification."
+}

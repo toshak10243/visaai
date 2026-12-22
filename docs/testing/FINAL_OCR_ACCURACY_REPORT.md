@@ -1,5 +1,9 @@
 # Final OCR accuracy report - Phase 6.6.3
 
+## Current Phase6.6.4 evidence
+
+[Acceptance](../planning/PHASE664_ACCEPTANCE.md) supersedes current-status interpretations of historical sections below. Exposed495/498 fields,84/84 numeric associations,180/180 classification,1206/1206 ordered cells; three spacing errors remain. New authored finalheldout12records:34/36 fields,6/6 numeric fields,30/32 numeric cells,112/114cells,12/12classification. Six shared recipes and no independent human annotation; not universal/real-world acceptance. [Complete failures/outcomes](results/phase664-regression-summary.json), [new raw/scoring](results/phase664-new-document-summary.json). No heldout fix is silently relabelled independent. Printed numeric recall and new-source-presence were not separately measured.
+
 22 December 2026. Targeted local implementation from `11b56d2`; final accuracy acceptance remains pending. Synthetic corpora are not authorized owner-document acceptance or universal OCR accuracy.
 
 ## Exposed failure correction

@@ -326,6 +326,8 @@ def classify(text, selected):
     # labels, not filename or upload-category inference.
     if re.search(r"\bdegree\s*certificate\b", text, re.I) and sum(bool(re.search(v,text,re.I)) for v in [r"university\s*:",r"qualification\s*:",r"award\s*date\s*:"]) >= 2:
         matches.setdefault('academic',[]).extend(['degree certificate','issuer/award field combination'])
+    if re.search(r'\bacademic\s*transcript\b',text,re.I) and sum(bool(re.search(v,text,re.I)) for v in [r'student\s*name\s*:',r'institution\s*:',r'passing\s*year\s*:',r'subject.*(?:maximum|obtained|grade)'])>=2:
+        matches.setdefault('academic',[]).extend(['academic transcript','corroborated academic labels'])
     ordered = sorted(((len(v), k) for k, v in matches.items() if v), reverse=True)
     detected = ordered[0][1] if ordered else "UNKNOWN"
     # A resume's education section or an employment offer's generic title is
@@ -530,13 +532,23 @@ def structured(pages, selected, extra_tables=None):
             # Keep distinct identical native tables (different XML paths).
             continue
         header = None
+        header_source = None
         rows = []
         for line in page.lines:
-            cells = [
-                c.strip()
-                for c in re.split(r"\s*\|\s*|\t| {3,}", line.text)
-                if c.strip()
-            ]
+            explicit='|' in line.text or '\t' in line.text
+            cells=[c.strip() for c in re.split(r"\s*\|\s*|\t| {3,}",line.text)]
+            if not explicit:cells=[c for c in cells if c]
+            if len(cells)>3 and not cells[0] and not cells[-1]:cells=cells[1:-1]
+            cell_evidence={}
+            if header is not None and header_source is not None:
+                from .table_geometry import align_row, append_continuation
+                # Complete explicit rows already encode their column order.
+                # Proportional-font character positions differ with text width;
+                # do not remap valid native delimiters through header anchors.
+                aligned=align_row(header_source,line,len(header)) if len(cells)!=len(header) else None
+                if aligned:
+                    cells,cell_evidence=aligned
+                    if append_continuation(rows,cells,cell_evidence,line):continue
             lowered = [c.casefold() for c in cells]
             if len(cells) == 1 and re.fullmatch(r'subject(?: name)?\s+(?:maximum(?: marks)?|max)\s+(?:obtained(?: marks)?|marks obtained)', line.text.strip(), re.I):
                 cells = ['Subject','Maximum','Obtained']
@@ -546,7 +558,7 @@ def structured(pages, selected, extra_tables=None):
                 if row_match:
                     cells = list(row_match.groups())
                     lowered = [cell.lower() for cell in cells]
-            if len(cells) >= 2 and not any(decimal_value(cell, numeric_locale) is not None for cell in cells) and any(
+            if sum(bool(c) for c in cells) >= 2 and not any(':' in cell or '：' in cell for cell in cells) and not any(decimal_value(cell, numeric_locale) is not None for cell in cells) and any(
                 x in " ".join(lowered)
                 for x in [
                     "subject",
@@ -555,6 +567,7 @@ def structured(pages, selected, extra_tables=None):
                     "transaction",
                     "maximum",
                     "obtained",
+                    "description", "amount", "currency", "quantity", "price", "credits", "grade", "item", "balance",
                 ]
             ):
                 if header and rows:
@@ -568,12 +581,14 @@ def structured(pages, selected, extra_tables=None):
                         }
                     )
                 header = cells
+                header_source = line
                 rows = []
-            elif header and len(cells) == len(header):
+            elif header and len(cells) == len(header) and sum(bool(c) for c in cells)>=2:
                 rows.append(
                     {
                         "cells": cells,
                         "source": line.model_dump(),
+                        "spatialCellSources": cell_evidence,
                         "reviewRequired": True,
                     }
                 )

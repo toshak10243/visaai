@@ -1,5 +1,9 @@
 # Retrieval false acceptance analysis - Phase 6.6.3
 
+## Phase6.6.4 new natural-language claim counterexamples
+
+On36frozen claim-derived queries, trusted baseline fb27410 support accepted seven unsupported cases (English2,Hindi3,Hinglish2). Current support rejects24/24negatives; positives fall9to7/12. Exact [baseline](results/phase664-claim-support-baseline.json), [current](results/phase664-retrieval-results.json) and [limits](../planning/PHASE664_ACCEPTANCE.md). Unknown script constraints and negation require evidence, not high cosine. This small correlated component sample is not universal precision or a full natural-question corpus. Existing exposed200negative acceptance remains0/100, while Hindi recall worsens; both dimensions must remain visible.
+
 The twenty-two previous errors were unsupported relationships, not failures to find a related topic. See every query and before/after outcome in the [complete register](PHASE663_BUG_REGISTER.md) and [machine matrix](results/phase663-failure-audit-after.json).
 
 Root: the old lexical 60% overlap gate and separated semantic backoff could accept a source about a project while ignoring an absent technology, institution, employer, award, financial amount or guarantee. Similarity is not evidence sufficiency. The support constraint guard now runs on both paths. Numeric quantities must be present; aspiration is not completed qualification; negation cannot be silently discarded. Candidate ranking remains separate.

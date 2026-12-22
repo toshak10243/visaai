@@ -1,5 +1,9 @@
 # Final table reconstruction report - Phase 6.6.3
 
+## Current Phase6.6.4 evidence
+
+Exposed ordered cells1206/1206 after evidence-preserving empty/wrapped/native-header fixes; all113original cell failures reconciled. New authored heldout112/114; two90-to06 recognitions remain wrong. [Raw records](results/phase664-new-document-summary.json), [table model comparison](TABLE_MODEL_COMPARISON.md), [acceptance/limits](../planning/PHASE664_ACCEPTANCE.md). Native geometry retains original fragments; valid explicit column order wins over proportional-font anchor guesses. Oracle crop model scores are not end-to-end table accuracy. Complex independent multilingual/merged/adjacent/real layouts remain open.
+
 22 December 2026. All sixty previous failed cells are listed individually with row/column, before/after and test linkage in the [register](PHASE663_BUG_REGISTER.md), backed by [fresh exposed output](results/phase663-regression-heldout.json).
 
 ## Actual correction

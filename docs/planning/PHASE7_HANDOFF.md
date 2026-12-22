@@ -1,5 +1,9 @@
 # Phase 7 integration handoff — authorization pending
 
+## Current Phase6.6.4 gate
+
+Read [current acceptance](PHASE664_ACCEPTANCE.md). No final OCR/RAG/production acceptance or Phase7/8 authorization. New authored heldout34/36fields,112/114cells; strict support has material Hindi recall limitations despite rejecting measured unsupported claims. No owner samples were accessed in this cycle. Owner must authorize/provide separate development/adjudicated-heldout samples privately, review original versus fields/tables/source/conflicts and explicitly confirm corrections. No automatic profile import or external transmission. Preserve Google/device/legal/credential/shared-storage/staging/load gates and prior blocked full-index/security/outage reruns. Scoped conflict facts require future authorized regeneration; historical chunks are compatible but not retroactively enriched.
+
 ## Current Phase 6.6.3 checkpoint - 22 December 2026
 
 See [current acceptance](../planning/PHASE663_ACCEPTANCE.md), [OCR](../testing/FINAL_OCR_ACCURACY_REPORT.md), [tables](../testing/FINAL_TABLE_RECONSTRUCTION_REPORT.md), [RAG](../testing/FINAL_RAG_EVIDENCE_REPORT.md) and [complete failure audit](../testing/PHASE663_BUG_REGISTER.md). Final accuracy acceptance remains open; new independent scalar392/498, cells1093/1206, classifications178/180, accepted RAG positives80/100 and negatives100/100 rejected. These are bounded synthetic tests, not owner/production acceptance. Remaining local defects are not infrastructure blockers.

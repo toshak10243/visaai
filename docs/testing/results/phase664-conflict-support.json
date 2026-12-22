@@ -1,0 +1,144 @@
+{
+  "syntheticOnly": true,
+  "componentOnly": true,
+  "goldCandidatesSupplied": true,
+  "indexCreated": false,
+  "network": false,
+  "generation": false,
+  "cases": 12,
+  "acceptedAsFacts": 0,
+  "conflictOutcome": 5,
+  "abstainedWithoutConflictOutcome": 7,
+  "rows": [
+    {
+      "query": "conflicting Analyst role record",
+      "language": "English",
+      "outcome": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-a"
+      ],
+      "expected": [
+        "conflict-a"
+      ]
+    },
+    {
+      "query": "first employment role conflict",
+      "language": "English",
+      "outcome": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-a"
+      ],
+      "expected": [
+        "conflict-a"
+      ]
+    },
+    {
+      "query": "एनालिस्ट पद का विरोधाभास",
+      "language": "Hindi",
+      "outcome": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-a"
+      ],
+      "expected": [
+        "conflict-a"
+      ]
+    },
+    {
+      "query": "पहला असहमत रोजगार रिकॉर्ड",
+      "language": "Hindi",
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "accepted": [],
+      "conflicting": [],
+      "expected": [
+        "conflict-a"
+      ]
+    },
+    {
+      "query": "analyst role ka conflict",
+      "language": "Hinglish",
+      "outcome": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-a"
+      ],
+      "expected": [
+        "conflict-a"
+      ]
+    },
+    {
+      "query": "pehle job record mein antar",
+      "language": "Hinglish",
+      "outcome": "CONFLICTING_EVIDENCE",
+      "accepted": [],
+      "conflicting": [
+        "conflict-a"
+      ],
+      "expected": [
+        "conflict-a"
+      ]
+    },
+    {
+      "query": "conflicting Designer role record",
+      "language": "English",
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "accepted": [],
+      "conflicting": [],
+      "expected": [
+        "conflict-b"
+      ]
+    },
+    {
+      "query": "second employment role conflict",
+      "language": "English",
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "accepted": [],
+      "conflicting": [],
+      "expected": [
+        "conflict-b"
+      ]
+    },
+    {
+      "query": "डिजाइनर पद का विरोधाभास",
+      "language": "Hindi",
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "accepted": [],
+      "conflicting": [],
+      "expected": [
+        "conflict-b"
+      ]
+    },
+    {
+      "query": "दूसरा असहमत रोजगार रिकॉर्ड",
+      "language": "Hindi",
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "accepted": [],
+      "conflicting": [],
+      "expected": [
+        "conflict-b"
+      ]
+    },
+    {
+      "query": "designer role ka conflict",
+      "language": "Hinglish",
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "accepted": [],
+      "conflicting": [],
+      "expected": [
+        "conflict-b"
+      ]
+    },
+    {
+      "query": "dusre job record mein antar",
+      "language": "Hinglish",
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "accepted": [],
+      "conflicting": [],
+      "expected": [
+        "conflict-b"
+      ]
+    }
+  ]
+}

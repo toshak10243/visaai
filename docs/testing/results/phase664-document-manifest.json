@@ -1,0 +1,763 @@
+{
+  "syntheticOnly": true,
+  "frozenBeforeEvaluation": true,
+  "limitations": "24 distinct records, six shared structural recipes; not 24 independent layouts or real-world accuracy. English content; multilingual inference measured separately.",
+  "cases": [
+    {
+      "id": "development-00",
+      "split": "development",
+      "format": "pdf",
+      "recipe": 0,
+      "file": "development-00.pdf",
+      "sha256": "c35fb1fa99549896a9b8c4fb64451c16b8885a0004e3077f063f7bc8334cff00",
+      "fields": {
+        "fullName": "Specimen Juniper 101",
+        "institution": "Fictional Estuary 101",
+        "passingYear": "2024"
+      },
+      "table": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Applied\nEthics",
+          "90",
+          "71"
+        ],
+        [
+          "Cultural Studies",
+          "90",
+          ""
+        ]
+      ],
+      "family": "academic"
+    },
+    {
+      "id": "development-01",
+      "split": "development",
+      "format": "docx",
+      "recipe": 1,
+      "file": "development-01.docx",
+      "sha256": "9d102f41bab40ea4b89ba81cdaf40fc321bb909bd1543c51c892257b0af3363f",
+      "fields": {
+        "fullName": "Specimen Juniper 102",
+        "bankName": "Fictional Estuary 102",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Description",
+          "Credit",
+          "Debit"
+        ],
+        [
+          "Research\ngrant",
+          "375.00",
+          ""
+        ],
+        [
+          "Travel",
+          "",
+          "82.50"
+        ]
+      ],
+      "family": "financial"
+    },
+    {
+      "id": "development-02",
+      "split": "development",
+      "format": "png",
+      "recipe": 2,
+      "file": "development-02.png",
+      "sha256": "717ce83ae1db9eb7a3008f2ecfda8b1e4ba0d7b60195c5dba9cea29d74a484c0",
+      "fields": {
+        "fullName": "Specimen Juniper 103",
+        "institution": "Fictional Estuary 103",
+        "passingYear": "2024"
+      },
+      "table": [
+        [
+          "Code",
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "S17",
+          "History",
+          "69",
+          "90"
+        ],
+        [
+          "S22",
+          "Statistics",
+          "",
+          "90"
+        ]
+      ],
+      "family": "academic"
+    },
+    {
+      "id": "development-03",
+      "split": "development",
+      "format": "jpeg",
+      "recipe": 3,
+      "file": "development-03.jpg",
+      "sha256": "e808b26e6a3a8fc898b5bebcd9cf9f97f2175a3b1a8d464cb19fcdb99903a843",
+      "fields": {
+        "fullName": "Specimen Juniper 104",
+        "bankName": "Fictional Estuary 104",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Equipment",
+          "812.75",
+          "EUR"
+        ],
+        [
+          "Books",
+          "39.25",
+          "EUR"
+        ]
+      ],
+      "family": "financial"
+    },
+    {
+      "id": "development-04",
+      "split": "development",
+      "format": "scanned-pdf",
+      "recipe": 4,
+      "file": "development-04.pdf",
+      "sha256": "c7a6115b71fba375ec1ffa24bc46316e71b4daf8b2a3d1e114003c1b2cc24877",
+      "fields": {
+        "fullName": "Specimen Juniper 105",
+        "institution": "Fictional Estuary 105",
+        "passingYear": "2024"
+      },
+      "table": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Design",
+          "4",
+          "A"
+        ],
+        [
+          "Research Methods",
+          "3",
+          "B"
+        ]
+      ],
+      "family": "academic"
+    },
+    {
+      "id": "development-05",
+      "split": "development",
+      "format": "hybrid-pdf",
+      "recipe": 5,
+      "file": "development-05.pdf",
+      "sha256": "f500adbfbdd86dc6fd837e8a8c6431cfb35b983eb7cad1a08b1b5356b51c516c",
+      "fields": {
+        "fullName": "Specimen Juniper 106",
+        "bankName": "Fictional Estuary 106",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Folders",
+          "7",
+          "2.50"
+        ],
+        [
+          "Pencils",
+          "12",
+          "1.25"
+        ]
+      ],
+      "family": "financial"
+    },
+    {
+      "id": "validation-06",
+      "split": "validation",
+      "format": "docx",
+      "recipe": 0,
+      "file": "validation-06.docx",
+      "sha256": "c6b09c7a4a9fc70d7c44452d6a80c4e1d63135a850047da3db24282d284d665e",
+      "fields": {
+        "fullName": "Specimen Juniper 107",
+        "institution": "Fictional Estuary 107",
+        "passingYear": "2024"
+      },
+      "table": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Applied\nEthics",
+          "90",
+          "71"
+        ],
+        [
+          "Cultural Studies",
+          "90",
+          ""
+        ]
+      ],
+      "family": "academic"
+    },
+    {
+      "id": "validation-07",
+      "split": "validation",
+      "format": "png",
+      "recipe": 1,
+      "file": "validation-07.png",
+      "sha256": "93d9c60654970e4413a9de69c5e58825052b23b50fb394e6a367ec2852876614",
+      "fields": {
+        "fullName": "Specimen Juniper 108",
+        "bankName": "Fictional Estuary 108",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Description",
+          "Credit",
+          "Debit"
+        ],
+        [
+          "Research\ngrant",
+          "375.00",
+          ""
+        ],
+        [
+          "Travel",
+          "",
+          "82.50"
+        ]
+      ],
+      "family": "financial"
+    },
+    {
+      "id": "validation-08",
+      "split": "validation",
+      "format": "jpeg",
+      "recipe": 2,
+      "file": "validation-08.jpg",
+      "sha256": "ef21d3d570625c144cdee50846c0c2200422dd983afc4b565cbbd18def05e630",
+      "fields": {
+        "fullName": "Specimen Juniper 109",
+        "institution": "Fictional Estuary 109",
+        "passingYear": "2024"
+      },
+      "table": [
+        [
+          "Code",
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "S17",
+          "History",
+          "69",
+          "90"
+        ],
+        [
+          "S22",
+          "Statistics",
+          "",
+          "90"
+        ]
+      ],
+      "family": "academic"
+    },
+    {
+      "id": "validation-09",
+      "split": "validation",
+      "format": "scanned-pdf",
+      "recipe": 3,
+      "file": "validation-09.pdf",
+      "sha256": "6263982ed2b8446b880aafee1401b519ae96c375133e8b78442e7977c9aa1949",
+      "fields": {
+        "fullName": "Specimen Juniper 110",
+        "bankName": "Fictional Estuary 110",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Equipment",
+          "812.75",
+          "EUR"
+        ],
+        [
+          "Books",
+          "39.25",
+          "EUR"
+        ]
+      ],
+      "family": "financial"
+    },
+    {
+      "id": "validation-10",
+      "split": "validation",
+      "format": "hybrid-pdf",
+      "recipe": 4,
+      "file": "validation-10.pdf",
+      "sha256": "6428c33b7820664c9155292cf1216859666a3cc250202d720ece32f22c1e08ba",
+      "fields": {
+        "fullName": "Specimen Juniper 111",
+        "institution": "Fictional Estuary 111",
+        "passingYear": "2024"
+      },
+      "table": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Design",
+          "4",
+          "A"
+        ],
+        [
+          "Research Methods",
+          "3",
+          "B"
+        ]
+      ],
+      "family": "academic"
+    },
+    {
+      "id": "validation-11",
+      "split": "validation",
+      "format": "pdf",
+      "recipe": 5,
+      "file": "validation-11.pdf",
+      "sha256": "6d8d33370ed96c1f4e57891f6badaadbb80b285a5816a4da7d77fc540a2533ce",
+      "fields": {
+        "fullName": "Specimen Juniper 112",
+        "bankName": "Fictional Estuary 112",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Folders",
+          "7",
+          "2.50"
+        ],
+        [
+          "Pencils",
+          "12",
+          "1.25"
+        ]
+      ],
+      "family": "financial"
+    },
+    {
+      "id": "final-heldout-12",
+      "split": "final-heldout",
+      "format": "png",
+      "recipe": 0,
+      "file": "final-heldout-12.png",
+      "sha256": "9054d16055b335e848b2e746e21ee892a3b9e38c40fd42e62dae89abc63bfcb2",
+      "fields": {
+        "fullName": "Specimen Juniper 113",
+        "institution": "Fictional Estuary 113",
+        "passingYear": "2024"
+      },
+      "table": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Applied\nEthics",
+          "90",
+          "71"
+        ],
+        [
+          "Cultural Studies",
+          "90",
+          ""
+        ]
+      ],
+      "family": "academic"
+    },
+    {
+      "id": "final-heldout-13",
+      "split": "final-heldout",
+      "format": "jpeg",
+      "recipe": 1,
+      "file": "final-heldout-13.jpg",
+      "sha256": "5642ad7bf0c735216643b02f21c330d7ed570581ed9ae4a7c9a349cdfeeb7020",
+      "fields": {
+        "fullName": "Specimen Juniper 114",
+        "bankName": "Fictional Estuary 114",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Description",
+          "Credit",
+          "Debit"
+        ],
+        [
+          "Research\ngrant",
+          "375.00",
+          ""
+        ],
+        [
+          "Travel",
+          "",
+          "82.50"
+        ]
+      ],
+      "family": "financial"
+    },
+    {
+      "id": "final-heldout-14",
+      "split": "final-heldout",
+      "format": "scanned-pdf",
+      "recipe": 2,
+      "file": "final-heldout-14.pdf",
+      "sha256": "243f8421e9585f76f5d280b520c062421808b9b73aef412711dc5fe650624a0a",
+      "fields": {
+        "fullName": "Specimen Juniper 115",
+        "institution": "Fictional Estuary 115",
+        "passingYear": "2024"
+      },
+      "table": [
+        [
+          "Code",
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "S17",
+          "History",
+          "69",
+          "90"
+        ],
+        [
+          "S22",
+          "Statistics",
+          "",
+          "90"
+        ]
+      ],
+      "family": "academic"
+    },
+    {
+      "id": "final-heldout-15",
+      "split": "final-heldout",
+      "format": "hybrid-pdf",
+      "recipe": 3,
+      "file": "final-heldout-15.pdf",
+      "sha256": "c2ad6b6f1cd1bfe160c00ea6933f717ef7eaf1199c4003a6a6ec519492908c92",
+      "fields": {
+        "fullName": "Specimen Juniper 116",
+        "bankName": "Fictional Estuary 116",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Equipment",
+          "812.75",
+          "EUR"
+        ],
+        [
+          "Books",
+          "39.25",
+          "EUR"
+        ]
+      ],
+      "family": "financial"
+    },
+    {
+      "id": "final-heldout-16",
+      "split": "final-heldout",
+      "format": "pdf",
+      "recipe": 4,
+      "file": "final-heldout-16.pdf",
+      "sha256": "10f6e9a62dd0da2b11d3a301d8f16c17466ef86f9aec49a16507f1f670b9dbab",
+      "fields": {
+        "fullName": "Specimen Juniper 117",
+        "institution": "Fictional Estuary 117",
+        "passingYear": "2024"
+      },
+      "table": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Design",
+          "4",
+          "A"
+        ],
+        [
+          "Research Methods",
+          "3",
+          "B"
+        ]
+      ],
+      "family": "academic"
+    },
+    {
+      "id": "final-heldout-17",
+      "split": "final-heldout",
+      "format": "docx",
+      "recipe": 5,
+      "file": "final-heldout-17.docx",
+      "sha256": "faeee285387c82a5964d62329afbe50f5b5686c90dfbf7b88ed0129926ca7e6f",
+      "fields": {
+        "fullName": "Specimen Juniper 118",
+        "bankName": "Fictional Estuary 118",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Folders",
+          "7",
+          "2.50"
+        ],
+        [
+          "Pencils",
+          "12",
+          "1.25"
+        ]
+      ],
+      "family": "financial"
+    },
+    {
+      "id": "final-heldout-18",
+      "split": "final-heldout",
+      "format": "jpeg",
+      "recipe": 0,
+      "file": "final-heldout-18.jpg",
+      "sha256": "bfcf82ef1f3d54c50146e2625492c4b86439dfcfdb5bb5071d151a7884e3b681",
+      "fields": {
+        "fullName": "Specimen Juniper 119",
+        "institution": "Fictional Estuary 119",
+        "passingYear": "2024"
+      },
+      "table": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Applied\nEthics",
+          "90",
+          "71"
+        ],
+        [
+          "Cultural Studies",
+          "90",
+          ""
+        ]
+      ],
+      "family": "academic"
+    },
+    {
+      "id": "final-heldout-19",
+      "split": "final-heldout",
+      "format": "scanned-pdf",
+      "recipe": 1,
+      "file": "final-heldout-19.pdf",
+      "sha256": "8fe2b9eefd1a9c2fb8549a16b400d8d45e80971d410fb187aad00ac2a23d22b6",
+      "fields": {
+        "fullName": "Specimen Juniper 120",
+        "bankName": "Fictional Estuary 120",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Description",
+          "Credit",
+          "Debit"
+        ],
+        [
+          "Research\ngrant",
+          "375.00",
+          ""
+        ],
+        [
+          "Travel",
+          "",
+          "82.50"
+        ]
+      ],
+      "family": "financial"
+    },
+    {
+      "id": "final-heldout-20",
+      "split": "final-heldout",
+      "format": "hybrid-pdf",
+      "recipe": 2,
+      "file": "final-heldout-20.pdf",
+      "sha256": "0ecccb6f964c4668d75bff9bb6a896c049f295ebf2e6f16a0bbbd1cc122a9779",
+      "fields": {
+        "fullName": "Specimen Juniper 121",
+        "institution": "Fictional Estuary 121",
+        "passingYear": "2024"
+      },
+      "table": [
+        [
+          "Code",
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "S17",
+          "History",
+          "69",
+          "90"
+        ],
+        [
+          "S22",
+          "Statistics",
+          "",
+          "90"
+        ]
+      ],
+      "family": "academic"
+    },
+    {
+      "id": "final-heldout-21",
+      "split": "final-heldout",
+      "format": "pdf",
+      "recipe": 3,
+      "file": "final-heldout-21.pdf",
+      "sha256": "2267d8c0406646d91aaebc13f12fddccb9238fcc481acdd02d60778bb0c94052",
+      "fields": {
+        "fullName": "Specimen Juniper 122",
+        "bankName": "Fictional Estuary 122",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Equipment",
+          "812.75",
+          "EUR"
+        ],
+        [
+          "Books",
+          "39.25",
+          "EUR"
+        ]
+      ],
+      "family": "financial"
+    },
+    {
+      "id": "final-heldout-22",
+      "split": "final-heldout",
+      "format": "docx",
+      "recipe": 4,
+      "file": "final-heldout-22.docx",
+      "sha256": "991d6599cc4994ed0227d18c2711da877a7e0431b8864f4e730393f661e09955",
+      "fields": {
+        "fullName": "Specimen Juniper 123",
+        "institution": "Fictional Estuary 123",
+        "passingYear": "2024"
+      },
+      "table": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Design",
+          "4",
+          "A"
+        ],
+        [
+          "Research Methods",
+          "3",
+          "B"
+        ]
+      ],
+      "family": "academic"
+    },
+    {
+      "id": "final-heldout-23",
+      "split": "final-heldout",
+      "format": "png",
+      "recipe": 5,
+      "file": "final-heldout-23.png",
+      "sha256": "fd12507a4726d4c6287544fd66d5404b0dd38f2584928ec798fdff5d4347cd20",
+      "fields": {
+        "fullName": "Specimen Juniper 124",
+        "bankName": "Fictional Estuary 124",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Folders",
+          "7",
+          "2.50"
+        ],
+        [
+          "Pencils",
+          "12",
+          "1.25"
+        ]
+      ],
+      "family": "financial"
+    }
+  ]
+}

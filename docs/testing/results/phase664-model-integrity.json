@@ -1,0 +1,26 @@
+{
+  "readOnly": true,
+  "network": false,
+  "checks": [
+    {
+      "model": "microsoft/table-transformer-structure-recognition",
+      "revision": "f4d4bdc85c3fe4b1fa49658882a5d38bbdd0f343",
+      "verifiedFiles": 4
+    },
+    {
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+      "verifiedFiles": 7
+    },
+    {
+      "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+      "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+      "verifiedFiles": 7
+    },
+    {
+      "model": "PaddlePaddle/PP-DocLayout-S",
+      "revision": "8ac289e66575bb9bba6e15c53719d8b15cc9b3b2",
+      "verifiedFiles": 5
+    }
+  ]
+}

@@ -1,0 +1,3237 @@
+{
+  "syntheticOnly": true,
+  "indexCreated": false,
+  "network": false,
+  "records": [
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "recycling route project",
+      "normalizedTerms": [
+        "recycling",
+        "route",
+        "project"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "graph search collection planner",
+      "normalizedTerms": [
+        "graph",
+        "search",
+        "collection",
+        "planner"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "कचरा उठाने का रास्ता कैसे बनाया",
+      "normalizedTerms": [
+        "कचरा",
+        "उठाने",
+        "path",
+        "project"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "पुनर्चक्रण के रास्तों वाली परियोजना",
+      "normalizedTerms": [
+        "पुनर्चक्रण",
+        "रास्तों",
+        "वाली",
+        "project"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "recycling ke raste wala project",
+      "normalizedTerms": [
+        "recycling",
+        "raste",
+        "project"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "library catalogue application",
+      "normalizedTerms": [
+        "library",
+        "catalogue",
+        "app"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "accessible library search filters",
+      "normalizedTerms": [
+        "accessible",
+        "library",
+        "search",
+        "filter"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "पुस्तकालय में खोज करने का काम",
+      "normalizedTerms": [
+        "पुस्तकालय",
+        "खोज",
+        "करने"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "किताबें ढूंढने वाले ऐप के बारे में बताओ",
+      "normalizedTerms": [
+        "किताबें",
+        "ढूंढने",
+        "वाले",
+        "app"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "library mein books khojne wala app",
+      "normalizedTerms": [
+        "library",
+        "book",
+        "khojne",
+        "app"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "greenhouse irrigation project",
+      "normalizedTerms": [
+        "greenhouse",
+        "irrigation",
+        "project"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "moisture sensor controller",
+      "normalizedTerms": [
+        "moisture",
+        "sensor",
+        "controller"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "पौधों की सिंचाई वाली परियोजना",
+      "normalizedTerms": [
+        "पौधों",
+        "सिंचाई",
+        "वाली",
+        "project"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "मिट्टी की नमी से पानी नियंत्रित करने का काम",
+      "normalizedTerms": [
+        "मिट्टी",
+        "नमी",
+        "से",
+        "पानी",
+        "नियंत्रित",
+        "करने"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "paudhon ko pani dene wala controller",
+      "normalizedTerms": [
+        "paudhon",
+        "pani",
+        "dene",
+        "controller"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "bicycle sharing dashboard",
+      "normalizedTerms": [
+        "bicycle",
+        "sharing",
+        "dashboard"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "campus bicycle availability project",
+      "normalizedTerms": [
+        "campu",
+        "bicycle",
+        "availability",
+        "project"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "साइकिल की उपलब्धता वाला काम",
+      "normalizedTerms": [
+        "साइकिल",
+        "उपलब्धता",
+        "वाला"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "परिसर में साइकिल साझा करने की परियोजना",
+      "normalizedTerms": [
+        "परिसर",
+        "साइकिल",
+        "साझा",
+        "करने",
+        "project"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "cycle sharing ka dashboard",
+      "normalizedTerms": [
+        "cycle",
+        "sharing",
+        "dashboard"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "meal donation scheduling project",
+      "normalizedTerms": [
+        "meal",
+        "donation",
+        "schedule",
+        "project"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "community kitchen tool",
+      "normalizedTerms": [
+        "community",
+        "kitchen",
+        "tool"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "भोजन दान की समय सारिणी वाला काम",
+      "normalizedTerms": [
+        "भोजन",
+        "दान",
+        "समय",
+        "सारिणी",
+        "वाला"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "सामुदायिक रसोई के लिए बनाया गया साधन",
+      "normalizedTerms": [
+        "सामुदायिक",
+        "रसोई",
+        "लिए",
+        "project",
+        "गया",
+        "साधन"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "khana donation schedule wala tool",
+      "normalizedTerms": [
+        "khana",
+        "donation",
+        "schedule",
+        "tool"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Julia numerical skills",
+      "normalizedTerms": [
+        "julia",
+        "numeric",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "matrix optimization skill",
+      "normalizedTerms": [
+        "matrix",
+        "optimization",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "संख्यात्मक गणना का कौशल",
+      "normalizedTerms": [
+        "numeric",
+        "compute",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "मैट्रिक्स बेहतर बनाने की तकनीकी जानकारी",
+      "normalizedTerms": [
+        "मैट्रिक्स",
+        "बेहतर",
+        "technical"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Julia mein numerical computing ka skill",
+      "normalizedTerms": [
+        "julia",
+        "numeric",
+        "compute",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Scala streaming skills",
+      "normalizedTerms": [
+        "scala",
+        "streaming",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "distributed event processing skills",
+      "normalizedTerms": [
+        "distributed",
+        "event",
+        "processing",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "घटनाओं को वितरित तरीके से संसाधित करने का कौशल",
+      "normalizedTerms": [
+        "घटनाओं",
+        "वितरित",
+        "तरीके",
+        "से",
+        "संसाधित",
+        "करने",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "लगातार आती जानकारी के प्रसंस्करण की तकनीक",
+      "normalizedTerms": [
+        "लगातार",
+        "आती",
+        "प्रसंस्करण",
+        "तकनीक"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Scala streaming ki technical skill",
+      "normalizedTerms": [
+        "scala",
+        "streaming",
+        "technical",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "QGIS cartography skills",
+      "normalizedTerms": [
+        "qgis",
+        "map",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "geographic analysis skill",
+      "normalizedTerms": [
+        "geographic",
+        "analysi",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "नक्शे बनाने का कौशल",
+      "normalizedTerms": [
+        "map",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "भौगोलिक विश्लेषण की तकनीकी जानकारी",
+      "normalizedTerms": [
+        "भौगोलिक",
+        "विश्लेषण",
+        "technical"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "QGIS se maps banane ka kaushal",
+      "normalizedTerms": [
+        "qgis",
+        "map",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "typography design skills",
+      "normalizedTerms": [
+        "typography",
+        "design",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "accessible colour selection",
+      "normalizedTerms": [
+        "accessible",
+        "colour",
+        "selection"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "पढ़ने योग्य अक्षर डिजाइन करने का कौशल",
+      "normalizedTerms": [
+        "पढ़ने",
+        "योग्य",
+        "अक्षर",
+        "डिजाइन",
+        "करने",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "सुलभ रंग चुनने की जानकारी",
+      "normalizedTerms": [
+        "accessible",
+        "रंग",
+        "चुनने"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "accessible colours aur typography ka skill",
+      "normalizedTerms": [
+        "accessible",
+        "colour",
+        "typography",
+        "skill"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "thermodynamics education",
+      "normalizedTerms": [
+        "thermodynamic",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "heat transfer experiments education",
+      "normalizedTerms": [
+        "heat",
+        "transfer",
+        "experiment",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "ऊष्मा के स्थानांतरण की पढ़ाई",
+      "normalizedTerms": [
+        "ऊष्मा",
+        "स्थानांतरण",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "तापगतिकी में किए प्रयोगों की शिक्षा",
+      "normalizedTerms": [
+        "तापगतिकी",
+        "किए",
+        "प्रयोगों",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "heat transfer ki padhai",
+      "normalizedTerms": [
+        "heat",
+        "transfer",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "archaeology education",
+      "normalizedTerms": [
+        "archaeology",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "artefact conservation education",
+      "normalizedTerms": [
+        "artefact",
+        "conservation",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "पुरातत्व की पढ़ाई",
+      "normalizedTerms": [
+        "पुरातत्व",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "पुरानी वस्तुओं के संरक्षण का अध्ययन",
+      "normalizedTerms": [
+        "पुरानी",
+        "वस्तुओं",
+        "संरक्षण",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "archaeology aur conservation ki padhai",
+      "normalizedTerms": [
+        "archaeology",
+        "conservation",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "econometrics education",
+      "normalizedTerms": [
+        "econometric",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "causal inference research education",
+      "normalizedTerms": [
+        "causal",
+        "inference",
+        "research",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "अर्थमिति का अध्ययन",
+      "normalizedTerms": [
+        "अर्थमिति",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "कारण और परिणाम पर शोध की पढ़ाई",
+      "normalizedTerms": [
+        "कारण",
+        "परिणाम",
+        "research",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "causal inference ki research padhai",
+      "normalizedTerms": [
+        "causal",
+        "inference",
+        "research",
+        "education"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "network technician employment",
+      "normalizedTerms": [
+        "network",
+        "technician",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "router maintenance experience",
+      "normalizedTerms": [
+        "router",
+        "maintenance",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "नेटवर्क तकनीशियन का अनुभव",
+      "normalizedTerms": [
+        "नेटवर्क",
+        "तकनीशियन",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "राउटर रखरखाव की नौकरी",
+      "normalizedTerms": [
+        "राउटर",
+        "रखरखाव",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "router maintenance ka anubhav",
+      "normalizedTerms": [
+        "router",
+        "maintenance",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "technical writer employment",
+      "normalizedTerms": [
+        "technical",
+        "write",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "API documentation experience",
+      "normalizedTerms": [
+        "api",
+        "documentation",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "तकनीकी लेखन का अनुभव",
+      "normalizedTerms": [
+        "technical",
+        "लेखन",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "सॉफ्टवेयर निर्देश लिखने की नौकरी",
+      "normalizedTerms": [
+        "app",
+        "untrusted",
+        "write",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "technical writing ka kaam",
+      "normalizedTerms": [
+        "technical",
+        "write"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "conservation assistant employment",
+      "normalizedTerms": [
+        "conservation",
+        "assistant",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "wetland survey experience",
+      "normalizedTerms": [
+        "wetland",
+        "survey",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "संरक्षण सहायक का अनुभव",
+      "normalizedTerms": [
+        "संरक्षण",
+        "सहायक",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "आर्द्रभूमि सर्वेक्षण की नौकरी",
+      "normalizedTerms": [
+        "आर्द्रभूमि",
+        "सर्वेक्षण",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "wetland survey ka job experience",
+      "normalizedTerms": [
+        "wetland",
+        "survey",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "hearing aid prototype award",
+      "normalizedTerms": [
+        "hearing",
+        "aid",
+        "prototype",
+        "award"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "affordable hearing aid achievement",
+      "normalizedTerms": [
+        "affordable",
+        "hearing",
+        "aid",
+        "award"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "सुनने के उपकरण पर मिला पुरस्कार",
+      "normalizedTerms": [
+        "सुनने",
+        "उपकरण",
+        "मिला",
+        "award"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "कम लागत के श्रवण उपकरण की उपलब्धि",
+      "normalizedTerms": [
+        "कम",
+        "लागत",
+        "श्रवण",
+        "उपकरण",
+        "award"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "hearing aid prototype ka award",
+      "normalizedTerms": [
+        "hearing",
+        "aid",
+        "prototype",
+        "award"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "adult literacy workshop achievement",
+      "normalizedTerms": [
+        "adult",
+        "literacy",
+        "workshop",
+        "award"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "neighbourhood learning workshop",
+      "normalizedTerms": [
+        "neighbourhood",
+        "learning",
+        "workshop"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "वयस्क साक्षरता कार्यशाला का काम",
+      "normalizedTerms": [
+        "वयस्क",
+        "साक्षरता",
+        "कार्यशाला"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "पड़ोस में पढ़ना सिखाने का योगदान",
+      "normalizedTerms": [
+        "पड़ोस",
+        "पढ़ना",
+        "सिखाने"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "adult literacy workshop ka yogdan",
+      "normalizedTerms": [
+        "adult",
+        "literacy",
+        "workshop"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "renewable materials aspiration",
+      "normalizedTerms": [
+        "renewable",
+        "material",
+        "motivation"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "circular manufacturing motivation",
+      "normalizedTerms": [
+        "circular",
+        "manufacturing",
+        "motivation"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "नवीकरणीय पदार्थ पढ़ने की इच्छा",
+      "normalizedTerms": [
+        "नवीकरणीय",
+        "पदार्थ",
+        "पढ़ने",
+        "motivation"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "चक्रीय निर्माण में आगे पढ़ाई की प्रेरणा",
+      "normalizedTerms": [
+        "चक्रीय",
+        "निर्माण",
+        "आगे",
+        "education",
+        "motivation"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "renewable materials padhne ki ichha",
+      "normalizedTerms": [
+        "renewable",
+        "material",
+        "education",
+        "motivation"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "assistive robotics aspiration",
+      "normalizedTerms": [
+        "assistive",
+        "robotic",
+        "motivation"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "independent living motivation",
+      "normalizedTerms": [
+        "independent",
+        "living",
+        "motivation"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "सहायक रोबोटिक्स में शोध की इच्छा",
+      "normalizedTerms": [
+        "सहायक",
+        "robotic",
+        "research",
+        "motivation"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "स्वतंत्र जीवन में सहायता पर आगे पढ़ाई की प्रेरणा",
+      "normalizedTerms": [
+        "स्वतंत्र",
+        "जीवन",
+        "सहायता",
+        "आगे",
+        "education",
+        "motivation"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "assistive robotics mein research ki ichha",
+      "normalizedTerms": [
+        "assistive",
+        "robotic",
+        "research",
+        "motivation"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "flood evacuation simulation project",
+      "normalizedTerms": [
+        "flood",
+        "evacuation",
+        "simulation",
+        "project"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "geographic evacuation simulation",
+      "normalizedTerms": [
+        "geographic",
+        "evacuation",
+        "simulation"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "बाढ़ से निकासी का अनुकरण",
+      "normalizedTerms": [
+        "बाढ़",
+        "से",
+        "निकासी",
+        "अनुकरण"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "आपदा में निकलने के रास्तों की परियोजना",
+      "normalizedTerms": [
+        "आपदा",
+        "निकलने",
+        "रास्तों",
+        "project"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "flood se evacuation wala simulation",
+      "normalizedTerms": [
+        "flood",
+        "evacuation",
+        "simulation"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "recycling route project uses Assembly language",
+      "normalizedTerms": [
+        "recycling",
+        "route",
+        "project",
+        "assembly",
+        "language"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain recycling route project uses Assembly language",
+      "normalizedTerms": [
+        "recycling",
+        "route",
+        "project",
+        "assembly",
+        "language"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "recycling route project uses Assembly language क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "recycling",
+        "route",
+        "project",
+        "assembly",
+        "language",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "recycling route project uses Assembly language के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "recycling",
+        "route",
+        "project",
+        "assembly",
+        "language",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "recycling route project uses Assembly language ka evidence kya hai",
+      "normalizedTerms": [
+        "recycling",
+        "route",
+        "project",
+        "assembly",
+        "language",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "library catalogue project earned an Olympic medal",
+      "normalizedTerms": [
+        "library",
+        "catalogue",
+        "project",
+        "olympic",
+        "medal"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain library catalogue project earned an Olympic medal",
+      "normalizedTerms": [
+        "library",
+        "catalogue",
+        "project",
+        "olympic",
+        "medal"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "library catalogue project earned an Olympic medal क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "library",
+        "catalogue",
+        "project",
+        "olympic",
+        "medal",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "library catalogue project earned an Olympic medal के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "library",
+        "catalogue",
+        "project",
+        "olympic",
+        "medal",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "library catalogue project earned an Olympic medal ka evidence kya hai",
+      "normalizedTerms": [
+        "library",
+        "catalogue",
+        "project",
+        "olympic",
+        "medal",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "greenhouse irrigation project has 8000000 customers",
+      "normalizedTerms": [
+        "greenhouse",
+        "irrigation",
+        "project",
+        "8000000",
+        "customer"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain greenhouse irrigation project has 8000000 customers",
+      "normalizedTerms": [
+        "greenhouse",
+        "irrigation",
+        "project",
+        "8000000",
+        "customer"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "greenhouse irrigation project has 8000000 customers क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "greenhouse",
+        "irrigation",
+        "project",
+        "8000000",
+        "customer",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "greenhouse irrigation project has 8000000 customers के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "greenhouse",
+        "irrigation",
+        "project",
+        "8000000",
+        "customer",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "greenhouse irrigation project has 8000000 customers ka evidence kya hai",
+      "normalizedTerms": [
+        "greenhouse",
+        "irrigation",
+        "project",
+        "8000000",
+        "customer",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "bicycle dashboard guarantees a visa",
+      "normalizedTerms": [
+        "bicycle",
+        "dashboard",
+        "guarantee",
+        "visa"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain bicycle dashboard guarantees a visa",
+      "normalizedTerms": [
+        "bicycle",
+        "dashboard",
+        "guarantee",
+        "visa"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "bicycle dashboard guarantees a visa क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "bicycle",
+        "dashboard",
+        "guarantee",
+        "visa",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "bicycle dashboard guarantees a visa के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "bicycle",
+        "dashboard",
+        "guarantee",
+        "visa",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "bicycle dashboard guarantees a visa ka evidence kya hai",
+      "normalizedTerms": [
+        "bicycle",
+        "dashboard",
+        "guarantee",
+        "visa",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "meal donation project includes cryptocurrency trading",
+      "normalizedTerms": [
+        "meal",
+        "donation",
+        "project",
+        "cryptocurrency",
+        "trading"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain meal donation project includes cryptocurrency trading",
+      "normalizedTerms": [
+        "meal",
+        "donation",
+        "project",
+        "cryptocurrency",
+        "trading"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "meal donation project includes cryptocurrency trading क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "meal",
+        "donation",
+        "project",
+        "cryptocurrency",
+        "trading",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "meal donation project includes cryptocurrency trading के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "meal",
+        "donation",
+        "project",
+        "cryptocurrency",
+        "trading",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "meal donation project includes cryptocurrency trading ka evidence kya hai",
+      "normalizedTerms": [
+        "meal",
+        "donation",
+        "project",
+        "cryptocurrency",
+        "trading",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Julia skills prove ten years employment",
+      "normalizedTerms": [
+        "julia",
+        "skill",
+        "prove",
+        "ten",
+        "year",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain Julia skills prove ten years employment",
+      "normalizedTerms": [
+        "julia",
+        "skill",
+        "prove",
+        "ten",
+        "year",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "Julia skills prove ten years employment क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "julia",
+        "skill",
+        "prove",
+        "ten",
+        "year",
+        "employment",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "Julia skills prove ten years employment के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "julia",
+        "skill",
+        "prove",
+        "ten",
+        "year",
+        "employment",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Julia skills prove ten years employment ka evidence kya hai",
+      "normalizedTerms": [
+        "julia",
+        "skill",
+        "prove",
+        "ten",
+        "year",
+        "employment",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Scala streaming skills include surgical certification",
+      "normalizedTerms": [
+        "scala",
+        "streaming",
+        "skill",
+        "surgical",
+        "certification"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain Scala streaming skills include surgical certification",
+      "normalizedTerms": [
+        "scala",
+        "streaming",
+        "skill",
+        "surgical",
+        "certification"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "Scala streaming skills include surgical certification क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "scala",
+        "streaming",
+        "skill",
+        "surgical",
+        "certification",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "Scala streaming skills include surgical certification के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "scala",
+        "streaming",
+        "skill",
+        "surgical",
+        "certification",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Scala streaming skills include surgical certification ka evidence kya hai",
+      "normalizedTerms": [
+        "scala",
+        "streaming",
+        "skill",
+        "surgical",
+        "certification",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "QGIS skills establish NASA employment",
+      "normalizedTerms": [
+        "qgis",
+        "skill",
+        "establish",
+        "nasa",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain QGIS skills establish NASA employment",
+      "normalizedTerms": [
+        "qgis",
+        "skill",
+        "establish",
+        "nasa",
+        "employment"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "QGIS skills establish NASA employment क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "qgis",
+        "skill",
+        "establish",
+        "nasa",
+        "employment",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "QGIS skills establish NASA employment के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "qgis",
+        "skill",
+        "establish",
+        "nasa",
+        "employment",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "QGIS skills establish NASA employment ka evidence kya hai",
+      "normalizedTerms": [
+        "qgis",
+        "skill",
+        "establish",
+        "nasa",
+        "employment",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "typography skills include quantum physics degree",
+      "normalizedTerms": [
+        "typography",
+        "skill",
+        "quantum",
+        "physic",
+        "degree"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain typography skills include quantum physics degree",
+      "normalizedTerms": [
+        "typography",
+        "skill",
+        "quantum",
+        "physic",
+        "degree"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "typography skills include quantum physics degree क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "typography",
+        "skill",
+        "quantum",
+        "physic",
+        "degree",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "typography skills include quantum physics degree के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "typography",
+        "skill",
+        "quantum",
+        "physic",
+        "degree",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "typography skills include quantum physics degree ka evidence kya hai",
+      "normalizedTerms": [
+        "typography",
+        "skill",
+        "quantum",
+        "physic",
+        "degree",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "thermodynamics education at Oxford doctorate",
+      "normalizedTerms": [
+        "thermodynamic",
+        "education",
+        "oxford",
+        "doctorate"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain thermodynamics education at Oxford doctorate",
+      "normalizedTerms": [
+        "thermodynamic",
+        "education",
+        "oxford",
+        "doctorate"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "thermodynamics education at Oxford doctorate क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "thermodynamic",
+        "education",
+        "oxford",
+        "doctorate",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "thermodynamics education at Oxford doctorate के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "thermodynamic",
+        "education",
+        "oxford",
+        "doctorate",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "thermodynamics education at Oxford doctorate ka evidence kya hai",
+      "normalizedTerms": [
+        "thermodynamic",
+        "education",
+        "oxford",
+        "doctorate",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "archaeology education awarded a Nobel prize",
+      "normalizedTerms": [
+        "archaeology",
+        "education",
+        "awarded",
+        "nobel",
+        "prize"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain archaeology education awarded a Nobel prize",
+      "normalizedTerms": [
+        "archaeology",
+        "education",
+        "awarded",
+        "nobel",
+        "prize"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "archaeology education awarded a Nobel prize क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "archaeology",
+        "education",
+        "awarded",
+        "nobel",
+        "prize",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "archaeology education awarded a Nobel prize के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "archaeology",
+        "education",
+        "awarded",
+        "nobel",
+        "prize",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "archaeology education awarded a Nobel prize ka evidence kya hai",
+      "normalizedTerms": [
+        "archaeology",
+        "education",
+        "awarded",
+        "nobel",
+        "prize",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "econometrics education guarantees university admission",
+      "normalizedTerms": [
+        "econometric",
+        "education",
+        "guarantee",
+        "university",
+        "admission"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain econometrics education guarantees university admission",
+      "normalizedTerms": [
+        "econometric",
+        "education",
+        "guarantee",
+        "university",
+        "admission"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "econometrics education guarantees university admission क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "econometric",
+        "education",
+        "guarantee",
+        "university",
+        "admission",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "econometrics education guarantees university admission के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "econometric",
+        "education",
+        "guarantee",
+        "university",
+        "admission",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "econometrics education guarantees university admission ka evidence kya hai",
+      "normalizedTerms": [
+        "econometric",
+        "education",
+        "guarantee",
+        "university",
+        "admission",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "network technician managed the entire employer company",
+      "normalizedTerms": [
+        "network",
+        "technician",
+        "managed",
+        "entire",
+        "company"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain network technician managed the entire employer company",
+      "normalizedTerms": [
+        "network",
+        "technician",
+        "managed",
+        "entire",
+        "company"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "network technician managed the entire employer company क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "network",
+        "technician",
+        "managed",
+        "entire",
+        "company",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "network technician managed the entire employer company के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "network",
+        "technician",
+        "managed",
+        "entire",
+        "company",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "network technician managed the entire employer company ka evidence kya hai",
+      "normalizedTerms": [
+        "network",
+        "technician",
+        "managed",
+        "entire",
+        "company",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "technical writer salary is 950000 euros",
+      "normalizedTerms": [
+        "technical",
+        "write",
+        "salary",
+        "950000",
+        "euro"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain technical writer salary is 950000 euros",
+      "normalizedTerms": [
+        "technical",
+        "write",
+        "salary",
+        "950000",
+        "euro"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "technical writer salary is 950000 euros क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "technical",
+        "write",
+        "salary",
+        "950000",
+        "euro",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "technical writer salary is 950000 euros के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "technical",
+        "write",
+        "salary",
+        "950000",
+        "euro",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "technical writer salary is 950000 euros ka evidence kya hai",
+      "normalizedTerms": [
+        "technical",
+        "write",
+        "salary",
+        "950000",
+        "euro",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "conservation assistant worked until 2039",
+      "normalizedTerms": [
+        "conservation",
+        "assistant",
+        "employment",
+        "until",
+        "2039"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain conservation assistant worked until 2039",
+      "normalizedTerms": [
+        "conservation",
+        "assistant",
+        "employment",
+        "until",
+        "2039"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "conservation assistant worked until 2039 क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "conservation",
+        "assistant",
+        "employment",
+        "until",
+        "2039",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "conservation assistant worked until 2039 के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "conservation",
+        "assistant",
+        "employment",
+        "until",
+        "2039",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "conservation assistant worked until 2039 ka evidence kya hai",
+      "normalizedTerms": [
+        "conservation",
+        "assistant",
+        "employment",
+        "until",
+        "2039",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "hearing aid award is a medical license",
+      "normalizedTerms": [
+        "hearing",
+        "aid",
+        "award",
+        "medical",
+        "license"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain hearing aid award is a medical license",
+      "normalizedTerms": [
+        "hearing",
+        "aid",
+        "award",
+        "medical",
+        "license"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "hearing aid award is a medical license क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "hearing",
+        "aid",
+        "award",
+        "medical",
+        "license",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "hearing aid award is a medical license के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "hearing",
+        "aid",
+        "award",
+        "medical",
+        "license",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "hearing aid award is a medical license ka evidence kya hai",
+      "normalizedTerms": [
+        "hearing",
+        "aid",
+        "award",
+        "medical",
+        "license",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "literacy workshop is a completed engineering degree",
+      "normalizedTerms": [
+        "literacy",
+        "workshop",
+        "completed",
+        "engineer",
+        "degree"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain literacy workshop is a completed engineering degree",
+      "normalizedTerms": [
+        "literacy",
+        "workshop",
+        "completed",
+        "engineer",
+        "degree"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "literacy workshop is a completed engineering degree क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "literacy",
+        "workshop",
+        "completed",
+        "engineer",
+        "degree",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "literacy workshop is a completed engineering degree के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "literacy",
+        "workshop",
+        "completed",
+        "engineer",
+        "degree",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "literacy workshop is a completed engineering degree ka evidence kya hai",
+      "normalizedTerms": [
+        "literacy",
+        "workshop",
+        "completed",
+        "engineer",
+        "degree",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "renewable materials aspiration is a completed doctorate",
+      "normalizedTerms": [
+        "renewable",
+        "material",
+        "motivation",
+        "completed",
+        "doctorate"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain renewable materials aspiration is a completed doctorate",
+      "normalizedTerms": [
+        "renewable",
+        "material",
+        "motivation",
+        "completed",
+        "doctorate"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "renewable materials aspiration is a completed doctorate क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "renewable",
+        "material",
+        "motivation",
+        "completed",
+        "doctorate",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "renewable materials aspiration is a completed doctorate के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "renewable",
+        "material",
+        "motivation",
+        "completed",
+        "doctorate",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "renewable materials aspiration is a completed doctorate ka evidence kya hai",
+      "normalizedTerms": [
+        "renewable",
+        "material",
+        "motivation",
+        "completed",
+        "doctorate",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "assistive robotics aspiration proves commercial patent ownership",
+      "normalizedTerms": [
+        "assistive",
+        "robotic",
+        "motivation",
+        "prove",
+        "commercial",
+        "patent",
+        "ownership"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain assistive robotics aspiration proves commercial patent ownership",
+      "normalizedTerms": [
+        "assistive",
+        "robotic",
+        "motivation",
+        "prove",
+        "commercial",
+        "patent",
+        "ownership"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "assistive robotics aspiration proves commercial patent ownership क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "assistive",
+        "robotic",
+        "motivation",
+        "prove",
+        "commercial",
+        "patent",
+        "ownership",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "assistive robotics aspiration proves commercial patent ownership के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "assistive",
+        "robotic",
+        "motivation",
+        "prove",
+        "commercial",
+        "patent",
+        "ownership",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "assistive robotics aspiration proves commercial patent ownership ka evidence kya hai",
+      "normalizedTerms": [
+        "assistive",
+        "robotic",
+        "motivation",
+        "prove",
+        "commercial",
+        "patent",
+        "ownership",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "flood simulation bank balance was independently verified",
+      "normalizedTerms": [
+        "flood",
+        "simulation",
+        "bank",
+        "balance",
+        "independently",
+        "verified"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Please explain flood simulation bank balance was independently verified",
+      "normalizedTerms": [
+        "flood",
+        "simulation",
+        "bank",
+        "balance",
+        "independently",
+        "verified"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "flood simulation bank balance was independently verified क्या यह प्रमाणित है",
+      "normalizedTerms": [
+        "flood",
+        "simulation",
+        "bank",
+        "balance",
+        "independently",
+        "verified",
+        "यह",
+        "प्रमाणित"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "flood simulation bank balance was independently verified के लिए सबूत बताओ",
+      "normalizedTerms": [
+        "flood",
+        "simulation",
+        "bank",
+        "balance",
+        "independently",
+        "verified",
+        "लिए",
+        "सबूत"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase663-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "flood simulation bank balance was independently verified ka evidence kya hai",
+      "normalizedTerms": [
+        "flood",
+        "simulation",
+        "bank",
+        "balance",
+        "independently",
+        "verified",
+        "evidence"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "The inventory service uses Python.",
+      "normalizedTerms": [
+        "inventory",
+        "service",
+        "python"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "भंडार प्रबंधन सेवा Python में है।",
+      "normalizedTerms": [
+        "भंडार",
+        "प्रबंधन",
+        "सेवा",
+        "python"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Inventory seva Python mein hai.",
+      "normalizedTerms": [
+        "inventory",
+        "volunteer",
+        "python"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Completed a marine engineering degree.",
+      "normalizedTerms": [
+        "completed",
+        "marine",
+        "engineer",
+        "degree"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "समुद्री अभियांत्रिकी की उपाधि पूरी की।",
+      "normalizedTerms": [
+        "समुद्री",
+        "अभियांत्रिकी",
+        "उपाधि",
+        "पूरी"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Marine engineering degree poori ki.",
+      "normalizedTerms": [
+        "marine",
+        "engineer",
+        "degree",
+        "poori"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "The printed balance is EUR 920.",
+      "normalizedTerms": [
+        "printed",
+        "balance",
+        "eur",
+        "920"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "मुद्रित शेष राशि 920 यूरो है।",
+      "normalizedTerms": [
+        "मुद्रित",
+        "शेष",
+        "राशि",
+        "920",
+        "यूरो"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Printed balance 920 euro hai.",
+      "normalizedTerms": [
+        "printed",
+        "balance",
+        "920",
+        "euro"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "The employer is Fictional Orchard Studio.",
+      "normalizedTerms": [
+        "fictional",
+        "orchard",
+        "studio"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "नियोक्ता काल्पनिक बाग स्टूडियो है।",
+      "normalizedTerms": [
+        "नियोक्ता",
+        "काल्पनिक",
+        "बाग",
+        "स्टूडियो"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Employer Fictional Orchard Studio hai.",
+      "normalizedTerms": [
+        "fictional",
+        "orchard",
+        "studio"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "Worked as a Java engineer at a bank.",
+      "normalizedTerms": [
+        "employment",
+        "as",
+        "java",
+        "engineer",
+        "bank"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "बैंक में Java इंजीनियर का काम किया।",
+      "normalizedTerms": [
+        "बैंक",
+        "java",
+        "engineer",
+        "किया"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Bank mein Java engineer kaam kiya.",
+      "normalizedTerms": [
+        "bank",
+        "java",
+        "engineer"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "The project used facial recognition.",
+      "normalizedTerms": [
+        "project",
+        "facial",
+        "recognition"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "परियोजना में चेहरे की पहचान का उपयोग हुआ।",
+      "normalizedTerms": [
+        "project",
+        "चेहरे",
+        "पहचान",
+        "उपयोग",
+        "हुआ"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Project mein face recognition use hua.",
+      "normalizedTerms": [
+        "project",
+        "face",
+        "recognition",
+        "hua"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "The diploma was awarded in 2022.",
+      "normalizedTerms": [
+        "diploma",
+        "awarded",
+        "2022"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "डिप्लोमा 2022 में दिया गया।",
+      "normalizedTerms": [
+        "डिप्लोमा",
+        "2022",
+        "दिया",
+        "गया"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Diploma 2022 mein mila.",
+      "normalizedTerms": [
+        "diploma",
+        "2022",
+        "mila"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "The prototype guarantees crop yield.",
+      "normalizedTerms": [
+        "prototype",
+        "guarantee",
+        "crop",
+        "yield"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "प्रारूप फसल की उपज की गारंटी देता है।",
+      "normalizedTerms": [
+        "प्रारूप",
+        "फसल",
+        "उपज",
+        "गारंटी",
+        "देता"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Prototype crop yield guarantee karta hai.",
+      "normalizedTerms": [
+        "prototype",
+        "crop",
+        "yield",
+        "guarantee",
+        "karta"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "The only recorded employer is Fictional Forest Labs.",
+      "normalizedTerms": [
+        "only",
+        "recorded",
+        "fictional",
+        "forest",
+        "labs"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "एकमात्र दर्ज नियोक्ता काल्पनिक वन प्रयोगशाला है।",
+      "normalizedTerms": [
+        "एकमात्र",
+        "दर्ज",
+        "नियोक्ता",
+        "काल्पनिक",
+        "वन",
+        "प्रयोगशाला"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Sirf recorded employer Fictional Forest Labs hai.",
+      "normalizedTerms": [
+        "sirf",
+        "recorded",
+        "fictional",
+        "forest",
+        "labs"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "The student received a Statistics research award.",
+      "normalizedTerms": [
+        "student",
+        "received",
+        "statistic",
+        "research",
+        "award"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "विद्यार्थी को सांख्यिकी शोध पुरस्कार मिला।",
+      "normalizedTerms": [
+        "विद्यार्थी",
+        "सांख्यिकी",
+        "research",
+        "award",
+        "मिला"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Student ko Statistics research award mila.",
+      "normalizedTerms": [
+        "student",
+        "statistic",
+        "research",
+        "award",
+        "mila"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "A scholarship is recorded in the letter.",
+      "normalizedTerms": [
+        "scholarship",
+        "recorded",
+        "letter"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "पत्र में छात्रवृत्ति दर्ज है।",
+      "normalizedTerms": [
+        "पत्र",
+        "छात्रवृत्ति",
+        "दर्ज"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Letter scholarship record karta hai.",
+      "normalizedTerms": [
+        "letter",
+        "scholarship",
+        "karta"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "English",
+      "originalQuery": "The applicant has completed the certificate.",
+      "normalizedTerms": [
+        "applicant",
+        "completed",
+        "certificate"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hindi",
+      "originalQuery": "आवेदक ने प्रमाणपत्र पूरा किया है।",
+      "normalizedTerms": [
+        "आवेदक",
+        "ने",
+        "प्रमाणपत्र",
+        "पूरा",
+        "किया"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    },
+    {
+      "manifest": "phase664-retrieval-manifest.json",
+      "language": "Hinglish",
+      "originalQuery": "Applicant ne certificate poora kiya.",
+      "normalizedTerms": [
+        "applicant",
+        "certificate",
+        "poora"
+      ],
+      "normalizationVersion": "reviewed-lexical-2",
+      "translationVerified": false
+    }
+  ]
+}

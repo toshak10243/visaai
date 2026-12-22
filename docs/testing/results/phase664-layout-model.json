@@ -1,0 +1,40 @@
+{
+  "syntheticOnly": true,
+  "model": "PP-DocLayout-S",
+  "offline": true,
+  "adopted": false,
+  "processCapMiB": 1536,
+  "records": [
+    {
+      "id": "academic-0-png",
+      "durationMs": 1990.9423000062816,
+      "boxes": []
+    },
+    {
+      "id": "academic-5-png",
+      "durationMs": 1714.540000015404,
+      "boxes": []
+    },
+    {
+      "id": "financial-0-png",
+      "durationMs": 1794.5414999849163,
+      "boxes": [
+        {
+          "cls_id": 2,
+          "label": "text",
+          "score": 0.6809532046318054,
+          "coordinate": [
+            53.41823196411133,
+            810.3848876953125,
+            1548.8900146484375,
+            1114.969482421875
+          ]
+        }
+      ]
+    }
+  ],
+  "coldInitializationMs": 32325.80120000057,
+  "endToEndMs": 37832.448399974965,
+  "cpuSeconds": 18.6875,
+  "sampledPeakRssBytes": 358100992
+}

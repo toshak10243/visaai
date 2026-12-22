@@ -8,6 +8,14 @@ export type Chunk = {
   source: any;
   vector?: number[];
   valueOrigin?: "student-corrected" | "student-confirmed-machine";
+  // Optional confirmed structured relationship metadata. Historical chunks
+  // without it stay compatible; no migration or automatic indexing is implied.
+  facts?: {
+    subject: string;
+    predicate: string;
+    scope: string;
+    value: string;
+  }[];
 };
 const hash = (v: string) => createHash("sha256").update(v).digest("hex");
 
@@ -20,6 +28,7 @@ export function knowledgeChunks(data: any, review: any = {}): Chunk[] {
     text: string,
     source: any,
     corrected = false,
+    facts: Chunk["facts"] = undefined,
   ) => {
     const clean = text.trim();
     if (!clean) return;
@@ -34,6 +43,7 @@ export function knowledgeChunks(data: any, review: any = {}): Chunk[] {
           id: hash(section + "\0" + out.length + "\0" + text),
           text,
           section,
+          ...(facts?.length ? { facts } : {}),
           valueOrigin: corrected
             ? "student-corrected"
             : "student-confirmed-machine",
@@ -75,9 +85,26 @@ export function knowledgeChunks(data: any, review: any = {}): Chunk[] {
         ]
           .filter(Boolean)
           .join(" / ");
-        add(section + " " + title, title, record.source, corrected);
+        const start = record.startMonth || record.startYear;
+        const end = record.current
+          ? "current"
+          : record.endMonth || record.endYear;
+        const value = record.title || record.qualification;
+        const facts = [record.organization, start, end, value].every(
+          (v) => typeof v === "string" && v.trim() && v.length <= 200,
+        )
+          ? [
+              {
+                subject: section + ":" + record.organization,
+                predicate: section === "employment" ? "role" : "qualification",
+                scope: `${start}/${end}`,
+                value,
+              },
+            ]
+          : undefined;
+        add(section + " " + title, title, record.source, corrected, facts);
         for (const text of record.responsibilities || [])
-          add(section + " " + title, text, record.source, corrected);
+          add(section + " " + title, text, record.source, corrected, facts);
       }
     for (const section of ["skills", "projects", "certifications"])
       for (const text of r[section] || [])

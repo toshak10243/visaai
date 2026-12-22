@@ -1,6 +1,7 @@
 // Deterministic support screening, separate from candidate ranking. Not factual
 // verification, natural-language inference or an authority to generate content.
 import type { Chunk } from "./knowledge.engine";
+import { normalizeEvidenceTerm } from "./knowledge.query";
 export type SupportOutcome =
   | "RELEVANT_SUPPORT"
   | "PARTIAL_SUPPORT"
@@ -197,6 +198,8 @@ const queryFillers = new Set(
     " ",
   ),
 );
+const ownTerm = (table: Record<string, string>, key: string) =>
+  Object.hasOwn(table, key) ? table[key] : undefined;
 function terms(text: string) {
   return [
     ...new Set(
@@ -211,8 +214,14 @@ function terms(text: string) {
       )
         .map((t) => t.replace(/[.-]+$/, ""))
         .filter((t) => !ignored.has(t))
-        .map((t) => vocabulary[t] || aliases[t] || t)
-        .map((t) => vocabulary[t] || t)
+        .map(
+          (t) =>
+            normalizeEvidenceTerm(t) ||
+            ownTerm(vocabulary, t) ||
+            ownTerm(aliases, t) ||
+            t,
+        )
+        .map((t) => ownTerm(vocabulary, t) || t)
         .map((t) =>
           t.length > 4 && t.endsWith("s") && !t.endsWith("ss")
             ? t.slice(0, -1)
@@ -221,6 +230,19 @@ function terms(text: string) {
     ),
   ];
 }
+// Request-local research/debug contract; never write original/normalized query
+// text to public logs. Normalization is distinct from translation or evidence.
+export function describeEvidenceQuery(query: string) {
+  return {
+    originalQuery: query,
+    normalizedTerms: terms(query).filter(
+      (t) => !queryFillers.has(t) && !["activity", "build"].includes(t),
+    ),
+    normalizationVersion: "reviewed-lexical-2",
+    translationVerified: false as const,
+  };
+}
+
 export function assessSupport<T extends Chunk>(
   query: string,
   candidates: T[],
@@ -233,14 +255,13 @@ export function assessSupport<T extends Chunk>(
   reason: string;
   factualVerification: false;
 } {
-  const q = terms(query).filter((t) => !queryFillers.has(t));
+  const q = describeEvidenceQuery(query).normalizedTerms;
   const supported = (c: T) => {
     const words = new Set(terms(c.text + " " + c.section));
-    // Concrete untranslated tokens/quantities cannot be supplied by similarity.
-    // Native-language paraphrases can still use separated semantic candidates.
-    const absent = q.filter(
-      (t) => /^[a-z0-9][a-z0-9+#.-]*$/i.test(t) && !words.has(t),
-    );
+    // Unknown constraints remain unknown in every script. A high E5 score must
+    // not erase an untranslated Hindi entity, qualification or negative claim.
+    // This deliberately favors abstention over unverifiable paraphrase recall.
+    const absent = q.filter((t) => !words.has(t));
     const generic = new Set([
       "education",
       "employment",
@@ -252,7 +273,11 @@ export function assessSupport<T extends Chunk>(
       "career",
       "conflict",
     ]);
-    if (absent.some((t) => !generic.has(t) && !words.has(relatedTerms[t])))
+    if (
+      absent.some(
+        (t) => !generic.has(t) && !words.has(ownTerm(relatedTerms, t) || ""),
+      )
+    )
       return false;
     if (q.some((t) => /\d/.test(t) && !words.has(t))) return false;
     const asksAchievement =
@@ -263,11 +288,11 @@ export function assessSupport<T extends Chunk>(
       c.text + " " + c.section,
     );
     if (asksAchievement && aspiration) return false;
-    if (
-      /\b(?:not|never|no)\b|\u0928\u0939\u0940\u0902/i.test(query) &&
-      !/\b(?:not|never|no)\b|\u0928\u0939\u0940\u0902/i.test(c.text)
-    )
-      return false;
+    const negative =
+      /\b(?:not|never|no|nahi|nahin)\b|\u0928\u0939\u0940\u0902/i;
+    // Conservative polarity screen works in both directions. A negative source
+    // cannot support the positive version merely because all nouns overlap.
+    if (negative.test(query) !== negative.test(c.text)) return false;
     return true;
   };
   const matches: T[] = [];
@@ -327,9 +352,58 @@ export function assessSupport<T extends Chunk>(
       }
     }
   }
-  const conflict = matches.some((c) =>
-    /\bconflict(?:s|ing)?\b|विरोधाभास/i.test(c.text),
+  const normalizeFact = (v: string) =>
+    v.normalize("NFKC").toLocaleLowerCase().replace(/\s+/gu, " ").trim();
+  const validFacts = (c: T) =>
+    (Array.isArray(c.facts) ? c.facts : [])
+      .slice(0, 8)
+      .filter(
+        (f) =>
+          f &&
+          [f.subject, f.predicate, f.scope, f.value].every(
+            (v) => typeof v === "string" && v.trim() && v.length <= 240,
+          ),
+      );
+  const relevantFacts = new Set(
+    matches.flatMap((c) =>
+      validFacts(c).map((f) =>
+        JSON.stringify([
+          normalizeFact(f.subject),
+          normalizeFact(f.predicate),
+          normalizeFact(f.scope),
+        ]),
+      ),
+    ),
   );
+  const factValues = new Map<string, Set<string>>();
+  for (const c of candidates)
+    for (const f of validFacts(c)) {
+      const key = JSON.stringify([
+        normalizeFact(f.subject),
+        normalizeFact(f.predicate),
+        normalizeFact(f.scope),
+      ]);
+      if (!relevantFacts.has(key)) continue;
+      if (!factValues.has(key)) factValues.set(key, new Set());
+      factValues.get(key)!.add(normalizeFact(f.value));
+    }
+  const conflictingKeys = new Set(
+    [...factValues].filter(([, v]) => v.size > 1).map(([k]) => k),
+  );
+  const relationshipConflicts = candidates.filter((c) =>
+    validFacts(c).some((f) =>
+      conflictingKeys.has(
+        JSON.stringify([
+          normalizeFact(f.subject),
+          normalizeFact(f.predicate),
+          normalizeFact(f.scope),
+        ]),
+      ),
+    ),
+  );
+  const conflict =
+    relationshipConflicts.length > 0 ||
+    matches.some((c) => /\bconflict(?:s|ing)?\b|विरोधाभास/i.test(c.text));
   return {
     outcome: conflict
       ? "CONFLICTING_EVIDENCE"
@@ -341,7 +415,13 @@ export function assessSupport<T extends Chunk>(
           ? "NO_RELEVANT_EVIDENCE"
           : "INSUFFICIENT_EVIDENCE",
     accepted: conflict ? [] : matches,
-    conflicting: conflict ? matches : [],
+    conflicting: conflict
+      ? [
+          ...new Map(
+            [...matches, ...relationshipConflicts].map((c) => [c.id, c]),
+          ).values(),
+        ]
+      : [],
     candidateCount: candidates.length,
     reason: conflict
       ? "Resolve conflicting source records before use"

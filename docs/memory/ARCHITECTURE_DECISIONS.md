@@ -1,5 +1,9 @@
 # Architecture decisions and source map
 
+## ADR-17 - evidence-preserving geometry and conservative multilingual support
+
+Phase6.6.4 retains native/Rapid/selective Paddle/Hindi and PostgreSQL architecture. Use actual character/token coordinates, preserve explicit complete delimiters and empty cells, join only bounded same-column continuation with all original sources. No manual value insertion. New layout/table/reranker/NLI experiments do not justify always-on adoption on the16GiB host. Reranking is not entailment. Unknown constraints and polarity mismatch abstain in all scripts, with the measured Hindi recall cost explicit. Optional relationship facts originate only in confirmed structured records with complete scope; no automatic migration/reindex or actor/entity inference. [Decision evidence](../planning/PHASE664_ACCEPTANCE.md).
+
 ## ADR-16 — Phase6.6.1
 
 Keep OCR/parsing/ranking architecture and frozen heldouts unchanged. Reuse keyword tokens per request only; enforce structured route after authorization before model use. Optional embedding transport/parser failure maps to sanitized503. Context marks support unestablished and relevance distinct from confidence. No shared plaintext cache/index activation/new database. [Future handoff](../planning/PHASE7_HANDOFF.md) explicitly excludes full profile/preferences/programme composition and generation.

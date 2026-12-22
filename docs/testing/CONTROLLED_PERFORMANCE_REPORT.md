@@ -1,5 +1,9 @@
 # Controlled local performance report - Phase 6.6.3
 
+## Current Phase6.6.4 sequential profile
+
+[Five actual sequential runs](results/phase664-controlled-performance.json): JPEG cold17459.74ms, warm9645.64/9558.97ms; nativePDF209.40ms; DOCX636.09ms. Maximum sampled processRSS790.71MiB. Eight logical CPUs/16GiB host; active application/OS remain. Background build/test activity was not independently excluded; sequential refers to these calls, not an exclusive host. No equivalent controlled baseline, speedup, queue/DB decomposition, total-worker RSS or10,000user claim. Model experiments have their own batch/load timings and contention caveats in [comparison](LOCAL_DOCUMENT_MODEL_COMPARISON.md). Full pytest wall time included the owner pause/background period and must not be used as a performance regression.
+
 22 December 2026. Current implementation only; **no equivalent controlled old-code baseline and no speedup/RAM-reduction claim**. [Sequential raw measurements](results/phase663-controlled-performance.json), [earlier concurrent sample explicitly excluded](results/phase663-concurrent-profile-not-controlled.json).
 
 ## Method

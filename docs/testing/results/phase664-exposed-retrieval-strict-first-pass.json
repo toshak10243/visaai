@@ -1,0 +1,3339 @@
+{
+  "syntheticOnly": true,
+  "exposedDevelopment": true,
+  "indexCreated": false,
+  "generation": false,
+  "metrics": {
+    "positive": 100,
+    "positiveAccepted": 50,
+    "negative": 100,
+    "negativeRejected": 100,
+    "falseAcceptance": 0
+  },
+  "byLanguage": {
+    "English": {
+      "positive": 40,
+      "positiveAccepted": 39,
+      "negative": 40,
+      "negativeRejected": 40,
+      "falseAcceptance": 0
+    },
+    "Hindi": {
+      "positive": 40,
+      "positiveAccepted": 0,
+      "negative": 40,
+      "negativeRejected": 40,
+      "falseAcceptance": 0
+    },
+    "Hinglish": {
+      "positive": 20,
+      "positiveAccepted": 11,
+      "negative": 20,
+      "negativeRejected": 20,
+      "falseAcceptance": 0
+    }
+  },
+  "durationMs": 16359.98190002283,
+  "rows": [
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-3",
+        "new-source-17",
+        "new-source-4",
+        "new-source-2"
+      ],
+      "accepted": [
+        "new-source-0"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "recycling route project",
+      "gold": [
+        "new-source-0"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-1",
+        "new-source-2",
+        "new-source-4",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-0"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "graph search collection planner",
+      "gold": [
+        "new-source-0"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-19",
+        "new-source-4",
+        "new-source-17",
+        "new-source-2"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "कचरा उठाने का रास्ता कैसे बनाया",
+      "gold": [
+        "new-source-0"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-19",
+        "new-source-17",
+        "new-source-2",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "पुनर्चक्रण के रास्तों वाली परियोजना",
+      "gold": [
+        "new-source-0"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-17",
+        "new-source-3",
+        "new-source-4",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "recycling ke raste wala project",
+      "gold": [
+        "new-source-0"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-0",
+        "new-source-6",
+        "new-source-4",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-1"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "library catalogue application",
+      "gold": [
+        "new-source-1"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-0",
+        "new-source-8",
+        "new-source-18",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-1"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "accessible library search filters",
+      "gold": [
+        "new-source-1"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-0",
+        "new-source-13",
+        "new-source-16",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "पुस्तकालय में खोज करने का काम",
+      "gold": [
+        "new-source-1"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-13",
+        "new-source-0",
+        "new-source-19",
+        "new-source-16"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "किताबें ढूंढने वाले ऐप के बारे में बताओ",
+      "gold": [
+        "new-source-1"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-4",
+        "new-source-3",
+        "new-source-16",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "library mein books khojne wala app",
+      "gold": [
+        "new-source-1"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-0",
+        "new-source-17",
+        "new-source-19",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-2"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "greenhouse irrigation project",
+      "gold": [
+        "new-source-2"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-19",
+        "new-source-0",
+        "new-source-3",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-2"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "moisture sensor controller",
+      "gold": [
+        "new-source-2"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-19",
+        "new-source-0",
+        "new-source-14",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "पौधों की सिंचाई वाली परियोजना",
+      "gold": [
+        "new-source-2"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-19",
+        "new-source-14",
+        "new-source-0",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "मिट्टी की नमी से पानी नियंत्रित करने का काम",
+      "gold": [
+        "new-source-2"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-12",
+        "new-source-3",
+        "new-source-13",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "paudhon ko pani dene wala controller",
+      "gold": [
+        "new-source-2"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-6",
+        "new-source-2",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-3"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "bicycle sharing dashboard",
+      "gold": [
+        "new-source-3"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-17",
+        "new-source-18",
+        "new-source-0",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-3"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "campus bicycle availability project",
+      "gold": [
+        "new-source-3"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-6",
+        "new-source-12",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "साइकिल की उपलब्धता वाला काम",
+      "gold": [
+        "new-source-3"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-4",
+        "new-source-0",
+        "new-source-16",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "परिसर में साइकिल साझा करने की परियोजना",
+      "gold": [
+        "new-source-3"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-6",
+        "new-source-0",
+        "new-source-4",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "cycle sharing ka dashboard",
+      "gold": [
+        "new-source-3"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-0",
+        "new-source-6",
+        "new-source-17",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-4"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "meal donation scheduling project",
+      "gold": [
+        "new-source-4"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-16",
+        "new-source-2",
+        "new-source-3",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-4"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "community kitchen tool",
+      "gold": [
+        "new-source-4"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-13",
+        "new-source-0",
+        "new-source-12",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "भोजन दान की समय सारिणी वाला काम",
+      "gold": [
+        "new-source-4"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-16",
+        "new-source-2",
+        "new-source-15",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "सामुदायिक रसोई के लिए बनाया गया साधन",
+      "gold": [
+        "new-source-4"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-6",
+        "new-source-0",
+        "new-source-1",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "khana donation schedule wala tool",
+      "gold": [
+        "new-source-4"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-7",
+        "new-source-6",
+        "new-source-8",
+        "new-source-19"
+      ],
+      "accepted": [
+        "new-source-5"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "Julia numerical skills",
+      "gold": [
+        "new-source-5"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-8",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-5"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "matrix optimization skill",
+      "gold": [
+        "new-source-5"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-7",
+        "new-source-8",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "संख्यात्मक गणना का कौशल",
+      "gold": [
+        "new-source-5"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-7",
+        "new-source-13",
+        "new-source-8",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "मैट्रिक्स बेहतर बनाने की तकनीकी जानकारी",
+      "gold": [
+        "new-source-5"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-8",
+        "new-source-19"
+      ],
+      "accepted": [
+        "new-source-5"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "Julia mein numerical computing ka skill",
+      "gold": [
+        "new-source-5"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-8",
+        "new-source-7",
+        "new-source-1"
+      ],
+      "accepted": [
+        "new-source-6"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "Scala streaming skills",
+      "gold": [
+        "new-source-6"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-8",
+        "new-source-7",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-6"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "distributed event processing skills",
+      "gold": [
+        "new-source-6"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-13",
+        "new-source-8",
+        "new-source-19",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "घटनाओं को वितरित तरीके से संसाधित करने का कौशल",
+      "gold": [
+        "new-source-6"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-6",
+        "new-source-19",
+        "new-source-2",
+        "new-source-7"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "लगातार आती जानकारी के प्रसंस्करण की तकनीक",
+      "gold": [
+        "new-source-6"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-7",
+        "new-source-13",
+        "new-source-1"
+      ],
+      "accepted": [
+        "new-source-6"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "Scala streaming ki technical skill",
+      "gold": [
+        "new-source-6"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-5",
+        "new-source-8",
+        "new-source-6",
+        "new-source-0"
+      ],
+      "accepted": [
+        "new-source-7"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "QGIS cartography skills",
+      "gold": [
+        "new-source-7"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-19",
+        "new-source-5",
+        "new-source-8",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-7"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "geographic analysis skill",
+      "gold": [
+        "new-source-7"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-7",
+        "new-source-13",
+        "new-source-0",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "नक्शे बनाने का कौशल",
+      "gold": [
+        "new-source-7"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-19",
+        "new-source-2",
+        "new-source-13",
+        "new-source-5"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "भौगोलिक विश्लेषण की तकनीकी जानकारी",
+      "gold": [
+        "new-source-7"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-19",
+        "new-source-0",
+        "new-source-2",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "QGIS se maps banane ka kaushal",
+      "gold": [
+        "new-source-7"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-5",
+        "new-source-7",
+        "new-source-6",
+        "new-source-0"
+      ],
+      "accepted": [
+        "new-source-8"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "typography design skills",
+      "gold": [
+        "new-source-8"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-1",
+        "new-source-18",
+        "new-source-15",
+        "new-source-0"
+      ],
+      "accepted": [
+        "new-source-8"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "accessible colour selection",
+      "gold": [
+        "new-source-8"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-13",
+        "new-source-1",
+        "new-source-16",
+        "new-source-7"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "पढ़ने योग्य अक्षर डिजाइन करने का कौशल",
+      "gold": [
+        "new-source-8"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-1",
+        "new-source-2",
+        "new-source-0",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "सुलभ रंग चुनने की जानकारी",
+      "gold": [
+        "new-source-8"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-1",
+        "new-source-6",
+        "new-source-7",
+        "new-source-5"
+      ],
+      "accepted": [
+        "new-source-8"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "accessible colours aur typography ka skill",
+      "gold": [
+        "new-source-8"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-5"
+      ],
+      "accepted": [
+        "new-source-9"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "thermodynamics education",
+      "gold": [
+        "new-source-9"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [
+        "new-source-9"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "heat transfer experiments education",
+      "gold": [
+        "new-source-9"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-19",
+        "new-source-17",
+        "new-source-2",
+        "new-source-16"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "ऊष्मा के स्थानांतरण की पढ़ाई",
+      "gold": [
+        "new-source-9"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-10",
+        "new-source-11",
+        "new-source-17",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "तापगतिकी में किए प्रयोगों की शिक्षा",
+      "gold": [
+        "new-source-9"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-6",
+        "new-source-2",
+        "new-source-4",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-9"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "heat transfer ki padhai",
+      "gold": [
+        "new-source-9"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-9",
+        "new-source-11",
+        "new-source-17",
+        "new-source-16"
+      ],
+      "accepted": [
+        "new-source-10"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "archaeology education",
+      "gold": [
+        "new-source-10"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-9",
+        "new-source-11",
+        "new-source-14",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-10"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "artefact conservation education",
+      "gold": [
+        "new-source-10"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-17",
+        "new-source-16",
+        "new-source-9",
+        "new-source-11"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "पुरातत्व की पढ़ाई",
+      "gold": [
+        "new-source-10"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-17",
+        "new-source-14",
+        "new-source-19",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "पुरानी वस्तुओं के संरक्षण का अध्ययन",
+      "gold": [
+        "new-source-10"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-14",
+        "new-source-17",
+        "new-source-3",
+        "new-source-7"
+      ],
+      "accepted": [
+        "new-source-10"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "archaeology aur conservation ki padhai",
+      "gold": [
+        "new-source-10"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-9",
+        "new-source-10",
+        "new-source-5",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-11"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "econometrics education",
+      "gold": [
+        "new-source-11"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-9",
+        "new-source-18",
+        "new-source-10",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-11"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "causal inference research education",
+      "gold": [
+        "new-source-11"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-17",
+        "new-source-19",
+        "new-source-0",
+        "new-source-9"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "अर्थमिति का अध्ययन",
+      "gold": [
+        "new-source-11"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-17",
+        "new-source-18",
+        "new-source-9",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "कारण और परिणाम पर शोध की पढ़ाई",
+      "gold": [
+        "new-source-11"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-18",
+        "new-source-17",
+        "new-source-1",
+        "new-source-19"
+      ],
+      "accepted": [
+        "new-source-11"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "causal inference ki research padhai",
+      "gold": [
+        "new-source-11"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-13",
+        "new-source-14",
+        "new-source-6",
+        "new-source-5"
+      ],
+      "accepted": [
+        "new-source-12"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "network technician employment",
+      "gold": [
+        "new-source-12"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-0",
+        "new-source-18",
+        "new-source-17",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-12"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "router maintenance experience",
+      "gold": [
+        "new-source-12"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-13",
+        "new-source-6",
+        "new-source-19",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "नेटवर्क तकनीशियन का अनुभव",
+      "gold": [
+        "new-source-12"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-0",
+        "new-source-13",
+        "new-source-14",
+        "new-source-2"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "राउटर रखरखाव की नौकरी",
+      "gold": [
+        "new-source-12"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-0",
+        "new-source-2",
+        "new-source-3",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "router maintenance ka anubhav",
+      "gold": [
+        "new-source-12"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-5",
+        "new-source-12",
+        "new-source-7",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-13"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "technical writer employment",
+      "gold": [
+        "new-source-13"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-6",
+        "new-source-1",
+        "new-source-8",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-13"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "API documentation experience",
+      "gold": [
+        "new-source-13"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-7",
+        "new-source-6",
+        "new-source-8",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "तकनीकी लेखन का अनुभव",
+      "gold": [
+        "new-source-13"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-12",
+        "new-source-0",
+        "new-source-6",
+        "new-source-8"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "सॉफ्टवेयर निर्देश लिखने की नौकरी",
+      "gold": [
+        "new-source-13"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-13",
+        "new-source-6",
+        "new-source-7",
+        "new-source-8"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "technical writing ka kaam",
+      "gold": [
+        "new-source-13"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-12",
+        "new-source-13",
+        "new-source-10",
+        "new-source-18"
+      ],
+      "accepted": [
+        "new-source-14"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "conservation assistant employment",
+      "gold": [
+        "new-source-14"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-2",
+        "new-source-19",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [
+        "new-source-14"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "wetland survey experience",
+      "gold": [
+        "new-source-14"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-13",
+        "new-source-15",
+        "new-source-19",
+        "new-source-2"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "संरक्षण सहायक का अनुभव",
+      "gold": [
+        "new-source-14"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-0",
+        "new-source-19",
+        "new-source-7",
+        "new-source-2"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "आर्द्रभूमि सर्वेक्षण की नौकरी",
+      "gold": [
+        "new-source-14"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-7",
+        "new-source-2",
+        "new-source-6",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-14"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "wetland survey ka job experience",
+      "gold": [
+        "new-source-14"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-18",
+        "new-source-8",
+        "new-source-2",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-15"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "hearing aid prototype award",
+      "gold": [
+        "new-source-15"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-18",
+        "new-source-1",
+        "new-source-16",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-15"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "affordable hearing aid achievement",
+      "gold": [
+        "new-source-15"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-2",
+        "new-source-4",
+        "new-source-1",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "सुनने के उपकरण पर मिला पुरस्कार",
+      "gold": [
+        "new-source-15"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-2",
+        "new-source-1",
+        "new-source-4",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "कम लागत के श्रवण उपकरण की उपलब्धि",
+      "gold": [
+        "new-source-15"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-6",
+        "new-source-4",
+        "new-source-18",
+        "new-source-2"
+      ],
+      "accepted": [
+        "new-source-15"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "hearing aid prototype ka award",
+      "gold": [
+        "new-source-15"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-1",
+        "new-source-6",
+        "new-source-18",
+        "new-source-8"
+      ],
+      "accepted": [
+        "new-source-16"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "adult literacy workshop achievement",
+      "gold": [
+        "new-source-16"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-4",
+        "new-source-17",
+        "new-source-18",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "neighbourhood learning workshop",
+      "gold": [
+        "new-source-16"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-13",
+        "new-source-8",
+        "new-source-1",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "वयस्क साक्षरता कार्यशाला का काम",
+      "gold": [
+        "new-source-16"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-11",
+        "new-source-10",
+        "new-source-4",
+        "new-source-15"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "पड़ोस में पढ़ना सिखाने का योगदान",
+      "gold": [
+        "new-source-16"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-4",
+        "new-source-1",
+        "new-source-6",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "adult literacy workshop ka yogdan",
+      "gold": [
+        "new-source-16"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-18",
+        "new-source-2",
+        "new-source-0",
+        "new-source-5"
+      ],
+      "accepted": [
+        "new-source-17"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "renewable materials aspiration",
+      "gold": [
+        "new-source-17"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-3",
+        "new-source-0",
+        "new-source-18",
+        "new-source-4"
+      ],
+      "accepted": [
+        "new-source-17"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "circular manufacturing motivation",
+      "gold": [
+        "new-source-17"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-18",
+        "new-source-16",
+        "new-source-9",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "नवीकरणीय पदार्थ पढ़ने की इच्छा",
+      "gold": [
+        "new-source-17"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-9",
+        "new-source-19",
+        "new-source-3",
+        "new-source-10"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "चक्रीय निर्माण में आगे पढ़ाई की प्रेरणा",
+      "gold": [
+        "new-source-17"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-2",
+        "new-source-0",
+        "new-source-19",
+        "new-source-18"
+      ],
+      "accepted": [
+        "new-source-17"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "renewable materials padhne ki ichha",
+      "gold": [
+        "new-source-17"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-15",
+        "new-source-2",
+        "new-source-1"
+      ],
+      "accepted": [
+        "new-source-18"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "assistive robotics aspiration",
+      "gold": [
+        "new-source-18"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-16",
+        "new-source-4",
+        "new-source-2"
+      ],
+      "accepted": [
+        "new-source-18"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "independent living motivation",
+      "gold": [
+        "new-source-18"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-14",
+        "new-source-13",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "सहायक रोबोटिक्स में शोध की इच्छा",
+      "gold": [
+        "new-source-18"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-16",
+        "new-source-17",
+        "new-source-15",
+        "new-source-11"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "स्वतंत्र जीवन में सहायता पर आगे पढ़ाई की प्रेरणा",
+      "gold": [
+        "new-source-18"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-11",
+        "new-source-17",
+        "new-source-15",
+        "new-source-2"
+      ],
+      "accepted": [
+        "new-source-18"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "assistive robotics mein research ki ichha",
+      "gold": [
+        "new-source-18"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-17",
+        "new-source-0",
+        "new-source-6"
+      ],
+      "accepted": [
+        "new-source-19"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "flood evacuation simulation project",
+      "gold": [
+        "new-source-19"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-7",
+        "new-source-2",
+        "new-source-0",
+        "new-source-17"
+      ],
+      "accepted": [
+        "new-source-19"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "geographic evacuation simulation",
+      "gold": [
+        "new-source-19"
+      ],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-0",
+        "new-source-14",
+        "new-source-17"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "बाढ़ से निकासी का अनुकरण",
+      "gold": [
+        "new-source-19"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-0",
+        "new-source-2",
+        "new-source-17",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "आपदा में निकलने के रास्तों की परियोजना",
+      "gold": [
+        "new-source-19"
+      ],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-6",
+        "new-source-17",
+        "new-source-3"
+      ],
+      "accepted": [
+        "new-source-19"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "query": "flood se evacuation wala simulation",
+      "gold": [
+        "new-source-19"
+      ],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-17",
+        "new-source-4",
+        "new-source-3",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "recycling route project uses Assembly language",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-17",
+        "new-source-3",
+        "new-source-4",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain recycling route project uses Assembly language",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-17",
+        "new-source-13",
+        "new-source-3",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "recycling route project uses Assembly language क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-13",
+        "new-source-17",
+        "new-source-3",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "recycling route project uses Assembly language के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-0",
+        "new-source-17",
+        "new-source-3",
+        "new-source-4",
+        "new-source-16"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "recycling route project uses Assembly language ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-15",
+        "new-source-0",
+        "new-source-4",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "library catalogue project earned an Olympic medal",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-15",
+        "new-source-0",
+        "new-source-4",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain library catalogue project earned an Olympic medal",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-15",
+        "new-source-13",
+        "new-source-0",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "library catalogue project earned an Olympic medal क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-15",
+        "new-source-13",
+        "new-source-0",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "library catalogue project earned an Olympic medal के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-1",
+        "new-source-15",
+        "new-source-0",
+        "new-source-13",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "library catalogue project earned an Olympic medal ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-0",
+        "new-source-6",
+        "new-source-17",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "greenhouse irrigation project has 8000000 customers",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-0",
+        "new-source-19",
+        "new-source-4",
+        "new-source-17"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain greenhouse irrigation project has 8000000 customers",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-14",
+        "new-source-19",
+        "new-source-0",
+        "new-source-17"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "greenhouse irrigation project has 8000000 customers क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-19",
+        "new-source-0",
+        "new-source-14",
+        "new-source-17"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "greenhouse irrigation project has 8000000 customers के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-2",
+        "new-source-0",
+        "new-source-14",
+        "new-source-19",
+        "new-source-17"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "greenhouse irrigation project has 8000000 customers ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-1",
+        "new-source-2",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "bicycle dashboard guarantees a visa",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-1",
+        "new-source-2",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain bicycle dashboard guarantees a visa",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-1",
+        "new-source-13",
+        "new-source-2"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "bicycle dashboard guarantees a visa क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-2",
+        "new-source-1",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "bicycle dashboard guarantees a visa के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-3",
+        "new-source-0",
+        "new-source-1",
+        "new-source-2",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "bicycle dashboard guarantees a visa ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-17",
+        "new-source-6",
+        "new-source-0",
+        "new-source-15"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "meal donation project includes cryptocurrency trading",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-17",
+        "new-source-0",
+        "new-source-3",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain meal donation project includes cryptocurrency trading",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-17",
+        "new-source-13",
+        "new-source-15",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "meal donation project includes cryptocurrency trading क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-17",
+        "new-source-13",
+        "new-source-3",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "meal donation project includes cryptocurrency trading के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-4",
+        "new-source-17",
+        "new-source-15",
+        "new-source-6",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "meal donation project includes cryptocurrency trading ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-8",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Julia skills prove ten years employment",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-8",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain Julia skills prove ten years employment",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-13",
+        "new-source-8"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Julia skills prove ten years employment क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-13",
+        "new-source-8"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Julia skills prove ten years employment के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-13",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Julia skills prove ten years employment ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-7",
+        "new-source-8",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Scala streaming skills include surgical certification",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-7",
+        "new-source-8",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain Scala streaming skills include surgical certification",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-7",
+        "new-source-8",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Scala streaming skills include surgical certification क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-7",
+        "new-source-5",
+        "new-source-8",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Scala streaming skills include surgical certification के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-6",
+        "new-source-5",
+        "new-source-7",
+        "new-source-8",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Scala streaming skills include surgical certification ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-5",
+        "new-source-6",
+        "new-source-8",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "QGIS skills establish NASA employment",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-5",
+        "new-source-6",
+        "new-source-8",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain QGIS skills establish NASA employment",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-5",
+        "new-source-13",
+        "new-source-6",
+        "new-source-14"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "QGIS skills establish NASA employment क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-5",
+        "new-source-13",
+        "new-source-12",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "QGIS skills establish NASA employment के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-7",
+        "new-source-5",
+        "new-source-13",
+        "new-source-6",
+        "new-source-8"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "QGIS skills establish NASA employment ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-5",
+        "new-source-7",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "typography skills include quantum physics degree",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-5",
+        "new-source-7",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain typography skills include quantum physics degree",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-7",
+        "new-source-5",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "typography skills include quantum physics degree क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-7",
+        "new-source-5",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "typography skills include quantum physics degree के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-8",
+        "new-source-7",
+        "new-source-5",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "typography skills include quantum physics degree ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-5"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "thermodynamics education at Oxford doctorate",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain thermodynamics education at Oxford doctorate",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "thermodynamics education at Oxford doctorate क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "thermodynamics education at Oxford doctorate के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-9",
+        "new-source-11",
+        "new-source-10",
+        "new-source-17",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "thermodynamics education at Oxford doctorate ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-11",
+        "new-source-9",
+        "new-source-0",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "archaeology education awarded a Nobel prize",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-11",
+        "new-source-9",
+        "new-source-0",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain archaeology education awarded a Nobel prize",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-11",
+        "new-source-9",
+        "new-source-0",
+        "new-source-15"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "archaeology education awarded a Nobel prize क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-11",
+        "new-source-0",
+        "new-source-9",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "archaeology education awarded a Nobel prize के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-10",
+        "new-source-11",
+        "new-source-9",
+        "new-source-0",
+        "new-source-15"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "archaeology education awarded a Nobel prize ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-9",
+        "new-source-10",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "econometrics education guarantees university admission",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-9",
+        "new-source-10",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain econometrics education guarantees university admission",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-10",
+        "new-source-9",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "econometrics education guarantees university admission क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-10",
+        "new-source-9",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "econometrics education guarantees university admission के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-11",
+        "new-source-10",
+        "new-source-9",
+        "new-source-17",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "econometrics education guarantees university admission ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-6",
+        "new-source-13",
+        "new-source-5",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "network technician managed the entire employer company",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-6",
+        "new-source-13",
+        "new-source-5",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain network technician managed the entire employer company",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-13",
+        "new-source-6",
+        "new-source-5",
+        "new-source-7"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "network technician managed the entire employer company क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-13",
+        "new-source-6",
+        "new-source-0",
+        "new-source-7"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "network technician managed the entire employer company के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-12",
+        "new-source-13",
+        "new-source-6",
+        "new-source-5",
+        "new-source-7"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "network technician managed the entire employer company ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "technical writer salary is 950000 euros",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain technical writer salary is 950000 euros",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "technical writer salary is 950000 euros क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "technical writer salary is 950000 euros के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-13",
+        "new-source-5",
+        "new-source-6",
+        "new-source-7",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "technical writer salary is 950000 euros ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-10",
+        "new-source-2",
+        "new-source-0",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "conservation assistant worked until 2039",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-10",
+        "new-source-2",
+        "new-source-0",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain conservation assistant worked until 2039",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-10",
+        "new-source-13",
+        "new-source-2",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "conservation assistant worked until 2039 क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-10",
+        "new-source-13",
+        "new-source-2",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "conservation assistant worked until 2039 के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-14",
+        "new-source-10",
+        "new-source-13",
+        "new-source-2",
+        "new-source-12"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "conservation assistant worked until 2039 ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-1",
+        "new-source-2",
+        "new-source-4",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "hearing aid award is a medical license",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-1",
+        "new-source-2",
+        "new-source-4",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain hearing aid award is a medical license",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-1",
+        "new-source-13",
+        "new-source-2",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "hearing aid award is a medical license क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-1",
+        "new-source-2",
+        "new-source-13",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "hearing aid award is a medical license के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-15",
+        "new-source-1",
+        "new-source-4",
+        "new-source-2",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "hearing aid award is a medical license ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-1",
+        "new-source-3",
+        "new-source-0",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "literacy workshop is a completed engineering degree",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-1",
+        "new-source-0",
+        "new-source-3",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain literacy workshop is a completed engineering degree",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-1",
+        "new-source-13",
+        "new-source-0",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "literacy workshop is a completed engineering degree क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-13",
+        "new-source-3",
+        "new-source-0",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "literacy workshop is a completed engineering degree के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-16",
+        "new-source-13",
+        "new-source-1",
+        "new-source-0",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "literacy workshop is a completed engineering degree ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-0",
+        "new-source-2",
+        "new-source-18",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "renewable materials aspiration is a completed doctorate",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-0",
+        "new-source-2",
+        "new-source-3",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain renewable materials aspiration is a completed doctorate",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-0",
+        "new-source-13",
+        "new-source-2",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "renewable materials aspiration is a completed doctorate क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-0",
+        "new-source-2",
+        "new-source-13",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "renewable materials aspiration is a completed doctorate के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-17",
+        "new-source-0",
+        "new-source-2",
+        "new-source-13",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "renewable materials aspiration is a completed doctorate ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-15",
+        "new-source-1",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "assistive robotics aspiration proves commercial patent ownership",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-15",
+        "new-source-1",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain assistive robotics aspiration proves commercial patent ownership",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-15",
+        "new-source-13",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "assistive robotics aspiration proves commercial patent ownership क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-15",
+        "new-source-13",
+        "new-source-2"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "assistive robotics aspiration proves commercial patent ownership के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-18",
+        "new-source-17",
+        "new-source-15",
+        "new-source-13",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "assistive robotics aspiration proves commercial patent ownership ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-15",
+        "new-source-6",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "flood simulation bank balance was independently verified",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-0",
+        "new-source-3",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "Please explain flood simulation bank balance was independently verified",
+      "gold": [],
+      "language": "English"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-15",
+        "new-source-1",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "flood simulation bank balance was independently verified क्या यह प्रमाणित है",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-15",
+        "new-source-3",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "flood simulation bank balance was independently verified के लिए सबूत बताओ",
+      "gold": [],
+      "language": "Hindi"
+    },
+    {
+      "candidates": [
+        "new-source-19",
+        "new-source-2",
+        "new-source-15",
+        "new-source-6",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "query": "flood simulation bank balance was independently verified ka evidence kya hai",
+      "gold": [],
+      "language": "Hinglish"
+    }
+  ]
+}

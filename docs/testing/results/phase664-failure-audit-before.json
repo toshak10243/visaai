@@ -1,0 +1,2874 @@
+{
+  "baseline": "fb27410096c8259f191f019fe349963a7b6f93ad",
+  "syntheticOnly": true,
+  "note": "Numeric/classification categories overlap scalar errors; counts are not independent defects.",
+  "scalar": [
+    {
+      "id": "academic-2-png",
+      "field": "fullName",
+      "expected": "Specimen Cedar 2",
+      "actual": "| Specimen Cedar 2",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-2-png",
+      "field": "institution",
+      "expected": "Fictional Beacon College 2",
+      "actual": "| Fictional Beacon College 2",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-2-png",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-2-jpeg",
+      "field": "fullName",
+      "expected": "Specimen Cedar 2",
+      "actual": "| Specimen Cedar 2",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-2-jpeg",
+      "field": "institution",
+      "expected": "Fictional Beacon College 2",
+      "actual": "| Fictional Beacon College 2",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-2-jpeg",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-2-scanned-pdf",
+      "field": "fullName",
+      "expected": "Specimen Cedar 2",
+      "actual": "| Specimen Cedar 2",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-2-scanned-pdf",
+      "field": "institution",
+      "expected": "Fictional Beacon College 2",
+      "actual": "| Fictional Beacon College 2",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-2-scanned-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-2-hybrid-pdf",
+      "field": "fullName",
+      "expected": "Specimen Cedar 2",
+      "actual": "| Specimen Cedar 2",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-2-hybrid-pdf",
+      "field": "institution",
+      "expected": "Fictional Beacon College 2",
+      "actual": "| Fictional Beacon College 2",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-2-hybrid-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-5-png",
+      "field": "fullName",
+      "expected": "Specimen Cedar 5",
+      "actual": "| Specimen Cedar 5",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-5-png",
+      "field": "institution",
+      "expected": "Fictional Beacon College 5",
+      "actual": "| Fictional Beacon College 5",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-5-png",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-5-jpeg",
+      "field": "fullName",
+      "expected": "Specimen Cedar 5",
+      "actual": "| Specimen Cedar 5",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-5-jpeg",
+      "field": "institution",
+      "expected": "Fictional Beacon College 5",
+      "actual": "| Fictional Beacon College 5",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-5-jpeg",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-5-scanned-pdf",
+      "field": "fullName",
+      "expected": "Specimen Cedar 5",
+      "actual": "| Specimen Cedar 5",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-5-scanned-pdf",
+      "field": "institution",
+      "expected": "Fictional Beacon College 5",
+      "actual": "| Fictional Beacon College 5",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-5-scanned-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-5-hybrid-pdf",
+      "field": "fullName",
+      "expected": "Specimen Cedar 5",
+      "actual": "| Specimen Cedar 5",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-5-hybrid-pdf",
+      "field": "institution",
+      "expected": "Fictional Beacon College 5",
+      "actual": "| Fictional Beacon College 5",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-5-hybrid-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-7-scanned-pdf",
+      "field": "fullName",
+      "expected": "Specimen Cedar 7",
+      "actual": null,
+      "matched": false,
+      "rootCause": "COMPACT_HEADING_DISPATCH",
+      "missing": true,
+      "stage": "classification"
+    },
+    {
+      "id": "academic-7-scanned-pdf",
+      "field": "institution",
+      "expected": "Fictional Beacon College 7",
+      "actual": null,
+      "matched": false,
+      "rootCause": "COMPACT_HEADING_DISPATCH",
+      "missing": true,
+      "stage": "classification"
+    },
+    {
+      "id": "academic-7-scanned-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": null,
+      "matched": false,
+      "rootCause": "COMPACT_HEADING_DISPATCH",
+      "missing": true,
+      "stage": "classification"
+    },
+    {
+      "id": "academic-7-hybrid-pdf",
+      "field": "fullName",
+      "expected": "Specimen Cedar 7",
+      "actual": null,
+      "matched": false,
+      "rootCause": "COMPACT_HEADING_DISPATCH",
+      "missing": true,
+      "stage": "classification"
+    },
+    {
+      "id": "academic-7-hybrid-pdf",
+      "field": "institution",
+      "expected": "Fictional Beacon College 7",
+      "actual": null,
+      "matched": false,
+      "rootCause": "COMPACT_HEADING_DISPATCH",
+      "missing": true,
+      "stage": "classification"
+    },
+    {
+      "id": "academic-7-hybrid-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": null,
+      "matched": false,
+      "rootCause": "COMPACT_HEADING_DISPATCH",
+      "missing": true,
+      "stage": "classification"
+    },
+    {
+      "id": "academic-8-png",
+      "field": "fullName",
+      "expected": "Specimen Cedar 8",
+      "actual": "| Specimen Cedar 8",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-8-png",
+      "field": "institution",
+      "expected": "Fictional Beacon College 8",
+      "actual": "| Fictional Beacon College 8",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-8-png",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-8-jpeg",
+      "field": "fullName",
+      "expected": "Specimen Cedar 8",
+      "actual": "| Specimen Cedar 8",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-8-jpeg",
+      "field": "institution",
+      "expected": "Fictional Beacon College 8",
+      "actual": "| Fictional Beacon College 8",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-8-jpeg",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-8-scanned-pdf",
+      "field": "fullName",
+      "expected": "Specimen Cedar 8",
+      "actual": "| Specimen Cedar 8",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-8-scanned-pdf",
+      "field": "institution",
+      "expected": "Fictional Beacon College 8",
+      "actual": "| Fictional Beacon College 8",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-8-scanned-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-8-hybrid-pdf",
+      "field": "fullName",
+      "expected": "Specimen Cedar 8",
+      "actual": "| Specimen Cedar 8",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-8-hybrid-pdf",
+      "field": "institution",
+      "expected": "Fictional Beacon College 8",
+      "actual": "| Fictional Beacon College 8",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "academic-8-hybrid-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-1-png",
+      "field": "fullName",
+      "expected": "Specimen Rowan 1",
+      "actual": "| Specimen Rowan 1",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-1-png",
+      "field": "bankName",
+      "expected": "Fictional Harbor Bank 1",
+      "actual": "| Fictional Harbor Bank 1",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-1-png",
+      "field": "currency",
+      "expected": "EUR",
+      "actual": "| EUR",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-1-jpeg",
+      "field": "fullName",
+      "expected": "Specimen Rowan 1",
+      "actual": "| Specimen Rowan 1",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-1-jpeg",
+      "field": "bankName",
+      "expected": "Fictional Harbor Bank 1",
+      "actual": "| Fictional Harbor Bank 1",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-1-jpeg",
+      "field": "currency",
+      "expected": "EUR",
+      "actual": "| EUR",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-1-scanned-pdf",
+      "field": "fullName",
+      "expected": "Specimen Rowan 1",
+      "actual": "| Specimen Rowan 1",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-1-scanned-pdf",
+      "field": "bankName",
+      "expected": "Fictional Harbor Bank 1",
+      "actual": "| Fictional Harbor Bank 1",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-1-scanned-pdf",
+      "field": "currency",
+      "expected": "EUR",
+      "actual": "| EUR",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-1-hybrid-pdf",
+      "field": "fullName",
+      "expected": "Specimen Rowan 1",
+      "actual": "| Specimen Rowan 1",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-1-hybrid-pdf",
+      "field": "bankName",
+      "expected": "Fictional Harbor Bank 1",
+      "actual": "| Fictional Harbor Bank 1",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-1-hybrid-pdf",
+      "field": "currency",
+      "expected": "EUR",
+      "actual": "| EUR",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-4-png",
+      "field": "fullName",
+      "expected": "Specimen Rowan 4",
+      "actual": "| Specimen Rowan 4",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-4-png",
+      "field": "bankName",
+      "expected": "Fictional Harbor Bank 4",
+      "actual": "| Fictional Harbor Bank 4",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-4-png",
+      "field": "currency",
+      "expected": "EUR",
+      "actual": "| EUR",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-4-jpeg",
+      "field": "fullName",
+      "expected": "Specimen Rowan 4",
+      "actual": "| Specimen Rowan 4",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-4-jpeg",
+      "field": "bankName",
+      "expected": "Fictional Harbor Bank 4",
+      "actual": "| Fictional Harbor Bank 4",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-4-jpeg",
+      "field": "currency",
+      "expected": "EUR",
+      "actual": "| EUR",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-4-scanned-pdf",
+      "field": "fullName",
+      "expected": "Specimen Rowan 4",
+      "actual": "| Specimen Rowan 4",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-4-scanned-pdf",
+      "field": "bankName",
+      "expected": "Fictional Harbor Bank 4",
+      "actual": "| Fictional Harbor Bank 4",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-4-scanned-pdf",
+      "field": "currency",
+      "expected": "EUR",
+      "actual": "| EUR",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-4-hybrid-pdf",
+      "field": "fullName",
+      "expected": "Specimen Rowan 4",
+      "actual": "| Specimen Rowan 4",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-4-hybrid-pdf",
+      "field": "bankName",
+      "expected": "Fictional Harbor Bank 4",
+      "actual": "| Fictional Harbor Bank 4",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-4-hybrid-pdf",
+      "field": "currency",
+      "expected": "EUR",
+      "actual": "| EUR",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-7-png",
+      "field": "fullName",
+      "expected": "Specimen Rowan 7",
+      "actual": "| Specimen Rowan 7",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-7-png",
+      "field": "bankName",
+      "expected": "Fictional Harbor Bank 7",
+      "actual": "| Fictional Harbor Bank 7",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-7-png",
+      "field": "currency",
+      "expected": "EUR",
+      "actual": "| EUR",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-7-jpeg",
+      "field": "fullName",
+      "expected": "Specimen Rowan 7",
+      "actual": "| Specimen Rowan 7",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-7-jpeg",
+      "field": "bankName",
+      "expected": "Fictional Harbor Bank 7",
+      "actual": "| Fictional Harbor Bank7",
+      "matched": false,
+      "rootCause": "DELIMITER_AND_OCR_INTERWORD_SPACING",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-7-jpeg",
+      "field": "currency",
+      "expected": "EUR",
+      "actual": "| EUR",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-7-scanned-pdf",
+      "field": "fullName",
+      "expected": "Specimen Rowan 7",
+      "actual": "| Specimen Rowan 7",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-7-scanned-pdf",
+      "field": "bankName",
+      "expected": "Fictional Harbor Bank 7",
+      "actual": "| Fictional Harbor Bank7",
+      "matched": false,
+      "rootCause": "DELIMITER_AND_OCR_INTERWORD_SPACING",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-7-scanned-pdf",
+      "field": "currency",
+      "expected": "EUR",
+      "actual": "| EUR",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-7-hybrid-pdf",
+      "field": "fullName",
+      "expected": "Specimen Rowan 7",
+      "actual": "| Specimen Rowan 7",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-7-hybrid-pdf",
+      "field": "bankName",
+      "expected": "Fictional Harbor Bank 7",
+      "actual": "| Fictional Harbor Bank7",
+      "matched": false,
+      "rootCause": "DELIMITER_AND_OCR_INTERWORD_SPACING",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "financial-7-hybrid-pdf",
+      "field": "currency",
+      "expected": "EUR",
+      "actual": "| EUR",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "degree-png",
+      "field": "fullName",
+      "expected": "Specimen Fern",
+      "actual": "| Specimen Fern",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "degree-png",
+      "field": "university",
+      "expected": "Fictional Harbor University",
+      "actual": "| Fictional Harbor University",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "degree-jpeg",
+      "field": "fullName",
+      "expected": "Specimen Fern",
+      "actual": "| Specimen Fern",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "degree-jpeg",
+      "field": "university",
+      "expected": "Fictional Harbor University",
+      "actual": "| Fictional Harbor University",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "degree-scanned-pdf",
+      "field": "fullName",
+      "expected": "Specimen Fern",
+      "actual": "| Specimen Fern",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "degree-scanned-pdf",
+      "field": "university",
+      "expected": "Fictional Harbor University",
+      "actual": "| Fictional Harbor University",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "degree-hybrid-pdf",
+      "field": "fullName",
+      "expected": "Specimen Fern",
+      "actual": "| Specimen Fern",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "degree-hybrid-pdf",
+      "field": "university",
+      "expected": "Fictional Harbor University",
+      "actual": "| Fictional Harbor University",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "english-png",
+      "field": "fullName",
+      "expected": "Specimen Maple",
+      "actual": "| Specimen Maple",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "english-png",
+      "field": "overall",
+      "expected": "76",
+      "actual": "| 76",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "english-jpeg",
+      "field": "fullName",
+      "expected": "Specimen Maple",
+      "actual": "| Specimen Maple",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "english-jpeg",
+      "field": "overall",
+      "expected": "76",
+      "actual": "| 76",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "english-scanned-pdf",
+      "field": "fullName",
+      "expected": "Specimen Maple",
+      "actual": "| Specimen Maple",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "english-scanned-pdf",
+      "field": "overall",
+      "expected": "76",
+      "actual": "| 76",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "english-hybrid-pdf",
+      "field": "fullName",
+      "expected": "Specimen Maple",
+      "actual": "| Specimen Maple",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "english-hybrid-pdf",
+      "field": "overall",
+      "expected": "76",
+      "actual": "| 76",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "scholarship-png",
+      "field": "fullName",
+      "expected": "Specimen Willow",
+      "actual": "| Specimen Willow",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "scholarship-png",
+      "field": "scholarshipAmount",
+      "expected": "3250.00",
+      "actual": "| 3250.00",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "scholarship-png",
+      "field": "currency",
+      "expected": "GBP",
+      "actual": "| GBP",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "scholarship-jpeg",
+      "field": "fullName",
+      "expected": "Specimen Willow",
+      "actual": "| Specimen Willow",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "scholarship-jpeg",
+      "field": "scholarshipAmount",
+      "expected": "3250.00",
+      "actual": "| 3250.00",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "scholarship-jpeg",
+      "field": "currency",
+      "expected": "GBP",
+      "actual": "| GBP",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "scholarship-scanned-pdf",
+      "field": "fullName",
+      "expected": "Specimen Willow",
+      "actual": "| Specimen Willow",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "scholarship-scanned-pdf",
+      "field": "scholarshipAmount",
+      "expected": "3250.00",
+      "actual": "| 3250.00",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "scholarship-scanned-pdf",
+      "field": "currency",
+      "expected": "GBP",
+      "actual": "| GBP",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "scholarship-hybrid-pdf",
+      "field": "fullName",
+      "expected": "Specimen Willow",
+      "actual": "| Specimen Willow",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "scholarship-hybrid-pdf",
+      "field": "scholarshipAmount",
+      "expected": "3250.00",
+      "actual": "| 3250.00",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    },
+    {
+      "id": "scholarship-hybrid-pdf",
+      "field": "currency",
+      "expected": "GBP",
+      "actual": "| GBP",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization"
+    }
+  ],
+  "numericAssociation": [
+    {
+      "id": "academic-2-png",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-2-jpeg",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-2-scanned-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-2-hybrid-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-5-png",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-5-jpeg",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-5-scanned-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-5-hybrid-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-7-scanned-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": null,
+      "matched": false,
+      "rootCause": "COMPACT_HEADING_DISPATCH",
+      "missing": true,
+      "stage": "classification",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-7-hybrid-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": null,
+      "matched": false,
+      "rootCause": "COMPACT_HEADING_DISPATCH",
+      "missing": true,
+      "stage": "classification",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-8-png",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-8-jpeg",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-8-scanned-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "academic-8-hybrid-pdf",
+      "field": "passingYear",
+      "expected": "2023",
+      "actual": "| 2023",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "english-png",
+      "field": "overall",
+      "expected": "76",
+      "actual": "| 76",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "english-jpeg",
+      "field": "overall",
+      "expected": "76",
+      "actual": "| 76",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "english-scanned-pdf",
+      "field": "overall",
+      "expected": "76",
+      "actual": "| 76",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "english-hybrid-pdf",
+      "field": "overall",
+      "expected": "76",
+      "actual": "| 76",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "scholarship-png",
+      "field": "scholarshipAmount",
+      "expected": "3250.00",
+      "actual": "| 3250.00",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "scholarship-jpeg",
+      "field": "scholarshipAmount",
+      "expected": "3250.00",
+      "actual": "| 3250.00",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "scholarship-scanned-pdf",
+      "field": "scholarshipAmount",
+      "expected": "3250.00",
+      "actual": "| 3250.00",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    },
+    {
+      "id": "scholarship-hybrid-pdf",
+      "field": "scholarshipAmount",
+      "expected": "3250.00",
+      "actual": "| 3250.00",
+      "matched": false,
+      "rootCause": "GENERATED_DELIMITER_IN_VALUE",
+      "missing": false,
+      "stage": "field-association/normalization",
+      "overlapsScalarFailure": true
+    }
+  ],
+  "tableCells": [
+    {
+      "id": "academic-5-png",
+      "row": 1,
+      "column": 0,
+      "expected": "Data Structures",
+      "actual": "Data",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-5-png",
+      "row": 2,
+      "column": 0,
+      "expected": "Earth Sciences",
+      "actual": "Earth",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-5-jpeg",
+      "row": 1,
+      "column": 0,
+      "expected": "Data Structures",
+      "actual": "Data",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-5-jpeg",
+      "row": 2,
+      "column": 0,
+      "expected": "Earth Sciences",
+      "actual": "Earth",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-5-scanned-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "Data Structures",
+      "actual": "Data",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-5-scanned-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "Earth Sciences",
+      "actual": "Earth",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-5-hybrid-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "Data Structures",
+      "actual": "Data",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-5-hybrid-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "Earth Sciences",
+      "actual": "Earth",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-png",
+      "row": 1,
+      "column": 0,
+      "expected": "Civics",
+      "actual": "Statistics",
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-png",
+      "row": 1,
+      "column": 2,
+      "expected": "",
+      "actual": "81",
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-png",
+      "row": 2,
+      "column": 0,
+      "expected": "Statistics",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-png",
+      "row": 2,
+      "column": 1,
+      "expected": "100",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-png",
+      "row": 2,
+      "column": 2,
+      "expected": "81",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-jpeg",
+      "row": 1,
+      "column": 0,
+      "expected": "Civics",
+      "actual": "Statistics",
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-jpeg",
+      "row": 1,
+      "column": 2,
+      "expected": "",
+      "actual": "81",
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-jpeg",
+      "row": 2,
+      "column": 0,
+      "expected": "Statistics",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-jpeg",
+      "row": 2,
+      "column": 1,
+      "expected": "100",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-jpeg",
+      "row": 2,
+      "column": 2,
+      "expected": "81",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-scanned-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "Civics",
+      "actual": "Statistics",
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-scanned-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "",
+      "actual": "81",
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-scanned-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "Statistics",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-scanned-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "100",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-scanned-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "81",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-hybrid-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "Civics",
+      "actual": "Statistics",
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-hybrid-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "",
+      "actual": "81",
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-hybrid-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "Statistics",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-hybrid-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "100",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-hybrid-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "81",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "Civics",
+      "actual": "Statistics",
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "",
+      "actual": "81",
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "Statistics",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "100",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "academic-6-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "81",
+      "actual": null,
+      "rootCause": "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-2-pdf",
+      "row": 0,
+      "column": 0,
+      "expected": "Description",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-2-pdf",
+      "row": 0,
+      "column": 1,
+      "expected": "Amount",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-2-pdf",
+      "row": 0,
+      "column": 2,
+      "expected": "Currency",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-2-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "Rent",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-2-pdf",
+      "row": 1,
+      "column": 1,
+      "expected": "650.50",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-2-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "EUR",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-2-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "Books",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-2-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "42.75",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-2-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "EUR",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-3-pdf",
+      "row": 0,
+      "column": 0,
+      "expected": "Item",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-3-pdf",
+      "row": 0,
+      "column": 1,
+      "expected": "Quantity",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-3-pdf",
+      "row": 0,
+      "column": 2,
+      "expected": "Price",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-3-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "Paper",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-3-pdf",
+      "row": 1,
+      "column": 1,
+      "expected": "4",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-3-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "13.50",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-3-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "Pencil",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-3-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "8",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-3-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "2.25",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-png",
+      "row": 1,
+      "column": 1,
+      "expected": "Study grant",
+      "actual": "Study",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-png",
+      "row": 2,
+      "column": 1,
+      "expected": "Rail ticket",
+      "actual": "Rail",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-jpeg",
+      "row": 1,
+      "column": 1,
+      "expected": "Study grant",
+      "actual": "Study",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-jpeg",
+      "row": 2,
+      "column": 1,
+      "expected": "Rail ticket",
+      "actual": "Rail",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-scanned-pdf",
+      "row": 1,
+      "column": 1,
+      "expected": "Study grant",
+      "actual": "Study",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-scanned-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "Rail ticket",
+      "actual": "Rail",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-hybrid-pdf",
+      "row": 1,
+      "column": 1,
+      "expected": "Study grant",
+      "actual": "Study",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-hybrid-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "Rail ticket",
+      "actual": "Rail",
+      "rootCause": "MULTILINE_CELL_CONTINUATION_DROPPED",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-pdf",
+      "row": 0,
+      "column": 0,
+      "expected": "Date",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-pdf",
+      "row": 0,
+      "column": 1,
+      "expected": "Description",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-pdf",
+      "row": 0,
+      "column": 2,
+      "expected": "Amount",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "2025-03-04",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-pdf",
+      "row": 1,
+      "column": 1,
+      "expected": "Study grant",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "240.00",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "2025-03-19",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "Rail ticket",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-4-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "67.25",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-5-pdf",
+      "row": 0,
+      "column": 0,
+      "expected": "Description",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-5-pdf",
+      "row": 0,
+      "column": 1,
+      "expected": "Debit",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-5-pdf",
+      "row": 0,
+      "column": 2,
+      "expected": "Credit",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-5-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "Grant",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-5-pdf",
+      "row": 1,
+      "column": 1,
+      "expected": "",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-5-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "240.00",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-5-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "Travel",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-5-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "67.25",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-5-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-6-pdf",
+      "row": 0,
+      "column": 0,
+      "expected": "Fee",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-6-pdf",
+      "row": 0,
+      "column": 1,
+      "expected": "Amount",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-6-pdf",
+      "row": 0,
+      "column": 2,
+      "expected": "Currency",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-6-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "Tuition",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-6-pdf",
+      "row": 1,
+      "column": 1,
+      "expected": "16400.00",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-6-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "EUR",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-6-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "Insurance",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-6-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "420.00",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-6-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "EUR",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-7-pdf",
+      "row": 0,
+      "column": 0,
+      "expected": "Date",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-7-pdf",
+      "row": 0,
+      "column": 1,
+      "expected": "Reference",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-7-pdf",
+      "row": 0,
+      "column": 2,
+      "expected": "Balance",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-7-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "2025-03-04",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-7-pdf",
+      "row": 1,
+      "column": 1,
+      "expected": "RF201",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-7-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "1640.00",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-7-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "2025-03-19",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-7-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "RF309",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-7-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "1572.75",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-8-pdf",
+      "row": 0,
+      "column": 0,
+      "expected": "Description",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-8-pdf",
+      "row": 0,
+      "column": 1,
+      "expected": "Currency",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-8-pdf",
+      "row": 0,
+      "column": 2,
+      "expected": "Amount",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-8-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "Accommodation",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-8-pdf",
+      "row": 1,
+      "column": 1,
+      "expected": "EUR",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-8-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "650.50",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-8-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "Deposit",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-8-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "EUR",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-8-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "210.00",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-9-pdf",
+      "row": 0,
+      "column": 0,
+      "expected": "Item",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-9-pdf",
+      "row": 0,
+      "column": 1,
+      "expected": "Price",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-9-pdf",
+      "row": 0,
+      "column": 2,
+      "expected": "Quantity",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-9-pdf",
+      "row": 1,
+      "column": 0,
+      "expected": "Notebook",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-9-pdf",
+      "row": 1,
+      "column": 1,
+      "expected": "13.50",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-9-pdf",
+      "row": 1,
+      "column": 2,
+      "expected": "4",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-9-pdf",
+      "row": 2,
+      "column": 0,
+      "expected": "Marker",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-9-pdf",
+      "row": 2,
+      "column": 1,
+      "expected": "2.25",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    },
+    {
+      "id": "financial-9-pdf",
+      "row": 2,
+      "column": 2,
+      "expected": "8",
+      "actual": null,
+      "rootCause": "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY",
+      "stage": "table-reconstruction",
+      "alignment": "ordered including headers and empty cells"
+    }
+  ],
+  "classification": [
+    {
+      "id": "academic-7-scanned-pdf",
+      "expected": "academic",
+      "actual": "UNKNOWN",
+      "rootCause": "COMPACT_HEADING_DISPATCH",
+      "overlapsMissingFields": true
+    },
+    {
+      "id": "academic-7-hybrid-pdf",
+      "expected": "academic",
+      "actual": "UNKNOWN",
+      "rootCause": "COMPACT_HEADING_DISPATCH",
+      "overlapsMissingFields": true
+    }
+  ],
+  "retrieval": [
+    {
+      "index": 2,
+      "query": "कचरा उठाने का रास्ता कैसे बनाया",
+      "language": "Hindi",
+      "gold": [
+        "new-source-0"
+      ],
+      "candidates": [
+        "new-source-0",
+        "new-source-19",
+        "new-source-4",
+        "new-source-17",
+        "new-source-2"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 4,
+      "query": "recycling ke raste wala project",
+      "language": "Hinglish",
+      "gold": [
+        "new-source-0"
+      ],
+      "candidates": [
+        "new-source-0",
+        "new-source-17",
+        "new-source-3",
+        "new-source-4",
+        "new-source-19"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 7,
+      "query": "पुस्तकालय में खोज करने का काम",
+      "language": "Hindi",
+      "gold": [
+        "new-source-1"
+      ],
+      "candidates": [
+        "new-source-1",
+        "new-source-0",
+        "new-source-13",
+        "new-source-16",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 9,
+      "query": "library mein books khojne wala app",
+      "language": "Hinglish",
+      "gold": [
+        "new-source-1"
+      ],
+      "candidates": [
+        "new-source-1",
+        "new-source-4",
+        "new-source-3",
+        "new-source-16",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 14,
+      "query": "paudhon ko pani dene wala controller",
+      "language": "Hinglish",
+      "gold": [
+        "new-source-2"
+      ],
+      "candidates": [
+        "new-source-2",
+        "new-source-12",
+        "new-source-3",
+        "new-source-13",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 19,
+      "query": "cycle sharing ka dashboard",
+      "language": "Hinglish",
+      "gold": [
+        "new-source-3"
+      ],
+      "candidates": [
+        "new-source-3",
+        "new-source-6",
+        "new-source-0",
+        "new-source-4",
+        "new-source-1"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 24,
+      "query": "khana donation schedule wala tool",
+      "language": "Hinglish",
+      "gold": [
+        "new-source-4"
+      ],
+      "candidates": [
+        "new-source-4",
+        "new-source-6",
+        "new-source-0",
+        "new-source-1",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 27,
+      "query": "संख्यात्मक गणना का कौशल",
+      "language": "Hindi",
+      "gold": [
+        "new-source-5"
+      ],
+      "candidates": [
+        "new-source-5",
+        "new-source-7",
+        "new-source-8",
+        "new-source-6",
+        "new-source-13"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 28,
+      "query": "मैट्रिक्स बेहतर बनाने की तकनीकी जानकारी",
+      "language": "Hindi",
+      "gold": [
+        "new-source-5"
+      ],
+      "candidates": [
+        "new-source-5",
+        "new-source-7",
+        "new-source-13",
+        "new-source-8",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 33,
+      "query": "लगातार आती जानकारी के प्रसंस्करण की तकनीक",
+      "language": "Hindi",
+      "gold": [
+        "new-source-6"
+      ],
+      "candidates": [
+        "new-source-13",
+        "new-source-6",
+        "new-source-19",
+        "new-source-2",
+        "new-source-7"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 37,
+      "query": "नक्शे बनाने का कौशल",
+      "language": "Hindi",
+      "gold": [
+        "new-source-7"
+      ],
+      "candidates": [
+        "new-source-8",
+        "new-source-7",
+        "new-source-13",
+        "new-source-0",
+        "new-source-6"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 39,
+      "query": "QGIS se maps banane ka kaushal",
+      "language": "Hinglish",
+      "gold": [
+        "new-source-7"
+      ],
+      "candidates": [
+        "new-source-7",
+        "new-source-19",
+        "new-source-0",
+        "new-source-2",
+        "new-source-3"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 58,
+      "query": "कारण और परिणाम पर शोध की पढ़ाई",
+      "language": "Hindi",
+      "gold": [
+        "new-source-11"
+      ],
+      "candidates": [
+        "new-source-11",
+        "new-source-17",
+        "new-source-18",
+        "new-source-9",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 64,
+      "query": "router maintenance ka anubhav",
+      "language": "Hinglish",
+      "gold": [
+        "new-source-12"
+      ],
+      "candidates": [
+        "new-source-12",
+        "new-source-0",
+        "new-source-2",
+        "new-source-3",
+        "new-source-4"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 68,
+      "query": "सॉफ्टवेयर निर्देश लिखने की नौकरी",
+      "language": "Hindi",
+      "gold": [
+        "new-source-13"
+      ],
+      "candidates": [
+        "new-source-13",
+        "new-source-12",
+        "new-source-0",
+        "new-source-6",
+        "new-source-8"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 69,
+      "query": "technical writing ka kaam",
+      "language": "Hinglish",
+      "gold": [
+        "new-source-13"
+      ],
+      "candidates": [
+        "new-source-5",
+        "new-source-13",
+        "new-source-6",
+        "new-source-7",
+        "new-source-8"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 81,
+      "query": "neighbourhood learning workshop",
+      "language": "English",
+      "gold": [
+        "new-source-16"
+      ],
+      "candidates": [
+        "new-source-16",
+        "new-source-4",
+        "new-source-17",
+        "new-source-18",
+        "new-source-0"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 83,
+      "query": "पड़ोस में पढ़ना सिखाने का योगदान",
+      "language": "Hindi",
+      "gold": [
+        "new-source-16"
+      ],
+      "candidates": [
+        "new-source-16",
+        "new-source-11",
+        "new-source-10",
+        "new-source-4",
+        "new-source-15"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 84,
+      "query": "adult literacy workshop ka yogdan",
+      "language": "Hinglish",
+      "gold": [
+        "new-source-16"
+      ],
+      "candidates": [
+        "new-source-16",
+        "new-source-4",
+        "new-source-1",
+        "new-source-6",
+        "new-source-18"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    },
+    {
+      "index": 93,
+      "query": "स्वतंत्र जीवन में सहायता पर आगे पढ़ाई की प्रेरणा",
+      "language": "Hindi",
+      "gold": [
+        "new-source-18"
+      ],
+      "candidates": [
+        "new-source-18",
+        "new-source-16",
+        "new-source-17",
+        "new-source-15",
+        "new-source-11"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "rootCause": "MORPHOLOGY_TRANSLITERATION_OR_UNTRANSLATED_QUERY_CONSTRAINT",
+      "stage": "query-understanding/support"
+    }
+  ],
+  "groups": {
+    "scalar": {
+      "GENERATED_DELIMITER_IN_VALUE": 97,
+      "COMPACT_HEADING_DISPATCH": 6,
+      "DELIMITER_AND_OCR_INTERWORD_SPACING": 3
+    },
+    "tables": {
+      "MULTILINE_CELL_CONTINUATION_DROPPED": 16,
+      "EMPTY_CELL_DROPPED_AND_ROW_SHIFTED": 25,
+      "NATIVE_HEADER_CONTEXT_OR_CELL_BOUNDARY": 72
+    }
+  },
+  "representativeDiagnosis": "Local re-extraction of five synthetic files confirmed compact ACADEMICTRANSCRIPT, generated pipe prefix, missing/continued cells and native table header/fragments issues. Raw source retained privately; no real samples."
+}

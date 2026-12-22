@@ -115,13 +115,16 @@ def freeze():
     path.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');(OUT/'phase663-heldout-manifest.json').write_bytes(path.read_bytes());return m
 
 
-def evaluate():
+def evaluate(output_name='phase663-heldout.json', native_refresh=False):
     import psutil
     from app.document_intelligence.pipeline import analyze
     from app.core.config import settings
     settings.OCR_SECONDARY_ENABLED=False
     proc=psutil.Process();rows=[]
+    previous={r['id']:r for r in json.loads((OUT/output_name).read_text())['records']} if native_refresh else {}
     for c in freeze()['cases']:
+        if native_refresh and c['format']!='pdf':
+            rows.append(previous[c['id']]);continue
         blob=(STORE/c['file']).read_bytes();assert hashlib.sha256(blob).hexdigest()==c['sha256']
         started=time.perf_counter();cpu=time.process_time()
         try:
@@ -148,10 +151,14 @@ def evaluate():
                        pageTimings=[p.get('quality',{}).get('timings',{}) for p in r['pages']])
         except Exception as error:row=dict(id=c['id'],format=c['format'],family=c['family'],status='FAILED',errorClass=type(error).__name__)
         row.update(durationMs=(time.perf_counter()-started)*1000,cpuSeconds=time.process_time()-cpu,completionRssBytes=proc.memory_info().rss);rows.append(row)
-        (OUT/'phase663-heldout.json').write_text(json.dumps(dict(syntheticOnly=True,records=rows),indent=2)+'\n');print(c['id'],row['status'],flush=True)
+        (OUT/output_name).write_text(json.dumps(dict(syntheticOnly=True,dataset='exposed-development' if output_name.startswith('phase664') else 'heldout-at-original-freeze',records=rows),indent=2)+'\n');print(c['id'],row['status'],flush=True)
+    if native_refresh:
+        (OUT/output_name).write_text(json.dumps(dict(syntheticOnly=True,dataset='exposed-development',nativeRefresh=True,refreshScope='Thirty searchable PDF cases re-extracted after final delimiter-order correction; other first-pass observations retained.',records=rows),indent=2)+'\n')
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['freeze','evaluate']);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['freeze','evaluate']);p.add_argument('--phase664',action='store_true');p.add_argument('--native-refresh',action='store_true');a=p.parse_args()
     if a.action=='freeze':print(json.dumps({k:v for k,v in freeze().items() if k!='cases'}))
-    else:evaluate()
+    else:
+        if a.native_refresh and not a.phase664:raise SystemExit('Never overwrite historical baseline using refresh')
+        evaluate('phase664-exposed-documents.json' if a.phase664 else 'phase663-heldout.json',a.native_refresh)

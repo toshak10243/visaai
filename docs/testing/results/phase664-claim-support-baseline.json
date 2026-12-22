@@ -1,0 +1,728 @@
+{
+  "syntheticOnly": true,
+  "generation": false,
+  "indexCreated": false,
+  "claimDerivedNotIndependentQuestions": true,
+  "metrics": {
+    "positive": 12,
+    "positiveAccepted": 9,
+    "candidateRecallAt1": 1.0,
+    "negative": 24,
+    "negativeRejected": 17,
+    "falseAcceptance": 7
+  },
+  "byLanguage": {
+    "English": {
+      "positive": 4,
+      "positiveAccepted": 3,
+      "candidateRecallAt1": 1.0,
+      "negative": 8,
+      "negativeRejected": 6,
+      "falseAcceptance": 2
+    },
+    "Hindi": {
+      "positive": 4,
+      "positiveAccepted": 4,
+      "candidateRecallAt1": 1.0,
+      "negative": 8,
+      "negativeRejected": 5,
+      "falseAcceptance": 3
+    },
+    "Hinglish": {
+      "positive": 4,
+      "positiveAccepted": 2,
+      "candidateRecallAt1": 1.0,
+      "negative": 8,
+      "negativeRejected": 6,
+      "falseAcceptance": 2
+    }
+  },
+  "bySplit": {
+    "development": {
+      "positive": 3,
+      "positiveAccepted": 3,
+      "candidateRecallAt1": 1.0,
+      "negative": 6,
+      "negativeRejected": 6,
+      "falseAcceptance": 0
+    },
+    "validation": {
+      "positive": 3,
+      "positiveAccepted": 3,
+      "candidateRecallAt1": 1.0,
+      "negative": 6,
+      "negativeRejected": 3,
+      "falseAcceptance": 3
+    },
+    "final-heldout": {
+      "positive": 6,
+      "positiveAccepted": 3,
+      "candidateRecallAt1": 1.0,
+      "negative": 12,
+      "negativeRejected": 8,
+      "falseAcceptance": 4
+    }
+  },
+  "durationMs": 3792.8480000118725,
+  "rows": [
+    {
+      "id": "claim-0-English",
+      "candidates": [
+        "claim-0-English",
+        "claim-0-Hindi",
+        "claim-0-Hinglish",
+        "claim-2-English",
+        "claim-4-Hinglish"
+      ],
+      "accepted": [
+        "claim-0-English"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "English",
+      "split": "development",
+      "gold": [
+        "claim-0-English",
+        "claim-0-Hindi",
+        "claim-0-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-0-Hindi",
+      "candidates": [
+        "claim-0-Hindi",
+        "claim-0-English",
+        "claim-0-Hinglish",
+        "claim-1-Hindi",
+        "claim-9-Hindi"
+      ],
+      "accepted": [
+        "claim-0-Hindi"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "Hindi",
+      "split": "development",
+      "gold": [
+        "claim-0-English",
+        "claim-0-Hindi",
+        "claim-0-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-0-Hinglish",
+      "candidates": [
+        "claim-0-Hinglish",
+        "claim-0-English",
+        "claim-0-Hindi",
+        "claim-3-Hinglish",
+        "claim-9-Hinglish"
+      ],
+      "accepted": [
+        "claim-0-Hinglish"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "Hinglish",
+      "split": "development",
+      "gold": [
+        "claim-0-English",
+        "claim-0-Hindi",
+        "claim-0-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-1-English",
+      "candidates": [
+        "claim-1-English",
+        "claim-1-Hinglish",
+        "claim-0-English",
+        "claim-6-English",
+        "claim-3-English"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "English",
+      "split": "development",
+      "gold": []
+    },
+    {
+      "id": "claim-1-Hindi",
+      "candidates": [
+        "claim-1-Hindi",
+        "claim-10-Hindi",
+        "claim-5-Hindi",
+        "claim-1-English",
+        "claim-1-Hinglish"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hindi",
+      "split": "development",
+      "gold": []
+    },
+    {
+      "id": "claim-1-Hinglish",
+      "candidates": [
+        "claim-1-Hinglish",
+        "claim-1-English",
+        "claim-1-Hindi",
+        "claim-6-Hinglish",
+        "claim-11-Hinglish"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hinglish",
+      "split": "development",
+      "gold": []
+    },
+    {
+      "id": "claim-2-English",
+      "candidates": [
+        "claim-2-Hinglish",
+        "claim-2-English",
+        "claim-10-English",
+        "claim-9-English",
+        "claim-2-Hindi"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "English",
+      "split": "development",
+      "gold": []
+    },
+    {
+      "id": "claim-2-Hindi",
+      "candidates": [
+        "claim-2-Hindi",
+        "claim-10-Hindi",
+        "claim-9-Hindi",
+        "claim-1-Hindi",
+        "claim-8-Hindi"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hindi",
+      "split": "development",
+      "gold": []
+    },
+    {
+      "id": "claim-2-Hinglish",
+      "candidates": [
+        "claim-2-Hinglish",
+        "claim-2-English",
+        "claim-10-Hinglish",
+        "claim-9-Hinglish",
+        "claim-1-Hinglish"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hinglish",
+      "split": "development",
+      "gold": []
+    },
+    {
+      "id": "claim-3-English",
+      "candidates": [
+        "claim-3-English",
+        "claim-3-Hinglish",
+        "claim-8-Hinglish",
+        "claim-6-Hinglish",
+        "claim-8-English"
+      ],
+      "accepted": [
+        "claim-3-English",
+        "claim-3-Hinglish"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "English",
+      "split": "validation",
+      "gold": [
+        "claim-3-English",
+        "claim-3-Hindi",
+        "claim-3-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-3-Hindi",
+      "candidates": [
+        "claim-3-Hindi",
+        "claim-8-Hindi",
+        "claim-6-Hindi",
+        "claim-1-Hindi",
+        "claim-10-Hindi"
+      ],
+      "accepted": [
+        "claim-3-Hindi"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT",
+      "language": "Hindi",
+      "split": "validation",
+      "gold": [
+        "claim-3-English",
+        "claim-3-Hindi",
+        "claim-3-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-3-Hinglish",
+      "candidates": [
+        "claim-3-Hinglish",
+        "claim-3-English",
+        "claim-8-Hinglish",
+        "claim-6-Hinglish",
+        "claim-1-Hinglish"
+      ],
+      "accepted": [
+        "claim-3-Hinglish",
+        "claim-3-English"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "Hinglish",
+      "split": "validation",
+      "gold": [
+        "claim-3-English",
+        "claim-3-Hindi",
+        "claim-3-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-4-English",
+      "candidates": [
+        "claim-4-Hinglish",
+        "claim-4-Hindi",
+        "claim-4-English",
+        "claim-0-English",
+        "claim-3-English"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "English",
+      "split": "validation",
+      "gold": []
+    },
+    {
+      "id": "claim-4-Hindi",
+      "candidates": [
+        "claim-4-Hindi",
+        "claim-4-English",
+        "claim-4-Hinglish",
+        "claim-0-Hindi",
+        "claim-3-Hindi"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hindi",
+      "split": "validation",
+      "gold": []
+    },
+    {
+      "id": "claim-4-Hinglish",
+      "candidates": [
+        "claim-4-Hinglish",
+        "claim-4-English",
+        "claim-0-Hinglish",
+        "claim-4-Hindi",
+        "claim-5-Hinglish"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hinglish",
+      "split": "validation",
+      "gold": []
+    },
+    {
+      "id": "claim-5-English",
+      "candidates": [
+        "claim-5-Hinglish",
+        "claim-5-English",
+        "claim-8-English",
+        "claim-10-English",
+        "claim-5-Hindi"
+      ],
+      "accepted": [
+        "claim-5-English"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "English",
+      "split": "validation",
+      "gold": []
+    },
+    {
+      "id": "claim-5-Hindi",
+      "candidates": [
+        "claim-5-Hindi",
+        "claim-7-Hindi",
+        "claim-0-Hindi",
+        "claim-3-Hindi",
+        "claim-10-Hindi"
+      ],
+      "accepted": [
+        "claim-5-Hindi"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "Hindi",
+      "split": "validation",
+      "gold": []
+    },
+    {
+      "id": "claim-5-Hinglish",
+      "candidates": [
+        "claim-5-Hinglish",
+        "claim-0-Hinglish",
+        "claim-4-Hinglish",
+        "claim-9-Hinglish",
+        "claim-3-Hinglish"
+      ],
+      "accepted": [
+        "claim-5-Hinglish"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "Hinglish",
+      "split": "validation",
+      "gold": []
+    },
+    {
+      "id": "claim-6-English",
+      "candidates": [
+        "claim-6-English",
+        "claim-6-Hinglish",
+        "claim-6-Hindi",
+        "claim-10-English",
+        "claim-9-English"
+      ],
+      "accepted": [
+        "claim-6-English"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "English",
+      "split": "final-heldout",
+      "gold": [
+        "claim-6-English",
+        "claim-6-Hindi",
+        "claim-6-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-6-Hindi",
+      "candidates": [
+        "claim-6-Hindi",
+        "claim-6-English",
+        "claim-6-Hinglish",
+        "claim-0-Hindi",
+        "claim-10-Hindi"
+      ],
+      "accepted": [
+        "claim-6-Hindi"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "gold": [
+        "claim-6-English",
+        "claim-6-Hindi",
+        "claim-6-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-6-Hinglish",
+      "candidates": [
+        "claim-6-Hinglish",
+        "claim-6-English",
+        "claim-6-Hindi",
+        "claim-5-Hinglish",
+        "claim-0-Hinglish"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "gold": [
+        "claim-6-English",
+        "claim-6-Hindi",
+        "claim-6-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-7-English",
+      "candidates": [
+        "claim-7-Hinglish",
+        "claim-7-English",
+        "claim-10-English",
+        "claim-2-English",
+        "claim-5-English"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "English",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-7-Hindi",
+      "candidates": [
+        "claim-7-Hindi",
+        "claim-10-Hindi",
+        "claim-1-Hindi",
+        "claim-8-Hindi",
+        "claim-9-Hindi"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-7-Hinglish",
+      "candidates": [
+        "claim-7-Hinglish",
+        "claim-7-English",
+        "claim-1-Hinglish",
+        "claim-3-Hinglish",
+        "claim-2-Hinglish"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-8-English",
+      "candidates": [
+        "claim-8-English",
+        "claim-8-Hinglish",
+        "claim-3-English",
+        "claim-6-Hinglish",
+        "claim-3-Hinglish"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "English",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-8-Hindi",
+      "candidates": [
+        "claim-8-Hindi",
+        "claim-3-Hindi",
+        "claim-6-Hindi",
+        "claim-1-Hindi",
+        "claim-2-Hindi"
+      ],
+      "accepted": [
+        "claim-8-Hindi"
+      ],
+      "conflicting": [],
+      "outcome": "PARTIAL_SUPPORT",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-8-Hinglish",
+      "candidates": [
+        "claim-8-Hinglish",
+        "claim-3-Hinglish",
+        "claim-8-English",
+        "claim-3-English",
+        "claim-6-Hinglish"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-9-English",
+      "candidates": [
+        "claim-9-Hinglish",
+        "claim-9-English",
+        "claim-6-English",
+        "claim-10-English",
+        "claim-3-English"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "English",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-9-Hindi",
+      "candidates": [
+        "claim-9-Hindi",
+        "claim-6-English",
+        "claim-9-English",
+        "claim-5-Hinglish",
+        "claim-9-Hinglish"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-9-Hinglish",
+      "candidates": [
+        "claim-9-Hinglish",
+        "claim-9-English",
+        "claim-9-Hindi",
+        "claim-10-Hindi",
+        "claim-6-Hindi"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-10-English",
+      "candidates": [
+        "claim-10-English",
+        "claim-10-Hinglish",
+        "claim-6-English",
+        "claim-8-Hinglish",
+        "claim-3-English"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "English",
+      "split": "final-heldout",
+      "gold": [
+        "claim-10-English",
+        "claim-10-Hindi",
+        "claim-10-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-10-Hindi",
+      "candidates": [
+        "claim-10-Hindi",
+        "claim-9-Hindi",
+        "claim-11-Hindi",
+        "claim-1-Hindi",
+        "claim-8-Hindi"
+      ],
+      "accepted": [
+        "claim-10-Hindi"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "gold": [
+        "claim-10-English",
+        "claim-10-Hindi",
+        "claim-10-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-10-Hinglish",
+      "candidates": [
+        "claim-10-Hinglish",
+        "claim-9-Hinglish",
+        "claim-10-English",
+        "claim-1-Hinglish",
+        "claim-2-Hinglish"
+      ],
+      "accepted": [],
+      "conflicting": [],
+      "outcome": "NO_RELEVANT_EVIDENCE",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "gold": [
+        "claim-10-English",
+        "claim-10-Hindi",
+        "claim-10-Hinglish"
+      ]
+    },
+    {
+      "id": "claim-11-English",
+      "candidates": [
+        "claim-11-Hinglish",
+        "claim-11-English",
+        "claim-2-English",
+        "claim-10-English",
+        "claim-8-English"
+      ],
+      "accepted": [
+        "claim-11-English"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "English",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-11-Hindi",
+      "candidates": [
+        "claim-11-Hindi",
+        "claim-1-Hindi",
+        "claim-2-Hindi",
+        "claim-8-Hindi",
+        "claim-10-Hindi"
+      ],
+      "accepted": [
+        "claim-11-Hindi"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "gold": []
+    },
+    {
+      "id": "claim-11-Hinglish",
+      "candidates": [
+        "claim-11-Hinglish",
+        "claim-11-English",
+        "claim-6-Hinglish",
+        "claim-11-Hindi",
+        "claim-4-Hinglish"
+      ],
+      "accepted": [
+        "claim-11-Hinglish"
+      ],
+      "conflicting": [],
+      "outcome": "RELEVANT_SUPPORT",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "gold": []
+    }
+  ],
+  "supportSource": "fb27410"
+}

@@ -1,5 +1,9 @@
 # Owner preferences and boundaries
 
+## Phase6.6.4 owner requirements
+
+Perform actual bounded offline model inference rather than metadata-only comparisons. Prefer smaller useful components and preserve Windows/no-Docker operation. Preserve independent heldout truth and all historical failures; counts/encoding variants are not independent layouts. Never invent spaces, numeric corrections, issuer authenticity or quality claims. Keep indexing/generation restrictions and prior automatic-review blocks in force. Owner paused and explicitly requested resumption; interruption is not acceptance or cancellation. [Current report](../planning/PHASE664_ACCEPTANCE.md).
+
 Phase6.6.1: safe independent synthetic testing and minimal generalizable fixes; preserve frozen heldout separation. No real owner document access without specific renewed authorization, no real indexing/external generation, no Phase7/8. Deliver actual weaknesses and clear private retest steps.
 
 Phase6.6 explicitly authorized: straightforward local-first reusable retrieval; no unnecessary RAG/LLM, new permanent DB or paid APIs. Exact deterministic grades/funds/checklists; complete bounded evidence and protected derivative indexes. Foundation does not authorize Phase7/8. See [current acceptance](../planning/PHASE66_ACCEPTANCE.md).

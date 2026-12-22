@@ -67,6 +67,25 @@ def text_sources(textpage, raw_text, number, width, height):
         if span:
             offset = span[1]
         l,b,r,t = min(x[0] for x in boxes),min(x[1] for x in boxes),max(x[2] for x in boxes),max(x[3] for x in boxes)
+        # Preserve real character boxes as cell/region fragments. Native table
+        # parsing must not invent cell boxes or unnecessarily invoke image OCR.
+        import statistics
+        widths=[box[2]-box[0] for char,box in group if char.strip() and box[2]>box[0]]
+        gap_limit=max(10,statistics.median(widths)*3.5) if widths else 10
+        segments=[]; segment=[]; previous=None
+        for char,box in group:
+            boundary=char in ('|','\t') or (previous is not None and char.strip() and box[0]-previous>gap_limit)
+            if boundary and segment:segments.append(segment);segment=[]
+            if char not in ('|','\t'):segment.append((char,box))
+            if char.strip():previous=box[2]
+        if segment:segments.append(segment)
+        fragments=[]
+        if len(segments)>1:
+            for segment in segments[:32]:
+                value=''.join(c for c,_ in segment).strip(); valid=[box for c,box in segment if c.strip() and box[2]>box[0] and box[3]>box[1]]
+                if not value or not valid:continue
+                ll,bb,rr,tt=min(x[0] for x in valid),min(x[1] for x in valid),max(x[2] for x in valid),max(x[3] for x in valid)
+                fragments.append(dict(text=value,bbox=[[ll,height-tt],[rr,height-tt],[rr,height-bb],[ll,height-bb]],method='pdf-text-fragment'))
         sources.append(Source(page=number,text=text[:2000],span=span,
-            bbox=[[l,height-t],[r,height-t],[r,height-b],[l,height-b]],method='pdf-text'))
+            bbox=[[l,height-t],[r,height-t],[r,height-b],[l,height-b]],method='pdf-text',fragments=fragments))
     return reading_order(sources,width)

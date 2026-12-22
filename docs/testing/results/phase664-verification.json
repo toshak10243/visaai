@@ -1,0 +1,41 @@
+{
+  "syntheticOnly": true,
+  "backendFull": {
+    "suites": 46,
+    "testsPassed": 492
+  },
+  "backendFinalFocused": {
+    "suites": 3,
+    "testsPassed": 51,
+    "overlapsFull": true
+  },
+  "python": {
+    "testsPassed": 205,
+    "subtestsPassed": 4,
+    "knownWarnings": 1,
+    "elapsedTimeNotCapacityEvidence": true
+  },
+  "frontend": {
+    "build": true,
+    "typecheck": true,
+    "lint": true,
+    "workspaceChecksPassed": 74
+  },
+  "browser": {
+    "checks": 496,
+    "roleRoutePairs": 62,
+    "evidence": "phase65-phase664-browser.json",
+    "notFullIndexedJourney": true
+  },
+  "models": {
+    "offlineComponents": 4,
+    "verifiedFiles": 23,
+    "alwaysOnAdoptions": 0
+  },
+  "newIndexCreated": false,
+  "externalGeneration": false,
+  "realOwnerSamplesAccessed": false,
+  "previousBlockedGroupsRetried": false,
+  "productionReadiness": false,
+  "accuracyAcceptance": false
+}

@@ -1,0 +1,383 @@
+{
+  "syntheticOnly": true,
+  "exposed": true,
+  "cachedOcr": true,
+  "oracleCropNotEndToEnd": true,
+  "records": [
+    {
+      "id": "academic-5-png",
+      "mode": "full-page",
+      "cells": [
+        [
+          "ACADEMIC TRANSCRIPT",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Student Name:",
+          "Specimen Cedar 5",
+          "",
+          ""
+        ],
+        [
+          "Institution:",
+          "Fictional Beacon College 5",
+          "",
+          ""
+        ],
+        [
+          "Passing Year:",
+          "2023",
+          "",
+          ""
+        ],
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Data Structures",
+          "100",
+          "86",
+          ""
+        ],
+        [
+          "Earth",
+          "100",
+          "77",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "annotatedCells": 9,
+      "orderedCellsMatched": 0
+    },
+    {
+      "id": "academic-5-png",
+      "mode": "oracle-table-region",
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          ""
+        ],
+        [
+          "Data Structures",
+          "100",
+          "86",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Earth Sciences",
+          "100",
+          "77",
+          ""
+        ]
+      ],
+      "annotatedCells": 9,
+      "orderedCellsMatched": 3
+    },
+    {
+      "id": "academic-6-png",
+      "mode": "full-page",
+      "cells": [
+        [
+          "ACADEMIC TRANSCRIPT",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Student Name: Specimen Cedar 6",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Institution: Fictional Beacon College 6",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Passing Year: 2023",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Subject",
+          "Maximum",
+          "",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          "",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "",
+          "81"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "annotatedCells": 9,
+      "orderedCellsMatched": 1
+    },
+    {
+      "id": "academic-6-png",
+      "mode": "oracle-table-region",
+      "cells": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Civics",
+          "100",
+          ""
+        ],
+        [
+          "Statistics",
+          "100",
+          "81"
+        ]
+      ],
+      "annotatedCells": 9,
+      "orderedCellsMatched": 9
+    },
+    {
+      "id": "financial-4-png",
+      "mode": "full-page",
+      "cells": [
+        [
+          "BANK STATEMENT",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Account Holder:",
+          "Specimen Rowan 4",
+          "",
+          ""
+        ],
+        [
+          "Bank Name:",
+          "Fictional Harbor Bank 4",
+          "",
+          ""
+        ],
+        [
+          "Currency:",
+          "EUR",
+          "",
+          ""
+        ],
+        [
+          "Date",
+          "Description",
+          "Amount",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "2025-03-04",
+          "Study grant",
+          "240.00",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "annotatedCells": 9,
+      "orderedCellsMatched": 0
+    },
+    {
+      "id": "financial-4-png",
+      "mode": "oracle-table-region",
+      "cells": [
+        [
+          "Date",
+          "Description",
+          "Amount",
+          ""
+        ],
+        [
+          "2025-03-04",
+          "Study grant",
+          "240.00",
+          ""
+        ],
+        [
+          "2025-03-19",
+          "Rail ticket",
+          "67.25",
+          ""
+        ]
+      ],
+      "annotatedCells": 9,
+      "orderedCellsMatched": 3
+    }
+  ]
+}

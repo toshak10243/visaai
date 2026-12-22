@@ -1,0 +1,44 @@
+{
+  "model": "PaddlePaddle/PP-DocLayout-S",
+  "revision": "8ac289e66575bb9bba6e15c53719d8b15cc9b3b2",
+  "license": "apache-2.0",
+  "files": [
+    {
+      "rfilename": "README.md",
+      "blobId": "e08620abd7706f53567c6123596b02809e5a9b91",
+      "size": 7298,
+      "verifiedSha256": "d8d4f20e0d2c2e091f87adbf62b99ccbcd5230ef2239ee09dfc3056b0e0999f2"
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "436e96f29b801071ebaa2b8126e9c6e76c5e0476",
+      "size": 4715,
+      "verifiedSha256": "45f5757daf01694c4adba0eba7ff2854caf011f02c91bdbd2ef6eb06d7a0f488"
+    },
+    {
+      "rfilename": "inference.json",
+      "blobId": "6178df1e64b9c8e99b8955db7a20ecc17ae8559b",
+      "size": 339876,
+      "verifiedSha256": "ac09e931895d4c442e5379ab3b7e9b583baf288e816ab7675ca519da9eb2a9d7"
+    },
+    {
+      "rfilename": "inference.pdiparams",
+      "blobId": "fb54fd635511c098a8a7eccc81a1dda5fd0baaea",
+      "size": 4804904,
+      "lfs": {
+        "sha256": "491c3382d84ca04d2033afbee0c105942ed82fea392bb4a19170646adebe088a",
+        "size": 4804904,
+        "pointerSize": 132
+      },
+      "verifiedSha256": "491c3382d84ca04d2033afbee0c105942ed82fea392bb4a19170646adebe088a"
+    },
+    {
+      "rfilename": "inference.yml",
+      "blobId": "f0995b690b0ed7a9d37786cdee8f204bc16230e0",
+      "size": 1579,
+      "verifiedSha256": "6f690098c438214c67822239a568f0bc2bbe97a8f02fba93e492d4f2c47523c3"
+    }
+  ],
+  "remoteCode": false,
+  "existingPaddleEnvironment": true
+}

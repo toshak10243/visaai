@@ -1,4 +1,4 @@
-import { assessSupport } from "./knowledge.support";
+import { assessSupport, describeEvidenceQuery } from "./knowledge.support";
 const source = { page: 1, method: "synthetic" };
 const chunks = [
   {
@@ -139,6 +139,24 @@ describe("evidence support separate from candidate ranking", () => {
       }).accepted,
     ).toEqual([]);
   });
+  it.each(["never", "not", "nahi"])(
+    "rejects positive use of a negative source: %s",
+    (negation) => {
+      const c = {
+        id: "negative",
+        section: "projects",
+        text: `Python project ${negation} uses Java.`,
+        source,
+      };
+      expect(
+        assessSupport("Python project uses Java", [c], {
+          id: "negative",
+          score: 0.99,
+          margin: 0.3,
+        }).accepted,
+      ).toEqual([]);
+    },
+  );
   it("keeps a printed camel-case project name usable without inventing attributes", () => {
     const c = {
       id: "c",
@@ -153,4 +171,101 @@ describe("evidence support separate from candidate ranking", () => {
       assessSupport("Python solar backend project uses COBOL", [c]).accepted,
     ).toEqual([]);
   });
+  it("normalizes common linguistic concepts without translating unknown entities", () => {
+    const query = "SQL anubhav at UnknownCompany 2024";
+    const trace = describeEvidenceQuery(query);
+    expect(trace.originalQuery).toBe(query);
+    expect(trace.normalizedTerms).toEqual(
+      expect.arrayContaining(["sql", "employment", "unknowncompany", "2024"]),
+    );
+    expect(trace.translationVerified).toBe(false);
+    expect(
+      describeEvidenceQuery(
+        "constructor prototype toString",
+      ).normalizedTerms.every((t) => typeof t === "string"),
+    ).toBe(true);
+    const c = {
+      id: "generic",
+      section: "employment",
+      text: "Employment as a technical writer included SQL documentation.",
+      source,
+    };
+    expect(assessSupport("technical writing ka kaam", [c]).accepted).toEqual([
+      c,
+    ]);
+    expect(assessSupport("SQL anubhav", [c]).accepted).toEqual([c]);
+    expect(
+      assessSupport("SQL anubhav at FictionalOtherCompany", [c]).accepted,
+    ).toEqual([]);
+    expect(assessSupport("तकनीकी लिखने की नौकरी", [c]).accepted).toEqual([c]);
+    expect(
+      assessSupport("तकनीकी लिखने की नौकरी परमाणु", [c], {
+        id: "generic",
+        score: 0.999,
+        margin: 0.5,
+      }).accepted,
+    ).toEqual([]);
+  });
+  it("surfaces scoped structured conflicts without requiring the word conflict", () => {
+    const facts = [
+      {
+        subject: "employment:Fictional Studio",
+        predicate: "role",
+        scope: "2023-01/2024-01",
+        value: "Analyst",
+      },
+    ];
+    const a = {
+      id: "a",
+      section: "employment",
+      text: "Analyst at Fictional Studio",
+      source,
+      facts,
+    };
+    const b = {
+      id: "b",
+      section: "employment",
+      text: "Designer at Fictional Studio",
+      source,
+      facts: [{ ...facts[0], value: "Designer" }],
+    };
+    const result = assessSupport("Analyst employment", [a, b]);
+    expect(result.accepted).toEqual([]);
+    expect(result.conflicting.map((c) => c.id)).toEqual(["a", "b"]);
+    expect(result.outcome).toBe("CONFLICTING_EVIDENCE");
+    expect(
+      assessSupport("Analyst employment", [
+        a,
+        { ...b, facts: [{ ...b.facts[0], scope: "2024-01/2025-01" }] },
+      ]).accepted,
+    ).toEqual([a]);
+    expect(
+      assessSupport("Analyst employment", [
+        a,
+        {
+          ...b,
+          facts: [{ ...b.facts[0], subject: "employment:Different Studio" }],
+        },
+      ]).accepted,
+    ).toEqual([a]);
+  });
+  it.each([
+    "Python project परमाणु अनुसंधान",
+    "Python project नोबेल पुरस्कार",
+    "Python project गारंटी",
+  ])(
+    "does not discard an unsupported native-script constraint: %s",
+    (query) => {
+      const c = {
+        id: "c",
+        section: "projects",
+        text: "Built a Python project.",
+        source,
+      };
+      expect(
+        assessSupport(query, [c], { id: "c", score: 0.999, margin: 0.5 })
+          .accepted,
+      ).toEqual([]);
+    },
+  );
 });

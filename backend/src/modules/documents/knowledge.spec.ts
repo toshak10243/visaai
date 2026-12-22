@@ -7,6 +7,51 @@ import {
 import { KnowledgeService } from "./knowledge.service";
 import { knowledgeRoute } from "./knowledge.routing";
 describe("protected knowledge contracts", () => {
+  it("binds relationship metadata to complete structured records, never incomplete dates", () => {
+    const source = {
+      page: 1,
+      method: "reviewed-structured",
+      text: "Fictional confirmed record",
+    };
+    const data = {
+      fields: [],
+      resume: {
+        employment: [
+          {
+            organization: "Fictional Studio",
+            title: "Analyst",
+            startMonth: "2022-01",
+            endMonth: "2024-01",
+            source,
+            responsibilities: ["Prepared technical reports."],
+          },
+        ],
+      },
+    };
+    const chunks = knowledgeChunks(data, {
+      resumeCorrections: { "employment.0.title": "Analyst" },
+    });
+    expect(chunks.length).toBeGreaterThan(0);
+    expect(
+      chunks.every(
+        (c) =>
+          c.facts?.[0].value === "Analyst" &&
+          c.facts[0].scope === "2022-01/2024-01" &&
+          c.valueOrigin === "student-corrected",
+      ),
+    ).toBe(true);
+    expect(
+      knowledgeChunks({
+        ...data,
+        resume: {
+          employment: [{ ...data.resume.employment[0], endMonth: undefined }],
+        },
+      }).every((c) => !c.facts),
+    ).toBe(true);
+    expect(chunks.every((c) => c.source.method === "reviewed-structured")).toBe(
+      true,
+    );
+  });
   const source = {
     page: 2,
     text: "Printed evidence",

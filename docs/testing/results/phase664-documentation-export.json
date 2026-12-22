@@ -1,0 +1,14 @@
+{
+  "markdown_files": 143,
+  "zip_entries": 144,
+  "redacted_documents": 11,
+  "legacy_cp1252_transcoded": [
+    "docs/planning/DASHBOARD_REDESIGN_20261214.md"
+  ],
+  "originals_unchanged": true,
+  "sha256": "8f1af610ac92078c26360abd0a5ae546dcd11b11549341858e89f5788041c344",
+  "zip_integrity": "passed",
+  "sanitized_payload_verification": "passed",
+  "localZip": ".local-tools/documentation-exports/DigiAbroad_Project_Documentation_2026-12-22.zip",
+  "ignoredZipNotCommitted": true
+}

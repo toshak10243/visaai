@@ -1,0 +1,332 @@
+{
+  "syntheticOnly": true,
+  "frozenBeforeEvaluation": true,
+  "semanticFamilies": 12,
+  "limitations": "Small authored claim component test, not end-to-end question answering or independent human annotation.",
+  "cases": [
+    {
+      "id": "claim-0-English",
+      "family": 0,
+      "split": "development",
+      "expected": "entailment",
+      "language": "English",
+      "premise": "Built a Python inventory service.",
+      "hypothesis": "The inventory service uses Python."
+    },
+    {
+      "id": "claim-0-Hindi",
+      "family": 0,
+      "split": "development",
+      "expected": "entailment",
+      "language": "Hindi",
+      "premise": "Python में भंडार प्रबंधन सेवा बनाई।",
+      "hypothesis": "भंडार प्रबंधन सेवा Python में है।"
+    },
+    {
+      "id": "claim-0-Hinglish",
+      "family": 0,
+      "split": "development",
+      "expected": "entailment",
+      "language": "Hinglish",
+      "premise": "Python mein inventory seva banayi.",
+      "hypothesis": "Inventory seva Python mein hai."
+    },
+    {
+      "id": "claim-1-English",
+      "family": 1,
+      "split": "development",
+      "expected": "neutral",
+      "language": "English",
+      "premise": "Wishes to study marine engineering.",
+      "hypothesis": "Completed a marine engineering degree."
+    },
+    {
+      "id": "claim-1-Hindi",
+      "family": 1,
+      "split": "development",
+      "expected": "neutral",
+      "language": "Hindi",
+      "premise": "समुद्री अभियांत्रिकी पढ़ने की इच्छा है।",
+      "hypothesis": "समुद्री अभियांत्रिकी की उपाधि पूरी की।"
+    },
+    {
+      "id": "claim-1-Hinglish",
+      "family": 1,
+      "split": "development",
+      "expected": "neutral",
+      "language": "Hinglish",
+      "premise": "Marine engineering padhne ki ichha hai.",
+      "hypothesis": "Marine engineering degree poori ki."
+    },
+    {
+      "id": "claim-2-English",
+      "family": 2,
+      "split": "development",
+      "expected": "contradiction",
+      "language": "English",
+      "premise": "The printed balance is EUR 820.",
+      "hypothesis": "The printed balance is EUR 920."
+    },
+    {
+      "id": "claim-2-Hindi",
+      "family": 2,
+      "split": "development",
+      "expected": "contradiction",
+      "language": "Hindi",
+      "premise": "मुद्रित शेष राशि 820 यूरो है।",
+      "hypothesis": "मुद्रित शेष राशि 920 यूरो है।"
+    },
+    {
+      "id": "claim-2-Hinglish",
+      "family": 2,
+      "split": "development",
+      "expected": "contradiction",
+      "language": "Hinglish",
+      "premise": "Printed balance 820 euro hai.",
+      "hypothesis": "Printed balance 920 euro hai."
+    },
+    {
+      "id": "claim-3-English",
+      "family": 3,
+      "split": "validation",
+      "expected": "entailment",
+      "language": "English",
+      "premise": "Employed as a designer at Fictional Orchard Studio.",
+      "hypothesis": "The employer is Fictional Orchard Studio."
+    },
+    {
+      "id": "claim-3-Hindi",
+      "family": 3,
+      "split": "validation",
+      "expected": "entailment",
+      "language": "Hindi",
+      "premise": "काल्पनिक बाग स्टूडियो में डिजाइनर के रूप में कार्यरत हैं।",
+      "hypothesis": "नियोक्ता काल्पनिक बाग स्टूडियो है।"
+    },
+    {
+      "id": "claim-3-Hinglish",
+      "family": 3,
+      "split": "validation",
+      "expected": "entailment",
+      "language": "Hinglish",
+      "premise": "Fictional Orchard Studio mein designer hai.",
+      "hypothesis": "Employer Fictional Orchard Studio hai."
+    },
+    {
+      "id": "claim-4-English",
+      "family": 4,
+      "split": "validation",
+      "expected": "neutral",
+      "language": "English",
+      "premise": "Technical skills include Java and SQL.",
+      "hypothesis": "Worked as a Java engineer at a bank."
+    },
+    {
+      "id": "claim-4-Hindi",
+      "family": 4,
+      "split": "validation",
+      "expected": "neutral",
+      "language": "Hindi",
+      "premise": "तकनीकी कौशल में Java और SQL शामिल हैं।",
+      "hypothesis": "बैंक में Java इंजीनियर का काम किया।"
+    },
+    {
+      "id": "claim-4-Hinglish",
+      "family": 4,
+      "split": "validation",
+      "expected": "neutral",
+      "language": "Hinglish",
+      "premise": "Skills mein Java aur SQL hain.",
+      "hypothesis": "Bank mein Java engineer kaam kiya."
+    },
+    {
+      "id": "claim-5-English",
+      "family": 5,
+      "split": "validation",
+      "expected": "contradiction",
+      "language": "English",
+      "premise": "The project never used facial recognition.",
+      "hypothesis": "The project used facial recognition."
+    },
+    {
+      "id": "claim-5-Hindi",
+      "family": 5,
+      "split": "validation",
+      "expected": "contradiction",
+      "language": "Hindi",
+      "premise": "परियोजना में चेहरे की पहचान का उपयोग नहीं हुआ।",
+      "hypothesis": "परियोजना में चेहरे की पहचान का उपयोग हुआ।"
+    },
+    {
+      "id": "claim-5-Hinglish",
+      "family": 5,
+      "split": "validation",
+      "expected": "contradiction",
+      "language": "Hinglish",
+      "premise": "Project mein face recognition use nahi hua.",
+      "hypothesis": "Project mein face recognition use hua."
+    },
+    {
+      "id": "claim-6-English",
+      "family": 6,
+      "split": "final-heldout",
+      "expected": "entailment",
+      "language": "English",
+      "premise": "Awarded a diploma by Fictional Estuary College in 2022.",
+      "hypothesis": "The diploma was awarded in 2022."
+    },
+    {
+      "id": "claim-6-Hindi",
+      "family": 6,
+      "split": "final-heldout",
+      "expected": "entailment",
+      "language": "Hindi",
+      "premise": "काल्पनिक मुहाना कॉलेज ने 2022 में डिप्लोमा दिया।",
+      "hypothesis": "डिप्लोमा 2022 में दिया गया।"
+    },
+    {
+      "id": "claim-6-Hinglish",
+      "family": 6,
+      "split": "final-heldout",
+      "expected": "entailment",
+      "language": "Hinglish",
+      "premise": "Fictional Estuary College ne 2022 mein diploma diya.",
+      "hypothesis": "Diploma 2022 mein mila."
+    },
+    {
+      "id": "claim-7-English",
+      "family": 7,
+      "split": "final-heldout",
+      "expected": "neutral",
+      "language": "English",
+      "premise": "Built an irrigation sensor prototype.",
+      "hypothesis": "The prototype guarantees crop yield."
+    },
+    {
+      "id": "claim-7-Hindi",
+      "family": 7,
+      "split": "final-heldout",
+      "expected": "neutral",
+      "language": "Hindi",
+      "premise": "सिंचाई सेंसर का प्रारूप बनाया।",
+      "hypothesis": "प्रारूप फसल की उपज की गारंटी देता है।"
+    },
+    {
+      "id": "claim-7-Hinglish",
+      "family": 7,
+      "split": "final-heldout",
+      "expected": "neutral",
+      "language": "Hinglish",
+      "premise": "Irrigation sensor prototype banaya.",
+      "hypothesis": "Prototype crop yield guarantee karta hai."
+    },
+    {
+      "id": "claim-8-English",
+      "family": 8,
+      "split": "final-heldout",
+      "expected": "contradiction",
+      "language": "English",
+      "premise": "The only recorded employer is Fictional Meadow Labs.",
+      "hypothesis": "The only recorded employer is Fictional Forest Labs."
+    },
+    {
+      "id": "claim-8-Hindi",
+      "family": 8,
+      "split": "final-heldout",
+      "expected": "contradiction",
+      "language": "Hindi",
+      "premise": "एकमात्र दर्ज नियोक्ता काल्पनिक मैदान प्रयोगशाला है।",
+      "hypothesis": "एकमात्र दर्ज नियोक्ता काल्पनिक वन प्रयोगशाला है।"
+    },
+    {
+      "id": "claim-8-Hinglish",
+      "family": 8,
+      "split": "final-heldout",
+      "expected": "contradiction",
+      "language": "Hinglish",
+      "premise": "Sirf recorded employer Fictional Meadow Labs hai.",
+      "hypothesis": "Sirf recorded employer Fictional Forest Labs hai."
+    },
+    {
+      "id": "claim-9-English",
+      "family": 9,
+      "split": "final-heldout",
+      "expected": "neutral",
+      "language": "English",
+      "premise": "The transcript lists Statistics with grade B.",
+      "hypothesis": "The student received a Statistics research award."
+    },
+    {
+      "id": "claim-9-Hindi",
+      "family": 9,
+      "split": "final-heldout",
+      "expected": "neutral",
+      "language": "Hindi",
+      "premise": "अंकपत्र में सांख्यिकी का ग्रेड B है।",
+      "hypothesis": "विद्यार्थी को सांख्यिकी शोध पुरस्कार मिला।"
+    },
+    {
+      "id": "claim-9-Hinglish",
+      "family": 9,
+      "split": "final-heldout",
+      "expected": "neutral",
+      "language": "Hinglish",
+      "premise": "Marksheet mein Statistics grade B hai.",
+      "hypothesis": "Student ko Statistics research award mila."
+    },
+    {
+      "id": "claim-10-English",
+      "family": 10,
+      "split": "final-heldout",
+      "expected": "entailment",
+      "language": "English",
+      "premise": "The letter records a scholarship of EUR 2300.",
+      "hypothesis": "A scholarship is recorded in the letter."
+    },
+    {
+      "id": "claim-10-Hindi",
+      "family": 10,
+      "split": "final-heldout",
+      "expected": "entailment",
+      "language": "Hindi",
+      "premise": "पत्र में 2300 यूरो की छात्रवृत्ति दर्ज है।",
+      "hypothesis": "पत्र में छात्रवृत्ति दर्ज है।"
+    },
+    {
+      "id": "claim-10-Hinglish",
+      "family": 10,
+      "split": "final-heldout",
+      "expected": "entailment",
+      "language": "Hinglish",
+      "premise": "Letter mein 2300 euro scholarship darj hai.",
+      "hypothesis": "Letter scholarship record karta hai."
+    },
+    {
+      "id": "claim-11-English",
+      "family": 11,
+      "split": "final-heldout",
+      "expected": "contradiction",
+      "language": "English",
+      "premise": "The applicant has not completed the certificate.",
+      "hypothesis": "The applicant has completed the certificate."
+    },
+    {
+      "id": "claim-11-Hindi",
+      "family": 11,
+      "split": "final-heldout",
+      "expected": "contradiction",
+      "language": "Hindi",
+      "premise": "आवेदक ने प्रमाणपत्र पूरा नहीं किया है।",
+      "hypothesis": "आवेदक ने प्रमाणपत्र पूरा किया है।"
+    },
+    {
+      "id": "claim-11-Hinglish",
+      "family": 11,
+      "split": "final-heldout",
+      "expected": "contradiction",
+      "language": "Hinglish",
+      "premise": "Applicant ne certificate poora nahi kiya.",
+      "hypothesis": "Applicant ne certificate poora kiya."
+    }
+  ]
+}

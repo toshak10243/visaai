@@ -1,5 +1,17 @@
 # DigiAbroad documentation index
 
+## Phase 6.6.4 delivery / open accuracy gates
+
+- [Acceptance and remaining work](planning/PHASE664_ACCEPTANCE.md)
+- [Complete root-cause audit](testing/PHASE664_FAILURE_AUDIT.md) and [all after outcomes](testing/results/phase664-regression-summary.json)
+- [Local document model comparison](testing/LOCAL_DOCUMENT_MODEL_COMPARISON.md)
+- [Table model comparison](testing/TABLE_MODEL_COMPARISON.md)
+- [Multilingual retrieval](testing/MULTILINGUAL_RETRIEVAL_COMPARISON.md)
+- [Evidence entailment](testing/EVIDENCE_ENTAILMENT_EVALUATION.md)
+- [New frozen document results](testing/results/phase664-new-document-summary.json)
+
+No final accuracy/production acceptance or Phase7/8 start. Historical reports below remain unchanged evidence for their own scope.
+
 ## Phase 6.6.3 current evidence
 
 - [Acceptance](planning/PHASE663_ACCEPTANCE.md) and [complete failure register](testing/PHASE663_BUG_REGISTER.md).

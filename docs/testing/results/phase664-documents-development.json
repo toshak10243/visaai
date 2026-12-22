@@ -1,0 +1,390 @@
+{
+  "syntheticOnly": true,
+  "split": "development",
+  "records": [
+    {
+      "id": "development-00",
+      "split": "development",
+      "format": "pdf",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 101",
+          "actual": "Specimen Juniper 101",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Estuary 101",
+          "actual": "Fictional Estuary 101",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2024",
+          "actual": "2024",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Applied\nEthics",
+          "90",
+          "71"
+        ],
+        [
+          "Cultural Studies",
+          "90",
+          ""
+        ]
+      ],
+      "actualTables": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Applied Ethics",
+          "90",
+          "71",
+          "Cultural Studies",
+          "90",
+          ""
+        ]
+      ],
+      "classification": "academic",
+      "family": "academic",
+      "timings": {
+        "localExtractionMs": 119.45,
+        "parsingValidationMs": 88.95,
+        "secondaryOrchestrationMs": 0.05
+      },
+      "externalRequests": 0,
+      "durationMs": 1230.81199999433
+    },
+    {
+      "id": "development-01",
+      "split": "development",
+      "format": "docx",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 102",
+          "actual": "Specimen Juniper 102",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Estuary 102",
+          "actual": "Fictional Estuary 102",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 8,
+      "expectedTable": [
+        [
+          "Description",
+          "Credit",
+          "Debit"
+        ],
+        [
+          "Research\ngrant",
+          "375.00",
+          ""
+        ],
+        [
+          "Travel",
+          "",
+          "82.50"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Description",
+          "Credit",
+          "Debit",
+          "Research\ngrant",
+          "375.00",
+          "",
+          "Travel",
+          "",
+          "82.50"
+        ]
+      ],
+      "classification": "financial",
+      "family": "financial",
+      "timings": {
+        "localExtractionMs": 303.06,
+        "parsingValidationMs": 18.75,
+        "secondaryOrchestrationMs": 0.14
+      },
+      "externalRequests": 0,
+      "durationMs": 323.11709999339655
+    },
+    {
+      "id": "development-02",
+      "split": "development",
+      "format": "png",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 103",
+          "actual": "Specimen Juniper 103",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Estuary 103",
+          "actual": "Fictional Estuary 103",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2024",
+          "actual": "2024",
+          "matched": true
+        }
+      },
+      "annotatedCells": 12,
+      "matchedCells": 12,
+      "expectedTable": [
+        [
+          "Code",
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "S17",
+          "History",
+          "69",
+          "90"
+        ],
+        [
+          "S22",
+          "Statistics",
+          "",
+          "90"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Code",
+          "Subject",
+          "Obtained",
+          "Maximum",
+          "S17",
+          "History",
+          "69",
+          "90",
+          "S22",
+          "Statistics",
+          "",
+          "90"
+        ]
+      ],
+      "classification": "academic",
+      "family": "academic",
+      "timings": {
+        "localExtractionMs": 14381.61,
+        "parsingValidationMs": 16.85,
+        "secondaryOrchestrationMs": 0.14
+      },
+      "externalRequests": 0,
+      "durationMs": 14403.940799995326
+    },
+    {
+      "id": "development-03",
+      "split": "development",
+      "format": "jpeg",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 104",
+          "actual": "Specimen Juniper 104",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Estuary 104",
+          "actual": "Fictional Estuary 104",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Equipment",
+          "812.75",
+          "EUR"
+        ],
+        [
+          "Books",
+          "39.25",
+          "EUR"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Description",
+          "Amount",
+          "Currency",
+          "Equipment",
+          "812.75",
+          "EUR",
+          "Books",
+          "39.25",
+          "EUR"
+        ]
+      ],
+      "classification": "financial",
+      "family": "financial",
+      "timings": {
+        "localExtractionMs": 10432.24,
+        "parsingValidationMs": 9.29,
+        "secondaryOrchestrationMs": 0.1
+      },
+      "externalRequests": 0,
+      "durationMs": 10444.086600036826
+    },
+    {
+      "id": "development-04",
+      "split": "development",
+      "format": "scanned-pdf",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 105",
+          "actual": "Specimen Juniper 105",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Estuary 105",
+          "actual": "Fictional Estuary105",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2024",
+          "actual": "2024",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Design",
+          "4",
+          "A"
+        ],
+        [
+          "Research Methods",
+          "3",
+          "B"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Subject",
+          "Credits",
+          "Grade",
+          "Design",
+          "4",
+          "A",
+          "Research Methods",
+          "3",
+          "B"
+        ]
+      ],
+      "classification": "academic",
+      "family": "academic",
+      "timings": {
+        "localExtractionMs": 13704.63,
+        "parsingValidationMs": 10.79,
+        "secondaryOrchestrationMs": 0.14
+      },
+      "externalRequests": 0,
+      "durationMs": 13720.779999974184
+    },
+    {
+      "id": "development-05",
+      "split": "development",
+      "format": "hybrid-pdf",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 106",
+          "actual": "Specimen Juniper 106",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Estuary 106",
+          "actual": "Fictional Estuary 106",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Folders",
+          "7",
+          "2.50"
+        ],
+        [
+          "Pencils",
+          "12",
+          "1.25"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Item",
+          "Quantity",
+          "Price",
+          "Folders",
+          "7",
+          "2.50",
+          "Pencils",
+          "12",
+          "1.25"
+        ]
+      ],
+      "classification": "financial",
+      "family": "financial",
+      "timings": {
+        "localExtractionMs": 30531.92,
+        "parsingValidationMs": 5.13,
+        "secondaryOrchestrationMs": 0.07
+      },
+      "externalRequests": 0,
+      "durationMs": 30539.96109997388
+    }
+  ]
+}

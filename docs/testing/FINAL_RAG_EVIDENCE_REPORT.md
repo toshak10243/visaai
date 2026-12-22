@@ -1,5 +1,9 @@
 # Final RAG evidence report - Phase 6.6.3
 
+## Current Phase6.6.4 evidence and recall limitation
+
+[Acceptance](../planning/PHASE664_ACCEPTANCE.md), [exposed results](results/phase664-exposed-retrieval.json), [new claim-derived results](results/phase664-retrieval-results.json). Exposed positives56/100, negative rejection100/100; Hindi positives2/40 and Hinglish15/20. Six old valid rejections fixed, fourteen unresolved;30previously accepted Hindi queries now abstain. New12positive/24negative claim cases: candidateR@1=100%, positive support7/12, negatives24/24. Exact baseline support on same inputs accepted9/12positives but falsely accepted7/24negatives; current0false acceptances in this sample. Do not call ranking support or hide recall loss. Optional scoped structured conflict metadata is not arbitrary NLI. No real/private index or generation activated. [Model/NLI comparison](EVIDENCE_ENTAILMENT_EVALUATION.md).
+
 22 December 2026. Synthetic, local, no generation. Final evidence acceptance remains open. Baseline `11b56d2`. Ranking and usable support are measured separately; neither establishes real-world factual truth.
 
 ## Implementation

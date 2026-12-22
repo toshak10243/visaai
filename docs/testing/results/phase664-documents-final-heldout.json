@@ -1,0 +1,786 @@
+{
+  "syntheticOnly": true,
+  "split": "final-heldout",
+  "records": [
+    {
+      "id": "final-heldout-12",
+      "split": "final-heldout",
+      "format": "png",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 113",
+          "actual": "Specimen Juniper 113",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Estuary 113",
+          "actual": "Fictional Estuary 113",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2024",
+          "actual": "2024",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Applied\nEthics",
+          "90",
+          "71"
+        ],
+        [
+          "Cultural Studies",
+          "90",
+          ""
+        ]
+      ],
+      "actualTables": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Applied Ethics",
+          "90",
+          "71",
+          "Cultural Studies",
+          "90",
+          ""
+        ]
+      ],
+      "classification": "academic",
+      "family": "academic",
+      "timings": {
+        "localExtractionMs": 4875.78,
+        "parsingValidationMs": 36.93,
+        "secondaryOrchestrationMs": 0.07
+      },
+      "externalRequests": 0,
+      "scoring": "ordered cells; whitespace-only normalization, raw cells retained",
+      "durationMs": 5481.97230004007
+    },
+    {
+      "id": "final-heldout-13",
+      "split": "final-heldout",
+      "format": "jpeg",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 114",
+          "actual": "Specimen Juniper 114",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Estuary 114",
+          "actual": "Fictional Estuary 114",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Description",
+          "Credit",
+          "Debit"
+        ],
+        [
+          "Research\ngrant",
+          "375.00",
+          ""
+        ],
+        [
+          "Travel",
+          "",
+          "82.50"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Description",
+          "Credit",
+          "Debit",
+          "Research grant",
+          "375.00",
+          "",
+          "Travel",
+          "",
+          "82.50"
+        ]
+      ],
+      "classification": "financial",
+      "family": "financial",
+      "timings": {
+        "localExtractionMs": 3122.87,
+        "parsingValidationMs": 5.4,
+        "secondaryOrchestrationMs": 0.05
+      },
+      "externalRequests": 0,
+      "scoring": "ordered cells; whitespace-only normalization, raw cells retained",
+      "durationMs": 3129.440999997314
+    },
+    {
+      "id": "final-heldout-14",
+      "split": "final-heldout",
+      "format": "scanned-pdf",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 115",
+          "actual": "Specimen Juniper 115",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Estuary 115",
+          "actual": "Fictional Estuary115",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2024",
+          "actual": "2024",
+          "matched": true
+        }
+      },
+      "annotatedCells": 12,
+      "matchedCells": 11,
+      "expectedTable": [
+        [
+          "Code",
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "S17",
+          "History",
+          "69",
+          "90"
+        ],
+        [
+          "S22",
+          "Statistics",
+          "",
+          "90"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Code",
+          "Subject",
+          "Obtained",
+          "Maximum",
+          "S17",
+          "History",
+          "69",
+          "06",
+          "S22",
+          "Statistics",
+          "",
+          "90"
+        ]
+      ],
+      "classification": "academic",
+      "family": "academic",
+      "timings": {
+        "localExtractionMs": 4865.66,
+        "parsingValidationMs": 4.12,
+        "secondaryOrchestrationMs": 0.05
+      },
+      "externalRequests": 0,
+      "scoring": "ordered cells; whitespace-only normalization, raw cells retained",
+      "durationMs": 4872.136399964802
+    },
+    {
+      "id": "final-heldout-15",
+      "split": "final-heldout",
+      "format": "hybrid-pdf",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 116",
+          "actual": "Specimen Juniper 116",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Estuary 116",
+          "actual": "Fictional Estuary 116",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Equipment",
+          "812.75",
+          "EUR"
+        ],
+        [
+          "Books",
+          "39.25",
+          "EUR"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Description",
+          "Amount",
+          "Currency",
+          "Equipment",
+          "812.75",
+          "EUR",
+          "Books",
+          "39.25",
+          "EUR"
+        ]
+      ],
+      "classification": "financial",
+      "family": "financial",
+      "timings": {
+        "localExtractionMs": 14952.97,
+        "parsingValidationMs": 3.87,
+        "secondaryOrchestrationMs": 0.04
+      },
+      "externalRequests": 0,
+      "scoring": "ordered cells; whitespace-only normalization, raw cells retained",
+      "durationMs": 14958.650699991267
+    },
+    {
+      "id": "final-heldout-16",
+      "split": "final-heldout",
+      "format": "pdf",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 117",
+          "actual": "Specimen Juniper 117",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Estuary 117",
+          "actual": "Fictional Estuary 117",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2024",
+          "actual": "2024",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Design",
+          "4",
+          "A"
+        ],
+        [
+          "Research Methods",
+          "3",
+          "B"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Subject",
+          "Credits",
+          "Grade",
+          "Design",
+          "4",
+          "A",
+          "Research Methods",
+          "3",
+          "B"
+        ]
+      ],
+      "classification": "academic",
+      "family": "academic",
+      "timings": {
+        "localExtractionMs": 16.84,
+        "parsingValidationMs": 3.04,
+        "secondaryOrchestrationMs": 0.03
+      },
+      "externalRequests": 0,
+      "scoring": "ordered cells; whitespace-only normalization, raw cells retained",
+      "durationMs": 20.63589997123927
+    },
+    {
+      "id": "final-heldout-17",
+      "split": "final-heldout",
+      "format": "docx",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 118",
+          "actual": "Specimen Juniper 118",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Estuary 118",
+          "actual": "Fictional Estuary 118",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Folders",
+          "7",
+          "2.50"
+        ],
+        [
+          "Pencils",
+          "12",
+          "1.25"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Item",
+          "Quantity",
+          "Price",
+          "Folders",
+          "7",
+          "2.50",
+          "Pencils",
+          "12",
+          "1.25"
+        ]
+      ],
+      "classification": "financial",
+      "family": "financial",
+      "timings": {
+        "localExtractionMs": 127.72,
+        "parsingValidationMs": 7.19,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "externalRequests": 0,
+      "scoring": "ordered cells; whitespace-only normalization, raw cells retained",
+      "durationMs": 135.99199999589473
+    },
+    {
+      "id": "final-heldout-18",
+      "split": "final-heldout",
+      "format": "jpeg",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 119",
+          "actual": "Specimen Juniper 119",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Estuary 119",
+          "actual": "Fictional Estuary 119",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2024",
+          "actual": "2024",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Applied\nEthics",
+          "90",
+          "71"
+        ],
+        [
+          "Cultural Studies",
+          "90",
+          ""
+        ]
+      ],
+      "actualTables": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Applied Ethics",
+          "90",
+          "71",
+          "Cultural Studies",
+          "90",
+          ""
+        ]
+      ],
+      "classification": "academic",
+      "family": "academic",
+      "timings": {
+        "localExtractionMs": 2954.04,
+        "parsingValidationMs": 4.12,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "externalRequests": 0,
+      "scoring": "ordered cells; whitespace-only normalization, raw cells retained",
+      "durationMs": 2959.603499970399
+    },
+    {
+      "id": "final-heldout-19",
+      "split": "final-heldout",
+      "format": "scanned-pdf",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 120",
+          "actual": "Specimen Juniper 120",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Estuary 120",
+          "actual": "Fictional Estuary 120",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Description",
+          "Credit",
+          "Debit"
+        ],
+        [
+          "Research\ngrant",
+          "375.00",
+          ""
+        ],
+        [
+          "Travel",
+          "",
+          "82.50"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Description",
+          "Credit",
+          "Debit",
+          "Research grant",
+          "375.00",
+          "",
+          "Travel",
+          "",
+          "82.50"
+        ]
+      ],
+      "classification": "financial",
+      "family": "financial",
+      "timings": {
+        "localExtractionMs": 3795.01,
+        "parsingValidationMs": 3.54,
+        "secondaryOrchestrationMs": 0.07
+      },
+      "externalRequests": 0,
+      "scoring": "ordered cells; whitespace-only normalization, raw cells retained",
+      "durationMs": 3800.8604000206105
+    },
+    {
+      "id": "final-heldout-20",
+      "split": "final-heldout",
+      "format": "hybrid-pdf",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 121",
+          "actual": "Specimen Juniper 121",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Estuary 121",
+          "actual": "Fictional Estuary121",
+          "matched": false
+        },
+        "passingYear": {
+          "expected": "2024",
+          "actual": "2024",
+          "matched": true
+        }
+      },
+      "annotatedCells": 12,
+      "matchedCells": 11,
+      "expectedTable": [
+        [
+          "Code",
+          "Subject",
+          "Obtained",
+          "Maximum"
+        ],
+        [
+          "S17",
+          "History",
+          "69",
+          "90"
+        ],
+        [
+          "S22",
+          "Statistics",
+          "",
+          "90"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Code",
+          "Subject",
+          "Obtained",
+          "Maximum",
+          "S17",
+          "History",
+          "69",
+          "06",
+          "S22",
+          "Statistics",
+          "",
+          "90"
+        ]
+      ],
+      "classification": "academic",
+      "family": "academic",
+      "timings": {
+        "localExtractionMs": 18125.02,
+        "parsingValidationMs": 9.03,
+        "secondaryOrchestrationMs": 0.1
+      },
+      "externalRequests": 0,
+      "scoring": "ordered cells; whitespace-only normalization, raw cells retained",
+      "durationMs": 18137.959200015757
+    },
+    {
+      "id": "final-heldout-21",
+      "split": "final-heldout",
+      "format": "pdf",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 122",
+          "actual": "Specimen Juniper 122",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Estuary 122",
+          "actual": "Fictional Estuary 122",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Description",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Equipment",
+          "812.75",
+          "EUR"
+        ],
+        [
+          "Books",
+          "39.25",
+          "EUR"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Description",
+          "Amount",
+          "Currency",
+          "Equipment",
+          "812.75",
+          "EUR",
+          "Books",
+          "39.25",
+          "EUR"
+        ]
+      ],
+      "classification": "financial",
+      "family": "financial",
+      "timings": {
+        "localExtractionMs": 18.76,
+        "parsingValidationMs": 5.87,
+        "secondaryOrchestrationMs": 0.06
+      },
+      "externalRequests": 0,
+      "scoring": "ordered cells; whitespace-only normalization, raw cells retained",
+      "durationMs": 25.979099969845265
+    },
+    {
+      "id": "final-heldout-22",
+      "split": "final-heldout",
+      "format": "docx",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 123",
+          "actual": "Specimen Juniper 123",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Estuary 123",
+          "actual": "Fictional Estuary 123",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2024",
+          "actual": "2024",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Design",
+          "4",
+          "A"
+        ],
+        [
+          "Research Methods",
+          "3",
+          "B"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Subject",
+          "Credits",
+          "Grade",
+          "Design",
+          "4",
+          "A",
+          "Research Methods",
+          "3",
+          "B"
+        ]
+      ],
+      "classification": "academic",
+      "family": "academic",
+      "timings": {
+        "localExtractionMs": 223.53,
+        "parsingValidationMs": 6.94,
+        "secondaryOrchestrationMs": 0.07
+      },
+      "externalRequests": 0,
+      "scoring": "ordered cells; whitespace-only normalization, raw cells retained",
+      "durationMs": 231.27409996232018
+    },
+    {
+      "id": "final-heldout-23",
+      "split": "final-heldout",
+      "format": "png",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Juniper 124",
+          "actual": "Specimen Juniper 124",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Estuary 124",
+          "actual": "Fictional Estuary 124",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "expectedTable": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Folders",
+          "7",
+          "2.50"
+        ],
+        [
+          "Pencils",
+          "12",
+          "1.25"
+        ]
+      ],
+      "actualTables": [
+        [
+          "Item",
+          "Quantity",
+          "Price",
+          "Folders",
+          "7",
+          "2.50",
+          "Pencils",
+          "12",
+          "1.25"
+        ]
+      ],
+      "classification": "financial",
+      "family": "financial",
+      "timings": {
+        "localExtractionMs": 5743.77,
+        "parsingValidationMs": 9.49,
+        "secondaryOrchestrationMs": 0.11
+      },
+      "externalRequests": 0,
+      "scoring": "ordered cells; whitespace-only normalization, raw cells retained",
+      "durationMs": 5755.691899976227
+    }
+  ]
+}

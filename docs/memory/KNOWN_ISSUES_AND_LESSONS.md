@@ -1,5 +1,9 @@
 # Known issues and lessons
 
+## Phase6.6.4 lessons and unresolved issues
+
+Generated delimiters are not printed value characters; geometry must not override complete native delimiter order. Preserve empty cells and every continuation source. Generic financial headers need coverage independent of debit/credit labels. OCR spacing and90-to06 errors remain; never repair from expected truth. Model metadata/license is not measured usefulness: actual lightweight layout and structure experiments failed on some exposed pages; MiniLM ranking did not improve; NLI still misclassified Hindi claims and used substantial CPU/RAM. Strict support prevents actual baseline false acceptances but harms Hindi recall; report both. Raw/reference presence is not correctness. Small shared-layout synthetic corpora are not independent real-data acceptance. Preserve paused/contended timing caveats and all blocked-test gates. See [acceptance](../planning/PHASE664_ACCEPTANCE.md).
+
 ## Phase6.6.1
 
 Numeric token recognition can pass while ordered tables/structured fields fail. Vector passages can be irrelevant; support metadata is not answerability proof. Enforce exact router before embeddings. Request-local token sets reduce repeated work without private-cache retention. Text search needed group navigation. Optional-worker failures need controlled503. Harness recovery must wait for HTTP readiness before dependent tests; a new fixture block's const-order error was corrected without weakening product checks. See [bug register](../testing/PHASE661_BUG_REGISTER.md); only final passing runs count.

@@ -6,6 +6,7 @@ import json
 import statistics
 import threading
 import time
+import sys
 from pathlib import Path
 
 import psutil
@@ -17,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     settings.OCR_SECONDARY_ENABLED = False
+    settings.OCR_AI_FALLBACK_ENABLED = False
     manifest = json.loads((ROOT/'docs/testing/results/phase662-heldout-manifest.json').read_text(encoding='utf8'))
     samples = ['bank-1-jpeg', 'bank-1-jpeg', 'bank-1-jpeg', 'academic-0-pdf', 'resume-0-docx']
     cases = {c['id']: c for c in manifest['cases']}
@@ -57,7 +59,8 @@ def main():
                                'OCR extraction and parsing/validation are instrumented aggregates, not every substage.',
                                'No database persistence, queue wait, network, p95 capacity or ten-thousand-user claim.',
                                'No equivalent controlled old-code baseline; no measured speedup is claimed.'])
-    (ROOT/'docs/testing/results/phase663-controlled-performance.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+    destination='phase664-controlled-performance.json' if '--phase664' in sys.argv else 'phase663-controlled-performance.json'
+    (ROOT/'docs/testing/results'/destination).write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     print('Sequential synthetic profile completed; no external requests.')
 
 
