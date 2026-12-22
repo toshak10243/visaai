@@ -1,5 +1,7 @@
 # Owner preferences and boundaries
 
+Phase6.6 explicitly authorized: straightforward local-first reusable retrieval; no unnecessary RAG/LLM, new permanent DB or paid APIs. Exact deterministic grades/funds/checklists; complete bounded evidence and protected derivative indexes. Foundation does not authorize Phase7/8. See [current acceptance](../planning/PHASE66_ACCEPTANCE.md).
+
 Current 22 December 2026. See [product decisions](../../PRODUCT_MEMORY.md) and [agent protocol](../../AGENTS.md).
 
 - Execute authorized tasks through reviewable implementation, appropriate verification and commit/push; do not substitute plans/status for action. Avoid reasking existing authorization; request specific external dependencies and continue independent work.

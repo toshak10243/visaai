@@ -474,6 +474,7 @@ async function main() {
     );
 
     stage = "visa";
+    if(process.env.PHASE66_JOURNEY==='true')await require('./phase66-journey-extension.cjs')({page,db,owner,call,mark,academicId});
     await page.goto("http://localhost:3000/visa-preparation");
     await page
       .getByRole("heading", {
@@ -638,7 +639,7 @@ async function main() {
       .screenshot({ path: dir + "/journey-last-state.png" })
       .catch(() => {});
     await fs.writeFile(
-      "docs/testing/results/stabilization-journey.json",
+      process.env.PHASE66_JOURNEY==='true'?"docs/testing/results/phase66-journey.json":"docs/testing/results/stabilization-journey.json",
       JSON.stringify(
         {
           completed,

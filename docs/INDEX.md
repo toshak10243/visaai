@@ -21,11 +21,13 @@ Inventory covers first-party tracked Markdown plus this explicit memory delivery
 - [docs/architecture/DOCUMENT_CLASSIFICATION.md](architecture/DOCUMENT_CLASSIFICATION.md)
 - [docs/architecture/DOCUMENT_ENCRYPTION.md](architecture/DOCUMENT_ENCRYPTION.md)
 - [docs/architecture/DOCUMENT_EXTRACTION_SCHEMAS.md](architecture/DOCUMENT_EXTRACTION_SCHEMAS.md)
+- [docs/architecture/DOCUMENT_INTELLIGENCE_ARCHITECTURE.md](architecture/DOCUMENT_INTELLIGENCE_ARCHITECTURE.md)
 - [docs/architecture/DOCUMENT_MANAGEMENT.md](architecture/DOCUMENT_MANAGEMENT.md)
 - [docs/architecture/DOCUMENT_PROCESSING_QUEUE.md](architecture/DOCUMENT_PROCESSING_QUEUE.md)
 - [docs/architecture/OCR_ARCHITECTURE.md](architecture/OCR_ARCHITECTURE.md)
 - [docs/architecture/OCR_JOB_PROCESSING.md](architecture/OCR_JOB_PROCESSING.md)
 - [docs/architecture/PROFILE_RECONCILIATION.md](architecture/PROFILE_RECONCILIATION.md)
+- [docs/architecture/RAG_ARCHITECTURE.md](architecture/RAG_ARCHITECTURE.md)
 - [docs/architecture/SCALABILITY.md](architecture/SCALABILITY.md)
 - [docs/architecture/SECURE_STORAGE.md](architecture/SECURE_STORAGE.md)
 - [docs/architecture/STUDENT_PROFILE.md](architecture/STUDENT_PROFILE.md)
@@ -56,6 +58,7 @@ Inventory covers first-party tracked Markdown plus this explicit memory delivery
 - [docs/operations/OCR_PHASE41_SETUP.md](operations/OCR_PHASE41_SETUP.md)
 - [docs/operations/OCR_PHASE42_GEMINI_SETUP.md](operations/OCR_PHASE42_GEMINI_SETUP.md)
 - [docs/operations/OCR_TROUBLESHOOTING.md](operations/OCR_TROUBLESHOOTING.md)
+- [docs/operations/RAG_LOCAL_SETUP.md](operations/RAG_LOCAL_SETUP.md)
 
 ### docs/planning
 
@@ -103,6 +106,7 @@ Inventory covers first-party tracked Markdown plus this explicit memory delivery
 - [docs/planning/PHASE5_ACCEPTANCE.md](planning/PHASE5_ACCEPTANCE.md)
 - [docs/planning/PHASE65_STABILIZATION_ACCEPTANCE.md](planning/PHASE65_STABILIZATION_ACCEPTANCE.md)
 - [docs/planning/PHASE65_UI_ACCEPTANCE.md](planning/PHASE65_UI_ACCEPTANCE.md)
+- [docs/planning/PHASE66_ACCEPTANCE.md](planning/PHASE66_ACCEPTANCE.md)
 - [docs/planning/PHASE6_ACCEPTANCE.md](planning/PHASE6_ACCEPTANCE.md)
 - [docs/planning/PHASE6_AUDIT.md](planning/PHASE6_AUDIT.md)
 - [docs/planning/PRODUCT_MEMORY.md](planning/PRODUCT_MEMORY.md)
@@ -110,12 +114,14 @@ Inventory covers first-party tracked Markdown plus this explicit memory delivery
 - [docs/planning/ROADMAP.md](planning/ROADMAP.md)
 - [docs/planning/STAKEHOLDER_UPDATE_ACCEPTANCE.md](planning/STAKEHOLDER_UPDATE_ACCEPTANCE.md)
 - [docs/planning/University_Shortlisting.md](planning/University_Shortlisting.md)
+- [docs/planning/requirements/PHASE66_OWNER_REQUIREMENTS.md](planning/requirements/PHASE66_OWNER_REQUIREMENTS.md)
 
 ### docs/security
 
 - [docs/security/AI_FALLBACK_SECURITY.md](security/AI_FALLBACK_SECURITY.md)
 - [docs/security/CLAMAV_LOCAL_SETUP.md](security/CLAMAV_LOCAL_SETUP.md)
 - [docs/security/FILE_UPLOAD_SECURITY.md](security/FILE_UPLOAD_SECURITY.md)
+- [docs/security/KNOWLEDGE_INDEX_SECURITY.md](security/KNOWLEDGE_INDEX_SECURITY.md)
 - [docs/security/OCR_DATA_SECURITY.md](security/OCR_DATA_SECURITY.md)
 - [docs/security/PHASE43_EXTERNAL_VERIFICATION.md](security/PHASE43_EXTERNAL_VERIFICATION.md)
 
@@ -125,11 +131,14 @@ Inventory covers first-party tracked Markdown plus this explicit memory delivery
 - [docs/testing/DOCUMENT_PERFORMANCE_TESTING.md](testing/DOCUMENT_PERFORMANCE_TESTING.md)
 - [docs/testing/END_TO_END_TEST_REPORT.md](testing/END_TO_END_TEST_REPORT.md)
 - [docs/testing/OCR_ACCURACY_BENCHMARK.md](testing/OCR_ACCURACY_BENCHMARK.md)
+- [docs/testing/OCR_EXTRACTION_BENCHMARK.md](testing/OCR_EXTRACTION_BENCHMARK.md)
 - [docs/testing/OCR_PERFORMANCE_TESTING.md](testing/OCR_PERFORMANCE_TESTING.md)
 - [docs/testing/OWNER_ACCEPTANCE_CHECKLIST.md](testing/OWNER_ACCEPTANCE_CHECKLIST.md)
 - [docs/testing/PERFORMANCE_BASELINE.md](testing/PERFORMANCE_BASELINE.md)
 - [docs/testing/PERFORMANCE_TESTING.md](testing/PERFORMANCE_TESTING.md)
+- [docs/testing/PHASE66_TEST_MATRIX.md](testing/PHASE66_TEST_MATRIX.md)
 - [docs/testing/PROGRAMME_DETAIL_SPACING.md](testing/PROGRAMME_DETAIL_SPACING.md)
+- [docs/testing/RAG_RETRIEVAL_BENCHMARK.md](testing/RAG_RETRIEVAL_BENCHMARK.md)
 - [docs/testing/REMEMBERED_SESSION_FIX.md](testing/REMEMBERED_SESSION_FIX.md)
 - [docs/testing/ROUTE_TEST_MATRIX.md](testing/ROUTE_TEST_MATRIX.md)
 - [docs/testing/SECURITY_REGRESSION_REPORT.md](testing/SECURITY_REGRESSION_REPORT.md)

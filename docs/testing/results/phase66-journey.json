@@ -1,0 +1,111 @@
+{
+  "completed": true,
+  "stage": "callback and restoration",
+  "checks": [
+    "real registration, unchecked marketing, actual OTP challenge consumption",
+    "all eight onboarding sections saved through browser, 100% information completion",
+    "actual image upload, clean ClamAV, native OCR, saved correction, explicit confirmation and reconciliation",
+    "preparation export contains current extraction and persisted correction",
+    "saved-profile recommendations, shortlist and side-by-side comparison",
+    "authenticated private-link resume upload follows clean scan and local extraction",
+    "isolated failed-scan fixture recovers through protected retry and real ClamAV",
+    "Phase66 actual DOCX upload/clean scan/native structure/review/explicit confirmation",
+    "Phase66 real offline embeddings/encrypted index/hybrid citations/exact academic retrieval/missing evidence",
+    "Phase66 duplicate indexing idempotency and consent revocation erase protected index",
+    "Phase66 actual scanned PDF ClamAV/OCR/confirmation without external generation",
+    "Phase66 populated text search and local knowledge controls responsive at phone/tablet/desktop widths",
+    "saved financial plan, declared funding, conservative visa assessment and private report",
+    "consent callback and logout/login retain portfolio and private shortlist"
+  ],
+  "errors": [],
+  "serverFailures": [],
+  "timings": [
+    {
+      "operation": "/profiles/portfolio",
+      "ms": 416.9544999999998
+    },
+    {
+      "operation": "/profiles/portfolio",
+      "ms": 44.44000000000233
+    },
+    {
+      "operation": "/documents/:id/extractions",
+      "ms": 76.78429999999935
+    },
+    {
+      "operation": "/documents/:id/extractions/:id",
+      "ms": 84.77999999999884
+    },
+    {
+      "operation": "/documents/:id/extractions/:id",
+      "ms": 59.03729999999632
+    },
+    {
+      "operation": "/documents/:id/knowledge",
+      "ms": 34.475500000000466
+    },
+    {
+      "operation": "/documents/:id/knowledge",
+      "ms": 20.78509999997914
+    },
+    {
+      "operation": "/documents/:id/knowledge",
+      "ms": 33.460900000005495
+    },
+    {
+      "operation": "/documents/:id/knowledge/retrieve",
+      "ms": 81.97490000000107
+    },
+    {
+      "operation": "/knowledge/context",
+      "ms": 71.11589999997523
+    },
+    {
+      "operation": "/documents/:id/extractions/:id/canonical",
+      "ms": 19.727399999974295
+    },
+    {
+      "operation": "/documents/:id/knowledge/retrieve",
+      "ms": 39.13779999999679
+    },
+    {
+      "operation": "/documents/:id/extractions",
+      "ms": 13.903400000010151
+    },
+    {
+      "operation": "/documents/:id/knowledge/exact/:id/percentage",
+      "ms": 25.983099999983096
+    },
+    {
+      "operation": "/documents/:id/knowledge/index",
+      "ms": 22.03750000000582
+    },
+    {
+      "operation": "/documents/:id/knowledge/revoke",
+      "ms": 17.839700000011362
+    },
+    {
+      "operation": "/documents/:id/extractions",
+      "ms": 24.026400000002468
+    },
+    {
+      "operation": "/documents/:id/extractions/:id",
+      "ms": 77.69379999997909
+    },
+    {
+      "operation": "/documents/:id/extractions/:id",
+      "ms": 53.218699999997625
+    },
+    {
+      "operation": "/profiles/portfolio",
+      "ms": 174.23480000000563
+    },
+    {
+      "operation": "/discovery/saved",
+      "ms": 33.48079999999027
+    }
+  ],
+  "syntheticOnly": true,
+  "externalGeneration": false,
+  "actualInboxDelivery": false
+}

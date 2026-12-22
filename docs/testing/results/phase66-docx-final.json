@@ -1,0 +1,46 @@
+{
+  "syntheticOnly": true,
+  "dataset": "Four new known development structure cases; no independent claim",
+  "records": [
+    {
+      "case": "header-table",
+      "expectedSpans": 4,
+      "textSpansMatched": 4,
+      "sourceSpansMatched": 4,
+      "annotatedCells": 4,
+      "tableCellsMatched": 4,
+      "durationMs": 720.52,
+      "status": "PARTIAL"
+    },
+    {
+      "case": "footer-table",
+      "expectedSpans": 4,
+      "textSpansMatched": 4,
+      "sourceSpansMatched": 4,
+      "annotatedCells": 4,
+      "tableCellsMatched": 4,
+      "durationMs": 142.57,
+      "status": "PARTIAL"
+    },
+    {
+      "case": "textbox",
+      "expectedSpans": 1,
+      "textSpansMatched": 1,
+      "sourceSpansMatched": 1,
+      "annotatedCells": 0,
+      "tableCellsMatched": 0,
+      "durationMs": 141.88,
+      "status": "PARTIAL"
+    },
+    {
+      "case": "long-paragraph",
+      "expectedSpans": 1,
+      "textSpansMatched": 1,
+      "sourceSpansMatched": 1,
+      "annotatedCells": 0,
+      "tableCellsMatched": 0,
+      "durationMs": 172.81,
+      "status": "PARTIAL"
+    }
+  ]
+}

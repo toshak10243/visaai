@@ -1,0 +1,22 @@
+{
+  "verifiedAt": "2026-12-22T06:23:10.529531+00:00",
+  "mainPorts": [
+    3000,
+    4000,
+    8000,
+    8001,
+    8002
+  ],
+  "mainHealth": "acceptance-local restart verified HTTP200/ClamAV PONG/PostgreSQL SELECT1",
+  "embeddingPort": 8003,
+  "embeddingHealth": {
+    "generation": false,
+    "loaded": true,
+    "localOnly": true
+  },
+  "syntheticIndexingEnabled": false,
+  "ordinaryPrivateIndexingEnabled": false,
+  "externalGenerationEnabled": false,
+  "providerKeysAbsentFromBackendRuntime": true,
+  "finalRestartAfterBackendVerification": true
+}

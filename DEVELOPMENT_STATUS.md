@@ -1,5 +1,9 @@
 # Development status
 
+## Phase 6.6 — 22 December 2026
+
+Approved intermediate foundation from e20e390; [current acceptance](docs/planning/PHASE66_ACCEPTANCE.md). Canonical/Word improvements, protected local retrieval and future evidence contracts are delivered within synthetic scope. Latest backend 44 suites/449 tests; Python184 tests + four subtests; frontend build/TypeScript/lint/74 form checks; protected knowledge32 checks and actual synthetic journey14 checkpoints. Final browser/secondary results are reconciled in that acceptance report. Known OCR49/49 unchanged; eight targeted Word cells improve0/8 to8/8, without independent accuracy or speed gain claim. pgvector/real-private security approval remain open. Phase7/8 not started. Earlier checkpoint below remains historical.
+
 Verified 22 December 2026 against source baseline `404d312`, Git history, manifests and acceptance reports. This documentation session does not rerun application tests or certify live health. [Detailed historical status](docs/planning/DEVELOPMENT_STATUS.md) is preserved.
 
 | Workstream | Current classification | Evidence |

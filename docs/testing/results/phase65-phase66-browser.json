@@ -1,0 +1,209 @@
+{
+  "phase": "phase66",
+  "syntheticOnly": true,
+  "viewports": [
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "routeRolePairs": 62,
+  "checks": 496,
+  "overflow": [],
+  "errors": [],
+  "serverFailures": [],
+  "accessibility": [
+    {
+      "role": "student",
+      "route": "/dashboard",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "student",
+      "route": "/profile",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "student",
+      "route": "/documents",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "student",
+      "route": "/universities",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "student",
+      "route": "/visa-preparation",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "student",
+      "route": "/support",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "student",
+      "route": "/settings/security",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "admin",
+      "route": "/dashboard",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "admin",
+      "route": "/admin/accounts",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "admin",
+      "route": "/reviews",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "admin",
+      "route": "/universities",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "admin",
+      "route": "/visa-preparation",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "admin",
+      "route": "/settings/security",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "admin",
+      "route": "/support",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "consultant",
+      "route": "/dashboard",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "consultant",
+      "route": "/reviews",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "consultant",
+      "route": "/universities",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "consultant",
+      "route": "/visa-preparation",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "consultant",
+      "route": "/settings/security",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "consultant",
+      "route": "/support",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "guest",
+      "route": "/login",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "guest",
+      "route": "/register",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "guest",
+      "route": "/verify-email",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "guest",
+      "route": "/forgot-password",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    },
+    {
+      "role": "guest",
+      "route": "/reset-password",
+      "violations": [],
+      "incomplete": 0,
+      "incompleteDetails": []
+    }
+  ],
+  "externalGeneration": false,
+  "interactions": [
+    "Sidebar collapse state",
+    "Compact sidebar width",
+    "All student modules reachable in drawer",
+    "Drawer Escape restores focus",
+    "Mobile account access",
+    "Account Escape restores focus",
+    "Mobile filter drawer opens and closes",
+    "Self-hosted reference font loaded",
+    "Password visibility is named and keyboard accessible",
+    "Legal and marketing consent remain unchecked"
+  ]
+}

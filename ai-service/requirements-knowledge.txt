@@ -1,0 +1,3 @@
+# Optional isolated local retrieval runtime; install into .local-tools/rag-packages.
+# Existing NumPy/ONNX Runtime come from the compatible native OCR environment.
+tokenizers==0.22.2

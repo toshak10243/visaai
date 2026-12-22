@@ -88,6 +88,12 @@ export class IntelligenceReconcileDto {
 @Controller('documents')
 export class DocumentIntelligenceController {
   constructor(private readonly intelligence: DocumentIntelligenceService) {}
+  @Get(':id/extractions/:result/canonical')
+  @Header('Cache-Control', 'no-store')
+  async canonical(@CurrentUser() user:User,@Param('id',ParseUUIDPipe) id:string,@Param('result',ParseUUIDPipe) result:string) {
+    const extraction=await this.intelligence.result(user,id,result);
+    return {canonical:extraction.canonical,data:extraction.data,effective:extraction.effective};
+  }
   @Get(':id/extractions/:result/confirmed')
   @Header('Cache-Control', 'no-store')
   async confirmed(@CurrentUser() user:User,@Param('id',ParseUUIDPipe) id:string,@Param('result',ParseUUIDPipe) result:string) {

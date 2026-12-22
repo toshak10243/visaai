@@ -11,6 +11,7 @@
 | 5 | AI university recommendation | Functional development implemented — catalogue expansion and final acceptance deferred |
 | 6 | Visa eligibility & financial assessment | Functional development implemented — country-rule expansion, financial evidence admissibility, FX integration and final acceptance deferred |
 | 6.5 | Global UI, DigiAbroad brand, stakeholder workflow and QA | Delivered for owner review; permanent memory consolidation now documented |
+| 6.6 | Universal document intelligence, hybrid OCR & retrieval-only foundation | Owner-authorized intermediate from e20e390; [scoped acceptance](docs/planning/PHASE66_ACCEPTANCE.md). Real indexing/pgvector/independent accuracy gated; no Phase7/8 generation |
 | 7 | SOP & LOR management | Await explicit owner master prompt; do not start |
 | 8 | Real-time AI interview | Future; female voice/camera/answer-scoring requirements retained |
 | 9 | Consultant & expert management | Future advanced workflow; preserve existing assignments/reviews/support |

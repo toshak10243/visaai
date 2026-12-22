@@ -90,11 +90,15 @@ def analyze(data, selected, progress=lambda stage, page, total: None):
     local_finished = time.perf_counter()
     if local_finished - started > 120:
         result['multiEngine'] = {'status': 'TIME_LIMIT_REVIEW_REQUIRED', 'fields': [], 'tables': []}
+        from .canonical import canonical
+        result['canonical'] = canonical(result, 'pdf' if data.startswith(b'%PDF') else 'docx' if data.startswith(b'PK') else 'png' if data.startswith(b'\x89PNG') else 'jpeg')
         return result
     result = selective(data, selected, result, settings)
     finished = time.perf_counter()
     result.setdefault('timings', {})['secondaryOrchestrationMs'] = round((finished - local_finished) * 1000, 2)
     result['durationMs'] = round((finished - started) * 1000, 2)
+    from .canonical import canonical
+    result['canonical'] = canonical(result, 'pdf' if data.startswith(b'%PDF') else 'docx' if data.startswith(b'PK') else 'png' if data.startswith(b'\x89PNG') else 'jpeg')
     return result
 
 
@@ -376,26 +380,9 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
             from docx.table import Table
 
             doc = Document(io.BytesIO(data))
-            chunks = []
-            for block in doc.iter_inner_content():
-                bounded()
-                if isinstance(block, Paragraph):
-                    chunks.append(block.text)
-                elif isinstance(block, Table):
-                    from .docx_tables import table_tree
-                    parsed_tables=table_tree(block,'body.table.'+str(len(tables)))
-                    if len(tables)+len(parsed_tables)>100:
-                        raise ValueError('DOCX table count limit')
-                    tables.extend(parsed_tables)
-                    for table in parsed_tables:
-                        chunks.append(' | '.join(table['headers']))
-                        chunks.extend(' | '.join(row['cells']) for row in table['rows'])
-            for section in doc.sections:
-                chunks.extend(
-                    p.text
-                    for part in (section.header, section.footer)
-                    for p in part.paragraphs
-                )
+            from .docx_structure import extract
+            chunks, tables, logical_blocks, warnings = extract(doc)
+            limitations.extend(warnings)
             text = "\n".join(chunks)
             if len(text) > 50000:
                 raise ValueError("DOCX text limit")
@@ -403,10 +390,11 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
                 Page(
                     number=1,
                     method="docx-text",
+                    quality={'logicalBlocks': logical_blocks},
                     text=text,
                     lines=[
-                        Source(page=None, text=s[:2000], method="docx-text")
-                        for s in chunks
+                        Source(page=None, text=s[offset:offset+2000], method="docx-text")
+                        for s in chunks for offset in range(0,len(s),2000)
                     ],
                     durationMs=round((time.perf_counter() - started) * 1000, 2),
                 )
@@ -459,6 +447,8 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
             text = redact(text)
             for page in pages:
                 page.text = redact(page.text)
+                if page.quality.get('logicalBlocks'):
+                    page.quality['logicalBlocks'] = redact_tree(page.quality['logicalBlocks'])
                 for line in page.lines:
                     line.text = redact(line.text)
                     line.span = None

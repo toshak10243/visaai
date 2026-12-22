@@ -1,5 +1,9 @@
 # DigiAbroad permanent product memory
 
+## Phase 6.6 authority — 22 December 2026
+
+Owner authorized Universal Document Intelligence/Hybrid OCR/On-Demand Retrieval as an intermediate foundation from e20e390, without Phase 7/8. Reuse stack/security/history; no new permanent database, paid embeddings/generation, real external document transfer or automatic profile import. Actual canonical/Word improvements, local model comparison, encrypted scoped index/jobs and inert future context contracts are in [Phase 6.6 acceptance](docs/planning/PHASE66_ACCEPTANCE.md). Real private indexing stays disabled pending approval; synthetic mode also requires acceptance mode and active verified reserved accounts. PostgreSQL18.6 lacks pgvector; no privileged install. Preserve original 15 phases and all prior gates.
+
 Current authority: 22 December 2026. Start with [AGENTS](AGENTS.md) and [current context](CURRENT_CONTEXT.md). The [detailed dated product history](docs/planning/PRODUCT_MEMORY.md) is preserved; later decisions here supersede obsolete holds, countries and presentation constraints there.
 
 ## Product and business decisions

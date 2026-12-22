@@ -429,6 +429,14 @@ export class DocumentIntelligenceService {
         revision: r.review_revision,
         reviewStatus: r.review_status,
         data, review:reviewed, effective,
+        canonical: {
+          ...(data.canonical || {schemaVersion:'canonical-document-v1',legacyAdapter:true,structureTruncated:true}),
+          documentId:id,versionId:r.version_id,resultId:r.id,
+          reviewRevision:r.review_revision,reviewStatus:r.review_status,
+          fieldsRef:'effective.fields',tablesRef:'effective.tables',resumeRef:'effective.resume',
+          fullTextRef:'data.rawText',sourceEvidenceRef:'data.pages',
+          currentVersion,
+        },
         confirmedData: currentVersion && ['STUDENT_CONFIRMED','HUMAN_REVIEWED'].includes(r.review_status) ? effective : null,
       };
     });

@@ -1,0 +1,10 @@
+{
+  "checks": 32,
+  "passed": true,
+  "syntheticOnly": true,
+  "storage": "encrypted-byte-payloads",
+  "encryptedIndexBytes": 16557,
+  "chunks": 2,
+  "scannerEvidence": "isolated metadata fixtures only; separate live browser scan",
+  "generation": false
+}

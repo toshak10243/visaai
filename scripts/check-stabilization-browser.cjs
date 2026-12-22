@@ -112,7 +112,7 @@ async function main() {
     failures = [],
     accessibility = [],
     interactions = [];
-  const phase = "stabilization";
+  const phase = process.env.PHASE66_JOURNEY==='true'?"phase66":"stabilization";
   await fs.mkdir(".local-tools/browser-evidence/ui65-" + phase, {
     recursive: true,
   });

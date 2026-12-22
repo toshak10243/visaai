@@ -1,5 +1,9 @@
 # Known issues and lessons
 
+## Phase 6.6 lessons
+
+Native Word omitted header/footer tables/textboxes and truncated long-line evidence despite complete raw text. Logical extraction/segmented sources fix tested cases, not visual Word pagination. New financial block metadata must be masked too. Original-file encryption does not protect embeddings: encrypt both chunks/vectors; keep real indexing disabled. Absent pgvector means bounded in-memory search is not DB ANN. E5/MiniLM similarity scales differ; an E5 threshold is not calibrated MiniLM policy. Report full-ranking and actual thresholded metrics separately, with weak languages visible. Preserve variable/contended local OCR observations, no speed claims. A legacy profile smoke's consent403 is not permission to weaken the guard.
+
 22 December 2026. Open work: [pending tasks](../../PENDING_TASKS.md). Detailed regressions: [bug register](../testing/BUG_FIX_REGISTER.md). Historical reports remain unchanged.
 
 | Observed failure / lesson | Correction / continuing rule |

@@ -1,5 +1,9 @@
 # Consolidated pending work
 
+## Phase 6.6 dependencies
+
+Keep real private indexing disabled pending use-case, retention/legal, host/key/backup and private-vector security approval. Synthetic encryption tests do not grant approval. Native pgvector is unavailable: approved installation/staging/ANN/restore remain infrastructure dependencies; bounded encrypted fallback is not scalable DB vector search. Independent held-out OCR/retrieval, representative multilingual/mobile/academic/financial layouts and calibration remain open. Floating Word layout, external relationships, arbitrary PDF layers and merged tables retain limits; local timings are not speed/capacity guarantees. Public domains reuse existing published dated records, not a complete global semantic corpus. See [Phase6.6](docs/planning/PHASE66_ACCEPTANCE.md). All previous rows below remain open; Phase7/8 need explicit authorization.
+
 22 December 2026. No item below is closed by this memory task. Use module backlogs for detail; avoid duplicating/changing their facts. Phase 7 awaits its master prompt.
 
 | Track | Required next evidence/action | Dependency / authority |

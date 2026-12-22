@@ -1,0 +1,265 @@
+{
+  "syntheticOnly": true,
+  "dataset": "New annotated synthetic first-run development evaluation; not independent real-world acceptance",
+  "results": [
+    {
+      "model": "minilm-multilingual:e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "documents": 12,
+      "queries": 24,
+      "initMs": 1555.1,
+      "p50QueryMs": 6.03,
+      "p95QueryMs": 10.54,
+      "rssBytes": 466829312,
+      "cpuSeconds": 2.141,
+      "routes": {
+        "keyword": {
+          "recallAt1": 0.8333333333333334,
+          "recallAt5": 0.9583333333333334,
+          "precisionAt5": 0.19166666666666668,
+          "mrr": 0.8948412698412698,
+          "ndcgAt5": 0.9067441461309548
+        },
+        "vector": {
+          "recallAt1": 0.5416666666666666,
+          "recallAt5": 0.9583333333333334,
+          "precisionAt5": 0.19166666666666668,
+          "mrr": 0.7351190476190476,
+          "ndcgAt5": 0.7881878447916751
+        },
+        "hybrid": {
+          "recallAt1": 0.8333333333333334,
+          "recallAt5": 1.0,
+          "precisionAt5": 0.2,
+          "mrr": 0.90625,
+          "ndcgAt5": 0.9301444091161569
+        }
+      },
+      "actualEngine": {
+        "keyword": {
+          "recallAt1": 0.7916666666666666,
+          "recallAt5": 0.875,
+          "precisionAt5": 0.175,
+          "mrr": 0.8333333333333334,
+          "ndcgAt5": 0.8442441461309548
+        },
+        "vector": {
+          "recallAt1": 0.041666666666666664,
+          "recallAt5": 0.08333333333333333,
+          "precisionAt5": 0.016666666666666666,
+          "mrr": 0.0625,
+          "ndcgAt5": 0.06795540639881073
+        },
+        "hybrid": {
+          "recallAt1": 0.7916666666666666,
+          "recallAt5": 0.875,
+          "precisionAt5": 0.175,
+          "mrr": 0.8333333333333334,
+          "ndcgAt5": 0.8442441461309548
+        }
+      },
+      "byLanguage": {
+        "English": {
+          "keyword": {
+            "recallAt1": 0.8125,
+            "recallAt5": 0.875,
+            "precisionAt5": 0.175,
+            "mrr": 0.84375,
+            "ndcgAt5": 0.8519331095982161
+          },
+          "vector": {
+            "recallAt1": 0.0625,
+            "recallAt5": 0.125,
+            "precisionAt5": 0.025,
+            "mrr": 0.09375,
+            "ndcgAt5": 0.1019331095982161
+          },
+          "hybrid": {
+            "recallAt1": 0.8125,
+            "recallAt5": 0.875,
+            "precisionAt5": 0.175,
+            "mrr": 0.84375,
+            "ndcgAt5": 0.8519331095982161
+          }
+        },
+        "Hindi": {
+          "keyword": {
+            "recallAt1": 0.8,
+            "recallAt5": 0.8,
+            "precisionAt5": 0.16,
+            "mrr": 0.8,
+            "ndcgAt5": 0.8
+          },
+          "vector": {
+            "recallAt1": 0.0,
+            "recallAt5": 0.0,
+            "precisionAt5": 0.0,
+            "mrr": 0.0,
+            "ndcgAt5": 0.0
+          },
+          "hybrid": {
+            "recallAt1": 0.8,
+            "recallAt5": 0.8,
+            "precisionAt5": 0.16,
+            "mrr": 0.8,
+            "ndcgAt5": 0.8
+          }
+        },
+        "Hinglish": {
+          "keyword": {
+            "recallAt1": 0.6666666666666666,
+            "recallAt5": 1.0,
+            "precisionAt5": 0.2,
+            "mrr": 0.8333333333333334,
+            "ndcgAt5": 0.8769765845238192
+          },
+          "vector": {
+            "recallAt1": 0.0,
+            "recallAt5": 0.0,
+            "precisionAt5": 0.0,
+            "mrr": 0.0,
+            "ndcgAt5": 0.0
+          },
+          "hybrid": {
+            "recallAt1": 0.6666666666666666,
+            "recallAt5": 1.0,
+            "precisionAt5": 0.2,
+            "mrr": 0.8333333333333334,
+            "ndcgAt5": 0.8769765845238192
+          }
+        }
+      }
+    },
+    {
+      "model": "e5-small:614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "documents": 12,
+      "queries": 24,
+      "initMs": 2783.23,
+      "p50QueryMs": 7.66,
+      "p95QueryMs": 9.47,
+      "rssBytes": 817037312,
+      "cpuSeconds": 3.469,
+      "routes": {
+        "keyword": {
+          "recallAt1": 0.8333333333333334,
+          "recallAt5": 0.9583333333333334,
+          "precisionAt5": 0.19166666666666668,
+          "mrr": 0.8948412698412698,
+          "ndcgAt5": 0.9067441461309548
+        },
+        "vector": {
+          "recallAt1": 0.7916666666666666,
+          "recallAt5": 1.0,
+          "precisionAt5": 0.2,
+          "mrr": 0.85,
+          "ndcgAt5": 0.8860828535078054
+        },
+        "hybrid": {
+          "recallAt1": 0.875,
+          "recallAt5": 1.0,
+          "precisionAt5": 0.2,
+          "mrr": 0.9270833333333334,
+          "ndcgAt5": 0.9455223360506796
+        }
+      },
+      "actualEngine": {
+        "keyword": {
+          "recallAt1": 0.7916666666666666,
+          "recallAt5": 0.875,
+          "precisionAt5": 0.175,
+          "mrr": 0.8333333333333334,
+          "ndcgAt5": 0.8442441461309548
+        },
+        "vector": {
+          "recallAt1": 0.7916666666666666,
+          "recallAt5": 1.0,
+          "precisionAt5": 0.2,
+          "mrr": 0.85,
+          "ndcgAt5": 0.8860828535078054
+        },
+        "hybrid": {
+          "recallAt1": 0.875,
+          "recallAt5": 1.0,
+          "precisionAt5": 0.2,
+          "mrr": 0.9249999999999999,
+          "ndcgAt5": 0.943696346432394
+        }
+      },
+      "byLanguage": {
+        "English": {
+          "keyword": {
+            "recallAt1": 0.8125,
+            "recallAt5": 0.875,
+            "precisionAt5": 0.175,
+            "mrr": 0.84375,
+            "ndcgAt5": 0.8519331095982161
+          },
+          "vector": {
+            "recallAt1": 0.75,
+            "recallAt5": 1.0,
+            "precisionAt5": 0.2,
+            "mrr": 0.825,
+            "ndcgAt5": 0.8674459798095491
+          },
+          "hybrid": {
+            "recallAt1": 0.875,
+            "recallAt5": 1.0,
+            "precisionAt5": 0.2,
+            "mrr": 0.91875,
+            "ndcgAt5": 0.938611410050375
+          }
+        },
+        "Hindi": {
+          "keyword": {
+            "recallAt1": 0.8,
+            "recallAt5": 0.8,
+            "precisionAt5": 0.16,
+            "mrr": 0.8,
+            "ndcgAt5": 0.8
+          },
+          "vector": {
+            "recallAt1": 1.0,
+            "recallAt5": 1.0,
+            "precisionAt5": 0.2,
+            "mrr": 1.0,
+            "ndcgAt5": 1.0
+          },
+          "hybrid": {
+            "recallAt1": 1.0,
+            "recallAt5": 1.0,
+            "precisionAt5": 0.2,
+            "mrr": 1.0,
+            "ndcgAt5": 1.0
+          }
+        },
+        "Hinglish": {
+          "keyword": {
+            "recallAt1": 0.6666666666666666,
+            "recallAt5": 1.0,
+            "precisionAt5": 0.2,
+            "mrr": 0.8333333333333334,
+            "ndcgAt5": 0.8769765845238192
+          },
+          "vector": {
+            "recallAt1": 0.6666666666666666,
+            "recallAt5": 1.0,
+            "precisionAt5": 0.2,
+            "mrr": 0.7333333333333334,
+            "ndcgAt5": 0.7956176024115139
+          },
+          "hybrid": {
+            "recallAt1": 0.6666666666666666,
+            "recallAt5": 1.0,
+            "precisionAt5": 0.2,
+            "mrr": 0.8333333333333334,
+            "ndcgAt5": 0.8769765845238192
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Single local machine; process RSS includes Python/ONNX and allocator retention.",
+    "One relevant source per query; no LLM used. Exact financial/academic numeric retrieval excluded from vector scoring.",
+    "Benchmark full-ranking RRF differs from conservative production empty/threshold filtering; lifecycle security tested separately."
+  ]
+}

@@ -161,6 +161,7 @@ class Result(StrictModel):
     status: Literal["COMPLETED", "PARTIAL"]
     limitations: list[str]
     multiEngine: dict | None = None
+    canonical: dict | None = None
     aiFallback: dict = Field(
         default_factory=lambda: {
             "enabled": False,

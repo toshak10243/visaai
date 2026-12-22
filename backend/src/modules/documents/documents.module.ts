@@ -21,6 +21,8 @@ import { DocumentReviewEvent } from './entities/document-review-event.entity';
 import { DocumentReviewService } from './document-review.service';
 import { DocumentReviewController } from './document-review.controller';
 import { DocumentReviewGuard } from './document-review.guard';
+import { KnowledgeController, KnowledgeContextController } from './knowledge.controller';
+import { KnowledgeService } from './knowledge.service';
 
 @Module({
   imports: [
@@ -32,6 +34,8 @@ import { DocumentReviewGuard } from './document-review.guard';
     ]),
   ],
   controllers: [
+    KnowledgeController,
+    KnowledgeContextController,
     DocumentIntelligenceController,
     DocumentVaultController,
     DocumentsController,
@@ -39,6 +43,7 @@ import { DocumentReviewGuard } from './document-review.guard';
     DocumentUsageController,
   ],
   providers: [
+    KnowledgeService,
     DocumentIntelligenceService,
     DocumentVaultService,
     DocumentStorage,

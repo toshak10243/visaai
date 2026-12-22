@@ -5,6 +5,7 @@ import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
 import { DocumentOriginal } from './DocumentOriginal'
 import { ResumeEditor } from './ResumeEditor'
+import { KnowledgePanel, ExtractedContentSearch } from './KnowledgePanel'
 import { selectedProcessingJob } from '@/lib/processing-selection'
 import { ExternalOcrReview } from './ExternalOcrReview'
 import type { OcrResult, OcrJob, OcrSource } from '@/lib/document-intelligence'
@@ -851,6 +852,8 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
               </div>
             )}
           </section>
+          <ExtractedContentSearch pages={result.data.pages} />
+          <KnowledgePanel documentId={documentId} />
           <section className="workspace-panel">
             <h2>Processing limitations</h2>
             <ul>
