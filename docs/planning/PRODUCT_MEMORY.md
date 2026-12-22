@@ -1,3 +1,5 @@
+> Current recovery entry point (22 December 2026): [root PRODUCT_MEMORY](../../PRODUCT_MEMORY.md), [current context](../../CURRENT_CONTEXT.md) and [agent protocol](../../AGENTS.md). Detailed dated history below is preserved; later root authority supersedes obsolete holds/fonts/scope. Historical evidence is not newly verified.
+
 # DigiAbroad — persistent product requirements and decisions
 
 ## Phase 6.5 stabilization authority ? 17 December 2026

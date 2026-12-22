@@ -1,3 +1,5 @@
+> Current recovery entry point (22 December 2026): [root ROADMAP](../../ROADMAP.md), [current context](../../CURRENT_CONTEXT.md) and [agent protocol](../../AGENTS.md). Detailed dated history below is preserved; later root authority supersedes obsolete holds/fonts/scope. Historical evidence is not newly verified.
+
 # DigiAbroad project roadmap
 
 ## Phase 6.5 stabilization authority ? 17 December 2026

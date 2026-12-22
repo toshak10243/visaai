@@ -1,0 +1,15 @@
+# Owner preferences and boundaries
+
+Current 22 December 2026. See [product decisions](../../PRODUCT_MEMORY.md) and [agent protocol](../../AGENTS.md).
+
+- Execute authorized tasks through reviewable implementation, appropriate verification and commit/push; do not substitute plans/status for action. Avoid reasking existing authorization; request specific external dependencies and continue independent work.
+- Clear concise Hinglish when appropriate; state actual evidence, failures, limitations and pending owner actions honestly.
+- DigiAbroad logos, Plus Jakarta Sans, compact navy/blue enterprise light UI, white navigation, consistent spacing/readable forms/tables and responsive desktop/tablet/mobile. LinkedIn-like clarity; Rapid Desk typography was source-inspected. No gold-primary/dark/glass theme, fake statistics or distorted logos.
+- Preserve functionality, bounded profile architecture, data/security and native no-Docker operation. No resetting selected demo passwords or paid/provider/DNS/email infrastructure changes without authority.
+- Remembered sessions up to 30 days with opt-out and security revocation; no SMS OTP/authenticator MFA, email OTP and international phone validation retained.
+- OCR: original preview/evidence, structured records/tables, candidates/conflicts, readable correction editors and explicit confirmation. Job success/text recognition is not usable extraction/authenticity. Private development/held-out samples stay separate.
+- Independent sourced universities; no fabricated facts, admission probabilities, universal country grade cutoff or visa guarantees. Declared, document-supported and accepted funds remain distinct.
+- Future interview: warm female English voice, adaptive resume-grounded questions, consented camera/mic, fair warnings, transcript-based scoring. Camera monitoring separate from scoring and cheating/emotion inference; requirement does not authorize future phase now.
+- Relevant email notifications and accessible expert support required; queue tests are not inbox acceptance, 24/7 wording is not proven SLA.
+- Preserve historical failures, ledgers, reports, deferred gates. No new paid generation. Phase 7 awaits explicit master prompt.
+- Update repository memory after meaningful sessions so development survives fresh chats; never put secrets/private artifacts into memory/Git/archive.

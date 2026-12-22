@@ -1,0 +1,69 @@
+# Session and delivery history
+
+Reconstructed 22 December 2026 from Git and linked acceptance reports. Git dates may differ from report work dates. Subjects describe intent, not complete external acceptance.
+
+## Historical Git delivery ledger through 404d312
+
+| Commit | Git date | Delivery |
+| --- | --- | --- |
+| 87af994 | 2026-12-08 | feat: add AbroadOS foundation, secure authentication and planning documents |
+| c02a475 | 2026-12-08 | feat: implement student onboarding dashboard and account settings |
+| f6511fb | 2026-12-08 | feat: add private document uploads and real local OCR review prototype |
+| a7d0a62 | 2026-12-09 | feat: add consultant document reviews with transactional audit history |
+| be516bc | 2026-12-09 | feat: add private OCR benchmarks and validate full document review flow |
+| 45b9242 | 2026-12-09 | fix: replace corrupted checklist icons and correct status controls |
+| 6d33b7c | 2026-12-10 | Add sourced preliminary eligibility rules and student assessments |
+| 69d6337 | 2026-12-10 | Add verified programme catalogue and personal university shortlists |
+| 69b312b | 2026-12-10 | Add manual university application and offer tracking with audit history |
+| 27e2052 | 2026-12-10 | Scope consultant access to student assignments and add in-app notifications |
+| b4b1afa | 2026-12-10 | Add durable document extraction, private reports, financial budgets and payment delivery foundation |
+| 304f043 | 2026-12-10 | Encrypt private documents and enforce versioned usage allowances |
+| 13444a9 | 2026-12-10 | Add source-versioned country financial requirements and assessments |
+| 7694bfe | 2026-12-11 | Implement private mock interview sessions and consent-gated AI coaching |
+| 92ad45a | 2026-12-14 | Refine role-based workspaces and signup flow for client demos |
+| fcb3089 | 2026-12-14 | Record complete product vision and four-country launch decisions |
+| cf2660e | 2026-12-14 | Redesign student dashboard with live preparation charts and focused actions |
+| e885e40 | 2026-12-14 | Update launch scope to Canada Ireland UAE Australia and UK |
+| 7891792 | 2026-12-14 | Audit Phase 1 auth scope and harden login recovery and Google identity linking |
+| 24dfba7 | 2026-12-14 | Implement secure email OTP multi-device sessions and account administration |
+| 0ab7a7c | 2026-12-14 | Add structured student onboarding profiles and shared workspace navigation |
+| a13e136 | 2026-12-14 | Build secure versioned document vault and OCR-ready infrastructure |
+| 16d5a73 | 2026-12-14 | Verify live local ClamAV scanning and document recovery operations |
+| 197e50b | 2026-12-15 | feat(documents): add secure local hybrid OCR and versioned review workflow |
+| ff2c175 | 2026-12-15 | docs(ocr): record Phase 4 evidence and explicit acceptance gaps |
+| cf45fe0 | 2026-12-15 | feat(ocr): add isolated Paddle evaluation and document hardening |
+| 1854dcc | 2026-12-15 | docs(ocr): record Phase 4.1 benchmarks and remaining acceptance gates |
+| d243e53 | 2026-12-15 | Improve OCR layout regressions and prepare safe Gemini preflight |
+| 1ef929c | 2026-12-15 | Complete local Phase 4.2 hybrid OCR and bounded synthetic Gemini workflow |
+| d2546a7 | 2026-12-15 | Prepare private owner-assisted OCR acceptance with local-only services |
+| d92d2fa | 2026-12-15 | Harden Phase 4.3 OCR and owner acceptance workflows |
+| e1737b7 | 2026-12-15 | Fix encrypted OCR preparation export and name-first resume review |
+| b207fcb | 2026-12-16 | Fix layout-aware resume extraction and structured review workflow |
+| e56fe78 | 2026-12-16 | Preserve complete resume sections and printed education locations |
+| bab6104 | 2026-12-16 | Unify printed skills evidence and selected extraction progress |
+| 373f066 | 2026-12-16 | Reconstruct evidence-bound academic image tables and review calculations |
+| 38ee0bb | 2026-12-16 | Add evidence-backed document understanding and guarded automatic OCR |
+| 86feb28 | 2026-12-16 | Keep workspace shell pinned while document content scrolls |
+| c6ed02b | 2026-12-16 | Add verified programme discovery and explainable recommendations |
+| 4078260 | 2026-12-16 | Expand sourced university catalogue and harden imports and matching |
+| 79a5cb5 | 2026-12-16 | Improve catalogue facts and add permission-gated source maintenance |
+| 5dd4363 | 2026-12-16 | Record Phase 5 development closure and deferred catalogue research |
+| 1faeea0 | 2026-12-16 | feat: add sourced visa preparation and financial assessment |
+| 696b228 | 2026-12-16 | docs: close phase 6 functional development and track deferred work |
+| 2f07dc1 | 2026-12-17 | feat(ui): standardize global enterprise design and responsive navigation |
+| 524e3cc | 2026-12-17 | Rebrand public application and approved assets to DigiAbroad |
+| 3c93dab | 2026-12-17 | Complete DigiAbroad mobile branding and permanent identity documentation |
+| 9c8cc63 | 2026-12-17 | Fix programme detail section and action spacing |
+| 88c4ef5 | 2026-12-17 | Keep remembered login persistent for the fixed 30-day lifetime |
+| 9377bf6 | 2026-12-17 | Add secure document requests and expert support workflows |
+| 404d312 | 2026-12-18 | Stabilize sessions, OCR recovery and cross-module QA |
+
+## 22 December 2026 - permanent context persistence
+
+Owner confirmed recovered context and authorized repository memory, sanitized complete Markdown ZIP and GitHub delivery. Baseline 404d312; inspected clean Git status/history, manifests, auth/session/queue/privacy source and phase/product/design/testing reports. Root recovery files now distinguish current authority from preserved historical holds; memory records capture architecture/preferences/lessons; docs/INDEX inventories first-party Markdown. Existing acceptance, architecture, design, test and research reports remain unchanged. Three detailed planning continuity files gain only pointers to current root summaries.
+
+Verification: relative links in new/current protocol documents, commit references and cited source paths checked; complete Markdown ZIP sanitized and verified with its private audit. No application tests rerun, services restarted, provider calls, secrets/data changes or acceptance closure. Final delivery hash: `git log -1 -- docs/memory/SESSION_HISTORY.md` (do not embed self-referential hash). Next: owner review/action selection; Phase 7 still held. Future sessions append actual changes, failures, evidence, blockers and next action here.
+
+Actual documentation checks: 11 recovery/index/memory Markdown files have valid relative links; 51 historical commit references resolve; 22 implementation source anchors exist; 14 phase acceptance reports match baseline Git content after line-ending normalization. Export covers 110 project Markdown files plus EXPORT_MANIFEST.md, with ZIP CRC/payload/idempotent-sanitization checks and seven synthetic sanitizer checks. Export does not change original bytes. Nine documents require conservative redaction. One historical dashboard note uses Windows-1252; export transcodes that copy to UTF-8 without rewriting the source. Initial export rejected this encoding, then passed after explicit fallback; initial byte comparison exposed Git/worktree line-ending differences, resolved by normalized comparison without altering reports.
+
+Reproduce export: `python scripts/export-project-docs.py`. Private output: `.local-tools/documentation-exports/DigiAbroad_Project_Documentation_2026-12-22.zip` and adjacent `export-audit.json`; ignored by Git. Includes tracked/unignored first-party Markdown only; no env, uploaded documents, screenshots, source-extract text, JSON datasets, backups or dependency trees. Non-Markdown references require the repository. SHA256 is recorded in the adjacent audit; regeneration updates it. This is sanitized documentation for owner review, not a certification that historical source material is publication-approved.

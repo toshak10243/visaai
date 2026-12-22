@@ -1,0 +1,23 @@
+# Consolidated pending work
+
+22 December 2026. No item below is closed by this memory task. Use module backlogs for detail; avoid duplicating/changing their facts. Phase 7 awaits its master prompt.
+
+| Track | Required next evidence/action | Dependency / authority |
+| --- | --- | --- |
+| Owner Google | Existing-password secure linking, logout/Google login, cancellation; record actual result | Owner identity; [checklist](docs/testing/OWNER_ACCEPTANCE_CHECKLIST.md). No email-only auto-link |
+| Owner UI | Student/staff journeys, long OCR fields, keyboard/screen reader, physical phone/tablet, PWA install | Owner/manual/device acceptance distinct from scoped Chromium/axe |
+| Owner documents | Scanned resume, academic levels, financial, multilingual/Hindi/mobile-camera; private annotations and independent held-out samples | Authorized samples; [OCR workflow](docs/operations/OCR_OWNER_ACCEPTANCE.md). No external transmission/auto-confirmation |
+| Email | Controlled approved inbox reminder/private-upload test; deliberate reminder activation | Authorized recipient/operator; historical SMTP receipt does not certify new workflow |
+| Catalogue | Remaining 68 institutions, wider programmes, admissions/equivalence, tuition, English alternatives, intakes/deadlines, scholarships/living costs and source maintenance | [Destination/institution backlog](docs/catalogue/RESEARCH_BACKLOG.md); preserve 22/52 and unknowns |
+| Visa | Complete pathways/exceptions/dependants, current official review and professional acceptance | [Visa backlog](docs/visa/RESEARCH_INTEGRATION_BACKLOG.md); five bundles incomplete |
+| Financial evidence | Genuine access/admissibility, continuous holdings, sponsor/loan proof; approved dated FX and immigration source monitoring | Country specialist + authorized integration; declared funds never accepted by assumption |
+| Commercial | Plan quotas/pages/retries/review rounds/session counts/refund/service policies | Owner business decisions; no invented unlimited service |
+| Payments/integrations | Razorpay sandbox/webhooks/fulfillment, submission/inbox/loan/GIC/housing/SIM partners | Approved provider/configuration/transaction scope; no paid provisioning automatically |
+| Credentials/legal | Exposed credential rotation; controlled key migration/recovery; approved operator/Terms/Privacy/retention/external processing | Owner/legal/operations; preserve signup restriction and old encrypted records |
+| Tooling | Evaluate 25 recorded backend dev advisories, safe CLI/test-tool upgrade/removal; Pydantic warning | Compatibility checks, no forced downgrade or audit suppression |
+| Database/performance | Representative plans/cardinality/locks/resources/pools; staged realistic load toward 10,000 users | Authorized staging; tiny local tests are not capacity evidence |
+| Storage/DR | Approved shared/private S3/IAM/multi-replica, host ACL/key custody, streaming/large inventory, off-host backups/PITR | Approved infrastructure; local isolated recovery is partial evidence |
+| Production | TLS/domain/provider branding, proxy/distributed rate controls, scanner update/restart/monitoring, deployment approval | No readiness claim; [domain checklist](docs/design/DIGIABROAD_DOMAIN_CHECKLIST.md) |
+| Future phases | Owner master prompts and explicit acceptance scope | Do not implement Phase 7 now |
+
+Preserve historical Gemini ledgers including uncertain reservations. Current generation disabled; remaining historical budget is not permission to resume. Never store private sample values/screenshots/backups in this backlog or Git.

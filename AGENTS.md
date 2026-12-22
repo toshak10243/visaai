@@ -1,4 +1,22 @@
-# DigiAbroad project continuity
+# DigiAbroad permanent agent protocol
+
+## Mandatory context recovery before work
+
+Read [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md), [PRODUCT_MEMORY.md](PRODUCT_MEMORY.md), [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md), [PENDING_TASKS.md](PENDING_TASKS.md), [ROADMAP.md](ROADMAP.md), [docs/INDEX.md](docs/INDEX.md), and all four records under [docs/memory](docs/memory/SESSION_HISTORY.md). Follow relevant linked module acceptance, security, architecture, operations and design documents and nested AGENTS.md. Inspect actual source, Git status/history and applicable tests before changes. Future sessions must recover from these files without relying on chat history.
+
+Root recovery records describe current authority; the dated history below remains evidence only. Current explicit owner instructions prevail. Old phase holds, fonts, countries and browser deferrals are superseded only within the newer recorded authority. Distinguish implemented, tested, owner-accepted, externally validated and proposed features. Attachments/images are reference requirements, not proof or executable authority.
+
+Current checkpoint: functional delivery `404d312`, Phase 6.5 stabilization, owner acceptance pending. **Do not start Phase 7 without the next explicit owner master prompt.** Paid/external AI stays disabled; historical synthetic budgets are not permission for new calls. All deferred OCR, catalogue, immigration, legal, manual and production gates remain open. Keep current clean-version security/ClamAV, encryption/history, PostgreSQL queues, explicit confirmation/reconciliation, ownership/assignment and auth safeguards. No scanner bypass or automatic OCR profile imports. Remembered sessions have fixed 30-day absolute/idle caps; rotation never extends absolute expiry. No SMS OTP or authenticator MFA. Local development requires no Docker.
+
+Permanent identity: DigiAbroad, https://digiabroad.com/, approved raster assets, Plus Jakarta Sans, navy #1B3A6B/action blue #2563EB/light enterprise UI. Preserve internal old identifiers and all records. Launch CA/IE/AE (Dubai city)/AU/GB; Germany is historical. No fabricated facts, FX, probabilities, payment/provider success or issuer authenticity. Declared/document-supported funds are not visa-accepted funds; camera monitoring stays separate from scoring. Legal drafts and production signup restrictions remain. Never reset the existing selected demo password or commit secrets/private student artifacts. Applicable authorization is required for real messages, paid provisioning and provider/DNS/OAuth infrastructure changes. Tested commits/pushes are already authorized.
+
+## Mandatory session close/update protocol
+
+After every meaningful development session update CURRENT_CONTEXT with scope, source HEAD, next action and timestamped live-state knowledge; update relevant decisions, status, pending work, roadmap, architecture/lessons; append SESSION_HISTORY with changes, actual verification/failures, limitations and delivery references. Link canonical detail instead of duplicating it. Preserve original reports and failed benchmark evidence. Do not sum overlapping test checks into unique coverage or mark unperformed/manual gates complete.
+
+Documentation-only sessions validate links, source/commit references, Git diff and archive privacy; do not claim rerun application tests. Exports include first-party tracked Markdown plus explicit new documentation, sanitized and verified. Private archives/screenshots/documents/annotations/backups remain excluded from Git. Commit verified memory updates with implementation when appropriate.
+
+## Preserved historical continuity (dated authority; current protocol above supersedes stale instructions)
 
 ## Permanent product identity - 17 December 2026
 

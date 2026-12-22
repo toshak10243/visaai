@@ -1,0 +1,156 @@
+# DigiAbroad documentation index
+
+Updated 22 December 2026. Recover through [AGENTS](../AGENTS.md), [CURRENT_CONTEXT](../CURRENT_CONTEXT.md), [PRODUCT_MEMORY](../PRODUCT_MEMORY.md), [DEVELOPMENT_STATUS](../DEVELOPMENT_STATUS.md), [PENDING_TASKS](../PENDING_TASKS.md) and [ROADMAP](../ROADMAP.md).
+
+Inventory covers first-party tracked Markdown plus this explicit memory delivery. Detailed phase, architecture, design, operations, security, testing and research documents stay at their original paths. Dated reports are historical evidence, not current authorization/production readiness. JSON/CSV evidence, source extracts, images and private artifacts are outside a Markdown-only ZIP; those links require the repository. The archive is a sanitized derivative, not a replacement for originals.
+
+## Markdown inventory
+
+### backend
+
+- [backend/README.md](../backend/README.md)
+
+### docs/INDEX.md
+
+- [docs/INDEX.md](INDEX.md)
+
+### docs/architecture
+
+- [docs/architecture/DATABASE_INDEXING.md](architecture/DATABASE_INDEXING.md)
+- [docs/architecture/DESIGN_SYSTEM.md](architecture/DESIGN_SYSTEM.md)
+- [docs/architecture/DOCUMENT_CLASSIFICATION.md](architecture/DOCUMENT_CLASSIFICATION.md)
+- [docs/architecture/DOCUMENT_ENCRYPTION.md](architecture/DOCUMENT_ENCRYPTION.md)
+- [docs/architecture/DOCUMENT_EXTRACTION_SCHEMAS.md](architecture/DOCUMENT_EXTRACTION_SCHEMAS.md)
+- [docs/architecture/DOCUMENT_MANAGEMENT.md](architecture/DOCUMENT_MANAGEMENT.md)
+- [docs/architecture/DOCUMENT_PROCESSING_QUEUE.md](architecture/DOCUMENT_PROCESSING_QUEUE.md)
+- [docs/architecture/OCR_ARCHITECTURE.md](architecture/OCR_ARCHITECTURE.md)
+- [docs/architecture/OCR_JOB_PROCESSING.md](architecture/OCR_JOB_PROCESSING.md)
+- [docs/architecture/PROFILE_RECONCILIATION.md](architecture/PROFILE_RECONCILIATION.md)
+- [docs/architecture/SCALABILITY.md](architecture/SCALABILITY.md)
+- [docs/architecture/SECURE_STORAGE.md](architecture/SECURE_STORAGE.md)
+- [docs/architecture/STUDENT_PROFILE.md](architecture/STUDENT_PROFILE.md)
+
+### docs/catalogue
+
+- [docs/catalogue/README.md](catalogue/README.md)
+- [docs/catalogue/RESEARCH_BACKLOG.md](catalogue/RESEARCH_BACKLOG.md)
+
+### docs/design
+
+- [docs/design/DESIGN_SYSTEM.md](design/DESIGN_SYSTEM.md)
+- [docs/design/DIGIABROAD_DOMAIN_CHECKLIST.md](design/DIGIABROAD_DOMAIN_CHECKLIST.md)
+- [docs/design/SCREENSHOT_REFERENCES.md](design/SCREENSHOT_REFERENCES.md)
+- [docs/design/UI_COMPONENT_GUIDELINES.md](design/UI_COMPONENT_GUIDELINES.md)
+
+### docs/memory
+
+- [docs/memory/ARCHITECTURE_DECISIONS.md](memory/ARCHITECTURE_DECISIONS.md)
+- [docs/memory/KNOWN_ISSUES_AND_LESSONS.md](memory/KNOWN_ISSUES_AND_LESSONS.md)
+- [docs/memory/OWNER_PREFERENCES.md](memory/OWNER_PREFERENCES.md)
+- [docs/memory/SESSION_HISTORY.md](memory/SESSION_HISTORY.md)
+
+### docs/operations
+
+- [docs/operations/OCR_LOCAL_SETUP.md](operations/OCR_LOCAL_SETUP.md)
+- [docs/operations/OCR_OWNER_ACCEPTANCE.md](operations/OCR_OWNER_ACCEPTANCE.md)
+- [docs/operations/OCR_PHASE41_SETUP.md](operations/OCR_PHASE41_SETUP.md)
+- [docs/operations/OCR_PHASE42_GEMINI_SETUP.md](operations/OCR_PHASE42_GEMINI_SETUP.md)
+- [docs/operations/OCR_TROUBLESHOOTING.md](operations/OCR_TROUBLESHOOTING.md)
+
+### docs/planning
+
+- [docs/planning/ABROAD_OS_MASTER_BLUEPRINT.md](planning/ABROAD_OS_MASTER_BLUEPRINT.md)
+- [docs/planning/AI_MOCK_INTERVIEW.md](planning/AI_MOCK_INTERVIEW.md)
+- [docs/planning/AUTH_ENVIRONMENT.md](planning/AUTH_ENVIRONMENT.md)
+- [docs/planning/Applications_Offer_Tracking.md](planning/Applications_Offer_Tracking.md)
+- [docs/planning/CONSULTANT_REVIEW_PROGRESS.md](planning/CONSULTANT_REVIEW_PROGRESS.md)
+- [docs/planning/COUNTRY_RULES_RESEARCH.md](planning/COUNTRY_RULES_RESEARCH.md)
+- [docs/planning/Consultant_Assignment_Notifications.md](planning/Consultant_Assignment_Notifications.md)
+- [docs/planning/DASHBOARD_REDESIGN_20261214.md](planning/DASHBOARD_REDESIGN_20261214.md)
+- [docs/planning/DEMO_REFINEMENT_20261214.md](planning/DEMO_REFINEMENT_20261214.md)
+- [docs/planning/DEVELOPMENT_STATUS.md](planning/DEVELOPMENT_STATUS.md)
+- [docs/planning/DIGIABROAD_REBRAND_ACCEPTANCE.md](planning/DIGIABROAD_REBRAND_ACCEPTANCE.md)
+- [docs/planning/DOCUMENT_CONTROLS_AND_QUOTAS.md](planning/DOCUMENT_CONTROLS_AND_QUOTAS.md)
+- [docs/planning/DOCUMENT_VERIFICATION_PROGRESS.md](planning/DOCUMENT_VERIFICATION_PROGRESS.md)
+- [docs/planning/Email_Razorpay_Initial_Integration.md](planning/Email_Razorpay_Initial_Integration.md)
+- [docs/planning/GOOGLE_OAUTH_SETUP.md](planning/GOOGLE_OAUTH_SETUP.md)
+- [docs/planning/OCR_BENCHMARK_AND_DEMO.md](planning/OCR_BENCHMARK_AND_DEMO.md)
+- [docs/planning/OCR_PROVIDER_COST_EVALUATION.md](planning/OCR_PROVIDER_COST_EVALUATION.md)
+- [docs/planning/P0_P2_COMPLETION_TRACKER.md](planning/P0_P2_COMPLETION_TRACKER.md)
+- [docs/planning/PHASE1_AUTH_ACCEPTANCE.md](planning/PHASE1_AUTH_ACCEPTANCE.md)
+- [docs/planning/PHASE1_AUTH_AUDIT.md](planning/PHASE1_AUTH_AUDIT.md)
+- [docs/planning/PHASE2_ACCEPTANCE.md](planning/PHASE2_ACCEPTANCE.md)
+- [docs/planning/PHASE2_AUDIT.md](planning/PHASE2_AUDIT.md)
+- [docs/planning/PHASE2_IMPLEMENTATION.md](planning/PHASE2_IMPLEMENTATION.md)
+- [docs/planning/PHASE3_ACCEPTANCE.md](planning/PHASE3_ACCEPTANCE.md)
+- [docs/planning/PHASE3_AUDIT.md](planning/PHASE3_AUDIT.md)
+- [docs/planning/PHASE3_IMPLEMENTATION.md](planning/PHASE3_IMPLEMENTATION.md)
+- [docs/planning/PHASE41_ACCEPTANCE.md](planning/PHASE41_ACCEPTANCE.md)
+- [docs/planning/PHASE42_ACCEPTANCE.md](planning/PHASE42_ACCEPTANCE.md)
+- [docs/planning/PHASE42_INITIAL_BATCH.md](planning/PHASE42_INITIAL_BATCH.md)
+- [docs/planning/PHASE43_ACADEMIC_ACCEPTANCE.md](planning/PHASE43_ACADEMIC_ACCEPTANCE.md)
+- [docs/planning/PHASE43_FINAL_ACCEPTANCE.md](planning/PHASE43_FINAL_ACCEPTANCE.md)
+- [docs/planning/PHASE43_REPORT_EXPORT_FIX.md](planning/PHASE43_REPORT_EXPORT_FIX.md)
+- [docs/planning/PHASE43_RESUME_COMPLETENESS_FIX.md](planning/PHASE43_RESUME_COMPLETENESS_FIX.md)
+- [docs/planning/PHASE43_RESUME_REVIEW_FIX.md](planning/PHASE43_RESUME_REVIEW_FIX.md)
+- [docs/planning/PHASE43_SKILLS_STATUS_FIX.md](planning/PHASE43_SKILLS_STATUS_FIX.md)
+- [docs/planning/PHASE44_FINAL_ACCEPTANCE.md](planning/PHASE44_FINAL_ACCEPTANCE.md)
+- [docs/planning/PHASE4_ACCEPTANCE.md](planning/PHASE4_ACCEPTANCE.md)
+- [docs/planning/PHASE4_AUDIT.md](planning/PHASE4_AUDIT.md)
+- [docs/planning/PHASE4_IMPLEMENTATION.md](planning/PHASE4_IMPLEMENTATION.md)
+- [docs/planning/PHASE51_CATALOGUE_ACCEPTANCE.md](planning/PHASE51_CATALOGUE_ACCEPTANCE.md)
+- [docs/planning/PHASE52_CATALOGUE_ACCEPTANCE.md](planning/PHASE52_CATALOGUE_ACCEPTANCE.md)
+- [docs/planning/PHASE5_ACCEPTANCE.md](planning/PHASE5_ACCEPTANCE.md)
+- [docs/planning/PHASE65_STABILIZATION_ACCEPTANCE.md](planning/PHASE65_STABILIZATION_ACCEPTANCE.md)
+- [docs/planning/PHASE65_UI_ACCEPTANCE.md](planning/PHASE65_UI_ACCEPTANCE.md)
+- [docs/planning/PHASE6_ACCEPTANCE.md](planning/PHASE6_ACCEPTANCE.md)
+- [docs/planning/PHASE6_AUDIT.md](planning/PHASE6_AUDIT.md)
+- [docs/planning/PRODUCT_MEMORY.md](planning/PRODUCT_MEMORY.md)
+- [docs/planning/Preliminary_Eligibility_Engine.md](planning/Preliminary_Eligibility_Engine.md)
+- [docs/planning/ROADMAP.md](planning/ROADMAP.md)
+- [docs/planning/STAKEHOLDER_UPDATE_ACCEPTANCE.md](planning/STAKEHOLDER_UPDATE_ACCEPTANCE.md)
+- [docs/planning/University_Shortlisting.md](planning/University_Shortlisting.md)
+
+### docs/security
+
+- [docs/security/AI_FALLBACK_SECURITY.md](security/AI_FALLBACK_SECURITY.md)
+- [docs/security/CLAMAV_LOCAL_SETUP.md](security/CLAMAV_LOCAL_SETUP.md)
+- [docs/security/FILE_UPLOAD_SECURITY.md](security/FILE_UPLOAD_SECURITY.md)
+- [docs/security/OCR_DATA_SECURITY.md](security/OCR_DATA_SECURITY.md)
+- [docs/security/PHASE43_EXTERNAL_VERIFICATION.md](security/PHASE43_EXTERNAL_VERIFICATION.md)
+
+### docs/testing
+
+- [docs/testing/BUG_FIX_REGISTER.md](testing/BUG_FIX_REGISTER.md)
+- [docs/testing/DOCUMENT_PERFORMANCE_TESTING.md](testing/DOCUMENT_PERFORMANCE_TESTING.md)
+- [docs/testing/END_TO_END_TEST_REPORT.md](testing/END_TO_END_TEST_REPORT.md)
+- [docs/testing/OCR_ACCURACY_BENCHMARK.md](testing/OCR_ACCURACY_BENCHMARK.md)
+- [docs/testing/OCR_PERFORMANCE_TESTING.md](testing/OCR_PERFORMANCE_TESTING.md)
+- [docs/testing/OWNER_ACCEPTANCE_CHECKLIST.md](testing/OWNER_ACCEPTANCE_CHECKLIST.md)
+- [docs/testing/PERFORMANCE_BASELINE.md](testing/PERFORMANCE_BASELINE.md)
+- [docs/testing/PERFORMANCE_TESTING.md](testing/PERFORMANCE_TESTING.md)
+- [docs/testing/PROGRAMME_DETAIL_SPACING.md](testing/PROGRAMME_DETAIL_SPACING.md)
+- [docs/testing/REMEMBERED_SESSION_FIX.md](testing/REMEMBERED_SESSION_FIX.md)
+- [docs/testing/ROUTE_TEST_MATRIX.md](testing/ROUTE_TEST_MATRIX.md)
+- [docs/testing/SECURITY_REGRESSION_REPORT.md](testing/SECURITY_REGRESSION_REPORT.md)
+
+### docs/visa
+
+- [docs/visa/README.md](visa/README.md)
+- [docs/visa/RESEARCH_INTEGRATION_BACKLOG.md](visa/RESEARCH_INTEGRATION_BACKLOG.md)
+
+### frontend
+
+- [frontend/AGENTS.md](../frontend/AGENTS.md)
+- [frontend/README.md](../frontend/README.md)
+- [frontend/public/branding/digiabroad/README.md](../frontend/public/branding/digiabroad/README.md)
+
+### root
+
+- [AGENTS.md](../AGENTS.md)
+- [CURRENT_CONTEXT.md](../CURRENT_CONTEXT.md)
+- [DEVELOPMENT_STATUS.md](../DEVELOPMENT_STATUS.md)
+- [PENDING_TASKS.md](../PENDING_TASKS.md)
+- [PRODUCT_MEMORY.md](../PRODUCT_MEMORY.md)
+- [README.md](../README.md)
+- [ROADMAP.md](../ROADMAP.md)

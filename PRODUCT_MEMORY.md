@@ -1,0 +1,36 @@
+# DigiAbroad permanent product memory
+
+Current authority: 22 December 2026. Start with [AGENTS](AGENTS.md) and [current context](CURRENT_CONTEXT.md). The [detailed dated product history](docs/planning/PRODUCT_MEMORY.md) is preserved; later decisions here supersede obsolete holds, countries and presentation constraints there.
+
+## Product and business decisions
+
+DigiAbroad, formerly AbroadOS, https://digiabroad.com/, is an AI-assisted study-abroad/student lifecycle platform for students, assigned consultants and admins. Intended journey: profile, private documents, OCR/corrections/human review, independent university discovery, visa/financial preparation, SOP/LOR, interviews, applications and settlement/academic/career support. Future-module prototypes do not establish phase acceptance or authorization.
+
+- Launch destinations: Canada, Ireland, UAE (Dubai), Australia, UK; AE/GB codes. Germany historical only. No confirmed university partnerships; recommendations must be independent, officially sourced and transparent about unknowns/commercial influence.
+- Document plan ₹999: six-month validity from purchase. Complete plan ₹1,999: 30 months from purchase (intended six pre-admission/visa + 24 settlement/academic months). Arrival delays do not restart validity. Document/page/retry/review quotas, included academic sessions and commercial fulfillment/refund policies remain undecided; no unsupported unlimited-service promises or activation.
+- Razorpay selected; authentic server verification/webhooks required. Initial integration is not live payment acceptance. Submission, inbox sync, loan/GIC/banking, accommodation/SIM providers require approved integrations and validation.
+- Relevant business email notifications required, with retries/history. Queue/provider acceptance is not inbox proof. Historical owner SMTP receipt exists; new reminder delivery remains pending and scheduled real reminders stay disabled locally.
+- SMS/mobile OTP and authenticator MFA excluded; email OTP only, international phone validation retained. Preserve the selected existing owner demo account/password; old demo records retained, login retired.
+- Remember-me defaults on with explicit opt-out; fixed 30-day absolute/idle maximum, secure cookie rotation/revocation. Browser cookie deletion/private mode prevents persistence guarantees.
+- Approved support: WhatsApp +91 90241 54995, digiinksolutions2505@gmail.com, 24/7. Callback preference is a request, not booking; availability is not independently verified SLA. No paid WhatsApp API/marketplace implied.
+- Terms/Privacy drafts, unchecked mandatory versioned acceptance for email/Google signup, separate optional marketing and future renewal. Public production signup remains blocked until approved content/configuration; no invented legal identity/address/jurisdiction.
+
+## Current scope and boundaries
+
+Phases 1–3 core implemented/conditionally accepted. Phase 4 functionality preserved with final independent real-document acceptance deferred. Phase 5: **Functional development implemented — catalogue expansion and final acceptance deferred.** Phase 6: **Functional development implemented — country-rule expansion, financial evidence admissibility, FX integration and final acceptance deferred.** Phase 6.5 UI/rebrand/stakeholder/stabilization delivered for owner review. Phase 7 awaits explicit master prompt.
+
+Catalogue: 22 institutions/52 programmes, 68 institutions remaining toward proposed 90. Latest recorded presence counts: international tuition 15/52, at least one English threshold 29/52, dated intakes 29/52, dated deadlines four; full admissions unestablished for all. Five visa bundles remain incomplete. Historical rule/fee observations are not current advice: reverify official primary sources before changed rules or real application reliance.
+
+## Stack and security
+
+Actual manifest foundation: Next.js 16/React 19/TypeScript, Tailwind 4/shared CSS, Zustand, React Query, React Hook Form/Zod/Axios; NestJS 12/Passport/TypeORM/PostgreSQL; Python FastAPI/Pydantic/RapidOCR+ONNX, isolated Paddle/Hindi, OpenCV/NumPy/Pillow/pypdfium2/python-docx; native ClamAV, SMTP/Nodemailer, optional S3 adapter and Redis connectivity. Ranges are not exact installed versions; use locks/runtime when needed. PostgreSQL owns durable jobs; no Redis OCR queue rewrite.
+
+See [architecture decisions](docs/memory/ARCHITECTURE_DECISIONS.md) for source paths. Preserve encryption/history, current clean-version security gates, assignment/ownership, explicit review and controlled profile reconciliation. No automatic OCR confirmation/import. No new paid/external AI; historical ledgers/uncertainty stay unchanged. Real documents remain private/local absent separate authorization. No authenticity/admission/visa guarantees or invented FX. Integer minor-unit financial arithmetic; incompatible currencies stay separate without approved dated FX. Declared/document-supported money is not visa-accepted money.
+
+## Design and future requirements
+
+Approved raster brand kit, Plus Jakarta Sans, navy #1B3A6B/action #2563EB, white/cool-grey enterprise light layout, compact professional hierarchy, shared spacing/components, responsive white/collapsed/mobile navigation. Supersedes Instrument Sans/gold. Follow [design system](docs/design/DESIGN_SYSTEM.md).
+
+Future interview requirement: adaptive resume-grounded spoken English, warm professional female voice, bounded follow-ups, consented camera/mic, transcript/rubric-based feedback/history/consultant visibility. Observable monitoring is context only, not cheating/emotion/intelligence judgment or answer scoring. Static banks/browser speech do not satisfy premium natural voice; video avatar is separate. SOP/LOR specialists are separate, never invent claims. Post-arrival academic support is legitimate learning guidance; no job guarantees.
+
+Complete deferred work: [PENDING_TASKS](PENDING_TASKS.md). Detailed reports/source outrank unverified completion claims. No Phase 7 or production-readiness declaration.
