@@ -66,7 +66,9 @@ def extract(doc):
         if name.endswith(('/footnotes.xml', '/endnotes.xml')):
             tree = etree.fromstring(part.blob, etree.XMLParser(resolve_entities=False, no_network=True))
             for i, node in enumerate(tree):
-                if node.get(qn('w:id'), '').startswith('-'):
+                # Word's separator/continuationSeparator notes are layout
+                # machinery, not user footnote/endnote content (often id 0).
+                if node.get(qn('w:id'), '').startswith('-') or node.get(qn('w:type')) in ('separator', 'continuationSeparator'):
                     continue
                 text = '\n'.join(''.join(t.text or '' for t in p.iter(qn('w:t'))) for p in node.iter(qn('w:p')))
                 add(text, 'note', f'{name}.{i}')

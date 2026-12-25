@@ -51,3 +51,15 @@ A support filter that rejects irrelevant queries but also rejects valid paraphra
 - Concurrent local OCR/E5/model loading caused an allocation failure and memory pressure. Separate controlled samples from concurrent throughput logs. A detailed measurement rerun had a process pause; do not use its timings as controlled latency or peak-RAM evidence.
 - PowerShell pipe encoding corrupted newly inserted Hindi literals in an early attempt; fixed with UTF-8 patching. Initial syntax/test failures are not passing evidence. Prefer explicit UTF-8 reads and tool patches.
 - Approval review allowed ordinary safe restart but blocked synthetic-mode restart/grouped expanded checks. Preserve the block, report its exact scope and avoid hidden alternate execution.
+
+
+## Phase6.6.5 - 25 December 2026
+
+- Confidence~0.99996 can accompany a180degree-inverted short number. Upright versus inverted crops must remain separately reviewable; no guessed digit reversal.
+- Small native spaces recovered by crop recognition are alternatives, not permission to rewrite immutable machine history.
+- Hindi lexical recovery can preserve negative safety while remaining incomplete. Report28/40 exposed positives, not universal language support.
+- Gold-source inclusion150/150 hid ten extra-source positive cases; exact source-set success is140/150. Broad topic annotations also need independent adjudication.
+- Native Word repeated tables are distinct evidence; linked header/footer XML parts are shared references. Do not deduplicate both by text.
+- Acceptance-mode runtime guards correctly suppress synthetic email and all provider dispatch. Mock-only contract tests must explicitly isolate environment instead of weakening runtime guards.
+- Concurrent Windows workloads produced severe cold-start/screenshot timeouts. Keep failed/contended observations and do not claim speedups; scope UI mocks separately from backend persistence and blocked journeys.
+[Failure audit](../testing/PHASE665_FAILURE_AUDIT.md).

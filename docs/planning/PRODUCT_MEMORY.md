@@ -1,5 +1,9 @@
 > Latest authority: [Phase 6.6.2](PHASE662_ACCEPTANCE.md), targeted delivery with remaining support/table/classification acceptance gaps. Phase7/8 unauthorized; current local frontend3001, real indexing/generation disabled.
 
+## Current Phase6.6.5 authority - 25 December 2026
+
+Read [current acceptance](PHASE665_ACCEPTANCE.md) and [root permanent memory](../../PRODUCT_MEMORY.md). Current quality delivery does not close accuracy/owner/production gates; no Phase7/8, generation or indexing authorization. Historical decisions below remain preserved.
+
 ## Phase 6.6.4 current authority - 22 December 2026
 
 Read [current acceptance](PHASE664_ACCEPTANCE.md) and its complete before/after failure audit before changing OCR/RAG. Targeted evidence-preserving delimiter/geometry/empty/wrapped table fixes and local model comparisons are recorded; final accuracy/production acceptance remains OPEN. Exposed OCR495/498 fields,1206/1206 cells,84/84 numeric associations,180/180 classifications; three spacing errors remain. New authored heldout12 records:34/36 fields,112/114 cells,30/32 numeric cells,12/12 classifications; six shared recipes are not independent layouts. Do not tune and relabel these exposed cases independent.

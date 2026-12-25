@@ -1,5 +1,13 @@
 # Development status
 
+## Phase 6.6.5 current checkpoint - 25 December 2026
+
+Owner-authorized continuation from `0973744a05a173ba7d0f55bea491e31107aeab04`; read [current acceptance](docs/planning/PHASE665_ACCEPTANCE.md), [failure audit](docs/testing/PHASE665_FAILURE_AUDIT.md) and [multilingual evaluation](docs/testing/MULTILINGUAL_RAG_FINAL_EVALUATION.md) before further OCR/RAG changes. Bounded local crop alternatives preserve primary machine history, including confidently inverted short numbers; no automatic numeric/space replacement. Native DOCX header/footer image coverage and notes handling improved. Existing encryption, clean-version/confirmation/assignment/consent, authentication, ClamAV and queues remain.
+
+Fresh exposed OCR remains495/498 fields,1206/1206 cells,84/84 numeric associations,180/180 parent classes. All five inspected spacing/two numeric failures have correct upright alternatives in exposed diagnostics, not independent primary fixes. New authored12 layouts:heldout15/18 fields,30/39 cells; incomplete loan/fee extraction remains. Exposed support85/100 (English39/40,Hindi28/40,Hinglish18/20),100/100 negative rejection. All38 old Hindi rejects audited:26recover,12remain; three/five Hinglish recover. New300 authored surface variants/30scenarios:150gold inclusions/150negative rejections but10positive cases accept extra records; strict source sets140/150, candidateR@1=134/150. Never call this100%answer accuracy or independent human evaluation.
+
+External generation and real/synthetic indexing remain OFF; historical provider ledgers unchanged. No real owner samples accessed, new model weights, pgvector, paid calls or Phase7/8. Prior blocked full synthetic-index journeys/grouped security-outage tests must not be retried/split/rerouted. All owner/legal/credential/OAuth/research/shared-storage/staging/load/production gates remain OPEN. Local unresolved quality is not externally blocked merely because incomplete. Frontend3001; port3000 is another repository. Recover/update permanent memory after meaningful work; final delivery SHA is in Git history, not a fabricated self-reference.
+
 ## Phase 6.6.4 current authority - 22 December 2026
 
 Read [current acceptance](docs/planning/PHASE664_ACCEPTANCE.md) and its complete before/after failure audit before changing OCR/RAG. Targeted evidence-preserving delimiter/geometry/empty/wrapped table fixes and local model comparisons are recorded; final accuracy/production acceptance remains OPEN. Exposed OCR495/498 fields,1206/1206 cells,84/84 numeric associations,180/180 classifications; three spacing errors remain. New authored heldout12 records:34/36 fields,112/114 cells,30/32 numeric cells,12/12 classifications; six shared recipes are not independent layouts. Do not tune and relabel these exposed cases independent.
@@ -59,3 +67,5 @@ Verified 22 December 2026 against source baseline `404d312`, Git history, manife
 - Dependency audit then: backend production zero known findings, frontend all dependencies zero; backend development tooling 25 advisory entries (3 low/20 moderate/2 high). Time-specific findings, not a security certification or today's audit.
 
 Sanitized aggregate evidence remains under docs/testing/results with stabilization names. Read [QA acceptance](docs/planning/PHASE65_STABILIZATION_ACCEPTANCE.md), [security](docs/testing/SECURITY_REGRESSION_REPORT.md), [performance](docs/testing/PERFORMANCE_BASELINE.md) and [E2E](docs/testing/END_TO_END_TEST_REPORT.md) for actual scope, failures and limits. All owner/deferred/production gates remain [open](PENDING_TASKS.md).
+
+Phase6.6.5 is implemented and scoped-tested for owner review; final OCR/RAG accuracy is not accepted. Retained primary errors, new fee/loan failures, conservative Hindi recall and extra-source precision remain explicit. No Phase7/8 authorization or production readiness follows from passing unit/browser counts.

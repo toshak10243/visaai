@@ -1,0 +1,1631 @@
+{
+  "syntheticOnly": true,
+  "exposedRegression": true,
+  "noAutomaticValueReplacement": true,
+  "externalRequests": 0,
+  "records": [
+    {
+      "id": "financial-7-jpeg",
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank7",
+        "branch": null,
+        "feePaid": null,
+        "accountNumber": null,
+        "statementStart": null,
+        "statementEnd": null,
+        "currency": "EUR",
+        "openingBalance": null,
+        "closingBalance": null,
+        "totalCredits": null,
+        "totalDebits": null
+      },
+      "pageRecovery": [
+        {
+          "attemptedRegions": 1,
+          "maxRegions": 3,
+          "observations": [
+            {
+              "tokenIndex": 5,
+              "original": {
+                "text": "Fictional Harbor Bank7",
+                "bbox": [
+                  [
+                    522.9874877929688,
+                    287.54638671875
+                  ],
+                  [
+                    828.2662353515625,
+                    293.6905212402344
+                  ],
+                  [
+                    828.2662353515625,
+                    330.5554504394531
+                  ],
+                  [
+                    522.9874877929688,
+                    324.41131591796875
+                  ]
+                ],
+                "confidence": 0.99758,
+                "method": "rapidocr"
+              },
+              "originalRegion": [
+                517,
+                282,
+                834,
+                336
+              ],
+              "alternatives": [
+                {
+                  "operation": "crop-upscale-autocontrast",
+                  "tokens": [
+                    {
+                      "text": "Fictional Harbor Bank 7",
+                      "bbox": null,
+                      "confidence": 0.97694,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled",
+                  "scale": 2,
+                  "unavailable": null
+                }
+              ],
+              "selected": false,
+              "reviewRequired": true,
+              "reason": "POSSIBLE_FUSED_IDENTIFIER",
+              "limitation": "No inferred spaces, digit substitutions, or automatic numeric correction."
+            }
+          ],
+          "durationMs": 115.64,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "diagnosticRegionReadings": [
+        {
+          "page": 1,
+          "original": {
+            "text": "Fictional Harbor Bank7",
+            "bbox": [
+              [
+                522.9874877929688,
+                287.54638671875
+              ],
+              [
+                828.2662353515625,
+                293.6905212402344
+              ],
+              [
+                828.2662353515625,
+                330.5554504394531
+              ],
+              [
+                522.9874877929688,
+                324.41131591796875
+              ]
+            ],
+            "confidence": 0.99758,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "Fictional Harbor Bank 7",
+              "bbox": null,
+              "confidence": 0.99977,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "Lietr Hro Han",
+              "bbox": null,
+              "confidence": 0.47943,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 1,
+          "original": {
+            "text": "RF201",
+            "bbox": [
+              [
+                657.9912109375,
+                930.224853515625
+              ],
+              [
+                749.2099609375,
+                932.6824951171875
+              ],
+              [
+                747.9937133789062,
+                968.318603515625
+              ],
+              [
+                656.7749633789062,
+                965.8609008789062
+              ]
+            ],
+            "confidence": 0.99985,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "RF201",
+              "bbox": null,
+              "confidence": 0.99973,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "R201",
+              "bbox": null,
+              "confidence": 0.82572,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 1,
+          "original": {
+            "text": "RF309",
+            "bbox": [
+              [
+                655.5587158203125,
+                1033.4466552734375
+              ],
+              [
+                749.2099609375,
+                1033.4466552734375
+              ],
+              [
+                749.2099609375,
+                1067.8538818359375
+              ],
+              [
+                655.5587158203125,
+                1067.8538818359375
+              ]
+            ],
+            "confidence": 0.99994,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "RF309",
+              "bbox": null,
+              "confidence": 0.99981,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "R309",
+              "bbox": null,
+              "confidence": 0.8365,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        }
+      ],
+      "durationMs": 100157.7713000006
+    },
+    {
+      "id": "financial-7-scanned-pdf",
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank7",
+        "branch": null,
+        "feePaid": null,
+        "accountNumber": null,
+        "statementStart": null,
+        "statementEnd": null,
+        "currency": "EUR",
+        "openingBalance": null,
+        "closingBalance": null,
+        "totalCredits": null,
+        "totalDebits": null
+      },
+      "pageRecovery": [
+        {
+          "attemptedRegions": 1,
+          "maxRegions": 3,
+          "observations": [
+            {
+              "tokenIndex": 5,
+              "original": {
+                "text": "Fictional Harbor Bank7",
+                "bbox": [
+                  [
+                    769.1625366210938,
+                    422.9455871582031
+                  ],
+                  [
+                    1218.1387939453125,
+                    431.9828796386719
+                  ],
+                  [
+                    1218.1387939453125,
+                    486.2066650390625
+                  ],
+                  [
+                    769.1625366210938,
+                    477.16937255859375
+                  ]
+                ],
+                "confidence": 0.99411,
+                "method": "rapidocr"
+              },
+              "originalRegion": [
+                764,
+                417,
+                1224,
+                492
+              ],
+              "alternatives": [
+                {
+                  "operation": "crop-upscale-autocontrast",
+                  "tokens": [
+                    {
+                      "text": "Fictional Harbor Bank 7",
+                      "bbox": null,
+                      "confidence": 0.99777,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled",
+                  "scale": 2,
+                  "unavailable": null
+                }
+              ],
+              "selected": false,
+              "reviewRequired": true,
+              "reason": "POSSIBLE_FUSED_IDENTIFIER",
+              "limitation": "No inferred spaces, digit substitutions, or automatic numeric correction."
+            }
+          ],
+          "durationMs": 21.72,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "diagnosticRegionReadings": [
+        {
+          "page": 1,
+          "original": {
+            "text": "Fictional Harbor Bank7",
+            "bbox": [
+              [
+                769.1625366210938,
+                422.9455871582031
+              ],
+              [
+                1218.1387939453125,
+                431.9828796386719
+              ],
+              [
+                1218.1387939453125,
+                486.2066650390625
+              ],
+              [
+                769.1625366210938,
+                477.16937255859375
+              ]
+            ],
+            "confidence": 0.99411,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "Fictional Harbor Bank 7",
+              "bbox": null,
+              "confidence": 0.99739,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "Fit Hr Hns",
+              "bbox": null,
+              "confidence": 0.45942,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 1,
+          "original": {
+            "text": "RF201",
+            "bbox": [
+              [
+                965.925048828125,
+                1366.4395751953125
+              ],
+              [
+                1103.6588134765625,
+                1370.054443359375
+              ],
+              [
+                1101.8699951171875,
+                1426.085693359375
+              ],
+              [
+                964.1362915039062,
+                1422.4708251953125
+              ]
+            ],
+            "confidence": 0.99985,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "RF201",
+              "bbox": null,
+              "confidence": 0.99973,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "R201",
+              "bbox": null,
+              "confidence": 0.80595,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 1,
+          "original": {
+            "text": "RF309",
+            "bbox": [
+              [
+                964.1362915039062,
+                1520.0736083984375
+              ],
+              [
+                1101.8699951171875,
+                1520.0736083984375
+              ],
+              [
+                1101.8699951171875,
+                1570.6824951171875
+              ],
+              [
+                964.1362915039062,
+                1570.6824951171875
+              ]
+            ],
+            "confidence": 0.99993,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "RF309",
+              "bbox": null,
+              "confidence": 0.99983,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "R309",
+              "bbox": null,
+              "confidence": 0.83437,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        }
+      ],
+      "durationMs": 5042.0445000054315
+    },
+    {
+      "id": "financial-7-hybrid-pdf",
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank7",
+        "branch": null,
+        "feePaid": null,
+        "accountNumber": null,
+        "statementStart": null,
+        "statementEnd": null,
+        "currency": "EUR",
+        "openingBalance": null,
+        "closingBalance": null,
+        "totalCredits": null,
+        "totalDebits": null
+      },
+      "pageRecovery": [
+        {},
+        {
+          "attemptedRegions": 1,
+          "maxRegions": 3,
+          "observations": [
+            {
+              "tokenIndex": 5,
+              "original": {
+                "text": "Fictional Harbor Bank7",
+                "bbox": [
+                  [
+                    769.1625366210938,
+                    422.9455871582031
+                  ],
+                  [
+                    1218.1387939453125,
+                    431.9828796386719
+                  ],
+                  [
+                    1218.1387939453125,
+                    486.2066650390625
+                  ],
+                  [
+                    769.1625366210938,
+                    477.16937255859375
+                  ]
+                ],
+                "confidence": 0.99411,
+                "method": "rapidocr"
+              },
+              "originalRegion": [
+                764,
+                417,
+                1224,
+                492
+              ],
+              "alternatives": [
+                {
+                  "operation": "crop-upscale-autocontrast",
+                  "tokens": [
+                    {
+                      "text": "Fictional Harbor Bank 7",
+                      "bbox": null,
+                      "confidence": 0.99777,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled",
+                  "scale": 2,
+                  "unavailable": null
+                }
+              ],
+              "selected": false,
+              "reviewRequired": true,
+              "reason": "POSSIBLE_FUSED_IDENTIFIER",
+              "limitation": "No inferred spaces, digit substitutions, or automatic numeric correction."
+            }
+          ],
+          "durationMs": 47.14,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "diagnosticRegionReadings": [
+        {
+          "page": 2,
+          "original": {
+            "text": "Fictional Harbor Bank7",
+            "bbox": [
+              [
+                769.1625366210938,
+                422.9455871582031
+              ],
+              [
+                1218.1387939453125,
+                431.9828796386719
+              ],
+              [
+                1218.1387939453125,
+                486.2066650390625
+              ],
+              [
+                769.1625366210938,
+                477.16937255859375
+              ]
+            ],
+            "confidence": 0.99411,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "Fictional Harbor Bank 7",
+              "bbox": null,
+              "confidence": 0.99739,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "Fit Hr Hns",
+              "bbox": null,
+              "confidence": 0.45942,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 2,
+          "original": {
+            "text": "RF201",
+            "bbox": [
+              [
+                965.925048828125,
+                1366.4395751953125
+              ],
+              [
+                1103.6588134765625,
+                1370.054443359375
+              ],
+              [
+                1101.8699951171875,
+                1426.085693359375
+              ],
+              [
+                964.1362915039062,
+                1422.4708251953125
+              ]
+            ],
+            "confidence": 0.99985,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "RF201",
+              "bbox": null,
+              "confidence": 0.99973,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "R201",
+              "bbox": null,
+              "confidence": 0.80595,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 2,
+          "original": {
+            "text": "RF309",
+            "bbox": [
+              [
+                964.1362915039062,
+                1520.0736083984375
+              ],
+              [
+                1101.8699951171875,
+                1520.0736083984375
+              ],
+              [
+                1101.8699951171875,
+                1570.6824951171875
+              ],
+              [
+                964.1362915039062,
+                1570.6824951171875
+              ]
+            ],
+            "confidence": 0.99993,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "RF309",
+              "bbox": null,
+              "confidence": 0.99983,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "R309",
+              "bbox": null,
+              "confidence": 0.83437,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        }
+      ],
+      "durationMs": 8208.344699989539
+    },
+    {
+      "id": "final-heldout-14",
+      "fields": {
+        "fullName": "Specimen Juniper 115",
+        "institution": "Fictional Estuary115",
+        "university": null,
+        "board": null,
+        "qualification": null,
+        "specialization": null,
+        "rollNumber": null,
+        "enrollmentNumber": null,
+        "passingYear": "2024",
+        "awardDate": null,
+        "obtainedMarks": null,
+        "maximumMarks": null,
+        "percentage": null,
+        "cgpa": null,
+        "sgpa": null,
+        "academicSession": null,
+        "division": null,
+        "backlogs": null,
+        "gradingScale": null,
+        "semester": null,
+        "credits": null,
+        "result": null
+      },
+      "pageRecovery": [
+        {
+          "attemptedRegions": 3,
+          "maxRegions": 3,
+          "observations": [
+            {
+              "tokenIndex": 3,
+              "original": {
+                "text": "Institution: Fictional Estuary115",
+                "bbox": [
+                  [
+                    84.67742156982422,
+                    486.7788391113281
+                  ],
+                  [
+                    837.7015991210938,
+                    486.7788391113281
+                  ],
+                  [
+                    837.7015991210938,
+                    545.3726196289062
+                  ],
+                  [
+                    84.67742156982422,
+                    545.3726196289062
+                  ]
+                ],
+                "confidence": 0.99868,
+                "method": "rapidocr"
+              },
+              "originalRegion": [
+                79,
+                481,
+                843,
+                551
+              ],
+              "alternatives": [
+                {
+                  "operation": "crop-upscale-autocontrast",
+                  "tokens": [
+                    {
+                      "text": "Institution: Fictional Estuary 115",
+                      "bbox": null,
+                      "confidence": 0.99639,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled",
+                  "scale": 2,
+                  "unavailable": null
+                }
+              ],
+              "selected": false,
+              "reviewRequired": true,
+              "reason": "POSSIBLE_FUSED_IDENTIFIER",
+              "limitation": "No inferred spaces, digit substitutions, or automatic numeric correction."
+            },
+            {
+              "tokenIndex": 11,
+              "original": {
+                "text": "69",
+                "bbox": [
+                  [
+                    1480.3427734375,
+                    1290.56494140625
+                  ],
+                  [
+                    1557.459716796875,
+                    1290.56494140625
+                  ],
+                  [
+                    1557.459716796875,
+                    1352.1634521484375
+                  ],
+                  [
+                    1480.3427734375,
+                    1352.1634521484375
+                  ]
+                ],
+                "confidence": 1.0,
+                "method": "rapidocr"
+              },
+              "originalRegion": [
+                1475,
+                1285,
+                1563,
+                1358
+              ],
+              "alternatives": [
+                {
+                  "operation": "crop-upscale-autocontrast",
+                  "tokens": [
+                    {
+                      "text": "69",
+                      "bbox": null,
+                      "confidence": 1.0,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled",
+                  "scale": 2,
+                  "unavailable": null
+                },
+                {
+                  "operation": "crop-upscale-rotate180",
+                  "tokens": [
+                    {
+                      "text": "69",
+                      "bbox": null,
+                      "confidence": 1.0,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled-rotated180",
+                  "scale": 2,
+                  "unavailable": null
+                }
+              ],
+              "selected": false,
+              "reviewRequired": true,
+              "reason": "SHORT_OR_UNCERTAIN_NUMERIC",
+              "limitation": "No inferred spaces, digit substitutions, or automatic numeric correction."
+            },
+            {
+              "tokenIndex": 12,
+              "original": {
+                "text": "06",
+                "bbox": [
+                  [
+                    2180.443603515625,
+                    1290.56494140625
+                  ],
+                  [
+                    2257.560546875,
+                    1290.56494140625
+                  ],
+                  [
+                    2257.560546875,
+                    1352.1634521484375
+                  ],
+                  [
+                    2180.443603515625,
+                    1352.1634521484375
+                  ]
+                ],
+                "confidence": 0.99996,
+                "method": "rapidocr"
+              },
+              "originalRegion": [
+                2175,
+                1285,
+                2263,
+                1358
+              ],
+              "alternatives": [
+                {
+                  "operation": "crop-upscale-autocontrast",
+                  "tokens": [
+                    {
+                      "text": "90",
+                      "bbox": null,
+                      "confidence": 0.99999,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled",
+                  "scale": 2,
+                  "unavailable": null
+                },
+                {
+                  "operation": "crop-upscale-rotate180",
+                  "tokens": [
+                    {
+                      "text": "06",
+                      "bbox": null,
+                      "confidence": 0.99992,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled-rotated180",
+                  "scale": 2,
+                  "unavailable": null
+                }
+              ],
+              "selected": false,
+              "reviewRequired": true,
+              "reason": "SHORT_OR_UNCERTAIN_NUMERIC",
+              "limitation": "No inferred spaces, digit substitutions, or automatic numeric correction."
+            }
+          ],
+          "durationMs": 207.47,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "diagnosticRegionReadings": [
+        {
+          "page": 1,
+          "original": {
+            "page": 1,
+            "span": [
+              75,
+              108
+            ],
+            "text": "Institution: Fictional Estuary115",
+            "bbox": [
+              [
+                84.67742156982422,
+                486.7788391113281
+              ],
+              [
+                837.7015991210938,
+                486.7788391113281
+              ],
+              [
+                837.7015991210938,
+                545.3726196289062
+              ],
+              [
+                84.67742156982422,
+                545.3726196289062
+              ]
+            ],
+            "confidence": 0.99868,
+            "method": "rapidocr",
+            "fragments": []
+          },
+          "uprightAlternative": [
+            {
+              "text": "Institution: Fictional Estuary 115",
+              "bbox": null,
+              "confidence": 0.99596,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "IiustyEFitn ttt :Etttn115",
+              "bbox": null,
+              "confidence": 0.49538,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 1,
+          "original": {
+            "text": "S17",
+            "bbox": [
+              [
+                80.14112854003906,
+                1287.56005859375
+              ],
+              [
+                196.5725860595703,
+                1287.56005859375
+              ],
+              [
+                196.5725860595703,
+                1353.6658935546875
+              ],
+              [
+                80.14112854003906,
+                1353.6658935546875
+              ]
+            ],
+            "confidence": 0.99974,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "S17",
+              "bbox": null,
+              "confidence": 0.99961,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "S17",
+              "bbox": null,
+              "confidence": 0.9077,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 1,
+          "original": {
+            "text": "69",
+            "bbox": [
+              [
+                1480.3427734375,
+                1290.56494140625
+              ],
+              [
+                1557.459716796875,
+                1290.56494140625
+              ],
+              [
+                1557.459716796875,
+                1352.1634521484375
+              ],
+              [
+                1480.3427734375,
+                1352.1634521484375
+              ]
+            ],
+            "confidence": 1.0,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "69",
+              "bbox": null,
+              "confidence": 1.0,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "69",
+              "bbox": null,
+              "confidence": 1.0,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 1,
+          "original": {
+            "text": "06",
+            "bbox": [
+              [
+                2180.443603515625,
+                1290.56494140625
+              ],
+              [
+                2257.560546875,
+                1290.56494140625
+              ],
+              [
+                2257.560546875,
+                1352.1634521484375
+              ],
+              [
+                2180.443603515625,
+                1352.1634521484375
+              ]
+            ],
+            "confidence": 0.99996,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "90",
+              "bbox": null,
+              "confidence": 0.99999,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "06",
+              "bbox": null,
+              "confidence": 0.99992,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 1,
+          "original": {
+            "text": "S22",
+            "bbox": [
+              [
+                80.14112854003906,
+                1496.394287109375
+              ],
+              [
+                195.06048583984375,
+                1496.394287109375
+              ],
+              [
+                195.06048583984375,
+                1562.5
+              ],
+              [
+                80.14112854003906,
+                1562.5
+              ]
+            ],
+            "confidence": 0.99989,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "S22",
+              "bbox": null,
+              "confidence": 0.99987,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "S22",
+              "bbox": null,
+              "confidence": 0.78889,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 1,
+          "original": {
+            "text": "90",
+            "bbox": [
+              [
+                2178.931396484375,
+                1497.8966064453125
+              ],
+              [
+                2257.560546875,
+                1497.8966064453125
+              ],
+              [
+                2257.560546875,
+                1560.99755859375
+              ],
+              [
+                2178.931396484375,
+                1560.99755859375
+              ]
+            ],
+            "confidence": 0.99999,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "90",
+              "bbox": null,
+              "confidence": 0.99999,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "06",
+              "bbox": null,
+              "confidence": 0.99996,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        }
+      ],
+      "durationMs": 6341.354999982286
+    },
+    {
+      "id": "final-heldout-20",
+      "fields": {
+        "fullName": "Specimen Juniper 121",
+        "institution": "Fictional Estuary121",
+        "university": null,
+        "board": null,
+        "qualification": null,
+        "specialization": null,
+        "rollNumber": null,
+        "enrollmentNumber": null,
+        "passingYear": "2024",
+        "awardDate": null,
+        "obtainedMarks": null,
+        "maximumMarks": null,
+        "percentage": null,
+        "cgpa": null,
+        "sgpa": null,
+        "academicSession": null,
+        "division": null,
+        "backlogs": null,
+        "gradingScale": null,
+        "semester": null,
+        "credits": null,
+        "result": null
+      },
+      "pageRecovery": [
+        {
+          "attemptedRegions": 0,
+          "maxRegions": 3,
+          "observations": [],
+          "durationMs": 0.04,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        },
+        {
+          "attemptedRegions": 3,
+          "maxRegions": 3,
+          "observations": [
+            {
+              "tokenIndex": 3,
+              "original": {
+                "text": "Institution: Fictional Estuary121",
+                "bbox": [
+                  [
+                    84.67742156982422,
+                    485.2764587402344
+                  ],
+                  [
+                    831.6531982421875,
+                    485.2764587402344
+                  ],
+                  [
+                    831.6531982421875,
+                    543.8701782226562
+                  ],
+                  [
+                    84.67742156982422,
+                    543.8701782226562
+                  ]
+                ],
+                "confidence": 0.99879,
+                "method": "rapidocr"
+              },
+              "originalRegion": [
+                79,
+                480,
+                837,
+                549
+              ],
+              "alternatives": [
+                {
+                  "operation": "crop-upscale-autocontrast",
+                  "tokens": [
+                    {
+                      "text": "Institution: Fictional Estuary 121",
+                      "bbox": null,
+                      "confidence": 0.99018,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled",
+                  "scale": 2,
+                  "unavailable": null
+                }
+              ],
+              "selected": false,
+              "reviewRequired": true,
+              "reason": "POSSIBLE_FUSED_IDENTIFIER",
+              "limitation": "No inferred spaces, digit substitutions, or automatic numeric correction."
+            },
+            {
+              "tokenIndex": 11,
+              "original": {
+                "text": "69",
+                "bbox": [
+                  [
+                    1480.3427734375,
+                    1290.56494140625
+                  ],
+                  [
+                    1557.459716796875,
+                    1290.56494140625
+                  ],
+                  [
+                    1557.459716796875,
+                    1352.1634521484375
+                  ],
+                  [
+                    1480.3427734375,
+                    1352.1634521484375
+                  ]
+                ],
+                "confidence": 1.0,
+                "method": "rapidocr"
+              },
+              "originalRegion": [
+                1475,
+                1285,
+                1563,
+                1358
+              ],
+              "alternatives": [
+                {
+                  "operation": "crop-upscale-autocontrast",
+                  "tokens": [
+                    {
+                      "text": "69",
+                      "bbox": null,
+                      "confidence": 1.0,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled",
+                  "scale": 2,
+                  "unavailable": null
+                },
+                {
+                  "operation": "crop-upscale-rotate180",
+                  "tokens": [
+                    {
+                      "text": "69",
+                      "bbox": null,
+                      "confidence": 1.0,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled-rotated180",
+                  "scale": 2,
+                  "unavailable": null
+                }
+              ],
+              "selected": false,
+              "reviewRequired": true,
+              "reason": "SHORT_OR_UNCERTAIN_NUMERIC",
+              "limitation": "No inferred spaces, digit substitutions, or automatic numeric correction."
+            },
+            {
+              "tokenIndex": 12,
+              "original": {
+                "text": "06",
+                "bbox": [
+                  [
+                    2180.443603515625,
+                    1290.56494140625
+                  ],
+                  [
+                    2257.560546875,
+                    1290.56494140625
+                  ],
+                  [
+                    2257.560546875,
+                    1352.1634521484375
+                  ],
+                  [
+                    2180.443603515625,
+                    1352.1634521484375
+                  ]
+                ],
+                "confidence": 0.99996,
+                "method": "rapidocr"
+              },
+              "originalRegion": [
+                2175,
+                1285,
+                2263,
+                1358
+              ],
+              "alternatives": [
+                {
+                  "operation": "crop-upscale-autocontrast",
+                  "tokens": [
+                    {
+                      "text": "90",
+                      "bbox": null,
+                      "confidence": 0.99999,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled",
+                  "scale": 2,
+                  "unavailable": null
+                },
+                {
+                  "operation": "crop-upscale-rotate180",
+                  "tokens": [
+                    {
+                      "text": "06",
+                      "bbox": null,
+                      "confidence": 0.99992,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled-rotated180",
+                  "scale": 2,
+                  "unavailable": null
+                }
+              ],
+              "selected": false,
+              "reviewRequired": true,
+              "reason": "SHORT_OR_UNCERTAIN_NUMERIC",
+              "limitation": "No inferred spaces, digit substitutions, or automatic numeric correction."
+            }
+          ],
+          "durationMs": 195.97,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "diagnosticRegionReadings": [
+        {
+          "page": 2,
+          "original": {
+            "page": 2,
+            "span": [
+              75,
+              108
+            ],
+            "text": "Institution: Fictional Estuary121",
+            "bbox": [
+              [
+                84.67742156982422,
+                485.2764587402344
+              ],
+              [
+                831.6531982421875,
+                485.2764587402344
+              ],
+              [
+                831.6531982421875,
+                543.8701782226562
+              ],
+              [
+                84.67742156982422,
+                543.8701782226562
+              ]
+            ],
+            "confidence": 0.99879,
+            "method": "rapidocr",
+            "fragments": []
+          },
+          "uprightAlternative": [
+            {
+              "text": "Institution: Fictional Estuary 121",
+              "bbox": null,
+              "confidence": 0.98899,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "IisiyFstt ttty :stttnoa2a",
+              "bbox": null,
+              "confidence": 0.47202,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 2,
+          "original": {
+            "text": "S17",
+            "bbox": [
+              [
+                80.14112854003906,
+                1287.56005859375
+              ],
+              [
+                196.5725860595703,
+                1287.56005859375
+              ],
+              [
+                196.5725860595703,
+                1353.6658935546875
+              ],
+              [
+                80.14112854003906,
+                1353.6658935546875
+              ]
+            ],
+            "confidence": 0.99974,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "S17",
+              "bbox": null,
+              "confidence": 0.99961,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "S17",
+              "bbox": null,
+              "confidence": 0.9077,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 2,
+          "original": {
+            "text": "69",
+            "bbox": [
+              [
+                1480.3427734375,
+                1290.56494140625
+              ],
+              [
+                1557.459716796875,
+                1290.56494140625
+              ],
+              [
+                1557.459716796875,
+                1352.1634521484375
+              ],
+              [
+                1480.3427734375,
+                1352.1634521484375
+              ]
+            ],
+            "confidence": 1.0,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "69",
+              "bbox": null,
+              "confidence": 1.0,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "69",
+              "bbox": null,
+              "confidence": 1.0,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 2,
+          "original": {
+            "text": "06",
+            "bbox": [
+              [
+                2180.443603515625,
+                1290.56494140625
+              ],
+              [
+                2257.560546875,
+                1290.56494140625
+              ],
+              [
+                2257.560546875,
+                1352.1634521484375
+              ],
+              [
+                2180.443603515625,
+                1352.1634521484375
+              ]
+            ],
+            "confidence": 0.99996,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "90",
+              "bbox": null,
+              "confidence": 0.99999,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "06",
+              "bbox": null,
+              "confidence": 0.99992,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 2,
+          "original": {
+            "text": "S22",
+            "bbox": [
+              [
+                80.14112854003906,
+                1496.394287109375
+              ],
+              [
+                195.06048583984375,
+                1496.394287109375
+              ],
+              [
+                195.06048583984375,
+                1562.5
+              ],
+              [
+                80.14112854003906,
+                1562.5
+              ]
+            ],
+            "confidence": 0.99989,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "S22",
+              "bbox": null,
+              "confidence": 0.99987,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "S22",
+              "bbox": null,
+              "confidence": 0.78889,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        },
+        {
+          "page": 2,
+          "original": {
+            "text": "90",
+            "bbox": [
+              [
+                2178.931396484375,
+                1497.8966064453125
+              ],
+              [
+                2257.560546875,
+                1497.8966064453125
+              ],
+              [
+                2257.560546875,
+                1560.99755859375
+              ],
+              [
+                2178.931396484375,
+                1560.99755859375
+              ]
+            ],
+            "confidence": 0.99999,
+            "method": "rapidocr"
+          },
+          "uprightAlternative": [
+            {
+              "text": "90",
+              "bbox": null,
+              "confidence": 0.99999,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "invertedAlternative": [
+            {
+              "text": "06",
+              "bbox": null,
+              "confidence": 0.99996,
+              "method": "rapidocr-region-no-orientation-classifier"
+            }
+          ],
+          "automaticReplacement": false
+        }
+      ],
+      "durationMs": 22997.395999962464
+    }
+  ]
+}

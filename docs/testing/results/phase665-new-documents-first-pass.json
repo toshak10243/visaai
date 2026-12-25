@@ -1,0 +1,881 @@
+{
+  "syntheticOnly": true,
+  "independentHumanAdjudication": false,
+  "manifestSha256": "2813802d60beb632638cc5b1278276e9a59291b18bbc222e817e85a933123819",
+  "limitations": "12 agent-authored layout stress cases, not independently adjudicated real documents. Each semantic record occurs once. Final heldout is six cases; no universal accuracy claim.",
+  "records": [
+    {
+      "id": "layout-00",
+      "split": "development",
+      "format": "pdf",
+      "expectedFamily": "academic",
+      "classification": "academic",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Alder",
+          "actual": "Specimen Alder",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Coast Academy",
+          "actual": "Fictional Coast Academy",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2022",
+          "actual": "2022",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "actualTables": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "Astronomy",
+          "80",
+          "64",
+          "Ethics",
+          "80",
+          ""
+        ]
+      ],
+      "expectedTable": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Astronomy",
+          "80",
+          "64"
+        ],
+        [
+          "Ethics",
+          "80",
+          ""
+        ]
+      ],
+      "expectedTableCopies": 1,
+      "nativeSpans": [],
+      "regionRecoveries": [
+        {}
+      ],
+      "externalRequests": 0,
+      "durationMs": 2480.2772999973968
+    },
+    {
+      "id": "layout-01",
+      "split": "development",
+      "format": "docx",
+      "expectedFamily": "resume",
+      "classification": "resume",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Rowan",
+          "actual": "Specimen Rowan",
+          "matched": true
+        },
+        "email": {
+          "expected": "rowan@example.test",
+          "actual": "rowan@example.test",
+          "matched": true
+        }
+      },
+      "annotatedCells": 0,
+      "matchedCells": 0,
+      "actualTables": [],
+      "expectedTable": [],
+      "expectedTableCopies": 0,
+      "nativeSpans": [
+        {
+          "expected": "नमूना शैक्षणिक जानकारी और कार्य अनुभव",
+          "matched": true
+        },
+        {
+          "expected": "END-OF-LONG-PARAGRAPH",
+          "matched": true
+        }
+      ],
+      "regionRecoveries": [
+        {}
+      ],
+      "externalRequests": 0,
+      "durationMs": 518.6898999963887
+    },
+    {
+      "id": "layout-02",
+      "split": "development",
+      "format": "jpeg",
+      "expectedFamily": "financial",
+      "classification": "financial",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Hazel",
+          "actual": "Specimen Hazel",
+          "matched": true
+        },
+        "bankName": {
+          "expected": "Fictional Alpine Bank",
+          "actual": "Fictional Alpine Bank",
+          "matched": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "matched": true
+        }
+      },
+      "annotatedCells": 12,
+      "matchedCells": 12,
+      "actualTables": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "2025-03-02",
+          "Books",
+          "35.20",
+          "",
+          "2025-03-09",
+          "Grant",
+          "",
+          "200.00"
+        ]
+      ],
+      "expectedTable": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit"
+        ],
+        [
+          "2025-03-02",
+          "Books",
+          "35.20",
+          ""
+        ],
+        [
+          "2025-03-09",
+          "Grant",
+          "",
+          "200.00"
+        ]
+      ],
+      "expectedTableCopies": 1,
+      "nativeSpans": [],
+      "regionRecoveries": [
+        {
+          "attemptedRegions": 0,
+          "maxRegions": 3,
+          "observations": [],
+          "durationMs": 0.33,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "externalRequests": 0,
+      "durationMs": 18294.060199987143
+    },
+    {
+      "id": "layout-03",
+      "split": "development",
+      "format": "png",
+      "expectedFamily": "english",
+      "classification": "ielts",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Maple",
+          "actual": "Specimen Maple",
+          "matched": true
+        },
+        "overall": {
+          "expected": "7.5",
+          "actual": "7.5",
+          "matched": true
+        },
+        "writing": {
+          "expected": "7.0",
+          "actual": "7.0",
+          "matched": true
+        }
+      },
+      "annotatedCells": 0,
+      "matchedCells": 0,
+      "actualTables": [],
+      "expectedTable": [],
+      "expectedTableCopies": 0,
+      "nativeSpans": [],
+      "regionRecoveries": [
+        {
+          "attemptedRegions": 0,
+          "maxRegions": 3,
+          "observations": [],
+          "durationMs": 0.06,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "externalRequests": 0,
+      "durationMs": 5614.37989998376
+    },
+    {
+      "id": "layout-04",
+      "split": "validation",
+      "format": "scanned-pdf",
+      "expectedFamily": "academic",
+      "classification": "academic",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Cypress",
+          "actual": "Specimen Cypress",
+          "matched": true
+        },
+        "board": {
+          "expected": "Fictional District Board",
+          "actual": "Fictional District Board",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2021",
+          "actual": "2021",
+          "matched": true
+        }
+      },
+      "annotatedCells": 12,
+      "matchedCells": 12,
+      "actualTables": [
+        [
+          "Subject",
+          "Theory",
+          "Practical",
+          "Total",
+          "Biology",
+          "41",
+          "17",
+          "58",
+          "Geography",
+          "46",
+          "18",
+          "64"
+        ]
+      ],
+      "expectedTable": [
+        [
+          "Subject",
+          "Theory",
+          "Practical",
+          "Total"
+        ],
+        [
+          "Biology",
+          "41",
+          "17",
+          "58"
+        ],
+        [
+          "Geography",
+          "46",
+          "18",
+          "64"
+        ]
+      ],
+      "expectedTableCopies": 1,
+      "nativeSpans": [],
+      "regionRecoveries": [
+        {
+          "attemptedRegions": 0,
+          "maxRegions": 3,
+          "observations": [],
+          "durationMs": 0.12,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "externalRequests": 0,
+      "durationMs": 13370.903600007296
+    },
+    {
+      "id": "layout-05",
+      "split": "validation",
+      "format": "hybrid-pdf",
+      "expectedFamily": "passport",
+      "classification": "passport",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Willow",
+          "actual": "Specimen Willow",
+          "matched": true
+        },
+        "passportNumber": {
+          "expected": "X4321987",
+          "actual": "X4321987",
+          "matched": true
+        },
+        "nationality": {
+          "expected": "UTO",
+          "actual": "UTO",
+          "matched": true
+        }
+      },
+      "annotatedCells": 0,
+      "matchedCells": 0,
+      "actualTables": [],
+      "expectedTable": [],
+      "expectedTableCopies": 0,
+      "nativeSpans": [],
+      "regionRecoveries": [
+        {
+          "attemptedRegions": 0,
+          "maxRegions": 3,
+          "observations": [],
+          "durationMs": 0.05,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        },
+        {
+          "attemptedRegions": 1,
+          "maxRegions": 3,
+          "observations": [
+            {
+              "tokenIndex": 3,
+              "original": {
+                "text": "Passport Number: X4321987",
+                "bbox": [
+                  [
+                    108.46076965332031,
+                    388.1048583984375
+                  ],
+                  [
+                    745.511962890625,
+                    388.1048583984375
+                  ],
+                  [
+                    745.511962890625,
+                    449.84881591796875
+                  ],
+                  [
+                    108.46076965332031,
+                    449.84881591796875
+                  ]
+                ],
+                "confidence": 0.99751,
+                "method": "rapidocr"
+              },
+              "originalRegion": [
+                103,
+                383,
+                751,
+                455
+              ],
+              "alternatives": [
+                {
+                  "operation": "crop-upscale-autocontrast",
+                  "tokens": [
+                    {
+                      "text": "Passport Number: X4321987",
+                      "bbox": null,
+                      "confidence": 0.99859,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled",
+                  "scale": 2
+                }
+              ],
+              "selected": false,
+              "reviewRequired": true,
+              "reason": "POSSIBLE_FUSED_IDENTIFIER",
+              "limitation": "No inferred spaces, digit substitutions, or automatic numeric correction."
+            }
+          ],
+          "durationMs": 121.76,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "externalRequests": 0,
+      "durationMs": 18436.648999981117
+    },
+    {
+      "id": "layout-06",
+      "split": "final-heldout",
+      "format": "pdf",
+      "expectedFamily": "financial",
+      "classification": "funding",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Aspen",
+          "actual": "Specimen Aspen",
+          "matched": true
+        },
+        "provider": {
+          "expected": "Fictional Valley Bank",
+          "actual": "Fictional Valley Bank",
+          "matched": true
+        },
+        "currency": {
+          "expected": "GBP",
+          "actual": "GBP",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 0,
+      "actualTables": [],
+      "expectedTable": [
+        [
+          "Item",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Tuition",
+          "14500",
+          "GBP"
+        ],
+        [
+          "Living",
+          "6200",
+          "GBP"
+        ]
+      ],
+      "expectedTableCopies": 1,
+      "nativeSpans": [],
+      "regionRecoveries": [
+        {}
+      ],
+      "externalRequests": 0,
+      "durationMs": 100.70420004194602
+    },
+    {
+      "id": "layout-07",
+      "split": "final-heldout",
+      "format": "docx",
+      "expectedFamily": "academic",
+      "classification": "academic",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Linden",
+          "actual": "Specimen Linden",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Marsh College",
+          "actual": "Fictional Marsh College",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2020",
+          "actual": "2020",
+          "matched": true
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "actualTables": [
+        [
+          "Subject",
+          "Credits",
+          "Grade",
+          "Ecology",
+          "4",
+          "B",
+          "Analysis",
+          "3",
+          "A"
+        ],
+        [
+          "Subject",
+          "Credits",
+          "Grade",
+          "Ecology",
+          "4",
+          "B",
+          "Analysis",
+          "3",
+          "A"
+        ]
+      ],
+      "expectedTable": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Ecology",
+          "4",
+          "B"
+        ],
+        [
+          "Analysis",
+          "3",
+          "A"
+        ]
+      ],
+      "expectedTableCopies": 2,
+      "nativeSpans": [
+        {
+          "expected": "नमूना शैक्षणिक जानकारी और कार्य अनुभव",
+          "matched": true
+        },
+        {
+          "expected": "END-OF-LONG-PARAGRAPH",
+          "matched": true
+        }
+      ],
+      "regionRecoveries": [
+        {}
+      ],
+      "externalRequests": 0,
+      "durationMs": 648.6749000032432
+    },
+    {
+      "id": "layout-08",
+      "split": "final-heldout",
+      "format": "jpeg",
+      "expectedFamily": "degree",
+      "classification": "academic",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Sequoia",
+          "actual": "Specimen Sequoia",
+          "matched": true
+        },
+        "university": {
+          "expected": "Fictional Ridge University",
+          "actual": "Fictional Ridge University",
+          "matched": true
+        },
+        "qualification": {
+          "expected": "Bachelor of Arts",
+          "actual": "Bachelor of Arts",
+          "matched": true
+        }
+      },
+      "annotatedCells": 0,
+      "matchedCells": 0,
+      "actualTables": [],
+      "expectedTable": [],
+      "expectedTableCopies": 0,
+      "nativeSpans": [],
+      "regionRecoveries": [
+        {
+          "attemptedRegions": 0,
+          "maxRegions": 3,
+          "observations": [],
+          "durationMs": 0.13,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "externalRequests": 0,
+      "durationMs": 7925.626999989618
+    },
+    {
+      "id": "layout-09",
+      "split": "final-heldout",
+      "format": "png",
+      "expectedFamily": "employment",
+      "classification": "employment",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Elm",
+          "actual": "Specimen Elm",
+          "matched": true
+        },
+        "organization": {
+          "expected": "Fictional Harbor Studio",
+          "actual": "Fictional Harbor Studio",
+          "matched": true
+        },
+        "jobTitle": {
+          "expected": "Research Assistant",
+          "actual": "Research Assistant",
+          "matched": true
+        }
+      },
+      "annotatedCells": 0,
+      "matchedCells": 0,
+      "actualTables": [],
+      "expectedTable": [],
+      "expectedTableCopies": 0,
+      "nativeSpans": [],
+      "regionRecoveries": [
+        {
+          "attemptedRegions": 0,
+          "maxRegions": 3,
+          "observations": [],
+          "durationMs": 0.1,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "externalRequests": 0,
+      "durationMs": 4281.454399984796
+    },
+    {
+      "id": "layout-10",
+      "split": "final-heldout",
+      "format": "scanned-pdf",
+      "expectedFamily": "financial",
+      "classification": "UNKNOWN",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Fir",
+          "actual": null,
+          "matched": false
+        },
+        "currency": {
+          "expected": "CAD",
+          "actual": null,
+          "matched": false
+        },
+        "feePaid": {
+          "expected": "2350",
+          "actual": null,
+          "matched": false
+        }
+      },
+      "annotatedCells": 9,
+      "matchedCells": 9,
+      "actualTables": [
+        [
+          "Item",
+          "Quantity",
+          "Price",
+          "Workshop",
+          "2",
+          "175",
+          "Tuition",
+          "1",
+          "2000"
+        ]
+      ],
+      "expectedTable": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Workshop",
+          "2",
+          "175"
+        ],
+        [
+          "Tuition",
+          "1",
+          "2000"
+        ]
+      ],
+      "expectedTableCopies": 1,
+      "nativeSpans": [],
+      "regionRecoveries": [
+        {
+          "attemptedRegions": 0,
+          "maxRegions": 3,
+          "observations": [],
+          "durationMs": 0.12,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "externalRequests": 0,
+      "durationMs": 7236.995100043714
+    },
+    {
+      "id": "layout-11",
+      "split": "final-heldout",
+      "format": "hybrid-pdf",
+      "expectedFamily": "academic",
+      "classification": "academic",
+      "fieldDetails": {
+        "fullName": {
+          "expected": "Specimen Acacia",
+          "actual": "Specimen Acacia",
+          "matched": true
+        },
+        "institution": {
+          "expected": "Fictional Fen College",
+          "actual": "Fictional Fen College",
+          "matched": true
+        },
+        "passingYear": {
+          "expected": "2023",
+          "actual": "2023",
+          "matched": true
+        }
+      },
+      "annotatedCells": 12,
+      "matchedCells": 12,
+      "actualTables": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained",
+          "B11",
+          "Applied Logic",
+          "100",
+          "83",
+          "C29",
+          "History",
+          "100",
+          "76"
+        ]
+      ],
+      "expectedTable": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "B11",
+          "Applied Logic",
+          "100",
+          "83"
+        ],
+        [
+          "C29",
+          "History",
+          "100",
+          "76"
+        ]
+      ],
+      "expectedTableCopies": 1,
+      "nativeSpans": [],
+      "regionRecoveries": [
+        {
+          "attemptedRegions": 0,
+          "maxRegions": 3,
+          "observations": [],
+          "durationMs": 0.03,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        },
+        {
+          "attemptedRegions": 2,
+          "maxRegions": 3,
+          "observations": [
+            {
+              "tokenIndex": 11,
+              "original": {
+                "text": "B11",
+                "bbox": [
+                  [
+                    72.30717468261719,
+                    1345.7662353515625
+                  ],
+                  [
+                    167.0545196533203,
+                    1345.7662353515625
+                  ],
+                  [
+                    167.0545196533203,
+                    1401.209716796875
+                  ],
+                  [
+                    72.30717468261719,
+                    1401.209716796875
+                  ]
+                ],
+                "confidence": 0.99998,
+                "method": "rapidocr"
+              },
+              "originalRegion": [
+                67,
+                1340,
+                173,
+                1407
+              ],
+              "alternatives": [
+                {
+                  "operation": "crop-upscale-autocontrast",
+                  "tokens": [
+                    {
+                      "text": "B11",
+                      "bbox": null,
+                      "confidence": 0.99998,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled",
+                  "scale": 2
+                }
+              ],
+              "selected": false,
+              "reviewRequired": true,
+              "reason": "POSSIBLE_FUSED_IDENTIFIER",
+              "limitation": "No inferred spaces, digit substitutions, or automatic numeric correction."
+            },
+            {
+              "tokenIndex": 15,
+              "original": {
+                "text": "C29",
+                "bbox": [
+                  [
+                    74.80052947998047,
+                    1466.73388671875
+                  ],
+                  [
+                    172.0412139892578,
+                    1466.73388671875
+                  ],
+                  [
+                    172.0412139892578,
+                    1522.177490234375
+                  ],
+                  [
+                    74.80052947998047,
+                    1522.177490234375
+                  ]
+                ],
+                "confidence": 0.99982,
+                "method": "rapidocr"
+              },
+              "originalRegion": [
+                69,
+                1461,
+                178,
+                1528
+              ],
+              "alternatives": [
+                {
+                  "operation": "crop-upscale-autocontrast",
+                  "tokens": [
+                    {
+                      "text": "C29",
+                      "bbox": null,
+                      "confidence": 0.99982,
+                      "method": "rapidocr-region-no-orientation-classifier"
+                    }
+                  ],
+                  "coordinateFrame": "region-upscaled",
+                  "scale": 2
+                }
+              ],
+              "selected": false,
+              "reviewRequired": true,
+              "reason": "POSSIBLE_FUSED_IDENTIFIER",
+              "limitation": "No inferred spaces, digit substitutions, or automatic numeric correction."
+            }
+          ],
+          "durationMs": 201.07,
+          "automaticReplacement": false,
+          "coordinateFrame": "prepared-selected-orientation"
+        }
+      ],
+      "externalRequests": 0,
+      "durationMs": 20631.299400003627
+    }
+  ]
+}

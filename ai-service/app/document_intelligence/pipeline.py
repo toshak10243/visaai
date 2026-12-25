@@ -238,6 +238,24 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
                         lines = candidates
                         best = score
                         rotation = angle
+            # Evidence-only region recovery uses the same selected orientation.
+            # Do not alter primary text/tables or fabricate corrected values.
+            from .region_recovery import recover
+            from .engines import recognize_region
+            def measured_region(value):
+                recognition_started = time.perf_counter()
+                reading, engine_metadata = recognize_region(value)
+                quality['timings']['recognitionMs'] += round((time.perf_counter()-recognition_started)*1000, 2)
+                quality['timings']['recognitionCalls'] += 1
+                return reading, engine_metadata
+            if rotation:
+                operation = {90: Image.Transpose.ROTATE_90, 180: Image.Transpose.ROTATE_180,
+                             270: Image.Transpose.ROTATE_270}[rotation]
+                with prepared.transpose(operation) as recovery_image:
+                    quality['regionRecovery'] = recover(recovery_image, lines, measured_region, bounded)
+            else:
+                quality['regionRecovery'] = recover(prepared, lines, measured_region, bounded)
+            quality['regionRecovery']['coordinateFrame'] = 'prepared-selected-orientation'
             if not any(token in selected.lower() for token in ("resume", "cv")):
                 lines = group_ocr_rows(lines)
             if rotation:
@@ -453,6 +471,10 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
         progress("VALIDATING", len(pages), len(pages))
         extraction_finished = time.perf_counter()
         kind, evidence, fields, tables, findings = structured(pages, selected, tables)
+        for page in pages:
+            if page.quality.get('regionRecovery', {}).get('attemptedRegions'):
+                findings.append(Finding(ruleId='ocr.region-alternatives', severity='REVIEW_REQUIRED',
+                    message=f'Page {page.number}: local region alternatives are available. Primary values were not automatically replaced; compare with the original.'))
         if kind == 'academic':
             from .academic import extract_academic
             fields,tables,findings=extract_academic(pages,fields,tables,findings)
@@ -475,6 +497,8 @@ def analyze_local(data, selected, progress=lambda stage, page, total: None):
             text = redact(text)
             for page in pages:
                 page.text = redact(page.text)
+                if page.quality.get('regionRecovery'):
+                    page.quality['regionRecovery'] = redact_tree(page.quality['regionRecovery'])
                 if page.quality.get('logicalBlocks'):
                     page.quality['logicalBlocks'] = redact_tree(page.quality['logicalBlocks'])
                 for line in page.lines:

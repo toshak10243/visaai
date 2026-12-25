@@ -1,0 +1,11 @@
+# Multilingual RAG evaluation — Phase 6.6.5
+
+24 December 2026. “Final” names the requested report, not final acceptance. [Canonical acceptance](../planning/PHASE665_ACCEPTANCE.md), [all exposed traces](results/phase665-exposed-support.json), [frozen new questions](results/phase665-query-manifest.json), [first-pass observations](results/phase665-new-retrieval-first-pass.json).
+
+Exposed fixed-candidate support: English39/40, Hindi28/40, Hinglish18/20; unsupported rejection100/100. All38 old rejected Hindi queries have case-level before/after traces:26 recover,12 remain. Five old Hinglish rejects:three recover,two remain. This is concept alignment plus strict support, not a new ranking or translation-model result. Unknown entities, dates, quantities and negation are not dropped.
+
+New authored300questions:100per language,50positive/50negative each. Thirty scenarios and repeated within-language surface forms limit independence; no cross-split scenario reuse, no copied translations of the same per-language records, and no human adjudication. Gold-source inclusion150/150 and negative rejection150/150 coexist with **ten positive cases accepting extra records**. Strict source-set success140/150; candidateRecall@1=134/150. Heldout90gold inclusion,85exact sets,90negative rejections,80top-one. Five heldout positive cases include extra sources. Do not advertise100%answer accuracy or evidence precision.
+
+Unresolved old Hindi queries include untranslated domain concepts and genuine paraphrase/relationship support gaps. Adding unrestricted synonyms, silently stripping Hindi text or accepting a high cosine score would hide these gaps and is prohibited. The finite glossary/phrases are reviewed code, not an unlimited phrase matcher. Original/Unicode/concept forms remain request-local; only synthetic traces were written for this evaluation.
+
+Scoped confirmed facts can identify competing values for the same subject/predicate/scope. Different employers or periods are not automatically contradictions. Arbitrary implicit conflict recognition, full natural-query diversity and real-private retrieval acceptance remain open. Existing E5, keyword ranking, encrypted bounded storage, source/review/consent checks and abstention remain. No model replacement, persistent index, external generation or Phase7/8 feature was introduced.

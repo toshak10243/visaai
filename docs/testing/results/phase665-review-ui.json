@@ -1,0 +1,41 @@
+{
+  "syntheticOnly": true,
+  "componentFixtureOnly": true,
+  "realApiLoginAndCookie": true,
+  "loginFormNotExercisedHere": true,
+  "documentResponsesIntercepted": true,
+  "realDocumentsAccessed": false,
+  "indexCreated": false,
+  "notEndToEndPersistence": true,
+  "screenshotCaptured": true,
+  "manualVisualReview": false,
+  "errors": [],
+  "rows": [
+    {
+      "width": 1440,
+      "keyboardDetails": true,
+      "completeTextarea": true,
+      "overflow": false,
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "width": 768,
+      "keyboardDetails": true,
+      "completeTextarea": true,
+      "overflow": false,
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "width": 390,
+      "keyboardDetails": true,
+      "completeTextarea": true,
+      "overflow": false,
+      "violations": [],
+      "incomplete": 0
+    }
+  ],
+  "agentScopedMobileVisualInspection": true,
+  "ownerVisualApproval": false
+}

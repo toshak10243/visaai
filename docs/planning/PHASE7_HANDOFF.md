@@ -1,5 +1,9 @@
 # Phase 7 integration handoff — authorization pending
 
+## Current Phase 6.6.5 gate — 24 December 2026
+
+[Current acceptance](PHASE665_ACCEPTANCE.md) is a quality delivery, not final OCR/RAG approval. Confirmed structured academic/employment/skills/projects remain distinct from unconfirmed candidates, student corrections awaiting confirmation, motivation/aspiration and conflicts. Exact marks/CGPA/history/duration/funds/checklists use authorized structured services; route hints do not compute answers. Region alternatives never silently replace machine history. Exposed Hindi28/40 support and new extra-source precision defects still require review. Existing evidence-context contracts remain inert: no SOP, LOR, interview question, voice/camera/scoring or generation was implemented. No Phase7/8 start without explicit owner approval. Preserve blocked full-index/security/outage gates and all earlier owner/legal/research/production requirements.
+
 ## Current Phase6.6.4 gate
 
 Read [current acceptance](PHASE664_ACCEPTANCE.md). No final OCR/RAG/production acceptance or Phase7/8 authorization. New authored heldout34/36fields,112/114cells; strict support has material Hindi recall limitations despite rejecting measured unsupported claims. No owner samples were accessed in this cycle. Owner must authorize/provide separate development/adjudicated-heldout samples privately, review original versus fields/tables/source/conflicts and explicitly confirm corrections. No automatic profile import or external transmission. Preserve Google/device/legal/credential/shared-storage/staging/load gates and prior blocked full-index/security/outage reruns. Scoped conflict facts require future authorized regeneration; historical chunks are compatible but not retroactively enriched.

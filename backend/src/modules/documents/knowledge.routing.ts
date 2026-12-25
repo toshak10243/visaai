@@ -1,6 +1,15 @@
 // Deterministic routing contracts, not a conversational assistant or rule engine.
 export type KnowledgeDomain = "student-private" | "university" | "immigration";
 export function knowledgeRoute(domain: KnowledgeDomain, question: string) {
+  question = question.normalize("NFKC");
+  // Exact history and derived durations use authorized structured services,
+  // never semantic similarity or a language-generated arithmetic answer.
+  if (domain === "student-private" &&
+      /education history|employment history|confirmed experience|experience.*(?:months|years|duration)|(?:kitne|kitna).*(?:saal|mahine).*experience|(?:saal|mahine).*anubhav|(?:शिक्षा|शैक्षणिक|रोजगार).*इतिहास|अनुभव.*(?:साल|वर्ष|महीन)|(?:साल|वर्ष|महीन).*अनुभव|(?:MCA|BCA|degree|डिग्री).*(?:kahan|कहाँ|कहां|किस)|किस.*(?:company|कंपनी|विश्वविद्यालय)/iu.test(question))
+    return {method:"structured",service:"confirmed-extraction",generation:false};
+  if (domain === "student-private" &&
+      /वित्तीय|ऋण|शेष राशि|धन.*कमी|प्रायोजक.*राशि/iu.test(question))
+    return {method:"structured",service:"visa",generation:false};
   if (
     domain === "student-private" &&
     /दस्तावेज.*(?:बाकी|लंबित|गायब)/i.test(question)

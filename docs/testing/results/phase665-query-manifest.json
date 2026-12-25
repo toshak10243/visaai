@@ -1,0 +1,3010 @@
+{
+  "syntheticOnly": true,
+  "indexCreated": false,
+  "frozenBeforeEvaluation": true,
+  "limitations": "30 authored scenarios; 10 per language, five positive/five hard-negative surface variants each. Not 300 independent intents or human-adjudicated natural queries. No cross-split scenario reuse; new entities are synthetic.",
+  "sources": [
+    {
+      "id": "new-English-0",
+      "section": "projects",
+      "text": "Built a Rust compiler project using LLVM.",
+      "source": {
+        "page": 1,
+        "method": "authored-synthetic"
+      },
+      "split": "development"
+    },
+    {
+      "id": "new-English-1",
+      "section": "skills",
+      "text": "Technical skills include Terraform and Kubernetes.",
+      "source": {
+        "page": 2,
+        "method": "authored-synthetic"
+      },
+      "split": "development"
+    },
+    {
+      "id": "new-English-2",
+      "section": "employment",
+      "text": "Employment as a network technician at Fictional Juniper.",
+      "source": {
+        "page": 3,
+        "method": "authored-synthetic"
+      },
+      "split": "validation"
+    },
+    {
+      "id": "new-English-3",
+      "section": "education",
+      "text": "Education included archaeology and conservation.",
+      "source": {
+        "page": 4,
+        "method": "authored-synthetic"
+      },
+      "split": "validation"
+    },
+    {
+      "id": "new-English-4",
+      "section": "projects",
+      "text": "Created a flood simulation project for coastal planning.",
+      "source": {
+        "page": 5,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-English-5",
+      "section": "skills",
+      "text": "Technical skills include Julia matrix optimization.",
+      "source": {
+        "page": 6,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-English-6",
+      "section": "employment",
+      "text": "Employment as a technical writer included API documentation.",
+      "source": {
+        "page": 7,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-English-7",
+      "section": "education",
+      "text": "Education included thermodynamics and experiments.",
+      "source": {
+        "page": 8,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-English-8",
+      "section": "projects",
+      "text": "Built a bicycle sharing project for campus.",
+      "source": {
+        "page": 9,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-English-9",
+      "section": "motivation",
+      "text": "Student aspiration: wishes to study renewable materials.",
+      "source": {
+        "page": 10,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-Hindi-0",
+      "section": "projects",
+      "text": "Built a library search project with accessible filters.",
+      "source": {
+        "page": 1,
+        "method": "authored-synthetic"
+      },
+      "split": "development"
+    },
+    {
+      "id": "new-Hindi-1",
+      "section": "employment",
+      "text": "Employment as a conservation assistant included wetland surveys.",
+      "source": {
+        "page": 2,
+        "method": "authored-synthetic"
+      },
+      "split": "development"
+    },
+    {
+      "id": "new-Hindi-2",
+      "section": "education",
+      "text": "Education included econometrics and research.",
+      "source": {
+        "page": 3,
+        "method": "authored-synthetic"
+      },
+      "split": "validation"
+    },
+    {
+      "id": "new-Hindi-3",
+      "section": "skills",
+      "text": "Technical skills include PostgreSQL indexing.",
+      "source": {
+        "page": 4,
+        "method": "authored-synthetic"
+      },
+      "split": "validation"
+    },
+    {
+      "id": "new-Hindi-4",
+      "section": "projects",
+      "text": "Developed a meal donation project for a community kitchen.",
+      "source": {
+        "page": 5,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-Hindi-5",
+      "section": "projects",
+      "text": "Designed a moisture controller project.",
+      "source": {
+        "page": 6,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-Hindi-6",
+      "section": "employment",
+      "text": "Employment as a software developer at Fictional Tern.",
+      "source": {
+        "page": 7,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-Hindi-7",
+      "section": "education",
+      "text": "Education included geographic analysis.",
+      "source": {
+        "page": 8,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-Hindi-8",
+      "section": "skills",
+      "text": "Technical skills include typography and colour selection.",
+      "source": {
+        "page": 9,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-Hindi-9",
+      "section": "projects",
+      "text": "Built a recycling collection path project.",
+      "source": {
+        "page": 10,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-Hinglish-0",
+      "section": "projects",
+      "text": "Built a Python grocery ordering project.",
+      "source": {
+        "page": 1,
+        "method": "authored-synthetic"
+      },
+      "split": "development"
+    },
+    {
+      "id": "new-Hinglish-1",
+      "section": "skills",
+      "text": "Technical skills include Rust memory safety.",
+      "source": {
+        "page": 2,
+        "method": "authored-synthetic"
+      },
+      "split": "development"
+    },
+    {
+      "id": "new-Hinglish-2",
+      "section": "employment",
+      "text": "Employment as a designer at Fictional Aspen.",
+      "source": {
+        "page": 3,
+        "method": "authored-synthetic"
+      },
+      "split": "validation"
+    },
+    {
+      "id": "new-Hinglish-3",
+      "section": "education",
+      "text": "Education included robotics and control systems.",
+      "source": {
+        "page": 4,
+        "method": "authored-synthetic"
+      },
+      "split": "validation"
+    },
+    {
+      "id": "new-Hinglish-4",
+      "section": "projects",
+      "text": "Built a clinic appointment application project.",
+      "source": {
+        "page": 5,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-Hinglish-5",
+      "section": "skills",
+      "text": "Technical skills include SQL query planning.",
+      "source": {
+        "page": 6,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-Hinglish-6",
+      "section": "employment",
+      "text": "Employment as an engineer included router maintenance.",
+      "source": {
+        "page": 7,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-Hinglish-7",
+      "section": "education",
+      "text": "Education included historical conservation.",
+      "source": {
+        "page": 8,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-Hinglish-8",
+      "section": "projects",
+      "text": "Built a meal donation scheduling tool project.",
+      "source": {
+        "page": 9,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    },
+    {
+      "id": "new-Hinglish-9",
+      "section": "motivation",
+      "text": "Student aspiration: wishes to study assistive robotics.",
+      "source": {
+        "page": 10,
+        "method": "authored-synthetic"
+      },
+      "split": "final-heldout"
+    }
+  ],
+  "queries": [
+    {
+      "id": "new-English-0-1-0",
+      "language": "English",
+      "split": "development",
+      "text": "Rust compiler project?",
+      "gold": [
+        "new-English-0"
+      ],
+      "scenario": "new-English-0"
+    },
+    {
+      "id": "new-English-0-1-1",
+      "language": "English",
+      "split": "development",
+      "text": "Tell me about Rust compiler project",
+      "gold": [
+        "new-English-0"
+      ],
+      "scenario": "new-English-0"
+    },
+    {
+      "id": "new-English-0-1-2",
+      "language": "English",
+      "split": "development",
+      "text": "Describe Rust compiler project",
+      "gold": [
+        "new-English-0"
+      ],
+      "scenario": "new-English-0"
+    },
+    {
+      "id": "new-English-0-1-3",
+      "language": "English",
+      "split": "development",
+      "text": "Which records describe Rust compiler project?",
+      "gold": [
+        "new-English-0"
+      ],
+      "scenario": "new-English-0"
+    },
+    {
+      "id": "new-English-0-1-4",
+      "language": "English",
+      "split": "development",
+      "text": "Show supporting information about Rust compiler project",
+      "gold": [
+        "new-English-0"
+      ],
+      "scenario": "new-English-0"
+    },
+    {
+      "id": "new-English-0-0-0",
+      "language": "English",
+      "split": "development",
+      "text": "Python compiler project?",
+      "gold": [],
+      "scenario": "new-English-0"
+    },
+    {
+      "id": "new-English-0-0-1",
+      "language": "English",
+      "split": "development",
+      "text": "Tell me about Python compiler project",
+      "gold": [],
+      "scenario": "new-English-0"
+    },
+    {
+      "id": "new-English-0-0-2",
+      "language": "English",
+      "split": "development",
+      "text": "Describe Python compiler project",
+      "gold": [],
+      "scenario": "new-English-0"
+    },
+    {
+      "id": "new-English-0-0-3",
+      "language": "English",
+      "split": "development",
+      "text": "Which records describe Python compiler project?",
+      "gold": [],
+      "scenario": "new-English-0"
+    },
+    {
+      "id": "new-English-0-0-4",
+      "language": "English",
+      "split": "development",
+      "text": "Show supporting information about Python compiler project",
+      "gold": [],
+      "scenario": "new-English-0"
+    },
+    {
+      "id": "new-English-1-1-0",
+      "language": "English",
+      "split": "development",
+      "text": "Terraform skills?",
+      "gold": [
+        "new-English-1"
+      ],
+      "scenario": "new-English-1"
+    },
+    {
+      "id": "new-English-1-1-1",
+      "language": "English",
+      "split": "development",
+      "text": "Tell me about Terraform skills",
+      "gold": [
+        "new-English-1"
+      ],
+      "scenario": "new-English-1"
+    },
+    {
+      "id": "new-English-1-1-2",
+      "language": "English",
+      "split": "development",
+      "text": "Describe Terraform skills",
+      "gold": [
+        "new-English-1"
+      ],
+      "scenario": "new-English-1"
+    },
+    {
+      "id": "new-English-1-1-3",
+      "language": "English",
+      "split": "development",
+      "text": "Which records describe Terraform skills?",
+      "gold": [
+        "new-English-1"
+      ],
+      "scenario": "new-English-1"
+    },
+    {
+      "id": "new-English-1-1-4",
+      "language": "English",
+      "split": "development",
+      "text": "Show supporting information about Terraform skills",
+      "gold": [
+        "new-English-1"
+      ],
+      "scenario": "new-English-1"
+    },
+    {
+      "id": "new-English-1-0-0",
+      "language": "English",
+      "split": "development",
+      "text": "COBOL skills?",
+      "gold": [],
+      "scenario": "new-English-1"
+    },
+    {
+      "id": "new-English-1-0-1",
+      "language": "English",
+      "split": "development",
+      "text": "Tell me about COBOL skills",
+      "gold": [],
+      "scenario": "new-English-1"
+    },
+    {
+      "id": "new-English-1-0-2",
+      "language": "English",
+      "split": "development",
+      "text": "Describe COBOL skills",
+      "gold": [],
+      "scenario": "new-English-1"
+    },
+    {
+      "id": "new-English-1-0-3",
+      "language": "English",
+      "split": "development",
+      "text": "Which records describe COBOL skills?",
+      "gold": [],
+      "scenario": "new-English-1"
+    },
+    {
+      "id": "new-English-1-0-4",
+      "language": "English",
+      "split": "development",
+      "text": "Show supporting information about COBOL skills",
+      "gold": [],
+      "scenario": "new-English-1"
+    },
+    {
+      "id": "new-English-2-1-0",
+      "language": "English",
+      "split": "validation",
+      "text": "network technician employment?",
+      "gold": [
+        "new-English-2"
+      ],
+      "scenario": "new-English-2"
+    },
+    {
+      "id": "new-English-2-1-1",
+      "language": "English",
+      "split": "validation",
+      "text": "Tell me about network technician employment",
+      "gold": [
+        "new-English-2"
+      ],
+      "scenario": "new-English-2"
+    },
+    {
+      "id": "new-English-2-1-2",
+      "language": "English",
+      "split": "validation",
+      "text": "Describe network technician employment",
+      "gold": [
+        "new-English-2"
+      ],
+      "scenario": "new-English-2"
+    },
+    {
+      "id": "new-English-2-1-3",
+      "language": "English",
+      "split": "validation",
+      "text": "Which records describe network technician employment?",
+      "gold": [
+        "new-English-2"
+      ],
+      "scenario": "new-English-2"
+    },
+    {
+      "id": "new-English-2-1-4",
+      "language": "English",
+      "split": "validation",
+      "text": "Show supporting information about network technician employment",
+      "gold": [
+        "new-English-2"
+      ],
+      "scenario": "new-English-2"
+    },
+    {
+      "id": "new-English-2-0-0",
+      "language": "English",
+      "split": "validation",
+      "text": "network technician employment at NASA?",
+      "gold": [],
+      "scenario": "new-English-2"
+    },
+    {
+      "id": "new-English-2-0-1",
+      "language": "English",
+      "split": "validation",
+      "text": "Tell me about network technician employment at NASA",
+      "gold": [],
+      "scenario": "new-English-2"
+    },
+    {
+      "id": "new-English-2-0-2",
+      "language": "English",
+      "split": "validation",
+      "text": "Describe network technician employment at NASA",
+      "gold": [],
+      "scenario": "new-English-2"
+    },
+    {
+      "id": "new-English-2-0-3",
+      "language": "English",
+      "split": "validation",
+      "text": "Which records describe network technician employment at NASA?",
+      "gold": [],
+      "scenario": "new-English-2"
+    },
+    {
+      "id": "new-English-2-0-4",
+      "language": "English",
+      "split": "validation",
+      "text": "Show supporting information about network technician employment at NASA",
+      "gold": [],
+      "scenario": "new-English-2"
+    },
+    {
+      "id": "new-English-3-1-0",
+      "language": "English",
+      "split": "validation",
+      "text": "archaeology education?",
+      "gold": [
+        "new-English-3"
+      ],
+      "scenario": "new-English-3"
+    },
+    {
+      "id": "new-English-3-1-1",
+      "language": "English",
+      "split": "validation",
+      "text": "Tell me about archaeology education",
+      "gold": [
+        "new-English-3"
+      ],
+      "scenario": "new-English-3"
+    },
+    {
+      "id": "new-English-3-1-2",
+      "language": "English",
+      "split": "validation",
+      "text": "Describe archaeology education",
+      "gold": [
+        "new-English-3"
+      ],
+      "scenario": "new-English-3"
+    },
+    {
+      "id": "new-English-3-1-3",
+      "language": "English",
+      "split": "validation",
+      "text": "Which records describe archaeology education?",
+      "gold": [
+        "new-English-3"
+      ],
+      "scenario": "new-English-3"
+    },
+    {
+      "id": "new-English-3-1-4",
+      "language": "English",
+      "split": "validation",
+      "text": "Show supporting information about archaeology education",
+      "gold": [
+        "new-English-3"
+      ],
+      "scenario": "new-English-3"
+    },
+    {
+      "id": "new-English-3-0-0",
+      "language": "English",
+      "split": "validation",
+      "text": "archaeology doctorate education?",
+      "gold": [],
+      "scenario": "new-English-3"
+    },
+    {
+      "id": "new-English-3-0-1",
+      "language": "English",
+      "split": "validation",
+      "text": "Tell me about archaeology doctorate education",
+      "gold": [],
+      "scenario": "new-English-3"
+    },
+    {
+      "id": "new-English-3-0-2",
+      "language": "English",
+      "split": "validation",
+      "text": "Describe archaeology doctorate education",
+      "gold": [],
+      "scenario": "new-English-3"
+    },
+    {
+      "id": "new-English-3-0-3",
+      "language": "English",
+      "split": "validation",
+      "text": "Which records describe archaeology doctorate education?",
+      "gold": [],
+      "scenario": "new-English-3"
+    },
+    {
+      "id": "new-English-3-0-4",
+      "language": "English",
+      "split": "validation",
+      "text": "Show supporting information about archaeology doctorate education",
+      "gold": [],
+      "scenario": "new-English-3"
+    },
+    {
+      "id": "new-English-4-1-0",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "flood simulation project?",
+      "gold": [
+        "new-English-4"
+      ],
+      "scenario": "new-English-4"
+    },
+    {
+      "id": "new-English-4-1-1",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Tell me about flood simulation project",
+      "gold": [
+        "new-English-4"
+      ],
+      "scenario": "new-English-4"
+    },
+    {
+      "id": "new-English-4-1-2",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Describe flood simulation project",
+      "gold": [
+        "new-English-4"
+      ],
+      "scenario": "new-English-4"
+    },
+    {
+      "id": "new-English-4-1-3",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Which records describe flood simulation project?",
+      "gold": [
+        "new-English-4"
+      ],
+      "scenario": "new-English-4"
+    },
+    {
+      "id": "new-English-4-1-4",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Show supporting information about flood simulation project",
+      "gold": [
+        "new-English-4"
+      ],
+      "scenario": "new-English-4"
+    },
+    {
+      "id": "new-English-4-0-0",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "flood simulation project supporting 9999 users?",
+      "gold": [],
+      "scenario": "new-English-4"
+    },
+    {
+      "id": "new-English-4-0-1",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Tell me about flood simulation project supporting 9999 users",
+      "gold": [],
+      "scenario": "new-English-4"
+    },
+    {
+      "id": "new-English-4-0-2",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Describe flood simulation project supporting 9999 users",
+      "gold": [],
+      "scenario": "new-English-4"
+    },
+    {
+      "id": "new-English-4-0-3",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Which records describe flood simulation project supporting 9999 users?",
+      "gold": [],
+      "scenario": "new-English-4"
+    },
+    {
+      "id": "new-English-4-0-4",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Show supporting information about flood simulation project supporting 9999 users",
+      "gold": [],
+      "scenario": "new-English-4"
+    },
+    {
+      "id": "new-English-5-1-0",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Julia matrix optimization?",
+      "gold": [
+        "new-English-5"
+      ],
+      "scenario": "new-English-5"
+    },
+    {
+      "id": "new-English-5-1-1",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Tell me about Julia matrix optimization",
+      "gold": [
+        "new-English-5"
+      ],
+      "scenario": "new-English-5"
+    },
+    {
+      "id": "new-English-5-1-2",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Describe Julia matrix optimization",
+      "gold": [
+        "new-English-5"
+      ],
+      "scenario": "new-English-5"
+    },
+    {
+      "id": "new-English-5-1-3",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Which records describe Julia matrix optimization?",
+      "gold": [
+        "new-English-5"
+      ],
+      "scenario": "new-English-5"
+    },
+    {
+      "id": "new-English-5-1-4",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Show supporting information about Julia matrix optimization",
+      "gold": [
+        "new-English-5"
+      ],
+      "scenario": "new-English-5"
+    },
+    {
+      "id": "new-English-5-0-0",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Julia quantum optimization?",
+      "gold": [],
+      "scenario": "new-English-5"
+    },
+    {
+      "id": "new-English-5-0-1",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Tell me about Julia quantum optimization",
+      "gold": [],
+      "scenario": "new-English-5"
+    },
+    {
+      "id": "new-English-5-0-2",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Describe Julia quantum optimization",
+      "gold": [],
+      "scenario": "new-English-5"
+    },
+    {
+      "id": "new-English-5-0-3",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Which records describe Julia quantum optimization?",
+      "gold": [],
+      "scenario": "new-English-5"
+    },
+    {
+      "id": "new-English-5-0-4",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Show supporting information about Julia quantum optimization",
+      "gold": [],
+      "scenario": "new-English-5"
+    },
+    {
+      "id": "new-English-6-1-0",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "technical writer employment?",
+      "gold": [
+        "new-English-6"
+      ],
+      "scenario": "new-English-6"
+    },
+    {
+      "id": "new-English-6-1-1",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Tell me about technical writer employment",
+      "gold": [
+        "new-English-6"
+      ],
+      "scenario": "new-English-6"
+    },
+    {
+      "id": "new-English-6-1-2",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Describe technical writer employment",
+      "gold": [
+        "new-English-6"
+      ],
+      "scenario": "new-English-6"
+    },
+    {
+      "id": "new-English-6-1-3",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Which records describe technical writer employment?",
+      "gold": [
+        "new-English-6"
+      ],
+      "scenario": "new-English-6"
+    },
+    {
+      "id": "new-English-6-1-4",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Show supporting information about technical writer employment",
+      "gold": [
+        "new-English-6"
+      ],
+      "scenario": "new-English-6"
+    },
+    {
+      "id": "new-English-6-0-0",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "technical writer employment at Oracle?",
+      "gold": [],
+      "scenario": "new-English-6"
+    },
+    {
+      "id": "new-English-6-0-1",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Tell me about technical writer employment at Oracle",
+      "gold": [],
+      "scenario": "new-English-6"
+    },
+    {
+      "id": "new-English-6-0-2",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Describe technical writer employment at Oracle",
+      "gold": [],
+      "scenario": "new-English-6"
+    },
+    {
+      "id": "new-English-6-0-3",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Which records describe technical writer employment at Oracle?",
+      "gold": [],
+      "scenario": "new-English-6"
+    },
+    {
+      "id": "new-English-6-0-4",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Show supporting information about technical writer employment at Oracle",
+      "gold": [],
+      "scenario": "new-English-6"
+    },
+    {
+      "id": "new-English-7-1-0",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "thermodynamics education?",
+      "gold": [
+        "new-English-7"
+      ],
+      "scenario": "new-English-7"
+    },
+    {
+      "id": "new-English-7-1-1",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Tell me about thermodynamics education",
+      "gold": [
+        "new-English-7"
+      ],
+      "scenario": "new-English-7"
+    },
+    {
+      "id": "new-English-7-1-2",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Describe thermodynamics education",
+      "gold": [
+        "new-English-7"
+      ],
+      "scenario": "new-English-7"
+    },
+    {
+      "id": "new-English-7-1-3",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Which records describe thermodynamics education?",
+      "gold": [
+        "new-English-7"
+      ],
+      "scenario": "new-English-7"
+    },
+    {
+      "id": "new-English-7-1-4",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Show supporting information about thermodynamics education",
+      "gold": [
+        "new-English-7"
+      ],
+      "scenario": "new-English-7"
+    },
+    {
+      "id": "new-English-7-0-0",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "thermodynamics education in 1899?",
+      "gold": [],
+      "scenario": "new-English-7"
+    },
+    {
+      "id": "new-English-7-0-1",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Tell me about thermodynamics education in 1899",
+      "gold": [],
+      "scenario": "new-English-7"
+    },
+    {
+      "id": "new-English-7-0-2",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Describe thermodynamics education in 1899",
+      "gold": [],
+      "scenario": "new-English-7"
+    },
+    {
+      "id": "new-English-7-0-3",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Which records describe thermodynamics education in 1899?",
+      "gold": [],
+      "scenario": "new-English-7"
+    },
+    {
+      "id": "new-English-7-0-4",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Show supporting information about thermodynamics education in 1899",
+      "gold": [],
+      "scenario": "new-English-7"
+    },
+    {
+      "id": "new-English-8-1-0",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "bicycle sharing project?",
+      "gold": [
+        "new-English-8"
+      ],
+      "scenario": "new-English-8"
+    },
+    {
+      "id": "new-English-8-1-1",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Tell me about bicycle sharing project",
+      "gold": [
+        "new-English-8"
+      ],
+      "scenario": "new-English-8"
+    },
+    {
+      "id": "new-English-8-1-2",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Describe bicycle sharing project",
+      "gold": [
+        "new-English-8"
+      ],
+      "scenario": "new-English-8"
+    },
+    {
+      "id": "new-English-8-1-3",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Which records describe bicycle sharing project?",
+      "gold": [
+        "new-English-8"
+      ],
+      "scenario": "new-English-8"
+    },
+    {
+      "id": "new-English-8-1-4",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Show supporting information about bicycle sharing project",
+      "gold": [
+        "new-English-8"
+      ],
+      "scenario": "new-English-8"
+    },
+    {
+      "id": "new-English-8-0-0",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "bicycle sharing project won Nobel?",
+      "gold": [],
+      "scenario": "new-English-8"
+    },
+    {
+      "id": "new-English-8-0-1",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Tell me about bicycle sharing project won Nobel",
+      "gold": [],
+      "scenario": "new-English-8"
+    },
+    {
+      "id": "new-English-8-0-2",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Describe bicycle sharing project won Nobel",
+      "gold": [],
+      "scenario": "new-English-8"
+    },
+    {
+      "id": "new-English-8-0-3",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Which records describe bicycle sharing project won Nobel?",
+      "gold": [],
+      "scenario": "new-English-8"
+    },
+    {
+      "id": "new-English-8-0-4",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Show supporting information about bicycle sharing project won Nobel",
+      "gold": [],
+      "scenario": "new-English-8"
+    },
+    {
+      "id": "new-English-9-1-0",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "renewable materials motivation?",
+      "gold": [
+        "new-English-9"
+      ],
+      "scenario": "new-English-9"
+    },
+    {
+      "id": "new-English-9-1-1",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Tell me about renewable materials motivation",
+      "gold": [
+        "new-English-9"
+      ],
+      "scenario": "new-English-9"
+    },
+    {
+      "id": "new-English-9-1-2",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Describe renewable materials motivation",
+      "gold": [
+        "new-English-9"
+      ],
+      "scenario": "new-English-9"
+    },
+    {
+      "id": "new-English-9-1-3",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Which records describe renewable materials motivation?",
+      "gold": [
+        "new-English-9"
+      ],
+      "scenario": "new-English-9"
+    },
+    {
+      "id": "new-English-9-1-4",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Show supporting information about renewable materials motivation",
+      "gold": [
+        "new-English-9"
+      ],
+      "scenario": "new-English-9"
+    },
+    {
+      "id": "new-English-9-0-0",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "completed renewable materials PhD?",
+      "gold": [],
+      "scenario": "new-English-9"
+    },
+    {
+      "id": "new-English-9-0-1",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Tell me about completed renewable materials PhD",
+      "gold": [],
+      "scenario": "new-English-9"
+    },
+    {
+      "id": "new-English-9-0-2",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Describe completed renewable materials PhD",
+      "gold": [],
+      "scenario": "new-English-9"
+    },
+    {
+      "id": "new-English-9-0-3",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Which records describe completed renewable materials PhD?",
+      "gold": [],
+      "scenario": "new-English-9"
+    },
+    {
+      "id": "new-English-9-0-4",
+      "language": "English",
+      "split": "final-heldout",
+      "text": "Show supporting information about completed renewable materials PhD",
+      "gold": [],
+      "scenario": "new-English-9"
+    },
+    {
+      "id": "new-Hindi-0-1-0",
+      "language": "Hindi",
+      "split": "development",
+      "text": "पुस्तकालय खोज परियोजना के बारे में बताओ",
+      "gold": [
+        "new-Hindi-0"
+      ],
+      "scenario": "new-Hindi-0"
+    },
+    {
+      "id": "new-Hindi-0-1-1",
+      "language": "Hindi",
+      "split": "development",
+      "text": "मेरे पुस्तकालय खोज परियोजना की जानकारी",
+      "gold": [
+        "new-Hindi-0"
+      ],
+      "scenario": "new-Hindi-0"
+    },
+    {
+      "id": "new-Hindi-0-1-2",
+      "language": "Hindi",
+      "split": "development",
+      "text": "पुस्तकालय खोज परियोजना क्या है?",
+      "gold": [
+        "new-Hindi-0"
+      ],
+      "scenario": "new-Hindi-0"
+    },
+    {
+      "id": "new-Hindi-0-1-3",
+      "language": "Hindi",
+      "split": "development",
+      "text": "कौन से रिकॉर्ड में पुस्तकालय खोज परियोजना है?",
+      "gold": [
+        "new-Hindi-0"
+      ],
+      "scenario": "new-Hindi-0"
+    },
+    {
+      "id": "new-Hindi-0-1-4",
+      "language": "Hindi",
+      "split": "development",
+      "text": "पुस्तकालय खोज परियोजना बताइए",
+      "gold": [
+        "new-Hindi-0"
+      ],
+      "scenario": "new-Hindi-0"
+    },
+    {
+      "id": "new-Hindi-0-0-0",
+      "language": "Hindi",
+      "split": "development",
+      "text": "पुस्तकालय खोज परियोजना COBOL के बारे में बताओ",
+      "gold": [],
+      "scenario": "new-Hindi-0"
+    },
+    {
+      "id": "new-Hindi-0-0-1",
+      "language": "Hindi",
+      "split": "development",
+      "text": "मेरे पुस्तकालय खोज परियोजना COBOL की जानकारी",
+      "gold": [],
+      "scenario": "new-Hindi-0"
+    },
+    {
+      "id": "new-Hindi-0-0-2",
+      "language": "Hindi",
+      "split": "development",
+      "text": "पुस्तकालय खोज परियोजना COBOL क्या है?",
+      "gold": [],
+      "scenario": "new-Hindi-0"
+    },
+    {
+      "id": "new-Hindi-0-0-3",
+      "language": "Hindi",
+      "split": "development",
+      "text": "कौन से रिकॉर्ड में पुस्तकालय खोज परियोजना COBOL है?",
+      "gold": [],
+      "scenario": "new-Hindi-0"
+    },
+    {
+      "id": "new-Hindi-0-0-4",
+      "language": "Hindi",
+      "split": "development",
+      "text": "पुस्तकालय खोज परियोजना COBOL बताइए",
+      "gold": [],
+      "scenario": "new-Hindi-0"
+    },
+    {
+      "id": "new-Hindi-1-1-0",
+      "language": "Hindi",
+      "split": "development",
+      "text": "आर्द्रभूमि सर्वेक्षण अनुभव के बारे में बताओ",
+      "gold": [
+        "new-Hindi-1"
+      ],
+      "scenario": "new-Hindi-1"
+    },
+    {
+      "id": "new-Hindi-1-1-1",
+      "language": "Hindi",
+      "split": "development",
+      "text": "मेरे आर्द्रभूमि सर्वेक्षण अनुभव की जानकारी",
+      "gold": [
+        "new-Hindi-1"
+      ],
+      "scenario": "new-Hindi-1"
+    },
+    {
+      "id": "new-Hindi-1-1-2",
+      "language": "Hindi",
+      "split": "development",
+      "text": "आर्द्रभूमि सर्वेक्षण अनुभव क्या है?",
+      "gold": [
+        "new-Hindi-1"
+      ],
+      "scenario": "new-Hindi-1"
+    },
+    {
+      "id": "new-Hindi-1-1-3",
+      "language": "Hindi",
+      "split": "development",
+      "text": "कौन से रिकॉर्ड में आर्द्रभूमि सर्वेक्षण अनुभव है?",
+      "gold": [
+        "new-Hindi-1"
+      ],
+      "scenario": "new-Hindi-1"
+    },
+    {
+      "id": "new-Hindi-1-1-4",
+      "language": "Hindi",
+      "split": "development",
+      "text": "आर्द्रभूमि सर्वेक्षण अनुभव बताइए",
+      "gold": [
+        "new-Hindi-1"
+      ],
+      "scenario": "new-Hindi-1"
+    },
+    {
+      "id": "new-Hindi-1-0-0",
+      "language": "Hindi",
+      "split": "development",
+      "text": "आर्द्रभूमि सर्वेक्षण अनुभव NASA के बारे में बताओ",
+      "gold": [],
+      "scenario": "new-Hindi-1"
+    },
+    {
+      "id": "new-Hindi-1-0-1",
+      "language": "Hindi",
+      "split": "development",
+      "text": "मेरे आर्द्रभूमि सर्वेक्षण अनुभव NASA की जानकारी",
+      "gold": [],
+      "scenario": "new-Hindi-1"
+    },
+    {
+      "id": "new-Hindi-1-0-2",
+      "language": "Hindi",
+      "split": "development",
+      "text": "आर्द्रभूमि सर्वेक्षण अनुभव NASA क्या है?",
+      "gold": [],
+      "scenario": "new-Hindi-1"
+    },
+    {
+      "id": "new-Hindi-1-0-3",
+      "language": "Hindi",
+      "split": "development",
+      "text": "कौन से रिकॉर्ड में आर्द्रभूमि सर्वेक्षण अनुभव NASA है?",
+      "gold": [],
+      "scenario": "new-Hindi-1"
+    },
+    {
+      "id": "new-Hindi-1-0-4",
+      "language": "Hindi",
+      "split": "development",
+      "text": "आर्द्रभूमि सर्वेक्षण अनुभव NASA बताइए",
+      "gold": [],
+      "scenario": "new-Hindi-1"
+    },
+    {
+      "id": "new-Hindi-2-1-0",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "अर्थमिति की पढ़ाई के बारे में बताओ",
+      "gold": [
+        "new-Hindi-2"
+      ],
+      "scenario": "new-Hindi-2"
+    },
+    {
+      "id": "new-Hindi-2-1-1",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "मेरे अर्थमिति की पढ़ाई की जानकारी",
+      "gold": [
+        "new-Hindi-2"
+      ],
+      "scenario": "new-Hindi-2"
+    },
+    {
+      "id": "new-Hindi-2-1-2",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "अर्थमिति की पढ़ाई क्या है?",
+      "gold": [
+        "new-Hindi-2"
+      ],
+      "scenario": "new-Hindi-2"
+    },
+    {
+      "id": "new-Hindi-2-1-3",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "कौन से रिकॉर्ड में अर्थमिति की पढ़ाई है?",
+      "gold": [
+        "new-Hindi-2"
+      ],
+      "scenario": "new-Hindi-2"
+    },
+    {
+      "id": "new-Hindi-2-1-4",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "अर्थमिति की पढ़ाई बताइए",
+      "gold": [
+        "new-Hindi-2"
+      ],
+      "scenario": "new-Hindi-2"
+    },
+    {
+      "id": "new-Hindi-2-0-0",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "अर्थमिति की पढ़ाई ९९९९ के बारे में बताओ",
+      "gold": [],
+      "scenario": "new-Hindi-2"
+    },
+    {
+      "id": "new-Hindi-2-0-1",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "मेरे अर्थमिति की पढ़ाई ९९९९ की जानकारी",
+      "gold": [],
+      "scenario": "new-Hindi-2"
+    },
+    {
+      "id": "new-Hindi-2-0-2",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "अर्थमिति की पढ़ाई ९९९९ क्या है?",
+      "gold": [],
+      "scenario": "new-Hindi-2"
+    },
+    {
+      "id": "new-Hindi-2-0-3",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "कौन से रिकॉर्ड में अर्थमिति की पढ़ाई ९९९९ है?",
+      "gold": [],
+      "scenario": "new-Hindi-2"
+    },
+    {
+      "id": "new-Hindi-2-0-4",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "अर्थमिति की पढ़ाई ९९९९ बताइए",
+      "gold": [],
+      "scenario": "new-Hindi-2"
+    },
+    {
+      "id": "new-Hindi-3-1-0",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "PostgreSQL कौशल के बारे में बताओ",
+      "gold": [
+        "new-Hindi-3"
+      ],
+      "scenario": "new-Hindi-3"
+    },
+    {
+      "id": "new-Hindi-3-1-1",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "मेरे PostgreSQL कौशल की जानकारी",
+      "gold": [
+        "new-Hindi-3"
+      ],
+      "scenario": "new-Hindi-3"
+    },
+    {
+      "id": "new-Hindi-3-1-2",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "PostgreSQL कौशल क्या है?",
+      "gold": [
+        "new-Hindi-3"
+      ],
+      "scenario": "new-Hindi-3"
+    },
+    {
+      "id": "new-Hindi-3-1-3",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "कौन से रिकॉर्ड में PostgreSQL कौशल है?",
+      "gold": [
+        "new-Hindi-3"
+      ],
+      "scenario": "new-Hindi-3"
+    },
+    {
+      "id": "new-Hindi-3-1-4",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "PostgreSQL कौशल बताइए",
+      "gold": [
+        "new-Hindi-3"
+      ],
+      "scenario": "new-Hindi-3"
+    },
+    {
+      "id": "new-Hindi-3-0-0",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "PostgreSQL कौशल quantum के बारे में बताओ",
+      "gold": [],
+      "scenario": "new-Hindi-3"
+    },
+    {
+      "id": "new-Hindi-3-0-1",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "मेरे PostgreSQL कौशल quantum की जानकारी",
+      "gold": [],
+      "scenario": "new-Hindi-3"
+    },
+    {
+      "id": "new-Hindi-3-0-2",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "PostgreSQL कौशल quantum क्या है?",
+      "gold": [],
+      "scenario": "new-Hindi-3"
+    },
+    {
+      "id": "new-Hindi-3-0-3",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "कौन से रिकॉर्ड में PostgreSQL कौशल quantum है?",
+      "gold": [],
+      "scenario": "new-Hindi-3"
+    },
+    {
+      "id": "new-Hindi-3-0-4",
+      "language": "Hindi",
+      "split": "validation",
+      "text": "PostgreSQL कौशल quantum बताइए",
+      "gold": [],
+      "scenario": "new-Hindi-3"
+    },
+    {
+      "id": "new-Hindi-4-1-0",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "सामुदायिक रसोई परियोजना के बारे में बताओ",
+      "gold": [
+        "new-Hindi-4"
+      ],
+      "scenario": "new-Hindi-4"
+    },
+    {
+      "id": "new-Hindi-4-1-1",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "मेरे सामुदायिक रसोई परियोजना की जानकारी",
+      "gold": [
+        "new-Hindi-4"
+      ],
+      "scenario": "new-Hindi-4"
+    },
+    {
+      "id": "new-Hindi-4-1-2",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "सामुदायिक रसोई परियोजना क्या है?",
+      "gold": [
+        "new-Hindi-4"
+      ],
+      "scenario": "new-Hindi-4"
+    },
+    {
+      "id": "new-Hindi-4-1-3",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "कौन से रिकॉर्ड में सामुदायिक रसोई परियोजना है?",
+      "gold": [
+        "new-Hindi-4"
+      ],
+      "scenario": "new-Hindi-4"
+    },
+    {
+      "id": "new-Hindi-4-1-4",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "सामुदायिक रसोई परियोजना बताइए",
+      "gold": [
+        "new-Hindi-4"
+      ],
+      "scenario": "new-Hindi-4"
+    },
+    {
+      "id": "new-Hindi-4-0-0",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "सामुदायिक रसोई परियोजना नोबेल के बारे में बताओ",
+      "gold": [],
+      "scenario": "new-Hindi-4"
+    },
+    {
+      "id": "new-Hindi-4-0-1",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "मेरे सामुदायिक रसोई परियोजना नोबेल की जानकारी",
+      "gold": [],
+      "scenario": "new-Hindi-4"
+    },
+    {
+      "id": "new-Hindi-4-0-2",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "सामुदायिक रसोई परियोजना नोबेल क्या है?",
+      "gold": [],
+      "scenario": "new-Hindi-4"
+    },
+    {
+      "id": "new-Hindi-4-0-3",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "कौन से रिकॉर्ड में सामुदायिक रसोई परियोजना नोबेल है?",
+      "gold": [],
+      "scenario": "new-Hindi-4"
+    },
+    {
+      "id": "new-Hindi-4-0-4",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "सामुदायिक रसोई परियोजना नोबेल बताइए",
+      "gold": [],
+      "scenario": "new-Hindi-4"
+    },
+    {
+      "id": "new-Hindi-5-1-0",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "नमी नियंत्रित परियोजना के बारे में बताओ",
+      "gold": [
+        "new-Hindi-5"
+      ],
+      "scenario": "new-Hindi-5"
+    },
+    {
+      "id": "new-Hindi-5-1-1",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "मेरे नमी नियंत्रित परियोजना की जानकारी",
+      "gold": [
+        "new-Hindi-5"
+      ],
+      "scenario": "new-Hindi-5"
+    },
+    {
+      "id": "new-Hindi-5-1-2",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "नमी नियंत्रित परियोजना क्या है?",
+      "gold": [
+        "new-Hindi-5"
+      ],
+      "scenario": "new-Hindi-5"
+    },
+    {
+      "id": "new-Hindi-5-1-3",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "कौन से रिकॉर्ड में नमी नियंत्रित परियोजना है?",
+      "gold": [
+        "new-Hindi-5"
+      ],
+      "scenario": "new-Hindi-5"
+    },
+    {
+      "id": "new-Hindi-5-1-4",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "नमी नियंत्रित परियोजना बताइए",
+      "gold": [
+        "new-Hindi-5"
+      ],
+      "scenario": "new-Hindi-5"
+    },
+    {
+      "id": "new-Hindi-5-0-0",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "नमी नियंत्रित परियोजना गारंटी के बारे में बताओ",
+      "gold": [],
+      "scenario": "new-Hindi-5"
+    },
+    {
+      "id": "new-Hindi-5-0-1",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "मेरे नमी नियंत्रित परियोजना गारंटी की जानकारी",
+      "gold": [],
+      "scenario": "new-Hindi-5"
+    },
+    {
+      "id": "new-Hindi-5-0-2",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "नमी नियंत्रित परियोजना गारंटी क्या है?",
+      "gold": [],
+      "scenario": "new-Hindi-5"
+    },
+    {
+      "id": "new-Hindi-5-0-3",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "कौन से रिकॉर्ड में नमी नियंत्रित परियोजना गारंटी है?",
+      "gold": [],
+      "scenario": "new-Hindi-5"
+    },
+    {
+      "id": "new-Hindi-5-0-4",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "नमी नियंत्रित परियोजना गारंटी बताइए",
+      "gold": [],
+      "scenario": "new-Hindi-5"
+    },
+    {
+      "id": "new-Hindi-6-1-0",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "सॉफ्टवेयर डेवलपर की नौकरी के बारे में बताओ",
+      "gold": [
+        "new-Hindi-6"
+      ],
+      "scenario": "new-Hindi-6"
+    },
+    {
+      "id": "new-Hindi-6-1-1",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "मेरे सॉफ्टवेयर डेवलपर की नौकरी की जानकारी",
+      "gold": [
+        "new-Hindi-6"
+      ],
+      "scenario": "new-Hindi-6"
+    },
+    {
+      "id": "new-Hindi-6-1-2",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "सॉफ्टवेयर डेवलपर की नौकरी क्या है?",
+      "gold": [
+        "new-Hindi-6"
+      ],
+      "scenario": "new-Hindi-6"
+    },
+    {
+      "id": "new-Hindi-6-1-3",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "कौन से रिकॉर्ड में सॉफ्टवेयर डेवलपर की नौकरी है?",
+      "gold": [
+        "new-Hindi-6"
+      ],
+      "scenario": "new-Hindi-6"
+    },
+    {
+      "id": "new-Hindi-6-1-4",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "सॉफ्टवेयर डेवलपर की नौकरी बताइए",
+      "gold": [
+        "new-Hindi-6"
+      ],
+      "scenario": "new-Hindi-6"
+    },
+    {
+      "id": "new-Hindi-6-0-0",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "सॉफ्टवेयर डेवलपर की नौकरी Microsoft के बारे में बताओ",
+      "gold": [],
+      "scenario": "new-Hindi-6"
+    },
+    {
+      "id": "new-Hindi-6-0-1",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "मेरे सॉफ्टवेयर डेवलपर की नौकरी Microsoft की जानकारी",
+      "gold": [],
+      "scenario": "new-Hindi-6"
+    },
+    {
+      "id": "new-Hindi-6-0-2",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "सॉफ्टवेयर डेवलपर की नौकरी Microsoft क्या है?",
+      "gold": [],
+      "scenario": "new-Hindi-6"
+    },
+    {
+      "id": "new-Hindi-6-0-3",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "कौन से रिकॉर्ड में सॉफ्टवेयर डेवलपर की नौकरी Microsoft है?",
+      "gold": [],
+      "scenario": "new-Hindi-6"
+    },
+    {
+      "id": "new-Hindi-6-0-4",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "सॉफ्टवेयर डेवलपर की नौकरी Microsoft बताइए",
+      "gold": [],
+      "scenario": "new-Hindi-6"
+    },
+    {
+      "id": "new-Hindi-7-1-0",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "भौगोलिक विश्लेषण की पढ़ाई के बारे में बताओ",
+      "gold": [
+        "new-Hindi-7"
+      ],
+      "scenario": "new-Hindi-7"
+    },
+    {
+      "id": "new-Hindi-7-1-1",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "मेरे भौगोलिक विश्लेषण की पढ़ाई की जानकारी",
+      "gold": [
+        "new-Hindi-7"
+      ],
+      "scenario": "new-Hindi-7"
+    },
+    {
+      "id": "new-Hindi-7-1-2",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "भौगोलिक विश्लेषण की पढ़ाई क्या है?",
+      "gold": [
+        "new-Hindi-7"
+      ],
+      "scenario": "new-Hindi-7"
+    },
+    {
+      "id": "new-Hindi-7-1-3",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "कौन से रिकॉर्ड में भौगोलिक विश्लेषण की पढ़ाई है?",
+      "gold": [
+        "new-Hindi-7"
+      ],
+      "scenario": "new-Hindi-7"
+    },
+    {
+      "id": "new-Hindi-7-1-4",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "भौगोलिक विश्लेषण की पढ़ाई बताइए",
+      "gold": [
+        "new-Hindi-7"
+      ],
+      "scenario": "new-Hindi-7"
+    },
+    {
+      "id": "new-Hindi-7-0-0",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "भौगोलिक विश्लेषण की पढ़ाई doctorate के बारे में बताओ",
+      "gold": [],
+      "scenario": "new-Hindi-7"
+    },
+    {
+      "id": "new-Hindi-7-0-1",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "मेरे भौगोलिक विश्लेषण की पढ़ाई doctorate की जानकारी",
+      "gold": [],
+      "scenario": "new-Hindi-7"
+    },
+    {
+      "id": "new-Hindi-7-0-2",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "भौगोलिक विश्लेषण की पढ़ाई doctorate क्या है?",
+      "gold": [],
+      "scenario": "new-Hindi-7"
+    },
+    {
+      "id": "new-Hindi-7-0-3",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "कौन से रिकॉर्ड में भौगोलिक विश्लेषण की पढ़ाई doctorate है?",
+      "gold": [],
+      "scenario": "new-Hindi-7"
+    },
+    {
+      "id": "new-Hindi-7-0-4",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "भौगोलिक विश्लेषण की पढ़ाई doctorate बताइए",
+      "gold": [],
+      "scenario": "new-Hindi-7"
+    },
+    {
+      "id": "new-Hindi-8-1-0",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "रंग चुनने का कौशल के बारे में बताओ",
+      "gold": [
+        "new-Hindi-8"
+      ],
+      "scenario": "new-Hindi-8"
+    },
+    {
+      "id": "new-Hindi-8-1-1",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "मेरे रंग चुनने का कौशल की जानकारी",
+      "gold": [
+        "new-Hindi-8"
+      ],
+      "scenario": "new-Hindi-8"
+    },
+    {
+      "id": "new-Hindi-8-1-2",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "रंग चुनने का कौशल क्या है?",
+      "gold": [
+        "new-Hindi-8"
+      ],
+      "scenario": "new-Hindi-8"
+    },
+    {
+      "id": "new-Hindi-8-1-3",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "कौन से रिकॉर्ड में रंग चुनने का कौशल है?",
+      "gold": [
+        "new-Hindi-8"
+      ],
+      "scenario": "new-Hindi-8"
+    },
+    {
+      "id": "new-Hindi-8-1-4",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "रंग चुनने का कौशल बताइए",
+      "gold": [
+        "new-Hindi-8"
+      ],
+      "scenario": "new-Hindi-8"
+    },
+    {
+      "id": "new-Hindi-8-0-0",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "रंग चुनने का कौशल असमर्थितविशेषता के बारे में बताओ",
+      "gold": [],
+      "scenario": "new-Hindi-8"
+    },
+    {
+      "id": "new-Hindi-8-0-1",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "मेरे रंग चुनने का कौशल असमर्थितविशेषता की जानकारी",
+      "gold": [],
+      "scenario": "new-Hindi-8"
+    },
+    {
+      "id": "new-Hindi-8-0-2",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "रंग चुनने का कौशल असमर्थितविशेषता क्या है?",
+      "gold": [],
+      "scenario": "new-Hindi-8"
+    },
+    {
+      "id": "new-Hindi-8-0-3",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "कौन से रिकॉर्ड में रंग चुनने का कौशल असमर्थितविशेषता है?",
+      "gold": [],
+      "scenario": "new-Hindi-8"
+    },
+    {
+      "id": "new-Hindi-8-0-4",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "रंग चुनने का कौशल असमर्थितविशेषता बताइए",
+      "gold": [],
+      "scenario": "new-Hindi-8"
+    },
+    {
+      "id": "new-Hindi-9-1-0",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "पुनर्चक्रण रास्तों परियोजना के बारे में बताओ",
+      "gold": [
+        "new-Hindi-9"
+      ],
+      "scenario": "new-Hindi-9"
+    },
+    {
+      "id": "new-Hindi-9-1-1",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "मेरे पुनर्चक्रण रास्तों परियोजना की जानकारी",
+      "gold": [
+        "new-Hindi-9"
+      ],
+      "scenario": "new-Hindi-9"
+    },
+    {
+      "id": "new-Hindi-9-1-2",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "पुनर्चक्रण रास्तों परियोजना क्या है?",
+      "gold": [
+        "new-Hindi-9"
+      ],
+      "scenario": "new-Hindi-9"
+    },
+    {
+      "id": "new-Hindi-9-1-3",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "कौन से रिकॉर्ड में पुनर्चक्रण रास्तों परियोजना है?",
+      "gold": [
+        "new-Hindi-9"
+      ],
+      "scenario": "new-Hindi-9"
+    },
+    {
+      "id": "new-Hindi-9-1-4",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "पुनर्चक्रण रास्तों परियोजना बताइए",
+      "gold": [
+        "new-Hindi-9"
+      ],
+      "scenario": "new-Hindi-9"
+    },
+    {
+      "id": "new-Hindi-9-0-0",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "पुनर्चक्रण रास्तों परियोजना नहीं के बारे में बताओ",
+      "gold": [],
+      "scenario": "new-Hindi-9"
+    },
+    {
+      "id": "new-Hindi-9-0-1",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "मेरे पुनर्चक्रण रास्तों परियोजना नहीं की जानकारी",
+      "gold": [],
+      "scenario": "new-Hindi-9"
+    },
+    {
+      "id": "new-Hindi-9-0-2",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "पुनर्चक्रण रास्तों परियोजना नहीं क्या है?",
+      "gold": [],
+      "scenario": "new-Hindi-9"
+    },
+    {
+      "id": "new-Hindi-9-0-3",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "कौन से रिकॉर्ड में पुनर्चक्रण रास्तों परियोजना नहीं है?",
+      "gold": [],
+      "scenario": "new-Hindi-9"
+    },
+    {
+      "id": "new-Hindi-9-0-4",
+      "language": "Hindi",
+      "split": "final-heldout",
+      "text": "पुनर्चक्रण रास्तों परियोजना नहीं बताइए",
+      "gold": [],
+      "scenario": "new-Hindi-9"
+    },
+    {
+      "id": "new-Hinglish-0-1-0",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Python grocery project ke baare mein batao",
+      "gold": [
+        "new-Hinglish-0"
+      ],
+      "scenario": "new-Hinglish-0"
+    },
+    {
+      "id": "new-Hinglish-0-1-1",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Mere Python grocery project kya hai?",
+      "gold": [
+        "new-Hinglish-0"
+      ],
+      "scenario": "new-Hinglish-0"
+    },
+    {
+      "id": "new-Hinglish-0-1-2",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Python grocery project ki information do",
+      "gold": [
+        "new-Hinglish-0"
+      ],
+      "scenario": "new-Hinglish-0"
+    },
+    {
+      "id": "new-Hinglish-0-1-3",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Show my Python grocery project",
+      "gold": [
+        "new-Hinglish-0"
+      ],
+      "scenario": "new-Hinglish-0"
+    },
+    {
+      "id": "new-Hinglish-0-1-4",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Python grocery project describe karo",
+      "gold": [
+        "new-Hinglish-0"
+      ],
+      "scenario": "new-Hinglish-0"
+    },
+    {
+      "id": "new-Hinglish-0-0-0",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Python grocery project uses COBOL ke baare mein batao",
+      "gold": [],
+      "scenario": "new-Hinglish-0"
+    },
+    {
+      "id": "new-Hinglish-0-0-1",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Mere Python grocery project uses COBOL kya hai?",
+      "gold": [],
+      "scenario": "new-Hinglish-0"
+    },
+    {
+      "id": "new-Hinglish-0-0-2",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Python grocery project uses COBOL ki information do",
+      "gold": [],
+      "scenario": "new-Hinglish-0"
+    },
+    {
+      "id": "new-Hinglish-0-0-3",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Show my Python grocery project uses COBOL",
+      "gold": [],
+      "scenario": "new-Hinglish-0"
+    },
+    {
+      "id": "new-Hinglish-0-0-4",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Python grocery project uses COBOL describe karo",
+      "gold": [],
+      "scenario": "new-Hinglish-0"
+    },
+    {
+      "id": "new-Hinglish-1-1-0",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Rust memory skills ke baare mein batao",
+      "gold": [
+        "new-Hinglish-1"
+      ],
+      "scenario": "new-Hinglish-1"
+    },
+    {
+      "id": "new-Hinglish-1-1-1",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Mere Rust memory skills kya hai?",
+      "gold": [
+        "new-Hinglish-1"
+      ],
+      "scenario": "new-Hinglish-1"
+    },
+    {
+      "id": "new-Hinglish-1-1-2",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Rust memory skills ki information do",
+      "gold": [
+        "new-Hinglish-1"
+      ],
+      "scenario": "new-Hinglish-1"
+    },
+    {
+      "id": "new-Hinglish-1-1-3",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Show my Rust memory skills",
+      "gold": [
+        "new-Hinglish-1"
+      ],
+      "scenario": "new-Hinglish-1"
+    },
+    {
+      "id": "new-Hinglish-1-1-4",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Rust memory skills describe karo",
+      "gold": [
+        "new-Hinglish-1"
+      ],
+      "scenario": "new-Hinglish-1"
+    },
+    {
+      "id": "new-Hinglish-1-0-0",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Rust memory skills ballet ke baare mein batao",
+      "gold": [],
+      "scenario": "new-Hinglish-1"
+    },
+    {
+      "id": "new-Hinglish-1-0-1",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Mere Rust memory skills ballet kya hai?",
+      "gold": [],
+      "scenario": "new-Hinglish-1"
+    },
+    {
+      "id": "new-Hinglish-1-0-2",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Rust memory skills ballet ki information do",
+      "gold": [],
+      "scenario": "new-Hinglish-1"
+    },
+    {
+      "id": "new-Hinglish-1-0-3",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Show my Rust memory skills ballet",
+      "gold": [],
+      "scenario": "new-Hinglish-1"
+    },
+    {
+      "id": "new-Hinglish-1-0-4",
+      "language": "Hinglish",
+      "split": "development",
+      "text": "Rust memory skills ballet describe karo",
+      "gold": [],
+      "scenario": "new-Hinglish-1"
+    },
+    {
+      "id": "new-Hinglish-2-1-0",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "designer ka anubhav ke baare mein batao",
+      "gold": [
+        "new-Hinglish-2"
+      ],
+      "scenario": "new-Hinglish-2"
+    },
+    {
+      "id": "new-Hinglish-2-1-1",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "Mere designer ka anubhav kya hai?",
+      "gold": [
+        "new-Hinglish-2"
+      ],
+      "scenario": "new-Hinglish-2"
+    },
+    {
+      "id": "new-Hinglish-2-1-2",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "designer ka anubhav ki information do",
+      "gold": [
+        "new-Hinglish-2"
+      ],
+      "scenario": "new-Hinglish-2"
+    },
+    {
+      "id": "new-Hinglish-2-1-3",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "Show my designer ka anubhav",
+      "gold": [
+        "new-Hinglish-2"
+      ],
+      "scenario": "new-Hinglish-2"
+    },
+    {
+      "id": "new-Hinglish-2-1-4",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "designer ka anubhav describe karo",
+      "gold": [
+        "new-Hinglish-2"
+      ],
+      "scenario": "new-Hinglish-2"
+    },
+    {
+      "id": "new-Hinglish-2-0-0",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "designer ka anubhav at NASA ke baare mein batao",
+      "gold": [],
+      "scenario": "new-Hinglish-2"
+    },
+    {
+      "id": "new-Hinglish-2-0-1",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "Mere designer ka anubhav at NASA kya hai?",
+      "gold": [],
+      "scenario": "new-Hinglish-2"
+    },
+    {
+      "id": "new-Hinglish-2-0-2",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "designer ka anubhav at NASA ki information do",
+      "gold": [],
+      "scenario": "new-Hinglish-2"
+    },
+    {
+      "id": "new-Hinglish-2-0-3",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "Show my designer ka anubhav at NASA",
+      "gold": [],
+      "scenario": "new-Hinglish-2"
+    },
+    {
+      "id": "new-Hinglish-2-0-4",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "designer ka anubhav at NASA describe karo",
+      "gold": [],
+      "scenario": "new-Hinglish-2"
+    },
+    {
+      "id": "new-Hinglish-3-1-0",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "robotics padhai ke baare mein batao",
+      "gold": [
+        "new-Hinglish-3"
+      ],
+      "scenario": "new-Hinglish-3"
+    },
+    {
+      "id": "new-Hinglish-3-1-1",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "Mere robotics padhai kya hai?",
+      "gold": [
+        "new-Hinglish-3"
+      ],
+      "scenario": "new-Hinglish-3"
+    },
+    {
+      "id": "new-Hinglish-3-1-2",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "robotics padhai ki information do",
+      "gold": [
+        "new-Hinglish-3"
+      ],
+      "scenario": "new-Hinglish-3"
+    },
+    {
+      "id": "new-Hinglish-3-1-3",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "Show my robotics padhai",
+      "gold": [
+        "new-Hinglish-3"
+      ],
+      "scenario": "new-Hinglish-3"
+    },
+    {
+      "id": "new-Hinglish-3-1-4",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "robotics padhai describe karo",
+      "gold": [
+        "new-Hinglish-3"
+      ],
+      "scenario": "new-Hinglish-3"
+    },
+    {
+      "id": "new-Hinglish-3-0-0",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "robotics padhai PhD ke baare mein batao",
+      "gold": [],
+      "scenario": "new-Hinglish-3"
+    },
+    {
+      "id": "new-Hinglish-3-0-1",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "Mere robotics padhai PhD kya hai?",
+      "gold": [],
+      "scenario": "new-Hinglish-3"
+    },
+    {
+      "id": "new-Hinglish-3-0-2",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "robotics padhai PhD ki information do",
+      "gold": [],
+      "scenario": "new-Hinglish-3"
+    },
+    {
+      "id": "new-Hinglish-3-0-3",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "Show my robotics padhai PhD",
+      "gold": [],
+      "scenario": "new-Hinglish-3"
+    },
+    {
+      "id": "new-Hinglish-3-0-4",
+      "language": "Hinglish",
+      "split": "validation",
+      "text": "robotics padhai PhD describe karo",
+      "gold": [],
+      "scenario": "new-Hinglish-3"
+    },
+    {
+      "id": "new-Hinglish-4-1-0",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "clinic appointment app project ke baare mein batao",
+      "gold": [
+        "new-Hinglish-4"
+      ],
+      "scenario": "new-Hinglish-4"
+    },
+    {
+      "id": "new-Hinglish-4-1-1",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Mere clinic appointment app project kya hai?",
+      "gold": [
+        "new-Hinglish-4"
+      ],
+      "scenario": "new-Hinglish-4"
+    },
+    {
+      "id": "new-Hinglish-4-1-2",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "clinic appointment app project ki information do",
+      "gold": [
+        "new-Hinglish-4"
+      ],
+      "scenario": "new-Hinglish-4"
+    },
+    {
+      "id": "new-Hinglish-4-1-3",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Show my clinic appointment app project",
+      "gold": [
+        "new-Hinglish-4"
+      ],
+      "scenario": "new-Hinglish-4"
+    },
+    {
+      "id": "new-Hinglish-4-1-4",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "clinic appointment app project describe karo",
+      "gold": [
+        "new-Hinglish-4"
+      ],
+      "scenario": "new-Hinglish-4"
+    },
+    {
+      "id": "new-Hinglish-4-0-0",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "clinic appointment app project 9999 ke baare mein batao",
+      "gold": [],
+      "scenario": "new-Hinglish-4"
+    },
+    {
+      "id": "new-Hinglish-4-0-1",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Mere clinic appointment app project 9999 kya hai?",
+      "gold": [],
+      "scenario": "new-Hinglish-4"
+    },
+    {
+      "id": "new-Hinglish-4-0-2",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "clinic appointment app project 9999 ki information do",
+      "gold": [],
+      "scenario": "new-Hinglish-4"
+    },
+    {
+      "id": "new-Hinglish-4-0-3",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Show my clinic appointment app project 9999",
+      "gold": [],
+      "scenario": "new-Hinglish-4"
+    },
+    {
+      "id": "new-Hinglish-4-0-4",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "clinic appointment app project 9999 describe karo",
+      "gold": [],
+      "scenario": "new-Hinglish-4"
+    },
+    {
+      "id": "new-Hinglish-5-1-0",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "SQL query planning skill ke baare mein batao",
+      "gold": [
+        "new-Hinglish-5"
+      ],
+      "scenario": "new-Hinglish-5"
+    },
+    {
+      "id": "new-Hinglish-5-1-1",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Mere SQL query planning skill kya hai?",
+      "gold": [
+        "new-Hinglish-5"
+      ],
+      "scenario": "new-Hinglish-5"
+    },
+    {
+      "id": "new-Hinglish-5-1-2",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "SQL query planning skill ki information do",
+      "gold": [
+        "new-Hinglish-5"
+      ],
+      "scenario": "new-Hinglish-5"
+    },
+    {
+      "id": "new-Hinglish-5-1-3",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Show my SQL query planning skill",
+      "gold": [
+        "new-Hinglish-5"
+      ],
+      "scenario": "new-Hinglish-5"
+    },
+    {
+      "id": "new-Hinglish-5-1-4",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "SQL query planning skill describe karo",
+      "gold": [
+        "new-Hinglish-5"
+      ],
+      "scenario": "new-Hinglish-5"
+    },
+    {
+      "id": "new-Hinglish-5-0-0",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "SQL query planning skill quantum ke baare mein batao",
+      "gold": [],
+      "scenario": "new-Hinglish-5"
+    },
+    {
+      "id": "new-Hinglish-5-0-1",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Mere SQL query planning skill quantum kya hai?",
+      "gold": [],
+      "scenario": "new-Hinglish-5"
+    },
+    {
+      "id": "new-Hinglish-5-0-2",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "SQL query planning skill quantum ki information do",
+      "gold": [],
+      "scenario": "new-Hinglish-5"
+    },
+    {
+      "id": "new-Hinglish-5-0-3",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Show my SQL query planning skill quantum",
+      "gold": [],
+      "scenario": "new-Hinglish-5"
+    },
+    {
+      "id": "new-Hinglish-5-0-4",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "SQL query planning skill quantum describe karo",
+      "gold": [],
+      "scenario": "new-Hinglish-5"
+    },
+    {
+      "id": "new-Hinglish-6-1-0",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "engineer naukri ke baare mein batao",
+      "gold": [
+        "new-Hinglish-6"
+      ],
+      "scenario": "new-Hinglish-6"
+    },
+    {
+      "id": "new-Hinglish-6-1-1",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Mere engineer naukri kya hai?",
+      "gold": [
+        "new-Hinglish-6"
+      ],
+      "scenario": "new-Hinglish-6"
+    },
+    {
+      "id": "new-Hinglish-6-1-2",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "engineer naukri ki information do",
+      "gold": [
+        "new-Hinglish-6"
+      ],
+      "scenario": "new-Hinglish-6"
+    },
+    {
+      "id": "new-Hinglish-6-1-3",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Show my engineer naukri",
+      "gold": [
+        "new-Hinglish-6"
+      ],
+      "scenario": "new-Hinglish-6"
+    },
+    {
+      "id": "new-Hinglish-6-1-4",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "engineer naukri describe karo",
+      "gold": [
+        "new-Hinglish-6"
+      ],
+      "scenario": "new-Hinglish-6"
+    },
+    {
+      "id": "new-Hinglish-6-0-0",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "engineer naukri Microsoft ke baare mein batao",
+      "gold": [],
+      "scenario": "new-Hinglish-6"
+    },
+    {
+      "id": "new-Hinglish-6-0-1",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Mere engineer naukri Microsoft kya hai?",
+      "gold": [],
+      "scenario": "new-Hinglish-6"
+    },
+    {
+      "id": "new-Hinglish-6-0-2",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "engineer naukri Microsoft ki information do",
+      "gold": [],
+      "scenario": "new-Hinglish-6"
+    },
+    {
+      "id": "new-Hinglish-6-0-3",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Show my engineer naukri Microsoft",
+      "gold": [],
+      "scenario": "new-Hinglish-6"
+    },
+    {
+      "id": "new-Hinglish-6-0-4",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "engineer naukri Microsoft describe karo",
+      "gold": [],
+      "scenario": "new-Hinglish-6"
+    },
+    {
+      "id": "new-Hinglish-7-1-0",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "conservation education ke baare mein batao",
+      "gold": [
+        "new-Hinglish-7"
+      ],
+      "scenario": "new-Hinglish-7"
+    },
+    {
+      "id": "new-Hinglish-7-1-1",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Mere conservation education kya hai?",
+      "gold": [
+        "new-Hinglish-7"
+      ],
+      "scenario": "new-Hinglish-7"
+    },
+    {
+      "id": "new-Hinglish-7-1-2",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "conservation education ki information do",
+      "gold": [
+        "new-Hinglish-7"
+      ],
+      "scenario": "new-Hinglish-7"
+    },
+    {
+      "id": "new-Hinglish-7-1-3",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Show my conservation education",
+      "gold": [
+        "new-Hinglish-7"
+      ],
+      "scenario": "new-Hinglish-7"
+    },
+    {
+      "id": "new-Hinglish-7-1-4",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "conservation education describe karo",
+      "gold": [
+        "new-Hinglish-7"
+      ],
+      "scenario": "new-Hinglish-7"
+    },
+    {
+      "id": "new-Hinglish-7-0-0",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "conservation education Harvard ke baare mein batao",
+      "gold": [],
+      "scenario": "new-Hinglish-7"
+    },
+    {
+      "id": "new-Hinglish-7-0-1",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Mere conservation education Harvard kya hai?",
+      "gold": [],
+      "scenario": "new-Hinglish-7"
+    },
+    {
+      "id": "new-Hinglish-7-0-2",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "conservation education Harvard ki information do",
+      "gold": [],
+      "scenario": "new-Hinglish-7"
+    },
+    {
+      "id": "new-Hinglish-7-0-3",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Show my conservation education Harvard",
+      "gold": [],
+      "scenario": "new-Hinglish-7"
+    },
+    {
+      "id": "new-Hinglish-7-0-4",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "conservation education Harvard describe karo",
+      "gold": [],
+      "scenario": "new-Hinglish-7"
+    },
+    {
+      "id": "new-Hinglish-8-1-0",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "khana donation schedule project ke baare mein batao",
+      "gold": [
+        "new-Hinglish-8"
+      ],
+      "scenario": "new-Hinglish-8"
+    },
+    {
+      "id": "new-Hinglish-8-1-1",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Mere khana donation schedule project kya hai?",
+      "gold": [
+        "new-Hinglish-8"
+      ],
+      "scenario": "new-Hinglish-8"
+    },
+    {
+      "id": "new-Hinglish-8-1-2",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "khana donation schedule project ki information do",
+      "gold": [
+        "new-Hinglish-8"
+      ],
+      "scenario": "new-Hinglish-8"
+    },
+    {
+      "id": "new-Hinglish-8-1-3",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Show my khana donation schedule project",
+      "gold": [
+        "new-Hinglish-8"
+      ],
+      "scenario": "new-Hinglish-8"
+    },
+    {
+      "id": "new-Hinglish-8-1-4",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "khana donation schedule project describe karo",
+      "gold": [
+        "new-Hinglish-8"
+      ],
+      "scenario": "new-Hinglish-8"
+    },
+    {
+      "id": "new-Hinglish-8-0-0",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "khana donation schedule project nahi ke baare mein batao",
+      "gold": [],
+      "scenario": "new-Hinglish-8"
+    },
+    {
+      "id": "new-Hinglish-8-0-1",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Mere khana donation schedule project nahi kya hai?",
+      "gold": [],
+      "scenario": "new-Hinglish-8"
+    },
+    {
+      "id": "new-Hinglish-8-0-2",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "khana donation schedule project nahi ki information do",
+      "gold": [],
+      "scenario": "new-Hinglish-8"
+    },
+    {
+      "id": "new-Hinglish-8-0-3",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Show my khana donation schedule project nahi",
+      "gold": [],
+      "scenario": "new-Hinglish-8"
+    },
+    {
+      "id": "new-Hinglish-8-0-4",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "khana donation schedule project nahi describe karo",
+      "gold": [],
+      "scenario": "new-Hinglish-8"
+    },
+    {
+      "id": "new-Hinglish-9-1-0",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "assistive robotics ichha ke baare mein batao",
+      "gold": [
+        "new-Hinglish-9"
+      ],
+      "scenario": "new-Hinglish-9"
+    },
+    {
+      "id": "new-Hinglish-9-1-1",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Mere assistive robotics ichha kya hai?",
+      "gold": [
+        "new-Hinglish-9"
+      ],
+      "scenario": "new-Hinglish-9"
+    },
+    {
+      "id": "new-Hinglish-9-1-2",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "assistive robotics ichha ki information do",
+      "gold": [
+        "new-Hinglish-9"
+      ],
+      "scenario": "new-Hinglish-9"
+    },
+    {
+      "id": "new-Hinglish-9-1-3",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Show my assistive robotics ichha",
+      "gold": [
+        "new-Hinglish-9"
+      ],
+      "scenario": "new-Hinglish-9"
+    },
+    {
+      "id": "new-Hinglish-9-1-4",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "assistive robotics ichha describe karo",
+      "gold": [
+        "new-Hinglish-9"
+      ],
+      "scenario": "new-Hinglish-9"
+    },
+    {
+      "id": "new-Hinglish-9-0-0",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "assistive robotics completed doctorate ke baare mein batao",
+      "gold": [],
+      "scenario": "new-Hinglish-9"
+    },
+    {
+      "id": "new-Hinglish-9-0-1",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Mere assistive robotics completed doctorate kya hai?",
+      "gold": [],
+      "scenario": "new-Hinglish-9"
+    },
+    {
+      "id": "new-Hinglish-9-0-2",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "assistive robotics completed doctorate ki information do",
+      "gold": [],
+      "scenario": "new-Hinglish-9"
+    },
+    {
+      "id": "new-Hinglish-9-0-3",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "Show my assistive robotics completed doctorate",
+      "gold": [],
+      "scenario": "new-Hinglish-9"
+    },
+    {
+      "id": "new-Hinglish-9-0-4",
+      "language": "Hinglish",
+      "split": "final-heldout",
+      "text": "assistive robotics completed doctorate describe karo",
+      "gold": [],
+      "scenario": "new-Hinglish-9"
+    }
+  ]
+}

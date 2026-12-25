@@ -1,5 +1,12 @@
 # DigiAbroad documentation index
 
+## Current Phase6.6.5 - 25 December 2026
+
+- [Acceptance and owner actions](planning/PHASE665_ACCEPTANCE.md).
+- [Failure audit](testing/PHASE665_FAILURE_AUDIT.md), [multilingual evaluation](testing/MULTILINGUAL_RAG_FINAL_EVALUATION.md).
+- [OCR](testing/FINAL_OCR_ACCURACY_REPORT.md), [tables](testing/FINAL_TABLE_RECONSTRUCTION_REPORT.md), [evidence](testing/FINAL_RAG_EVIDENCE_REPORT.md), [private owner workflow](testing/OWNER_DOCUMENT_ACCEPTANCE.md).
+- [Phase7handoff - unauthorized](planning/PHASE7_HANDOFF.md). Historical reports and all deferred gates remain preserved.
+
 ## Phase 6.6.4 delivery / open accuracy gates
 
 - [Acceptance and remaining work](planning/PHASE664_ACCEPTANCE.md)

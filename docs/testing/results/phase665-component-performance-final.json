@@ -1,0 +1,171 @@
+{
+  "syntheticOnly": true,
+  "sequentialComponentCalls": true,
+  "liveApiOrQueue": false,
+  "scope": "Cold first JPEG, warm A/B/B/A component ablation; synthetic process only, no server/scanner settings changed. Ordinary host activity not independently excluded. No cross-version baseline or capacity claim.",
+  "samplePeriodMs": 50,
+  "peakProcessRssBytes": 824135680,
+  "records": [
+    {
+      "id": "financial-7-jpeg",
+      "recoveryEnabled": true,
+      "ms": 5451.72160002403,
+      "cpuSeconds": 8.375,
+      "recoveryMs": 20.74,
+      "recoveryRegions": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank7",
+        "branch": null,
+        "feePaid": null,
+        "accountNumber": null,
+        "statementStart": null,
+        "statementEnd": null,
+        "currency": "EUR",
+        "openingBalance": null,
+        "closingBalance": null,
+        "totalCredits": null,
+        "totalDebits": null
+      },
+      "externalRequests": 0
+    },
+    {
+      "id": "financial-7-jpeg",
+      "recoveryEnabled": true,
+      "ms": 2795.439700013958,
+      "cpuSeconds": 5.3125,
+      "recoveryMs": 19.87,
+      "recoveryRegions": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank7",
+        "branch": null,
+        "feePaid": null,
+        "accountNumber": null,
+        "statementStart": null,
+        "statementEnd": null,
+        "currency": "EUR",
+        "openingBalance": null,
+        "closingBalance": null,
+        "totalCredits": null,
+        "totalDebits": null
+      },
+      "externalRequests": 0
+    },
+    {
+      "id": "financial-7-jpeg",
+      "recoveryEnabled": false,
+      "ms": 2915.4330999590456,
+      "cpuSeconds": 5.5625,
+      "recoveryMs": 0,
+      "recoveryRegions": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank7",
+        "branch": null,
+        "feePaid": null,
+        "accountNumber": null,
+        "statementStart": null,
+        "statementEnd": null,
+        "currency": "EUR",
+        "openingBalance": null,
+        "closingBalance": null,
+        "totalCredits": null,
+        "totalDebits": null
+      },
+      "externalRequests": 0
+    },
+    {
+      "id": "financial-7-jpeg",
+      "recoveryEnabled": false,
+      "ms": 2801.277599995956,
+      "cpuSeconds": 5.453125,
+      "recoveryMs": 0,
+      "recoveryRegions": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank7",
+        "branch": null,
+        "feePaid": null,
+        "accountNumber": null,
+        "statementStart": null,
+        "statementEnd": null,
+        "currency": "EUR",
+        "openingBalance": null,
+        "closingBalance": null,
+        "totalCredits": null,
+        "totalDebits": null
+      },
+      "externalRequests": 0
+    },
+    {
+      "id": "financial-7-jpeg",
+      "recoveryEnabled": true,
+      "ms": 2886.0541000030935,
+      "cpuSeconds": 5.546875,
+      "recoveryMs": 17.68,
+      "recoveryRegions": 1,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank7",
+        "branch": null,
+        "feePaid": null,
+        "accountNumber": null,
+        "statementStart": null,
+        "statementEnd": null,
+        "currency": "EUR",
+        "openingBalance": null,
+        "closingBalance": null,
+        "totalCredits": null,
+        "totalDebits": null
+      },
+      "externalRequests": 0
+    },
+    {
+      "id": "financial-7-pdf",
+      "recoveryEnabled": true,
+      "ms": 115.89070002082735,
+      "cpuSeconds": 0.09375,
+      "recoveryMs": 0,
+      "recoveryRegions": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank 7",
+        "branch": null,
+        "feePaid": null,
+        "accountNumber": null,
+        "statementStart": null,
+        "statementEnd": null,
+        "currency": "EUR",
+        "openingBalance": null,
+        "closingBalance": null,
+        "totalCredits": null,
+        "totalDebits": null
+      },
+      "externalRequests": 0
+    },
+    {
+      "id": "financial-7-docx",
+      "recoveryEnabled": true,
+      "ms": 234.96519995387644,
+      "cpuSeconds": 0.125,
+      "recoveryMs": 0,
+      "recoveryRegions": 0,
+      "fields": {
+        "fullName": "Specimen Rowan 7",
+        "bankName": "Fictional Harbor Bank 7",
+        "branch": null,
+        "feePaid": null,
+        "accountNumber": null,
+        "statementStart": null,
+        "statementEnd": null,
+        "currency": "EUR",
+        "openingBalance": null,
+        "closingBalance": null,
+        "totalCredits": null,
+        "totalDebits": null
+      },
+      "externalRequests": 0
+    }
+  ]
+}

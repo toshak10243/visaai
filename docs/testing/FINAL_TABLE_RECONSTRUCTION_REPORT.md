@@ -1,5 +1,9 @@
 # Final table reconstruction report - Phase 6.6.3
 
+## Current Phase 6.6.5 evidence — 24 December 2026
+
+Fresh exposed regression retains1206/1206 ordered cells. New authored12-case corpus:63/72 cells overall; finalheldout30/39. A native loan table is absent; the fee receipt's table9/9 coexists with missing structured fields/UNKNOWN classification. Each table cell is scored at its original ordered position; numeric token recognition is not table correctness. Two printed identical DOCX tables remain two outputs; best-table annotation scores one table rather than pretending both copies were fully independently annotated. [Current report](../planning/PHASE665_ACCEPTANCE.md), [first pass](results/phase665-new-documents-first-pass.json). Historical evidence below remains unchanged.
+
 ## Current Phase6.6.4 evidence
 
 Exposed ordered cells1206/1206 after evidence-preserving empty/wrapped/native-header fixes; all113original cell failures reconciled. New authored heldout112/114; two90-to06 recognitions remain wrong. [Raw records](results/phase664-new-document-summary.json), [table model comparison](TABLE_MODEL_COMPARISON.md), [acceptance/limits](../planning/PHASE664_ACCEPTANCE.md). Native geometry retains original fragments; valid explicit column order wins over proportional-font anchor guesses. Oracle crop model scores are not end-to-end table accuracy. Complex independent multilingual/merged/adjacent/real layouts remain open.

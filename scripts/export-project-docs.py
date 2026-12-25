@@ -9,6 +9,8 @@ import json
 import re
 import subprocess
 import zipfile
+import argparse
+from datetime import date
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / '.local-tools' / 'documentation-exports'
@@ -54,9 +56,12 @@ def sanitize(text):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--date', type=date.fromisoformat, default=date.today())
+    export_date = parser.parse_args().date
     paths = markdown_paths()
     DEST.mkdir(parents=True, exist_ok=True)
-    target = DEST / 'DigiAbroad_Project_Documentation_2026-12-22.zip'
+    target = DEST / f'DigiAbroad_Project_Documentation_{export_date.isoformat()}.zip'
     contents = {}
     changed = []
     transcoded = []
@@ -74,7 +79,7 @@ def main():
             changed.append(name)
         contents[name] = clean.encode('utf-8')
     manifest = '# Sanitized documentation export\n\n'
-    manifest += ('Generated 22 December 2026 from first-party Git-visible Markdown. '
+    manifest += (f'Generated {export_date.isoformat()} from first-party Git-visible Markdown. '
                  'Original repository documents are unchanged. Personal identifiers, '
                  'credential assignments and private IDs are redacted conservatively. '
                  'No environment files, uploads, annotations, screenshots, binaries, '

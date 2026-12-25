@@ -213,7 +213,10 @@ def test_real_two_column_resume_relationships():
 
 
 @pytest.mark.parametrize("provider", ["openai", "gemini"])
-def test_controlled_provider_contract(provider):
+def test_controlled_provider_contract(provider, monkeypatch):
+    # This contract uses an in-memory MockTransport, never external dispatch.
+    # Acceptance-mode denial is a separate guard, not this parser assertion.
+    monkeypatch.delenv('LOCAL_OCR_ACCEPTANCE', raising=False)
     import httpx
 
     result = {
@@ -280,7 +283,8 @@ def test_controlled_provider_contract(provider):
         VisionProvider(provider, "approved-fixture", "fixture-key").extract(req, permit)
 
 
-def test_provider_injection_and_unsubstantiated_value_rejected():
+def test_provider_injection_and_unsubstantiated_value_rejected(monkeypatch):
+    monkeypatch.delenv('LOCAL_OCR_ACCEPTANCE', raising=False)
     import httpx
 
     req = FallbackRequest(

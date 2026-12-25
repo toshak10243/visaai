@@ -854,6 +854,24 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
           </section>
           <ExtractedContentSearch pages={result.data.pages} />
           <KnowledgePanel documentId={documentId} />
+          {result.data.pages.some(p => p.quality.regionRecovery?.attemptedRegions) && (
+            <section className="workspace-panel" aria-labelledby="region-recovery-heading">
+              <h2 id="region-recovery-heading">Uncertain local readings</h2>
+              <p>Compare these alternatives with the original. Primary values remain unchanged. A higher recognition score does not prove a value is correct.</p>
+              {result.data.pages.map(page => page.quality.regionRecovery?.observations.map((item, index) => (
+                <details key={`${page.number}-${index}`}>
+                  <summary>Page {page.number} · Original reading: {item.original.text}</summary>
+                  <p>Region {item.originalRegion.join(', ')} · Coordinates refer to the prepared image orientation, not the document preview.</p>
+                  <ul>
+                    {item.alternatives.map((alternative, ai) => (
+                      <li key={ai}>{alternative.operation}: {alternative.tokens.map(t => t.text).join(' ') || 'No text detected'}</li>
+                    ))}
+                  </ul>
+                  <p>Review required. Use the existing correction controls only after checking the original.</p>
+                </details>
+              )))}
+            </section>
+          )}
           <section className="workspace-panel">
             <h2>Processing limitations</h2>
             <ul>

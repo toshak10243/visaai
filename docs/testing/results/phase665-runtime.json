@@ -1,0 +1,43 @@
+{
+  "services": [
+    {
+      "port": 3001,
+      "httpStatus": 200,
+      "healthy": true
+    },
+    {
+      "port": 4000,
+      "httpStatus": 200,
+      "healthy": true
+    },
+    {
+      "port": 8000,
+      "httpStatus": 200,
+      "healthy": true
+    },
+    {
+      "port": 8001,
+      "httpStatus": 200,
+      "healthy": true
+    },
+    {
+      "port": 8002,
+      "httpStatus": 200,
+      "healthy": true
+    }
+  ],
+  "clamav": "PONG",
+  "externalGenerationDisabled": true,
+  "url": "http://localhost:3001/documents",
+  "database": "SELECT 1 passed",
+  "timestampUtc": "2026-12-25T04:59:23.862850+00:00",
+  "embedding": {
+    "generation": false,
+    "loaded": false,
+    "localOnly": true
+  },
+  "internalListenersLoopbackOnly": true,
+  "providerKeysAbsentInBackend": true,
+  "ordinaryAndSyntheticIndexingDisabled": true,
+  "noRealOwnerDocumentsAccessed": true
+}

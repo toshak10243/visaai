@@ -8,8 +8,17 @@ from docx.oxml.ns import qn
 def embedded_images(document, max_images=8, max_pixels=12000000):
     images, seen, occurrences, skipped = [], {}, 0, 0
     parts = [(document.part, 'body')]
+    seen_parts = {str(document.part.partname)}
     for index, section in enumerate(document.sections):
-        parts.extend([(section.header.part, f'header-{index}'), (section.footer.part, f'footer-{index}')])
+        for kind in ('header', 'first_page_header', 'even_page_header',
+                     'footer', 'first_page_footer', 'even_page_footer'):
+            # Linked sections share one XML part. Count each physical occurrence
+            # once while preserving all distinct relationships within that part.
+            part = getattr(section, kind).part
+            name = str(part.partname)
+            if name not in seen_parts:
+                seen_parts.add(name)
+                parts.append((part, f'{kind}-{index}'))
     for part, container in parts:
         for index, blip in enumerate(part.element.xpath('.//a:blip')):
             occurrences += 1

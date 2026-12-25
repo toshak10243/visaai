@@ -113,7 +113,7 @@ async function main() {
     failures = [],
     accessibility = [],
     interactions = [];
-  const phase = process.env.PHASE664_ACCEPTANCE==='true'?"phase664":process.env.PHASE663_ACCEPTANCE==='true'?"phase663":process.env.PHASE662_ACCEPTANCE==='true'?"phase662":process.env.PHASE661_ACCEPTANCE==='true'?"phase661":process.env.PHASE66_JOURNEY==='true'?"phase66":"stabilization";
+  const phase = process.env.PHASE665_ACCEPTANCE==='true'?"phase665":process.env.PHASE664_ACCEPTANCE==='true'?"phase664":process.env.PHASE663_ACCEPTANCE==='true'?"phase663":process.env.PHASE662_ACCEPTANCE==='true'?"phase662":process.env.PHASE661_ACCEPTANCE==='true'?"phase661":process.env.PHASE66_JOURNEY==='true'?"phase66":"stabilization";
   await fs.mkdir(".local-tools/browser-evidence/ui65-" + phase, {
     recursive: true,
   });

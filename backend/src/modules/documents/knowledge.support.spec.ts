@@ -1,4 +1,4 @@
-import { assessSupport, describeEvidenceQuery } from "./knowledge.support";
+import { assessSupport, describeEvidenceQuery, traceEvidenceSupport } from "./knowledge.support";
 const source = { page: 1, method: "synthetic" };
 const chunks = [
   {
@@ -10,6 +10,33 @@ const chunks = [
   { id: "s", section: "skills", text: "Python PostgreSQL skills", source },
 ];
 describe("evidence support separate from candidate ranking", () => {
+  it("retains native digit constraints and does not use an orientation guess", () => {
+    const c={id:"number",section:"projects",text:"Library project supporting 90 accounts",source};
+    expect(assessSupport("Library project ९०",[c]).accepted).toEqual([c]);
+    expect(assessSupport("Library project ०६",[c]).accepted).toEqual([]);
+    expect(describeEvidenceQuery("Library ०६").originalQuery).toBe("Library ०६");
+  });
+  it.each(["grade", "qualification", "role", "dates", "project", "amount"])(
+    "preserves explicit scoped %s conflicts as conflicts, not facts", (predicate)=>{
+      const facts=[{subject:"same-confirmed-record",scope:"same-reviewed-scope",predicate,value:"first value"}];
+      const a={id:"one",section:"projects",text:"Confirmed project evidence",source,facts};
+      const b={...a,id:"two",facts:[{...facts[0],value:"different value"}]};
+      expect(assessSupport("project evidence",[a,b]).outcome).toBe("CONFLICTING_EVIDENCE");
+      expect(assessSupport("project evidence",[a,b]).accepted).toEqual([]);
+    });
+  it.each([
+    ["नेटवर्क तकनीशियन का अनुभव", "Employment as a network technician included router maintenance."],
+    ["राउटर रखरखाव की नौकरी", "Employment as a network technician included router maintenance."],
+    ["साइकिल की उपलब्धता वाला काम", "Built a bicycle sharing availability dashboard."],
+    ["मेरे अंक कितने हैं", "Academic marks 81"],
+    ["khana donation schedule wala tool", "Developed a meal donation scheduling tool."],
+  ])("aligns reviewed concepts while preserving factual constraints: %s", (query, text) => {
+    const c = {id:"native", section:"employment projects education", text, source};
+    expect(assessSupport(query,[c]).accepted).toEqual([c]);
+    for (const suffix of [" UnknownCompany", " 999999", " नहीं", " quantum", " अज्ञातप्रतिबंध"])
+      expect(assessSupport(query+suffix,[c],{id:c.id,score:.999,margin:.5}).accepted).toEqual([]);
+    expect(traceEvidenceSupport(query+" UnknownCompany",c).absentTerms).toContain("unknowncompany");
+  });
   it("keeps relevant technical evidence without asserting factual verification", () => {
     const r = assessSupport("Python inventory project", chunks);
     expect(r.outcome).toBe("RELEVANT_SUPPORT");

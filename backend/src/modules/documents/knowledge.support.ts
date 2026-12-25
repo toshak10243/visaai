@@ -1,7 +1,7 @@
 // Deterministic support screening, separate from candidate ranking. Not factual
 // verification, natural-language inference or an authority to generate content.
 import type { Chunk } from "./knowledge.engine";
-import { normalizeEvidenceTerm } from "./knowledge.query";
+import { normalizeEvidenceTerm, normalizeEvidenceText } from "./knowledge.query";
 export type SupportOutcome =
   | "RELEVANT_SUPPORT"
   | "PARTIAL_SUPPORT"
@@ -198,6 +198,15 @@ const queryFillers = new Set(
     " ",
   ),
 );
+// Closed grammatical inventory: never numbers, entities, technologies,
+// qualifications, polarity, or future/completion markers. Explicit inflections
+// avoid a suffix stemmer corrupting Hindi names or technical identifiers.
+const grammatical = new Set([
+  "मैं", "मैंने", "मेरा", "मेरी", "मेरे", "हमारा", "मुझे", "हुआ", "हुई",
+  "वाला", "वाली", "वाले", "करने", "किया", "किए", "गया", "से", "लिए",
+  "कितना", "कितने", "कौनसे", "कौनसी", "कहाँ", "कहां", "बताइए",
+  "maine", "mera", "meri", "mere", "hu", "hoon", "hain", "kiya", "kiye", "karo",
+].map((t) => t.normalize("NFKC")));
 const ownTerm = (table: Record<string, string>, key: string) =>
   Object.hasOwn(table, key) ? table[key] : undefined;
 function terms(text: string) {
@@ -206,14 +215,13 @@ function terms(text: string) {
       // Keep the printed identifier and additionally tokenize camel-case word
       // boundaries (e.g. ProjectName). Never substitute an entity or value.
       (
-        (text + " " + text.replace(/(?<=\p{Ll})(?=\p{Lu})/gu, " "))
-          .normalize("NFKC")
+        normalizeEvidenceText(text + " " + text.replace(/(?<=\p{Ll})(?=\p{Lu})/gu, " "))
           .toLocaleLowerCase()
           .replace(/(?<=\p{L})-(?=\p{L})/gu, " ")
           .match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}+#.-]*/gu) || []
       )
         .map((t) => t.replace(/[.-]+$/, ""))
-        .filter((t) => !ignored.has(t))
+        .filter((t) => !ignored.has(t) && !grammatical.has(t))
         .map(
           (t) =>
             normalizeEvidenceTerm(t) ||
@@ -235,11 +243,28 @@ function terms(text: string) {
 export function describeEvidenceQuery(query: string) {
   return {
     originalQuery: query,
+    unicodeNormalizedQuery: query.normalize("NFKC"),
+    conceptNormalizedQuery: normalizeEvidenceText(query),
+    originalTokens: query.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}+#.-]*/gu) || [],
     normalizedTerms: terms(query).filter(
       (t) => !queryFillers.has(t) && !["activity", "build"].includes(t),
     ),
-    normalizationVersion: "reviewed-lexical-2",
+    normalizationVersion: "reviewed-lexical-3",
     translationVerified: false as const,
+  };
+}
+
+// Request-local diagnostics only. Each missing constraint remains visible;
+// callers must not persist private query/evidence text in public logs.
+export function traceEvidenceSupport(query: string, candidate: Chunk) {
+  const trace = describeEvidenceQuery(query);
+  const sourceTerms = terms(candidate.text + " " + candidate.section);
+  const words = new Set(sourceTerms);
+  return {
+    ...trace,
+    sourceTerms,
+    absentTerms: trace.normalizedTerms.filter((t) => !words.has(t)),
+    outcome: assessSupport(query, [candidate]).outcome,
   };
 }
 

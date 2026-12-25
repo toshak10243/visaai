@@ -1,0 +1,36 @@
+{
+  "markdown_files": 146,
+  "zip_entries": 147,
+  "redacted_documents": 12,
+  "legacy_cp1252_transcoded": [
+    "docs/planning/DASHBOARD_REDESIGN_20261214.md"
+  ],
+  "originals_unchanged": true,
+  "sha256": "d1e204ede8c163052f2dece4ea29f7af74096b2eb8d031bf4d70fbe36fc035b1",
+  "zip_integrity": "passed",
+  "sanitized_payload_verification": "passed",
+  "createdMarkdown": [
+    "docs/planning/PHASE665_ACCEPTANCE.md",
+    "docs/testing/MULTILINGUAL_RAG_FINAL_EVALUATION.md",
+    "docs/testing/PHASE665_FAILURE_AUDIT.md"
+  ],
+  "updatedMarkdown": [
+    "AGENTS.md",
+    "CURRENT_CONTEXT.md",
+    "DEVELOPMENT_STATUS.md",
+    "PENDING_TASKS.md",
+    "PRODUCT_MEMORY.md",
+    "ROADMAP.md",
+    "docs/INDEX.md",
+    "docs/memory/ARCHITECTURE_DECISIONS.md",
+    "docs/memory/KNOWN_ISSUES_AND_LESSONS.md",
+    "docs/memory/OWNER_PREFERENCES.md",
+    "docs/memory/SESSION_HISTORY.md",
+    "docs/planning/PHASE7_HANDOFF.md",
+    "docs/planning/PRODUCT_MEMORY.md",
+    "docs/testing/FINAL_OCR_ACCURACY_REPORT.md",
+    "docs/testing/FINAL_RAG_EVIDENCE_REPORT.md",
+    "docs/testing/FINAL_TABLE_RECONSTRUCTION_REPORT.md",
+    "docs/testing/OWNER_DOCUMENT_ACCEPTANCE.md"
+  ]
+}

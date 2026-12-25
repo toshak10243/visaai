@@ -150,3 +150,29 @@ def recognize(image):
         )
     )
     return lines, metadata
+
+
+def recognize_region(image):
+    """A caller-cropped local line: no detection or independent 180 classifier.
+
+    Recognition can still be wrong; this is alternative evidence only. RapidOCR
+    mutates call options, so restore them under the same lock even on failure.
+    """
+    from app.core.config import settings
+    if settings.OCR_DEFAULT_ENGINE != 'rapidocr':
+        return recognize(image)
+    engine, metadata = initialize()
+    with _lock:
+        previous = (engine.use_det, engine.use_cls, engine.return_word_box)
+        try:
+            result = engine(np.asarray(image.convert('RGB')), use_det=False,
+                            use_cls=False, return_word_box=False)
+            texts = result.txts if result.txts is not None else []
+            scores = result.scores if result.scores is not None else []
+            lines = [dict(text=str(text), bbox=None,
+                          confidence=float(scores[i]) if i < len(scores) else None,
+                          method='rapidocr-region-no-orientation-classifier')
+                     for i, text in enumerate(texts)]
+        finally:
+            engine.use_det, engine.use_cls, engine.return_word_box = previous
+    return lines, {**metadata, 'scope':'cropped-region', 'orientationClassifier':False}

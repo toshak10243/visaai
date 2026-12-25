@@ -8,6 +8,12 @@ describe("multilingual exact-data routing stays deterministic", () => {
     ["अनुभव कितने महीने है", "confirmed-extraction"],
     ["funding mein kami kitni hai", "visa"],
     ["employment dates", "confirmed-extraction"],
+    ["Maine MCA kahan se kiya hai?", "confirmed-extraction"],
+    ["Mere paas kitne saal ka confirmed experience hai?", "confirmed-extraction"],
+    ["मैंने किस कंपनी में काम किया है?", "confirmed-extraction"],
+    ["मेरे पास कितने वर्ष का अनुभव है?", "confirmed-extraction"],
+    ["शैक्षणिक इतिहास", "confirmed-extraction"],
+    ["ऋण की राशि", "visa"],
   ])("routes %s without generation", (query, service) => {
     expect(knowledgeRoute("student-private", query)).toEqual({
       method: "structured",

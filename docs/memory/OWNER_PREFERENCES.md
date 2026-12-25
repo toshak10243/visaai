@@ -30,3 +30,8 @@ See [acceptance](../planning/PHASE662_ACCEPTANCE.md) and [defect register](../te
 ## 22 December 2026 - Phase 6.6.3 authority
 
 Owner said start/continue the supplied targeted accuracy, provenance, support and performance task. Preserve approved DigiAbroad design and architecture; no Phase7/8, paid generation, real external data transfer, new infrastructure or assumed owner acceptance. Approved current local frontend3001; never interfere with another project on3000. Original failures and held-out metrics must remain visible, with complete before/after audit and actual unsuccessful tests disclosed. Real cases still require private authorized development/held-out separation. Commit/push verified changes and update sanitized documentation archive. Final accuracy/production acceptance is not implied by test counts or job completion.
+
+
+## Phase6.6.5 authority - 25 December 2026
+
+Owner said Go/continue the supplied final OCR/multilingual recovery and private acceptance preparation prompt. Preserve architecture and branding, avoid unnecessary models, no paid/external generation or real indexing/production/Phase7/8. Request specific real-sample authorization before access; synthetic findings are not owner acceptance. Freeze new evaluation truth and report false accepts, abstentions, extra sources, correlated question variants and actual denominators. Keep prior automatic-review blocks intact. [Acceptance](../planning/PHASE665_ACCEPTANCE.md).

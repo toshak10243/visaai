@@ -1,0 +1,53 @@
+{
+  "syntheticOnly": true,
+  "externalRequests": 0,
+  "persistentIndexCreated": false,
+  "normalization": {
+    "samples": 300,
+    "medianMs": 0.0302,
+    "p95Ms": 0.0619,
+    "maxMs": 14.7694
+  },
+  "supportAssessment": {
+    "samples": 300,
+    "medianMs": 0.5516,
+    "p95Ms": 0.9383,
+    "maxMs": 2.7251
+  },
+  "embeddingBatches": {
+    "samples": 42,
+    "medianMs": 748.0094,
+    "p95Ms": 1264.0382,
+    "maxMs": 6039.9097
+  },
+  "embeddingPeakMemory": "not measured",
+  "backend": {
+    "suites": 46,
+    "tests": 510,
+    "build": "passed",
+    "lint": "passed",
+    "finalFocusedSupportRouting": 57
+  },
+  "python": {
+    "tests": 214,
+    "subtests": 4,
+    "finalFocusedRecovery": 9
+  },
+  "frontend": {
+    "buildTypeScript": "passed",
+    "lint": "passed",
+    "workspaceChecks": 74,
+    "ordinaryBrowserChecks": 496,
+    "routeRolePairs": 62,
+    "interceptedReviewViewports": 3
+  },
+  "postgres": {
+    "auth": 55,
+    "vault": 43,
+    "portfolio": 28
+  },
+  "countsOverlap": true,
+  "blockedGroups": "Full synthetic-index journey and expanded security/outage groups were not rerun.",
+  "ownerDocumentsAccessed": false,
+  "productionReady": false
+}

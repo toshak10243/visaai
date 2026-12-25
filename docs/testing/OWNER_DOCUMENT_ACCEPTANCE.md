@@ -1,5 +1,13 @@
 # Private owner document acceptance
 
+## Phase 6.6.5 owner workflow — 24 December 2026
+
+Use **http://localhost:3001/documents**; port3000 is unrelated. No owner file was accessed this cycle. Explicitly authorize the particular local document/version before agent diagnosis. Requested coverage: resume PDF/DOCX, Class10/12/BCA/MCA marksheets, degree/employment certificates, complex Word, mixed Hindi-English and mobile-camera files. Use separate development and untouched evaluation samples. Upload through the vault, wait for a real clean scan, extract, then compare original, complete text, tables, alternatives and findings. Region coordinates are prepared-image coordinates; no invented original-page highlight. Do not automatically confirm/reconcile/index. A high recognition confidence is not correctness.
+
+Follow [private annotation operations](../operations/OCR_OWNER_ACCEPTANCE.md): `capture DOCUMENT_UUID --authorized` (or `--heldout`), `edit CASE_UUID`, manually set expected values and critical/reviewed flags, `score CASE_UUID`, `report CASE_UUID`, then `seal CASE_UUID` after saving. Commands use `node --env-file=.env backend/scripts/ocr-owner-acceptance.cjs`. Scratch annotations/reports are plaintext while open inside the private ignored directory; scoring/sealing is not secure deletion of editor/OS backups. Never place private documents, annotations, screenshots or results in Git/chat/public logs.
+
+No real/private indexing, external generation or owner accuracy acceptance is implied by [Phase665 synthetic results](../planning/PHASE665_ACCEPTANCE.md). Full owner/scanned/academic/financial/Hindi acceptance and all older production/legal/research gates remain open.
+
 ## Current Phase6.6.4 gate
 
 Read [current acceptance](../planning/PHASE664_ACCEPTANCE.md). No final OCR/RAG/production acceptance or Phase7/8 authorization. New authored heldout34/36fields,112/114cells; strict support has material Hindi recall limitations despite rejecting measured unsupported claims. No owner samples were accessed in this cycle. Owner must authorize/provide separate development/adjudicated-heldout samples privately, review original versus fields/tables/source/conflicts and explicitly confirm corrections. No automatic profile import or external transmission. Preserve Google/device/legal/credential/shared-storage/staging/load gates and prior blocked full-index/security/outage reruns. Scoped conflict facts require future authorized regeneration; historical chunks are compatible but not retroactively enriched.

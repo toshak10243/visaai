@@ -1,0 +1,325 @@
+{
+  "syntheticOnly": true,
+  "frozenBeforeEvaluation": true,
+  "limitations": "12 agent-authored layout stress cases, not independently adjudicated real documents. Each semantic record occurs once. Final heldout is six cases; no universal accuracy claim.",
+  "records": [
+    {
+      "id": "layout-00",
+      "split": "development",
+      "format": "pdf",
+      "family": "academic",
+      "file": "layout-00.pdf",
+      "sha256": "fcf2adb2ea79a19b356b820d24968e73406cb4279730a16fa370cf5f4c3df35f",
+      "fields": {
+        "fullName": "Specimen Alder",
+        "institution": "Fictional Coast Academy",
+        "passingYear": "2022"
+      },
+      "table": [
+        [
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "Astronomy",
+          "80",
+          "64"
+        ],
+        [
+          "Ethics",
+          "80",
+          ""
+        ]
+      ],
+      "expectedNativeSpans": [],
+      "expectedTableCopies": 1
+    },
+    {
+      "id": "layout-01",
+      "split": "development",
+      "format": "docx",
+      "family": "resume",
+      "file": "layout-01.docx",
+      "sha256": "ae2e718c6d068a4c93ed4c228ae46658a826f62c5c06be5435691646d56aa889",
+      "fields": {
+        "fullName": "Specimen Rowan",
+        "email": "rowan@example.test"
+      },
+      "table": [],
+      "expectedNativeSpans": [
+        "नमूना शैक्षणिक जानकारी और कार्य अनुभव",
+        "END-OF-LONG-PARAGRAPH"
+      ],
+      "expectedTableCopies": 0
+    },
+    {
+      "id": "layout-02",
+      "split": "development",
+      "format": "jpeg",
+      "family": "financial",
+      "file": "layout-02.jpg",
+      "sha256": "2e9b35d44d1800488fcab364b65e463051d0a705a4774581950abbe2ea6fa89c",
+      "fields": {
+        "fullName": "Specimen Hazel",
+        "bankName": "Fictional Alpine Bank",
+        "currency": "EUR"
+      },
+      "table": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit"
+        ],
+        [
+          "2025-03-02",
+          "Books",
+          "35.20",
+          ""
+        ],
+        [
+          "2025-03-09",
+          "Grant",
+          "",
+          "200.00"
+        ]
+      ],
+      "expectedNativeSpans": [],
+      "expectedTableCopies": 1
+    },
+    {
+      "id": "layout-03",
+      "split": "development",
+      "format": "png",
+      "family": "english",
+      "file": "layout-03.png",
+      "sha256": "cf3b284f48dbfc89842b5ed8742bf372744cdae52ffd8e82f828077cd8160808",
+      "fields": {
+        "fullName": "Specimen Maple",
+        "overall": "7.5",
+        "writing": "7.0"
+      },
+      "table": [],
+      "expectedNativeSpans": [],
+      "expectedTableCopies": 0
+    },
+    {
+      "id": "layout-04",
+      "split": "validation",
+      "format": "scanned-pdf",
+      "family": "academic",
+      "file": "layout-04.pdf",
+      "sha256": "41bc44a835b80c0446cf6094503bd5a3cc40b958e2616fbc8973f2ac9c7cbaee",
+      "fields": {
+        "fullName": "Specimen Cypress",
+        "board": "Fictional District Board",
+        "passingYear": "2021"
+      },
+      "table": [
+        [
+          "Subject",
+          "Theory",
+          "Practical",
+          "Total"
+        ],
+        [
+          "Biology",
+          "41",
+          "17",
+          "58"
+        ],
+        [
+          "Geography",
+          "46",
+          "18",
+          "64"
+        ]
+      ],
+      "expectedNativeSpans": [],
+      "expectedTableCopies": 1
+    },
+    {
+      "id": "layout-05",
+      "split": "validation",
+      "format": "hybrid-pdf",
+      "family": "passport",
+      "file": "layout-05.pdf",
+      "sha256": "df554cb89bfcd80a51b2912401976ad25238232a9eb1c52f577802fd2060c6d4",
+      "fields": {
+        "fullName": "Specimen Willow",
+        "passportNumber": "X4321987",
+        "nationality": "UTO"
+      },
+      "table": [],
+      "expectedNativeSpans": [],
+      "expectedTableCopies": 0
+    },
+    {
+      "id": "layout-06",
+      "split": "final-heldout",
+      "format": "pdf",
+      "family": "financial",
+      "file": "layout-06.pdf",
+      "sha256": "2904375074259fcc6aa3b2f142c8da7b6f91c5f0786307e2a93ae2e00ced232a",
+      "fields": {
+        "fullName": "Specimen Aspen",
+        "provider": "Fictional Valley Bank",
+        "currency": "GBP"
+      },
+      "table": [
+        [
+          "Item",
+          "Amount",
+          "Currency"
+        ],
+        [
+          "Tuition",
+          "14500",
+          "GBP"
+        ],
+        [
+          "Living",
+          "6200",
+          "GBP"
+        ]
+      ],
+      "expectedNativeSpans": [],
+      "expectedTableCopies": 1
+    },
+    {
+      "id": "layout-07",
+      "split": "final-heldout",
+      "format": "docx",
+      "family": "academic",
+      "file": "layout-07.docx",
+      "sha256": "043c311f42f5728807467f3392abef9d61ec3f92b489e7e1903f5312869e9b36",
+      "fields": {
+        "fullName": "Specimen Linden",
+        "institution": "Fictional Marsh College",
+        "passingYear": "2020"
+      },
+      "table": [
+        [
+          "Subject",
+          "Credits",
+          "Grade"
+        ],
+        [
+          "Ecology",
+          "4",
+          "B"
+        ],
+        [
+          "Analysis",
+          "3",
+          "A"
+        ]
+      ],
+      "expectedNativeSpans": [
+        "नमूना शैक्षणिक जानकारी और कार्य अनुभव",
+        "END-OF-LONG-PARAGRAPH"
+      ],
+      "expectedTableCopies": 2
+    },
+    {
+      "id": "layout-08",
+      "split": "final-heldout",
+      "format": "jpeg",
+      "family": "degree",
+      "file": "layout-08.jpg",
+      "sha256": "fdce66b93a5db7b71d07c0594ef7377fa2f99d3ec4abfa98fecc0fc8d07d3ac8",
+      "fields": {
+        "fullName": "Specimen Sequoia",
+        "university": "Fictional Ridge University",
+        "qualification": "Bachelor of Arts"
+      },
+      "table": [],
+      "expectedNativeSpans": [],
+      "expectedTableCopies": 0
+    },
+    {
+      "id": "layout-09",
+      "split": "final-heldout",
+      "format": "png",
+      "family": "employment",
+      "file": "layout-09.png",
+      "sha256": "60e39ed41d325cbd139912181e2f70ae4903d1d2b0cc32b660048e2c24b4196c",
+      "fields": {
+        "fullName": "Specimen Elm",
+        "organization": "Fictional Harbor Studio",
+        "jobTitle": "Research Assistant"
+      },
+      "table": [],
+      "expectedNativeSpans": [],
+      "expectedTableCopies": 0
+    },
+    {
+      "id": "layout-10",
+      "split": "final-heldout",
+      "format": "scanned-pdf",
+      "family": "financial",
+      "file": "layout-10.pdf",
+      "sha256": "64d2b2184437310ef454dd6def30a8888dd9969df6802b79b8f7011dc4ec4649",
+      "fields": {
+        "fullName": "Specimen Fir",
+        "currency": "CAD",
+        "feePaid": "2350"
+      },
+      "table": [
+        [
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        [
+          "Workshop",
+          "2",
+          "175"
+        ],
+        [
+          "Tuition",
+          "1",
+          "2000"
+        ]
+      ],
+      "expectedNativeSpans": [],
+      "expectedTableCopies": 1
+    },
+    {
+      "id": "layout-11",
+      "split": "final-heldout",
+      "format": "hybrid-pdf",
+      "family": "academic",
+      "file": "layout-11.pdf",
+      "sha256": "1ae499dd3763da5e2422c074f045c2e54e723393e94d256b2b55b414573a62fc",
+      "fields": {
+        "fullName": "Specimen Acacia",
+        "institution": "Fictional Fen College",
+        "passingYear": "2023"
+      },
+      "table": [
+        [
+          "Code",
+          "Subject",
+          "Maximum",
+          "Obtained"
+        ],
+        [
+          "B11",
+          "Applied Logic",
+          "100",
+          "83"
+        ],
+        [
+          "C29",
+          "History",
+          "100",
+          "76"
+        ]
+      ],
+      "expectedNativeSpans": [],
+      "expectedTableCopies": 1
+    }
+  ]
+}

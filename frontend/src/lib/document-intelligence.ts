@@ -82,7 +82,21 @@ export type OcrResult = {
       text: string
       width: number | null
       height: number | null
-      quality: { messages?: string[] }
+      quality: {
+        messages?: string[]
+        regionRecovery?: {
+          attemptedRegions: number
+          automaticReplacement: false
+          coordinateFrame: string
+          observations: {
+            tokenIndex: number
+            original: { text: string; confidence?: number | null }
+            originalRegion: number[]
+            reason: string
+            alternatives: { operation: string; tokens: { text: string; confidence?: number | null }[] }[]
+          }[]
+        }
+      }
     }[]
     tables: {
       tableType?: string

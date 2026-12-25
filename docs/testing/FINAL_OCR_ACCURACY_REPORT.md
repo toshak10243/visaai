@@ -1,5 +1,9 @@
 # Final OCR accuracy report - Phase 6.6.3
 
+## Current Phase 6.6.5 evidence — 24 December 2026
+
+[Acceptance](../planning/PHASE665_ACCEPTANCE.md), [failure audit](PHASE665_FAILURE_AUDIT.md). Fresh exposed180:495/498 fields,1206/1206 cells,84/84 numeric associations,180/180 parent classes. Primary errors are not automatically replaced. [Final region trigger replay](results/phase665-known-region-regression.json) supplies all five inspected missing-space and both inverted-number alternatives; this is exposed recovery evidence, not seven independent primary fixes. New authored12-case first pass:32/35 fields,63/72 cells overall; finalheldout15/18 fields,30/39 cells. Raw specialized labels differ from parent compatibility. All four annotated native DOCX mixed-script/long-tail spans survive, and repeated native tables retain distinct paths. Broader independent/human/real-device/Hindi image accuracy remains open. Historical sections below are preserved, not current acceptance.
+
 ## Current Phase6.6.4 evidence
 
 [Acceptance](../planning/PHASE664_ACCEPTANCE.md) supersedes current-status interpretations of historical sections below. Exposed495/498 fields,84/84 numeric associations,180/180 classification,1206/1206 ordered cells; three spacing errors remain. New authored finalheldout12records:34/36 fields,6/6 numeric fields,30/32 numeric cells,112/114cells,12/12classification. Six shared recipes and no independent human annotation; not universal/real-world acceptance. [Complete failures/outcomes](results/phase664-regression-summary.json), [new raw/scoring](results/phase664-new-document-summary.json). No heldout fix is silently relabelled independent. Printed numeric recall and new-source-presence were not separately measured.
