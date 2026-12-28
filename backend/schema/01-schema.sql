@@ -1818,6 +1818,42 @@ CREATE TABLE public.visa_rule_source_reviews (
 
 
 --
+-- Name: writing_documents; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.writing_documents (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    student_id uuid NOT NULL,
+    kind character varying(3) NOT NULL,
+    title character varying(200) NOT NULL,
+    content text DEFAULT ''::text NOT NULL,
+    recommender character varying(200),
+    recommender_approved boolean DEFAULT false NOT NULL,
+    status character varying(20) DEFAULT 'draft'::character varying NOT NULL,
+    revision integer DEFAULT 1 NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT writing_documents_kind_check CHECK (((kind)::text = ANY ((ARRAY['sop'::character varying, 'lor'::character varying, 'cv'::character varying])::text[]))),
+    CONSTRAINT writing_documents_status_check CHECK (((status)::text = ANY ((ARRAY['draft'::character varying, 'submitted'::character varying, 'changes_requested'::character varying, 'approved'::character varying])::text[])))
+);
+
+
+--
+-- Name: writing_events; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.writing_events (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    document_id uuid NOT NULL,
+    actor_id uuid NOT NULL,
+    action character varying(20) NOT NULL,
+    content text NOT NULL,
+    comment character varying(2000),
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT writing_events_action_check CHECK (((action)::text = ANY ((ARRAY['submitted'::character varying, 'changes_requested'::character varying, 'approved'::character varying, 'reopened'::character varying])::text[])))
+);
+
+
+--
 -- Name: financial_readiness_snapshots PK_076de044028b11910386002726f; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2802,6 +2838,22 @@ ALTER TABLE ONLY public.visa_rule_source_reviews
 
 
 --
+-- Name: writing_documents writing_documents_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.writing_documents
+    ADD CONSTRAINT writing_documents_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: writing_events writing_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.writing_events
+    ADD CONSTRAINT writing_events_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: IDX_04a68bf10f44177839303d166d; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -3464,6 +3516,13 @@ CREATE INDEX visa_snapshots_owner ON public.visa_preparation_snapshots USING btr
 --
 
 CREATE INDEX workflow_event_owner ON public.stakeholder_workflow_events USING btree (owner_id, created_at DESC);
+
+
+--
+-- Name: writing_by_student; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX writing_by_student ON public.writing_documents USING btree (student_id, updated_at DESC);
 
 
 --
@@ -4424,6 +4483,30 @@ ALTER TABLE ONLY public.visa_rule_source_reviews
 
 ALTER TABLE ONLY public.visa_rule_source_reviews
     ADD CONSTRAINT visa_rule_source_reviews_rule_id_fkey FOREIGN KEY (rule_id) REFERENCES public.visa_rule_bundles(id);
+
+
+--
+-- Name: writing_documents writing_documents_student_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.writing_documents
+    ADD CONSTRAINT writing_documents_student_id_fkey FOREIGN KEY (student_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
+-- Name: writing_events writing_events_actor_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.writing_events
+    ADD CONSTRAINT writing_events_actor_id_fkey FOREIGN KEY (actor_id) REFERENCES public.users(id);
+
+
+--
+-- Name: writing_events writing_events_document_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.writing_events
+    ADD CONSTRAINT writing_events_document_id_fkey FOREIGN KEY (document_id) REFERENCES public.writing_documents(id) ON DELETE CASCADE;
 
 
 --

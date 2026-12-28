@@ -1246,3 +1246,6 @@ svg {
 .enquiry-card button:disabled { opacity: 0.6; }
 .enquiry-card .enquiry-trap { position: absolute; left: -9999px; }
 .enquiry-consent { display: flex !important; gap: 10px; align-items: flex-start; margin: 14px 0; font-weight: 400 !important; }
+/* SOP, LOR and CV editor */
+.workspace-shell .writing-guide { margin: 8px 0 16px; padding-left: 18px; list-style: disc; line-height: 1.7; }
+.workspace-shell textarea.writing-text { width: 100%; min-height: 360px; padding: 16px; line-height: 1.7; border: 1px solid #ccd8e9; border-radius: 10px; }

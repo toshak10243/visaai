@@ -1,2 +1,5 @@
-import { PlannedModule } from '@/components/layout/PlannedModule'
-export default function Page() { return <PlannedModule module='sop-lor'/> }
+import { WritingDesk } from '@/components/writing/WritingDesk'
+
+export default function Page() {
+  return <WritingDesk />
+}
