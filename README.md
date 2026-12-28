@@ -1,61 +1,19 @@
-# VisaAI Platform - AI-Powered Student Visa Preparation
+# DigiAbroad
 
-Enterprise-grade, end-to-end visa journey management platform built for Indian students planning to study in the UK, Australia, USA, Canada, and New Zealand.
+Study-abroad preparation platform: Next.js frontend, NestJS backend, Python document service, PostgreSQL.
 
-Based on the official **Requirements Document v5.0** (DigiInk Solutions LLP).
+## Local run (no Docker)
 
----
+    python scripts/acceptance-local.py start --frontend-port 3001
 
-## 🏛️ System Architecture
+Then open http://localhost:3001. Use `status`, `stop` or `restart` the same way.
 
-- **Frontend:** Next.js 16 (App Router) + Tailwind CSS v4 + Instrument Sans font + Zustand + TanStack Query.
-- **Main Backend:** NestJS 12 (TypeScript) + TypeORM + PostgreSQL 16 + Redis 7 + MongoDB 7.
-- **AI Microservice:** Python 3.11+ FastAPI + Anthropic Claude API (Sonnet 3.5 & Haiku) + OpenAI Whisper.
-- **Reverse Proxy:** Nginx with TLS 1.3 termination, rate limiting, and 10MB upload payload limits.
-- **Containerization:** Docker & Docker Compose.
+## Single-server deployment
 
----
+1. Copy `deploy/app.env.example` to `deploy/app.env` and fill it.
+2. `docker compose --env-file deploy/app.env up --build -d`
+3. Terminate HTTPS in front of nginx.
 
-## 🚀 Quick Start (Development)
+A new, empty database is created from `backend/schema/`. For an existing database apply the new files in `backend/scripts/migrations/` after a backup.
 
-### 1. Start Infrastructure (Databases & Cache)
-```bash
-docker compose -f docker-compose.dev.yml up -d
-```
-This starts:
-- PostgreSQL 16 on `localhost:5432` (`visaai_db`)
-- Redis 7 on `localhost:6379`
-- MongoDB 7 on `localhost:27017` (`visaai`)
-
-### 2. Start Backend (NestJS)
-```bash
-cd backend
-npm install
-npm run start:dev
-```
-Backend runs on `http://localhost:4000/api/v1`
-
-### 3. Start AI Microservice (FastAPI)
-```bash
-cd ai-service
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-Interactive API docs at `http://localhost:8000/api/v1/docs`
-
-### 4. Start Frontend (Next.js)
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Frontend runs on `http://localhost:3000`
-
----
-
-## 📦 Multi-Container Production Build
-```bash
-docker compose up --build -d
-```
-Accessible via Nginx on `http://localhost:80`
-
+Not production ready yet: the compose setup has not been run end to end, TLS, backups and monitoring are not set up, and Terms/Privacy are unapproved drafts. See `CURRENT_CONTEXT.md` and `PENDING_TASKS.md`.

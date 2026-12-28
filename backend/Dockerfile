@@ -20,8 +20,6 @@ COPY package*.json ./
 RUN npm ci --omit=dev
 
 COPY --from=builder /app/dist ./dist
-COPY jwt-private.pem* ./
-COPY jwt-public.pem* ./
 
 EXPOSE 4000
 

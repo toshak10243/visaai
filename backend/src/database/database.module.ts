@@ -70,8 +70,9 @@ import { EligibilityRuleSet, EligibilityAssessment } from '../modules/eligibilit
         synchronize: config.get('NODE_ENV') === 'development',
         // Queries can contain private answers, OCR and financial data.
         logging: false,
+        // DB_SSL=false is only for a database reachable solely on a private container network.
         ssl:
-          config.get('NODE_ENV') === 'production'
+          config.get('NODE_ENV') === 'production' && config.get('DB_SSL') !== 'false'
             ? { rejectUnauthorized: true }
             : false,
       }),

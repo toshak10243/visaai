@@ -38,9 +38,6 @@ logs/
 .DS_Store
 Thumbs.db
 
-# Docker
-*.dockerignore
-
 # IDE
 .vscode/
 .idea/
@@ -53,3 +50,6 @@ ai-service/.ocr-models/
 
 # Local scanner binaries, signatures and logs
 .local-tools/
+
+# Filled production settings
+deploy/app.env

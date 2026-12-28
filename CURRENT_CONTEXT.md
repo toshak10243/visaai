@@ -98,3 +98,7 @@ Final 25 December verification: safe ordinary restart/health is recorded in `doc
 Plain wording, field labels, per-step help and Back/Next on /visa-preparation. No engine, rule or data change. Frontend typecheck, lint (visa), 74 workspace checks, build and one desktop screenshot of step 1 passed; steps 2-8, mobile and the visa browser scripts (labels updated) were not run. Visa rule bundles remain incomplete; four Canada programme drafts remain unpublished.
 
 Follow-up: steps 1-8 walked on desktop without saving (no page errors); raw section/evidence labels and empty results step fixed. Mobile view and an actual assessment run remain unchecked.
+
+## Server setup and demo AI endpoints - 28 December 2026
+
+Unregistered the unauthenticated sop/risk/chat/shortlist demo endpoints (files remain, unused; owner may delete). Document service no longer has public CORS, nginx route or production docs. Compose rewritten: only nginx published, no Mongo/Redis, document service on backend loopback, ClamAV, persistent private storage, DB_SSL=false only on the private network, baseline schema in backend/schema, added .dockerignore files (images previously could include .env/private files). Python 215+4 and backend 510 tests pass; baseline loads into an empty PostgreSQL 18 database (86 tables). Docker daemon was not running: compose and images are untested. Leftover local database digiabroad_schema_check (no user data) may be dropped by the owner.
