@@ -10,6 +10,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { EntityManager, Repository } from 'typeorm';
 import {
@@ -29,6 +30,7 @@ import {
   AddCommunicationDto,
   ChangeProgrammeStatusDto,
   CompleteApplicationTaskDto,
+  ManualApplicationDto,
   RecordOfferDto,
   RevisionDto,
 } from './programme-application.dto';
@@ -156,6 +158,64 @@ export class ProgrammeApplicationService {
       await notifyAssignedConsultant(
         manager,
         userId,
+        'app:' + app.id + ':1',
+        'application',
+        'New application tracking record',
+        '/consultants',
+      );
+      return app;
+    });
+  }
+  /**
+   * Records an application for a programme that has no published rule yet. No
+   * requirements or fees are attached, so nothing here claims to be verified.
+   */
+  async createManual(user: User, input: ManualApplicationDto) {
+    if (user.role !== 'student')
+      throw new BadRequestException('Only a student can add an application');
+    const scopeKey = createHash('sha256')
+      .update(
+        ['manual', input.country, input.institution, input.programme, input.intakeDate]
+          .join('|')
+          .toLocaleLowerCase(),
+      )
+      .digest('hex');
+    return this.apps.manager.transaction(async (manager) => {
+      await manager.query(
+        'SELECT pg_advisory_xact_lock(hashtextextended($1,0))',
+        ['applications:' + user.id],
+      );
+      const repo = manager.getRepository(ProgrammeApplication);
+      const existing = await repo.findOne({
+        where: { userId: user.id, scopeKey },
+      });
+      if (existing) return existing;
+      if ((await repo.count({ where: { userId: user.id } })) >= 50)
+        throw new BadRequestException(
+          'Application tracking is limited to 50 programme scopes',
+        );
+      const app = await repo.save(
+        repo.create({
+          userId: user.id,
+          scopeKey,
+          sourceRuleId: null,
+          programme: { ...input, version: 0, selfEntered: true },
+          status: 'preparing',
+          revision: 1,
+          offer: null,
+        }),
+      );
+      await manager.getRepository(ProgrammeApplicationEvent).save({
+        applicationId: app.id,
+        actorId: user.id,
+        revision: 1,
+        type: 'created',
+        reason: 'Added by the student. Programme details are not verified.',
+        payload: { status: 'preparing', selfEntered: true },
+      });
+      await notifyAssignedConsultant(
+        manager,
+        user.id,
         'app:' + app.id + ':1',
         'application',
         'New application tracking record',

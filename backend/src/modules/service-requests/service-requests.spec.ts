@@ -1,5 +1,8 @@
 import { ServiceRequestService } from './service-requests'
 
+// Alerts are covered by the notification module; keep these tests on their own rules.
+jest.mock('../notifications/notification-events', () => ({ notifyAdmins: jest.fn() }))
+
 const setup = (...answers: unknown[][]) => {
   const calls: [string, unknown[]?][] = []
   const db = {

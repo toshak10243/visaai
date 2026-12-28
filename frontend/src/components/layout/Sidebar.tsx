@@ -188,7 +188,7 @@ export function Sidebar() {
               : PLAN_NAMES[user?.plan || 'free']}
           </strong>
           <Link href={staff ? '/settings' : '/plans'}>
-            {staff ? 'Account settings' : 'View plans & billing'}
+            {staff ? 'Account settings' : 'View fees & payments'}
           </Link>
         </div>
       </aside>

@@ -1,6 +1,7 @@
 import type {RawBodyRequest} from '@nestjs/common'
 import {
   Controller,
+  GoneException,
   Get,
   Post,
   Body,
@@ -18,7 +19,7 @@ import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Public } from '../../common/decorators/public.decorator';
 import { User } from '../users/entities/user.entity';
 import { PaymentsService } from './payments.service';
-import { CreateOrderDto, VerifyOrderDto } from './razorpay.dto';
+import { VerifyOrderDto } from './razorpay.dto';
 @Controller('payments')
 @UseGuards(JwtAuthGuard)
 export class PaymentsController {
@@ -37,8 +38,10 @@ export class PaymentsController {
   @Post('orders')
   @Throttle({ default: { limit: 3, ttl: 60000 } })
   @Header('Cache-Control', 'no-store')
-  order(@CurrentUser() user: User, @Body() body: CreateOrderDto) {
-    return this.service.createOrder(user.id, body);
+  order() {
+    // The ₹999 and ₹1,999 plans were replaced by the two routes. Checkout for the
+    // new fees comes with payments (phase P7); until then nobody can be charged.
+    throw new GoneException('These plans are no longer sold. See My route & fees.');
   }
   @Post('verify') @Header('Cache-Control', 'no-store') verify(
     @CurrentUser() user: User,

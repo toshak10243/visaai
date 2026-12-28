@@ -6,6 +6,7 @@ import {
   NotFoundException,
 } from '@nestjs/common'
 import { DataSource, EntityManager } from 'typeorm'
+import { notifyAdmins } from '../notifications/notification-events'
 import type { CreateWritingDto, ReviewWritingDto, SaveWritingDto } from './writing.dto'
 
 type Actor = { id: string; role: string }
@@ -126,6 +127,7 @@ export class WritingService {
           'Name the recommender and confirm that they have read and agreed to this letter',
         )
       await this.record(tx, row, user, 'submitted')
+      await notifyAdmins(tx, `writing:${id}:${row.revision}`, 'Writing waiting for review', '/sop-lor')
       await tx.query(
         `UPDATE writing_documents SET status='submitted',revision=revision+1,updated_at=now() WHERE id=$1`,
         [id],

@@ -9,4 +9,5 @@
 | P5 loan, forex, visa partner | Built 28 Dec 2026: `/education-loan`, `/visa-partner`, `/service-requests`; consent stored, withdrawal hides contact details, admin records sharing by hand (nothing sent automatically, no documents shared). 535 backend checks; SQL run and rolled back; student loan screen seen. Not checked in browser: admin screen, submitting, mobile. No partners added yet |
 | P6 accommodation, pre-departure, academic, job | Built 28 Dec 2026 on the P5 request system; no prices shown. 535 backend checks; student accommodation screen seen. Other new screens, admin handling and mobile not checked |
 | P7 payments and launch | Not started |
-| Step 5 IELTS/PTE | Not built and missing from the first plan; needs the owner to say whether it is classes, links or booking |
+| Step 5 IELTS/PTE | Built 28 Dec 2026 as a request at `/ielts` (no classes or mock tests inside the software) |
+| Follow-up | Students can add applications themselves (no rule needed); admins get in-app alerts for enquiries, requests and submitted writing (email only if SMTP is configured); old ₹999/₹1,999 checkout refused by the server. 535 backend and 87 frontend checks; new pages fit a 390px screen for student and admin. Publish, assign, approve and share clicks still not exercised in a browser |

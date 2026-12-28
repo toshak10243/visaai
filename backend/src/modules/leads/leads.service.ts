@@ -8,6 +8,7 @@ import {
 import { ConfigService } from '@nestjs/config'
 import { DataSource } from 'typeorm'
 import { parsePhoneNumberFromString } from 'libphonenumber-js/max'
+import { notifyAdmins } from '../notifications/notification-events'
 import type { AddNoteDto, EnquiryDto, StaffLeadDto, UpdateLeadDto } from './leads.dto'
 
 type Actor = { id: string; role: string }
@@ -41,12 +42,13 @@ export class LeadsService {
       [phone],
     )
     if (open.length) return
-    await this.db.query(
+    const [lead] = await this.db.query(
       `INSERT INTO leads(name,phone,email,country,intake,message,source,consent_at)
-       VALUES($1,$2,$3,$4,$5,$6,$7,now())`,
+       VALUES($1,$2,$3,$4,$5,$6,$7,now()) RETURNING id`,
       [input.name.trim(), phone, input.email || null, input.country || null,
        input.intake?.trim() || null, input.message?.trim() || null, source],
     )
+    if (lead) await notifyAdmins(this.db.manager, 'lead:' + lead.id, 'New enquiry to call', '/leads')
   }
 
   /** Public form. The reply is the same for new, repeated and bot submissions. */

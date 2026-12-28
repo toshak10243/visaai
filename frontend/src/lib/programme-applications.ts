@@ -26,7 +26,8 @@ export interface ApplicationTask {
 export interface ProgrammeApplication {
   id: string
   userId: string
-  programme: EligibilityRule
+  // selfEntered records have only the name, institution, country and intake.
+  programme: EligibilityRule & { selfEntered?: boolean }
   status: ProgrammeStatus
   revision: number
   createdAt: string

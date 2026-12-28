@@ -16,6 +16,7 @@ import { User } from '../users/entities/user.entity';
 import { ProgrammeApplicationService } from './programme-application.service';
 import {
   CreateProgrammeApplicationDto,
+  ManualApplicationDto,
   ChangeProgrammeStatusDto,
   AddApplicationTaskDto,
   CompleteApplicationTaskDto,
@@ -35,6 +36,12 @@ export class ProgrammeApplicationController {
     @Body() body: CreateProgrammeApplicationDto,
   ) {
     return this.service.create(user.id, body.shortlistId);
+  }
+  @Post('manual') @Header('Cache-Control', 'no-store') manual(
+    @CurrentUser() user: User,
+    @Body() body: ManualApplicationDto,
+  ) {
+    return this.service.createManual(user, body);
   }
   @Get(':id') @Header('Cache-Control', 'no-store') detail(
     @CurrentUser() user: User,

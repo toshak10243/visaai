@@ -34,7 +34,8 @@ export class ProgrammeApplication {
   @JoinColumn({ name: 'userId' })
   user: User;
   @Column({ type: 'varchar', length: 64 }) scopeKey: string;
-  @Column({ type: 'uuid' }) sourceRuleId: string;
+  // Empty when the student typed the programme in themselves.
+  @Column({ type: 'uuid', nullable: true }) sourceRuleId: string | null;
   @Column({ type: 'jsonb' }) programme: Record<string, unknown>;
   @Column({ type: 'varchar', length: 40, default: 'preparing' })
   status: ProgrammeStatus;

@@ -1,4 +1,5 @@
-'use client';
+'use client'
+import { ManualApplicationForm } from '@/components/applications/ManualApplicationForm';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { api } from '@/lib/axios';
@@ -132,6 +133,7 @@ export default function ApplicationsPage() {
         </div>
       )}
       {notice && <p role="status">{notice}</p>}
+      <ManualApplicationForm onSaved={load} />
       <section className="workspace-panel">
         <h2>Your application records</h2>
         <p>
@@ -193,6 +195,13 @@ export default function ApplicationsPage() {
               <strong>
                 {applicationStatuses[app.status]} / Revision {app.revision}
               </strong>
+              {app.programme.selfEntered ? (
+                <p>
+                  You added this yourself. Requirements and fees are not attached; confirm them with
+                  the university.
+                </p>
+              ) : (
+                <>
               <p>
                 Programme snapshot v{app.programme.version} was captured when
                 this record was created. It does not update with subsequent rule
@@ -203,6 +212,8 @@ export default function ApplicationsPage() {
                 <summary>Original programme requirements and sources</summary>
                 <RuleEvidence rule={app.programme} />
               </details>
+                </>
+              )}
               {app.offer && (
                 <div>
                   <h3>Recorded {app.offer.type} offer</h3>

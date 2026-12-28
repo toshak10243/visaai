@@ -83,6 +83,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
         link('/offers', 'Compare offers', 'check'),
         link('/scholarships', 'Scholarships', 'school'),
         link('/interviews', 'Mock interview', 'mic'),
+        link('/ielts', 'IELTS / PTE help', 'school'),
         link('/sop-lor', 'SOP, LOR & CV', 'document'),
         link('/experts', 'Consultants & experts', 'profile'),
       ],
@@ -109,7 +110,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
       label: 'Account',
       items: [
         link('/notifications', 'Notifications', 'bell'),
-        link('/plans', 'Plans & billing', 'money'),
+        link('/plans', 'Fees & payments', 'money'),
         link('/support', 'Help & support', 'bell'),
         link('/settings', 'Settings', 'settings'),
         link('/settings/security', 'Account security', 'settings'),

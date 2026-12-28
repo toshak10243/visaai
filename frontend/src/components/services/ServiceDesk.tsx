@@ -9,6 +9,7 @@ export type Service =
   | 'visa'
   | 'loan'
   | 'forex'
+  | 'ielts'
   | 'accommodation'
   | 'predeparture'
   | 'academic'
@@ -17,6 +18,10 @@ export const serviceInfo: Record<Service, { name: string; help: string }> = {
   visa: { name: 'Visa filing', help: 'Our visa consultancy partner prepares and files your visa.' },
   loan: { name: 'Education loan', help: 'Talk to a lender partner. A loan is never guaranteed.' },
   forex: { name: 'Forex and fee transfer', help: 'Help with a forex card or sending your fees.' },
+  ielts: {
+    name: 'IELTS / PTE preparation',
+    help: 'Classes, mock tests and speaking practice. Timing and price are shared before you agree.',
+  },
   accommodation: {
     name: 'Accommodation',
     help: 'Finding a safe room near your university within your budget. Any charge is told to you before you agree.',

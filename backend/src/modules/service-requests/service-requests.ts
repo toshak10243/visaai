@@ -6,6 +6,7 @@ import { IsBoolean, IsIn, IsOptional, IsString, IsUUID, Length, MaxLength } from
 import { DataSource } from 'typeorm'
 import { CurrentUser } from '../../common/decorators/current-user.decorator'
 import { User } from '../users/entities/user.entity'
+import { notifyAdmins } from '../notifications/notification-events'
 import { consentText, SERVICES } from './service-catalogue'
 import type { Service } from './service-catalogue'
 
@@ -75,6 +76,7 @@ export class ServiceRequestService {
       [user.id, input.service, input.details?.trim() || '', consentText(input.service)],
     )
     if (!rows.length) throw new ConflictException('You already have an open request for this')
+    await notifyAdmins(this.db.manager, 'request:' + rows[0].id, 'New student request', '/service-requests')
     return this.overview(user)
   }
 

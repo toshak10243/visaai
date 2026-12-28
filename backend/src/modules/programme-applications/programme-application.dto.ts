@@ -19,6 +19,12 @@ const trim = ({ value }: { value: unknown }) =>
 export class CreateProgrammeApplicationDto {
   @IsUUID() shortlistId: string;
 }
+export class ManualApplicationDto {
+  @IsString() @Transform(trim) @Length(2, 200) institution: string;
+  @IsString() @Transform(trim) @Length(2, 200) programme: string;
+  @IsIn(['CA', 'IE', 'AE', 'AU', 'GB']) country: string;
+  @IsDateString({ strict: true }) @Matches(/^\d{4}-\d{2}-\d{2}$/) intakeDate: string;
+}
 export class RevisionDto {
   @IsInt() @Min(1) @Max(2147483646) revision: number;
   @IsString() @Transform(trim) @Length(3, 1500) reason: string;

@@ -489,7 +489,7 @@ export function StudentOverview({
               <strong>{PLAN_NAMES[plan] || 'Free account'}</strong>
             </div>
             <Link href="/plans">
-              View plans <ArrowRightIcon aria-hidden="true" />
+              View fees <ArrowRightIcon aria-hidden="true" />
             </Link>
           </section>
         </aside>

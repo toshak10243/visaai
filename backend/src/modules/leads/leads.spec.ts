@@ -2,6 +2,9 @@ import { LeadsService } from './leads.service'
 import { EnquiryController, LeadsController } from './leads.module'
 import { IS_PUBLIC_KEY } from '../../common/decorators/public.decorator'
 
+// Alerts are covered by the notification module; keep these tests on their own rules.
+jest.mock('../notifications/notification-events', () => ({ notifyAdmins: jest.fn() }))
+
 const setup = (env: Record<string, string> = {}, ...answers: unknown[][]) => {
   const calls: [string, unknown[]?][] = []
   const db = {

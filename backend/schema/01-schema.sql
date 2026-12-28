@@ -1261,7 +1261,7 @@ CREATE TABLE public.programme_applications (
     id uuid DEFAULT public.uuid_generate_v4() NOT NULL,
     "userId" uuid NOT NULL,
     "scopeKey" character varying(64) NOT NULL,
-    "sourceRuleId" uuid NOT NULL,
+    "sourceRuleId" uuid,
     programme jsonb NOT NULL,
     status character varying(40) DEFAULT 'preparing'::character varying NOT NULL,
     revision integer DEFAULT 1 NOT NULL,

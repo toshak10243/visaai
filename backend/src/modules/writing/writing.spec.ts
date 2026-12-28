@@ -1,5 +1,8 @@
 import { WritingService } from './writing.service'
 
+// Alerts are covered by the notification module; keep these tests on their own rules.
+jest.mock('../notifications/notification-events', () => ({ notifyAdmins: jest.fn() }))
+
 const setup = (row?: Record<string, unknown>) => {
   const sql: string[] = []
   const query = async (text: string) => {
