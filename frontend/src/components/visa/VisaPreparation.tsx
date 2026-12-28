@@ -209,7 +209,13 @@ const fieldNames: Record<string, string> = {
   partner: 'Partner',
   schoolChildren: 'School-age children',
 }
-const sentence = (s: string) => label(s).replace(/^./, (c) => c.toUpperCase())
+const acronyms: Record<string, string> = {
+  pal: 'PAL / TAL',
+  caq: 'CAQ',
+  atas: 'ATAS',
+  emirates_id: 'Emirates ID',
+}
+const sentence = (s: string) => acronyms[s] || label(s).replace(/^./, (c) => c.toUpperCase())
 const numberFacts = ['age', 'courseMonths', 'stayDays', 'dependants', 'partner', 'schoolChildren']
 function FactInput({
   name,
@@ -916,7 +922,7 @@ export default function VisaPreparation() {
                   </div>
                   {['education', 'language', 'experience'].map((section) => (
                     <div key={section}>
-                      <h3>{label(section)}</h3>
+                      <h3>{sentence(section)}</h3>
                       <p>
                         {context?.portfolio[section]?.length || 0} saved record(s). These are
                         declarations, not independent verification.
@@ -1458,6 +1464,11 @@ export default function VisaPreparation() {
                 </>
               )}
             </fieldset>
+            {draft.step === steps.length - 1 && !snapshot && (
+              <p>
+                No result yet. Choose a destination in step 1, then press “Check my requirements”.
+              </p>
+            )}
             <div className="discovery-actions visa-step-actions">
               <button
                 className="ws-button secondary"

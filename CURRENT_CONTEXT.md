@@ -96,3 +96,5 @@ Final 25 December verification: safe ordinary restart/health is recorded in `doc
 ## Phase 6 visa screen simplification - 28 December 2026
 
 Plain wording, field labels, per-step help and Back/Next on /visa-preparation. No engine, rule or data change. Frontend typecheck, lint (visa), 74 workspace checks, build and one desktop screenshot of step 1 passed; steps 2-8, mobile and the visa browser scripts (labels updated) were not run. Visa rule bundles remain incomplete; four Canada programme drafts remain unpublished.
+
+Follow-up: steps 1-8 walked on desktop without saving (no page errors); raw section/evidence labels and empty results step fixed. Mobile view and an actual assessment run remain unchecked.
