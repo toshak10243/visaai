@@ -9,7 +9,7 @@ export type SupportOutcome =
   | "INSUFFICIENT_EVIDENCE"
   | "NO_RELEVANT_EVIDENCE";
 const ignored = new Set(
-  "what which where when who how why is are was were do does did a an the of to for and or in on at with about tell me my our their this that it please details information describe explain candidate know knows ka ki ke kya hai hain mein mujhe batao bata kis kahan kaise aur ne ko par se wala wali कौन क्या है हैं में का की के को पर और मुझे बताओ बारे किस कहाँ कैसे".split(
+  "what which where when who how why is are was were do does did a an the as of to for and or in on at with about tell me my our their this that it please details information describe explain candidate know knows ka ki ke kya hai hain mein mujhe batao bata kis kahan kaise aur ne ko par se wala wali कौन क्या है हैं में का की के को पर और मुझे बताओ बारे किस कहाँ कैसे".split(
     " ",
   ),
 );
@@ -216,6 +216,8 @@ function terms(text: string) {
       // boundaries (e.g. ProjectName). Never substitute an entity or value.
       (
         normalizeEvidenceText(text + " " + text.replace(/(?<=\p{Ll})(?=\p{Lu})/gu, " "))
+          // Only the pronoun after a helper verb; "Level I" and "Class I" stay.
+          .replace(/\b(did|do|have|am|can|should) I\b/giu, "$1")
           .toLocaleLowerCase()
           .replace(/(?<=\p{L})-(?=\p{L})/gu, " ")
           .match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}+#.-]*/gu) || []

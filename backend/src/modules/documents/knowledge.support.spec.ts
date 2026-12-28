@@ -296,3 +296,22 @@ describe("evidence support separate from candidate ranking", () => {
     },
   );
 });
+
+describe('plain "where did you work" questions', () => {
+  const source = [
+    {
+      id: 'x',
+      section: 'Experience',
+      text: 'Software Developer at Northwind Labs, Pune. Built internal tools.',
+    },
+  ] as any
+  const outcome = (q: string) => assessSupport(q, source).outcome
+  it('finds the printed role despite helper words', () => {
+    expect(outcome('Where did the candidate work as a software developer?')).toBe('RELEVANT_SUPPORT')
+    expect(outcome('Where did I work as a developer?')).toBe('RELEVANT_SUPPORT')
+  })
+  it('still abstains on an employer or role that is not printed', () => {
+    expect(outcome('Did the candidate work at Google as a software developer?')).toBe('NO_RELEVANT_EVIDENCE')
+    expect(outcome('Did the candidate work as a doctor?')).toBe('NO_RELEVANT_EVIDENCE')
+  })
+})
