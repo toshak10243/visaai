@@ -1172,3 +1172,27 @@ svg {
 
 .private-upload-page .ws-button.secondary { background: white; color: var(--color-primary); }
 .private-upload-page .ws-button:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Document flow: progress steps, status badges and field triage. */
+.workspace-shell .doc-steps { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; padding: 0; list-style: none; }
+.workspace-shell .doc-steps li { flex: 1 1 200px; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--color-border); border-radius: 10px; background: white; color: var(--color-text-secondary); font-size: 14px; font-weight: 600; }
+.workspace-shell .doc-steps li span { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: #F1F5F9; font-size: 13px; }
+.workspace-shell .doc-steps li.current { border-color: #2563EB; background: #EFF6FF; color: #1B3A6B; }
+.workspace-shell .doc-steps li.current span { background: #2563EB; color: white; }
+.workspace-shell .doc-steps li.done span { background: #047857; color: white; }
+.workspace-shell .doc-badge { display: inline-block; padding: 3px 8px; border-radius: 5px; font-size: 12px; font-weight: 650; background: #F1F5F9; color: #475569; }
+.workspace-shell .doc-badge.success { background: #F0FDF4; color: #047857; }
+.workspace-shell .doc-badge.warning { background: #FFFBEB; color: #92400E; }
+.workspace-shell .doc-badge.error { background: #FEF2F2; color: #B91C1C; }
+.workspace-shell .doc-badge.info { background: #EFF6FF; color: #1D4ED8; }
+.workspace-shell .doc-note.success { padding: 12px 16px; border-radius: 8px; background: #F0FDF4; color: #047857; }
+.workspace-shell .doc-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0; padding: 12px 16px; border-radius: 8px; background: #EFF6FF; color: #1B3A6B; }
+.workspace-shell .ocr-field { padding: 16px 0 16px 12px; border-left: 3px solid transparent; }
+.workspace-shell .ocr-field.warning { border-left-color: #D97706; }
+.workspace-shell .ocr-field.error { border-left-color: #B91C1C; }
+.workspace-shell .ocr-field.info { border-left-color: #2563EB; }
+.workspace-shell .ocr-field-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.workspace-shell .ocr-field input { display: block; width: 100%; min-height: 40px; margin-bottom: 8px; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: 8px; background: white; }
+.workspace-shell .doc-actions { position: sticky; bottom: 0; z-index: 2; gap: 12px; margin-top: 16px; padding: 12px 0; border-top: 1px solid var(--color-border); background: white; }
+.workspace-shell .doc-row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 900px) { .workspace-shell .doc-actions { position: static; } .workspace-shell .ocr-field input { min-height: 44px; } }

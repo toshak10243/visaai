@@ -79,6 +79,9 @@ const stateLabel = (s: string) =>
       LEGACY: 'Earlier upload - review security status',
     }) as Record<string, string>
   )[s] || s
+const stateTone = (s: string) =>
+  s === 'READY' ? 'success' : s === 'REJECTED' ? 'error' : ['SCAN_FAILED', 'LEGACY'].includes(s) ? 'warning' : 'info'
+const sentence = (value: string) => value.charAt(0) + value.slice(1).toLowerCase().replaceAll('_', ' ')
 export default function DocumentsPage() {
   const user = useAuthStore((s) => s.user)
   const [types, setTypes] = useState<TypeInfo[]>([]),
@@ -365,8 +368,8 @@ export default function DocumentsPage() {
           <p className="ws-eyebrow">PRIVATE DOCUMENT VAULT</p>
           <h1>Your documents</h1>
           <p>
-            Keep your study documents organized, versioned and protected. Security release does not
-            prove authenticity or eligibility.
+            Upload a document, let us read it, then check the details. A passed security check does
+            not prove a document is genuine.
           </p>
         </div>
         <div className="button-row">
@@ -409,6 +412,11 @@ export default function DocumentsPage() {
           )}
         </>
       )}
+      <ol className="doc-steps" aria-label="How it works">
+        <li><span aria-hidden="true">1</span>Choose the type and upload</li>
+        <li><span aria-hidden="true">2</span>We scan and read it</li>
+        <li><span aria-hidden="true">3</span>You check and confirm</li>
+      </ol>
       <section className="workspace-panel">
         <h2>Upload documents</h2>
         <p className="ws-muted">
@@ -417,7 +425,7 @@ export default function DocumentsPage() {
           security checks pass.
         </p>
         <div className="ws-field">
-          <label htmlFor="vault-upload-type">Default document type</label>
+          <label htmlFor="vault-upload-type">What are you uploading?</label>
           <select
             id="vault-upload-type"
             value={chosenType}
@@ -434,7 +442,8 @@ export default function DocumentsPage() {
             if (user?.role === 'student') addFiles(Array.from(e.dataTransfer.files))
           }}
         >
-          <label htmlFor="vault-file-input">Drop files here or choose documents</label>
+          <label htmlFor="vault-file-input">Drag files here, or choose them from your device</label>
+          <p className="ws-muted">A flat, well-lit and complete page is read most accurately.</p>
           <input
             ref={input}
             id="vault-file-input"
@@ -536,7 +545,7 @@ export default function DocumentsPage() {
                 }
                 onClick={() => void upload()}
               >
-                {uploading ? 'Uploading...' : 'Upload / retry queued files'}
+                {uploading ? 'Uploading...' : 'Upload files'}
               </button>
               <button
                 className="ws-button secondary"
@@ -657,7 +666,7 @@ export default function DocumentsPage() {
                     </td>
                     <td>{doc.category}</td>
                     <td>
-                      {stateLabel(doc.storageState)}
+                      <span className={`doc-badge ${stateTone(doc.storageState)}`}>{stateLabel(doc.storageState)}</span>
                       {doc.scanResult === 'development_unscanned' && (
                         <small>Not antivirus scanned</small>
                       )}
@@ -666,21 +675,23 @@ export default function DocumentsPage() {
                       )}
                     </td>
                     <td>
-                      {(doc.processingStatus || 'NOT_REQUESTED').replaceAll('_', ' ')}
-                      <small>{(doc.reviewStatus || 'NOT_REVIEWED').replaceAll('_', ' ')}</small>
+                      {sentence(doc.processingStatus || 'NOT_REQUESTED')}
+                      <small>{sentence(doc.reviewStatus || 'NOT_REVIEWED')}</small>
                     </td>
                     <td>{new Date(doc.updatedAt).toLocaleDateString()}</td>
                     <td>
-                      <button
-                        className="ws-text-button"
-                        onClick={() => void open(doc)}
-                        aria-label={'Open details for ' + doc.title}
-                      >
-                        Details & versions
-                      </button>
-                      <Link className="ws-text-button" href={`/documents/${doc.id}/review`}>
-                        Extraction & review
-                      </Link>
+                      <div className="doc-row-actions">
+                        <Link className="ws-button" href={`/documents/${doc.id}/review`}>
+                          Check details
+                        </Link>
+                        <button
+                          className="ws-button secondary"
+                          onClick={() => void open(doc)}
+                          aria-label={'Open file and versions for ' + doc.title}
+                        >
+                          File & versions
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

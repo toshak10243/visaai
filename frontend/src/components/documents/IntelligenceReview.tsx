@@ -16,6 +16,16 @@ function hasStructuredExtraction(data: OcrResult['data']) {
     Boolean(data.resume && ['education','employment','skills','projects','certifications','professionalLinks'].some(key => (data.resume as unknown as Record<string, unknown[]>)[key]?.length))
 }
 
+type Field = OcrResult['data']['fields'][number]
+// Triage only: decides what the student should look at first, never whether a value is correct.
+function fieldState(field: Field, corrections: Record<string, string | null>, conflict: boolean) {
+  if (Object.hasOwn(corrections, field.key)) return { tone: 'info', label: 'Edited by you', check: false }
+  if (field.origin === 'missing') return { tone: 'error', label: 'Not found', check: true }
+  if (conflict || field.source?.confidence == null || field.source.confidence < 0.9)
+    return { tone: 'warning', label: 'Please check', check: true }
+  return { tone: 'neutral', label: 'Read from document', check: false }
+}
+
 type History = {
   id: string
   version_id: string
@@ -57,6 +67,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
     [fieldKey, setFieldKey] = useState(''),
     [selectedSource, setSelectedSource] = useState<string | null>(null),
     [alternativeSource, setAlternativeSource] = useState<OcrSource | null>(null),
+    [onlyCheck, setOnlyCheck] = useState(false),
     [reviewHistory, setReviewHistory] = useState<
       {
         revision: number
@@ -181,6 +192,15 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
     eligible = version?.state === 'READY' && version.scan_result === 'clean'
   const page = result?.data.pages.find((p) => p.number === selectedPage),
     source = alternativeSource || result?.data.fields.find((f) => f.key === selectedSource)?.source
+  const states = new Map(
+    (result?.data.fields || []).map((field) => [
+      field.key,
+      fieldState(field, corrections, Boolean(result?.data.multiEngine?.fields.some((item) => item.field === field.key && item.outcome === 'CONFLICT'))),
+    ])
+  )
+  const toCheck = [...states.values()].filter((state) => state.check).length
+  const confirmed = ['STUDENT_CONFIRMED', 'HUMAN_REVIEWED'].includes(result?.reviewStatus || '')
+  const step = !eligible ? 1 : !result ? 2 : confirmed ? 4 : 3
   return (
     <div className="workspace-page">
       <header className="workspace-title">
@@ -200,7 +220,15 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
           {error}
         </p>
       )}
-      {message && <p role="status">{message}</p>}
+      {message && <p role="status" className="doc-note success">{message}</p>}
+      <ol className="doc-steps" aria-label="Document progress">
+        {['Security check', 'Read the document', 'Check and confirm'].map((label, index) => (
+          <li key={label} className={step > index + 1 ? 'done' : step === index + 1 ? 'current' : ''} aria-current={step === index + 1 ? 'step' : undefined}>
+            <span aria-hidden="true">{step > index + 1 ? '✓' : index + 1}</span>
+            {label}
+          </li>
+        ))}
+      </ol>
       {failedSecurityVersion && <section className="workspace-panel" aria-label="Security scan recovery">
         <h2>Security scan could not complete</h2>
         <p>The document remains inaccessible. Retry the security scan when the scanning service is available; OCR and preview remain blocked until a clean result.</p>
@@ -220,7 +248,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
               void action(result ? 'reprocess' : 'extract-with-language', { language: ocrLanguage })
             }
           >
-            {result ? 'Reprocess document' : 'Extract information'}
+            {result ? 'Read document again' : 'Extract information'}
           </button>
           <label htmlFor="ocr-language">Printed document language</label>
           <select
@@ -378,7 +406,19 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
             </section>
             <div className="ocr-review-content">
             <section className="workspace-panel">
-              <h2>Extracted information</h2>
+              <h2>Check your details</h2>
+              <p className="section-description">Compare each value with your document, fix anything wrong, then confirm.</p>
+              {result.data.fields.length > 0 && (
+                <div className="doc-summary" role="status">
+                  <strong>{toCheck > 0 ? `${toCheck} of ${result.data.fields.length} details need your attention` : `${result.data.fields.length} details read. Please verify them before confirming.`}</strong>
+                  {toCheck > 0 && (
+                    <label className="ws-checkbox-row">
+                      <input type="checkbox" checked={onlyCheck} onChange={(event) => setOnlyCheck(event.target.checked)} />
+                      Show only these
+                    </label>
+                  )}
+                </div>
+              )}
               <div className="ws-field">
                 <label htmlFor="review-document-category">Review document category</label>
                 <select
@@ -445,9 +485,15 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
               {result.data.fields.map((f) => {
                 const FieldControl = /summary|Text$/.test(f.key) || (f.normalized?.length || 0) > 160 ? 'textarea' : 'input'
                 const compared = (result.effective || result.data).profileComparisons.find((c) => c.field === f.key)
+                const state = states.get(f.key)!
+                // Edited fields stay visible so the filter never hides one while it is being typed in.
+                if (onlyCheck && toCheck > 0 && !state.check && !Object.hasOwn(corrections, f.key)) return null
                 return (
-                  <div className="ocr-field" key={f.key}>
-                    <label htmlFor={`ocr-${f.key}`}>{f.label}</label>
+                  <div className={`ocr-field ${state.tone}`} key={f.key}>
+                    <div className="ocr-field-head">
+                      <label htmlFor={`ocr-${f.key}`}>{f.label}</label>
+                      <span className={`doc-badge ${state.tone}`}>{state.label}</span>
+                    </div>
                     <FieldControl
                       id={`ocr-${f.key}`}
                       value={
@@ -563,7 +609,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                   </div>
                 )
               })}
-              <div className="button-row">
+              <div className="button-row doc-actions">
                 <button
                   className="ws-button secondary"
                   disabled={busy || !result.currentVersion}
