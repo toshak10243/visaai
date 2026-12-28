@@ -1219,3 +1219,10 @@ svg {
 .workspace-shell .knowledge-answer { margin: 12px 0 0; padding: 12px 16px; border-left: 3px solid #2563EB; border-radius: 6px; background: #EFF6FF; white-space: pre-wrap; overflow-wrap: anywhere; }
 .workspace-shell .knowledge-answer small { display: block; margin-top: 8px; color: var(--color-text-secondary); }
 #knowledge-question { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: 8px; background: white; }
+
+/* Programme discovery: one clear action and scannable cards. */
+.workspace-shell .discovery-start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-color: #2563EB; background: #EFF6FF; }
+.workspace-shell .programme-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.workspace-shell .programme-facts div { padding: 10px 12px; border-radius: 8px; background: #F5F7FB; }
+.workspace-shell .programme-facts dt { font-size: 12px; color: var(--color-text-secondary); }
+.workspace-shell .programme-facts dd { margin-top: 4px; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }

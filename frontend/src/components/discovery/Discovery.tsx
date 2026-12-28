@@ -400,10 +400,7 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
         <div>
           <p className="ws-eyebrow">STUDY DISCOVERY</p>
           <h1>{detail ? detail.title : 'Find a programme that fits your goals'}</h1>
-          <p>
-            Independent discovery with published sources, clear requirements and transparent profile
-            alignment.
-          </p>
+          <p>Browse universities below, or let us pick the ones that fit your profile.</p>
         </div>
         <Link className="ws-text-button" href="/universities/legacy">
           Previous shortlist
@@ -464,9 +461,20 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
               </button>
             ))}
           </nav>
+          {tab === 'discover' && student && !run && (
+            <section className="workspace-panel discovery-start" aria-label="Get your matches">
+              <div>
+                <h2>Which programmes suit you?</h2>
+                <p>We compare your profile with each programme. You can change preferences below.</p>
+              </div>
+              <button className="ws-button" disabled={busy} onClick={generate}>
+                {busy ? 'Working…' : 'Show my matches'}
+              </button>
+            </section>
+          )}
           {tab === 'discover' && student && (
-            <details className="workspace-panel" open={!run}>
-              <summary>Study preferences</summary>
+            <details className="workspace-panel">
+              <summary>Change my preferences (optional)</summary>
               <p>
                 Existing profile information is reused; confirm the prefilled budget period. Confirm
                 OCR corrections in Documents and explicitly reconcile them into your profile before
@@ -958,13 +966,24 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
                       <Link href={`/universities/${item.id}`}>{item.title}</Link>
                     </h2>
                     <p>{item.university}</p>
-                    <p className="ws-muted">
-                      {item.level} ·{' '}
-                      {item.facts.durationMonths
-                        ? `${item.facts.durationMonths} months`
-                        : 'Duration unavailable'}
-                    </p>
-                    <p>{fee(item)}</p>
+                    <dl className="programme-facts">
+                      <div>
+                        <dt>Tuition fee</dt>
+                        <dd>{item.facts.tuition ? fee(item) : 'Not published yet'}</dd>
+                      </div>
+                      <div>
+                        <dt>Duration</dt>
+                        <dd>{item.facts.durationMonths ? `${item.facts.durationMonths} months` : 'Not published yet'}</dd>
+                      </div>
+                      <div>
+                        <dt>English test</dt>
+                        <dd>{item.facts.english.length ? item.facts.english.map((e) => e.test).join(', ') : 'Not published yet'}</dd>
+                      </div>
+                      <div>
+                        <dt>Intake</dt>
+                        <dd>{item.facts.intakes.length ? item.facts.intakes.map((n) => n.month).join(', ') : 'Not published yet'}</dd>
+                      </div>
+                    </dl>
                     {item.archived && (
                       <p className="discovery-warning">Archived · retained on your shortlist</p>
                     )}
@@ -996,9 +1015,7 @@ export default function Discovery({ programmeId }: { programmeId?: string }) {
                         </details>
                       </>
                     )}
-                    <p className="ws-muted">
-                      Verified {item.facts.verifiedOn} · revision {item.revision}
-                    </p>
+                    <p className="ws-muted">Checked on {item.facts.verifiedOn}</p>
                     <details>
                       <summary>Programme details & official sources</summary>
                       <Facts item={item} />
