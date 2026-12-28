@@ -1135,6 +1135,21 @@ CREATE TABLE public.ocr_ai_usage (
 
 
 --
+-- Name: partner_universities; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.partner_universities (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    name character varying(200) NOT NULL,
+    country character(2) NOT NULL,
+    active boolean DEFAULT true NOT NULL,
+    created_by uuid NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT partner_universities_country_check CHECK ((country = ANY (ARRAY['CA'::bpchar, 'IE'::bpchar, 'AE'::bpchar, 'AU'::bpchar, 'GB'::bpchar])))
+);
+
+
+--
 -- Name: payments; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1574,6 +1589,24 @@ CREATE TABLE public.student_profiles (
     "portfolioStep" integer DEFAULT 1 NOT NULL,
     "portfolioCompletedAt" timestamp with time zone,
     "portfolioSummary" jsonb
+);
+
+
+--
+-- Name: study_route_selections; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.study_route_selections (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    student_id uuid NOT NULL,
+    revision integer NOT NULL,
+    route character varying(10) NOT NULL,
+    partner_university_id uuid,
+    service_fee_inr integer NOT NULL,
+    visa_fee_inr integer NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT study_route_selections_check CHECK ((((route)::text = 'partner'::text) = (partner_university_id IS NOT NULL))),
+    CONSTRAINT study_route_selections_route_check CHECK (((route)::text = ANY ((ARRAY['partner'::character varying, 'own'::character varying])::text[])))
 );
 
 
@@ -2492,6 +2525,22 @@ ALTER TABLE ONLY public.ocr_ai_usage
 
 
 --
+-- Name: partner_universities partner_universities_country_name_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.partner_universities
+    ADD CONSTRAINT partner_universities_country_name_key UNIQUE (country, name);
+
+
+--
+-- Name: partner_universities partner_universities_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.partner_universities
+    ADD CONSTRAINT partner_universities_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: stakeholder_workflow_events stakeholder_workflow_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2625,6 +2674,22 @@ ALTER TABLE ONLY public.student_profile_preferences
 
 ALTER TABLE ONLY public.student_profile_preferences
     ADD CONSTRAINT "student_profile_preferences_userId_position_key" UNIQUE ("userId", "position");
+
+
+--
+-- Name: study_route_selections study_route_selections_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.study_route_selections
+    ADD CONSTRAINT study_route_selections_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: study_route_selections study_route_selections_student_id_revision_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.study_route_selections
+    ADD CONSTRAINT study_route_selections_student_id_revision_key UNIQUE (student_id, revision);
 
 
 --
@@ -4086,6 +4151,14 @@ ALTER TABLE ONLY public.ocr_ai_usage
 
 
 --
+-- Name: partner_universities partner_universities_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.partner_universities
+    ADD CONSTRAINT partner_universities_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
 -- Name: stakeholder_workflow_events stakeholder_workflow_events_actor_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -4163,6 +4236,22 @@ ALTER TABLE ONLY public.student_profile_personal
 
 ALTER TABLE ONLY public.student_profile_preferences
     ADD CONSTRAINT "student_profile_preferences_userId_fkey" FOREIGN KEY ("userId") REFERENCES public.users(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: study_route_selections study_route_selections_partner_university_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.study_route_selections
+    ADD CONSTRAINT study_route_selections_partner_university_id_fkey FOREIGN KEY (partner_university_id) REFERENCES public.partner_universities(id);
+
+
+--
+-- Name: study_route_selections study_route_selections_student_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.study_route_selections
+    ADD CONSTRAINT study_route_selections_student_id_fkey FOREIGN KEY (student_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
 --

@@ -1230,3 +1230,9 @@ svg {
 .workspace-shell .visa-step-help { margin: 4px 0 20px; color: #52637a; }
 .workspace-shell .visa-step-actions { margin-top: 24px; padding-top: 18px; border-top: 1px solid #dfe6f0; }
 .workspace-shell nav.discovery-tabs[aria-label='Assessment steps'] { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+/* My route: two equal choices side by side, stacked on small screens */
+.workspace-shell .route-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.workspace-shell .route-grid ul { margin: 12px 0 20px; padding-left: 18px; list-style: disc; line-height: 1.7; }
+.workspace-shell .route-grid label { display: block; margin-bottom: 14px; }
+.workspace-shell .route-price { font-size: 26px; font-weight: 700; color: #1b3a6b; }
+.workspace-shell .route-current { color: #142c50; background: #f1f5fb; border-color: #ccd8e9; }

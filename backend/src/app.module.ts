@@ -7,6 +7,7 @@ import { ConsultantModule } from './modules/consultants/consultant.module';
 import { NotificationModule } from './modules/notifications/notification.module';
 import { ProgrammeApplicationModule } from './modules/programme-applications/programme-application.module';
 import { ShortlistModule } from './modules/shortlisting/shortlist.module';
+import { StudyRouteModule } from './modules/study-route/study-route.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
@@ -54,6 +55,7 @@ import { EligibilityModule } from './modules/eligibility/eligibility.module';
     ConsultantModule,
     NotificationModule,
     WorkflowModule,
+    StudyRouteModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

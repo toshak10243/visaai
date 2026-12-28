@@ -74,6 +74,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
         link('/visa-preparation', 'Visa & financial assessment', 'check'),
         link('/eligibility', 'Programme eligibility', 'check'),
         link('/universities', 'University discovery', 'school'),
+        link('/my-route', 'My route & fees', 'money'),
         link('/applications', 'Applications & offers', 'document'),
         link('/interviews', 'Mock interview', 'mic'),
         link('/sop-lor', 'SOP & LOR', 'document'),

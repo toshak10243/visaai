@@ -1,5 +1,6 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import Script from 'next/script'
 import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
@@ -214,6 +215,11 @@ export default function PlansPage() {
           </p>
         </div>
       </header>
+      {/* Old plans stay until payments for the new fees are built (docs/process/PHASE_PLAN.md, P7). */}
+      <p role="status" className="workspace-alert route-current">
+        The plans below are older and are being replaced. See <Link href="/my-route">My route &amp; fees</Link>{' '}
+        for current charges before paying anything.
+      </p>
       {error && <p role="alert">{error}</p>}
       {notice && <p role="status">{notice}</p>}
       <section className="workspace-panel">
