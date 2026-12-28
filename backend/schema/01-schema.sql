@@ -1344,6 +1344,37 @@ CREATE TABLE public.scholarships (
 
 
 --
+-- Name: service_partners; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.service_partners (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    service character varying(20) NOT NULL,
+    name character varying(200) NOT NULL,
+    active boolean DEFAULT true NOT NULL
+);
+
+
+--
+-- Name: service_requests; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.service_requests (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    student_id uuid NOT NULL,
+    service character varying(20) NOT NULL,
+    details character varying(1000) DEFAULT ''::character varying NOT NULL,
+    status character varying(20) DEFAULT 'requested'::character varying NOT NULL,
+    partner_id uuid,
+    consent_text character varying(600) NOT NULL,
+    consent_at timestamp with time zone DEFAULT now() NOT NULL,
+    staff_note character varying(1000),
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT service_requests_status_check CHECK (((status)::text = ANY ((ARRAY['requested'::character varying, 'shared'::character varying, 'done'::character varying, 'closed'::character varying, 'withdrawn'::character varying])::text[])))
+);
+
+
+--
 -- Name: sop_records; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2665,6 +2696,30 @@ ALTER TABLE ONLY public.scholarship_listings
 
 
 --
+-- Name: service_partners service_partners_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.service_partners
+    ADD CONSTRAINT service_partners_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: service_partners service_partners_service_name_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.service_partners
+    ADD CONSTRAINT service_partners_service_name_key UNIQUE (service, name);
+
+
+--
+-- Name: service_requests service_requests_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.service_requests
+    ADD CONSTRAINT service_requests_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: stakeholder_workflow_events stakeholder_workflow_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -3460,6 +3515,13 @@ CREATE UNIQUE INDEX programme_shortlist_owner_scope ON public.programme_shortlis
 --
 
 CREATE UNIQUE INDEX razorpay_checkout_request ON public.razorpay_checkouts USING btree ("userId", "requestKey");
+
+
+--
+-- Name: service_request_open; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX service_request_open ON public.service_requests USING btree (student_id, service) WHERE ((status)::text = ANY ((ARRAY['requested'::character varying, 'shared'::character varying])::text[]));
 
 
 --
@@ -4334,6 +4396,22 @@ ALTER TABLE ONLY public.ocr_ai_usage
 
 ALTER TABLE ONLY public.partner_universities
     ADD CONSTRAINT partner_universities_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- Name: service_requests service_requests_partner_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.service_requests
+    ADD CONSTRAINT service_requests_partner_id_fkey FOREIGN KEY (partner_id) REFERENCES public.service_partners(id);
+
+
+--
+-- Name: service_requests service_requests_student_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.service_requests
+    ADD CONSTRAINT service_requests_student_id_fkey FOREIGN KEY (student_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
 --

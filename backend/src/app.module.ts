@@ -7,6 +7,7 @@ import { ConsultantModule } from './modules/consultants/consultant.module';
 import { NotificationModule } from './modules/notifications/notification.module';
 import { ProgrammeApplicationModule } from './modules/programme-applications/programme-application.module';
 import { ShortlistModule } from './modules/shortlisting/shortlist.module';
+import { ServiceRequestModule } from './modules/service-requests/service-requests';
 import { ScholarshipListingModule } from './modules/scholarship-listings/scholarship-listings';
 import { WritingModule } from './modules/writing/writing.module';
 import { LeadsModule } from './modules/leads/leads.module';
@@ -62,6 +63,7 @@ import { EligibilityModule } from './modules/eligibility/eligibility.module';
     LeadsModule,
     WritingModule,
     ScholarshipListingModule,
+    ServiceRequestModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

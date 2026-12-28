@@ -25,6 +25,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
         items: [
           link('/dashboard', 'Overview', 'home'),
           link('/leads', 'Leads & enquiries', 'bell'),
+          link('/service-requests', 'Student requests', 'check'),
           link('/scholarships', 'Scholarships', 'school'),
           link('/reviews', 'Document reviews', 'check'),
           link('/sop-lor', 'SOP, LOR & CV reviews', 'document'),
@@ -89,7 +90,8 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
     {
       label: 'Finance',
       items: [
-        link('/education-loan', 'Education loan', 'money'),
+        link('/education-loan', 'Loan & forex help', 'money'),
+        link('/visa-partner', 'Visa filing help', 'document'),
         link('/gic', 'GIC assistance', 'money'),
         link('/university-fees', 'University fee payments', 'money'),
       ],
