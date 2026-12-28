@@ -36,11 +36,27 @@ export class KnowledgeService {
   // Ordinary private indexing stays disabled until security/owner approval.
   // Synthetic-only activation is explicit, non-production, acceptance-mode and
   // reserved verified account scoped; never infer consent from upload/OCR.
+  // The local owner may additionally opt named accounts in (non-production only).
+  private localOwners() {
+    return (process.env.KNOWLEDGE_LOCAL_OWNER_EMAILS || "")
+      .split(",")
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean);
+  }
   private enabled() {
     return (
       process.env.NODE_ENV !== "production" &&
       process.env.LOCAL_OCR_ACCEPTANCE === "true" &&
-      process.env.KNOWLEDGE_SYNTHETIC_ENABLED === "true"
+      (process.env.KNOWLEDGE_SYNTHETIC_ENABLED === "true" ||
+        this.localOwners().length > 0)
+    );
+  }
+  private allowed(email: string) {
+    const value = email.toLowerCase();
+    return (
+      this.localOwners().includes(value) ||
+      (process.env.KNOWLEDGE_SYNTHETIC_ENABLED === "true" &&
+        value.endsWith("@example.test"))
     );
   }
   async onModuleInit() {
@@ -63,10 +79,7 @@ export class KnowledgeService {
       [owner],
     );
     if (!account) throw new NotFoundException("Knowledge not found");
-    if (
-      !this.enabled() ||
-      !account.email.toLowerCase().endsWith("@example.test")
-    )
+    if (!this.enabled() || !this.allowed(account.email))
       throw new ForbiddenException(
         "Private knowledge indexing is disabled pending approval",
       );

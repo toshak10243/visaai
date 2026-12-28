@@ -1,5 +1,9 @@
 # Current recovery checkpoint
 
+## Owner-approved local document search - 28 December 2026
+
+The owner approved local indexing/search for their own account on this machine, superseding the earlier "real indexing OFF" statement for that account only. `KNOWLEDGE_LOCAL_OWNER_EMAILS` (untracked `backend/.env`) lists allowed accounts; per-document consent, confirmation, encryption and non-production/acceptance-mode gates remain. External generation stays OFF. Start the embedding worker with `python scripts/knowledge-local.py start`. Legal approval is still required before any hosted use. Also delivered: document screen UX, shared button/spacing styles, header-line location parsing.
+
 ## Phase 1-3 closure pass - 28 December 2026
 
 Owner asked to close Phases 1-6.6 in order and to push tested changes. Phase 1: proxy-aware rate limiting (`TRUST_PROXY_HOPS`), auth test types and email text fixed; Google linking/login, reset email and legal approval await the owner. Phase 2: 28 isolated, 23 HTTP, 27 settings and 17 unit checks passed; manual walkthrough awaits the owner. Phase 3: 43 vault and 34 live ClamAV checks and the isolated restore drill passed; `scripts/backup-local.py` added (keys are not copied). Off-host backup, scheduling, monitoring and production storage remain open. Compose changes are untested.

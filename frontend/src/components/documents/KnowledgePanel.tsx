@@ -8,11 +8,35 @@ type Status = {
   authorized?: boolean;
   job?: { state: string; attempts: number } | null;
 };
+type Answer = {
+  status: string;
+  evidence?: { text: string; page?: number | null }[];
+};
 export function KnowledgePanel({ documentId }: { documentId: string }) {
   const [status, setStatus] = useState<Status | null>(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
-    [consent, setConsent] = useState(false);
+    [consent, setConsent] = useState(false),
+    [question, setQuestion] = useState(""),
+    [answer, setAnswer] = useState<Answer | null>(null);
+  async function ask(event: React.FormEvent) {
+    event.preventDefault();
+    if (!question.trim()) return;
+    setBusy(true);
+    setError("");
+    setAnswer(null);
+    try {
+      const response = await api.post<Answer>(
+        `/documents/${documentId}/knowledge/retrieve`,
+        { query: question.trim(), mode: "hybrid", purpose: "future-interview" },
+      );
+      setAnswer(response.data);
+    } catch (e) {
+      setError(apiErrorMessage(e, "Could not search this document."));
+    } finally {
+      setBusy(false);
+    }
+  }
   async function refresh() {
     try {
       setStatus(
@@ -52,10 +76,11 @@ export function KnowledgePanel({ documentId }: { documentId: string }) {
   if (!status) return null;
   return (
     <section className="workspace-panel" aria-labelledby="knowledge-heading">
-      <h2 id="knowledge-heading">Related information</h2>
+      <h2 id="knowledge-heading">Ask about this document</h2>
       <p>
-        Document review and confirmation work independently from
-        related-information search. Nothing is sent to an external AI provider.
+        Ask a question and see the matching lines from your confirmed
+        document. Search runs on this computer only and does not write answers
+        of its own.
       </p>
       {status.availability === "DISABLED" ? (
         <p>
@@ -64,55 +89,93 @@ export function KnowledgePanel({ documentId }: { documentId: string }) {
         </p>
       ) : (
         <>
-          <p>
-            Local synthetic acceptance mode. This feature is not enabled for
-            real student documents.
-          </p>
-          <label className="ws-field">
-            <span>
-              <input
-                type="checkbox"
-                checked={consent}
-                onChange={(e) => setConsent(e.target.checked)}
-              />{" "}
-              Allow this confirmed specimen to be used in local
-              related-information search.
-            </span>
-          </label>
-          <div className="button-row">
-            <button
-              className="ws-button"
-              disabled={busy || !consent}
-              onClick={() => void action("authorize")}
-            >
-              Allow local document search
-            </button>
-            <button
-              className="ws-button"
-              disabled={busy || !status.authorized}
-              onClick={() => void action("index")}
-            >
-              Prepare related information
-            </button>
-            <button
-              className="ws-button"
-              disabled={busy || !status.authorized}
-              onClick={() => void action("revoke")}
-            >
-              Remove search authorization
-            </button>
-            <button
-              className="ws-button"
-              disabled={busy}
-              onClick={() => void refresh()}
-            >
-              Refresh availability
-            </button>
-          </div>
+          {!status.authorized ? (
+            <>
+              <label className="ws-checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                />
+                Allow search inside this confirmed document
+              </label>
+              <div className="button-row">
+                <button
+                  className="ws-button"
+                  disabled={busy || !consent}
+                  onClick={() => void action("authorize")}
+                >
+                  Allow local document search
+                </button>
+              </div>
+            </>
+          ) : status.job?.state === "ready" ? (
+            <form onSubmit={(event) => void ask(event)}>
+              <label className="ws-field" htmlFor="knowledge-question">
+                Your question
+                <input
+                  id="knowledge-question"
+                  value={question}
+                  maxLength={300}
+                  placeholder="For example: Does the candidate know Python?"
+                  onChange={(e) => setQuestion(e.target.value)}
+                />
+              </label>
+              <div className="button-row">
+                <button className="ws-button" disabled={busy || !question.trim()}>
+                  {busy ? "Searching..." : "Ask"}
+                </button>
+              </div>
+            </form>
+          ) : null}
+          {answer && (
+            <div role="status">
+              {answer.status === "STRUCTURED_SERVICE_REQUIRED" ? (
+                <p>Exact numbers and identifiers are in the details list above.</p>
+              ) : !answer.evidence?.length ? (
+                <p>
+                  No matching line was found. Try shorter words from the
+                  document, such as a skill, subject or organisation name.
+                </p>
+              ) : (
+                answer.evidence.map((item, index) => (
+                  <blockquote key={index} className="knowledge-answer">
+                    {item.text}
+                    {item.page ? <small>Page {item.page}</small> : null}
+                  </blockquote>
+                ))
+              )}
+            </div>
+          )}
+          {status.authorized && (
+            <div className="button-row">
+              <button
+                className="ws-text-button"
+                disabled={busy}
+                onClick={() => void action("index")}
+              >
+                Prepare search again
+              </button>
+              <button
+                className="ws-text-button"
+                disabled={busy}
+                onClick={() => void action("revoke")}
+              >
+                Turn off search for this document
+              </button>
+              <button
+                className="ws-text-button"
+                disabled={busy}
+                onClick={() => void refresh()}
+              >
+                Refresh
+              </button>
+            </div>
+          )}
           <p role="status">
             {status.job
-              ? `Preparation: ${status.job.state}`
-              : "Related information has not been prepared."}
+              ? `Search preparation: ${status.job.state}`
+              : "Search has not been prepared for this document."}
           </p>
         </>
       )}

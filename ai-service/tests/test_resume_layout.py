@@ -89,3 +89,10 @@ def test_coordinate_order_and_final_candidates():
 def test_derived_month_boundaries(intervals,expected):
     records=[ResumeRecord(startMonth=a,endMonth=b,current=current,source=Source(text='Synthetic dates',method='fixture')) for a,b,current in intervals]
     assert union_months(records,'2025-02-12')==expected
+
+
+def test_header_location_after_job_title_on_the_same_line():
+    result = analyze(pdf_fixture('Nora Example\nSoftware Developer | Jaipur, Rajasthan\nnora@example.test\nSUMMARY\nBuilds reliable systems.\nSKILLS\nPython, SQL\nEXPERIENCE\nCompany: Example Systems\nRole: Engineer\n01 2020 - Present\nEDUCATION\nExample College'), 'resume')
+    fields = {field['key']: field for field in result['fields']}
+    assert fields['location']['original'] == 'Jaipur, Rajasthan'
+    assert fields['designation']['original'] == 'Software Developer'

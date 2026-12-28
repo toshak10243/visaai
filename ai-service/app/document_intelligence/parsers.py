@@ -860,7 +860,7 @@ def structured(pages, selected, extra_tables=None):
                     fields.remove(current)
                     add('fullName', name, header[0])
                     finding('resume.header-candidate', 'fullName', 'Unlabelled name candidate from resume header; confirm against the original.', header[0])
-                add('designation', header[1].text.strip()[:500], header[1])
+                add('designation', header[1].text.split('|')[0].strip()[:500], header[1])
         for key, pattern in [('email', r'[A-Za-z0-9.!#$%&\x27*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'),
                              ('phone', r'(?<!\d)(?:\+\d{1,3}[ -]?)?\d{10}(?!\d)')]:
             current = next((f for f in fields if f.key == key), None)
@@ -869,9 +869,11 @@ def structured(pages, selected, extra_tables=None):
                 if len({value for value, _ in candidates}) == 1:
                     fields.remove(current)
                     add(key, candidates[0][0], candidates[0][1])
-        for line in header[2:]:
+        for index, line in enumerate(header[1:], 1):
             # Printed city/region pair before a contact separator; no geocoding or country inference.
-            match = re.match(r"^\s*([^\W\d_][\w .'-]{1,60},\s*[^\W\d_][\w .'-]{1,60})(?=\s*\||\s*$)", line.text)
+            # The second line usually starts with a job title, so there the pair must follow a separator.
+            pair = r"([^\W\d_][\w .'-]{1,60},\s*[^\W\d_][\w .'-]{1,60})(?=\s*\||\s*$)"
+            match = re.search(r"\|\s*" + pair, line.text) if index == 1 else re.match(r"^\s*" + pair, line.text)
             location = next((f for f in fields if f.key == 'location'), None)
             if match and ('|' in line.text or re.search(r'(?i)\b(?:location|address)\b',line.text)) and location is not None and location.original is None:
                 fields.remove(location)

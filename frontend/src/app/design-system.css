@@ -1198,3 +1198,24 @@ svg {
 .workspace-shell .doc-toolbar { align-items: center; gap: 12px; margin-bottom: 12px; }
 .workspace-shell .doc-row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 900px) { .workspace-shell .doc-actions { position: static; } .workspace-shell .ocr-field input { min-height: 44px; } }
+
+/* Global spacing and button consistency for every signed-in page. */
+.workspace-shell .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+.workspace-shell .section-row > .button-row, .workspace-shell .workspace-title > .button-row, .workspace-shell .doc-actions.button-row { margin-top: 0; }
+.workspace-shell .ws-text-button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 14px; border: 1px solid var(--color-border-strong); border-radius: 8px; background: white; color: #1B3A6B; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.workspace-shell .ws-text-button:hover:not(:disabled) { border-color: #2563EB; background: #EFF6FF; color: #1D4ED8; }
+.workspace-shell .ws-button { border-radius: 8px; gap: 8px; }
+.workspace-shell .ws-button:focus-visible, .workspace-shell .ws-text-button:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+.workspace-shell .workspace-panel { margin-bottom: 20px; }
+.workspace-shell .workspace-panel > * + .ws-field, .workspace-shell .workspace-panel > .ws-field + * { margin-top: 16px; }
+.workspace-shell .ocr-review-content .workspace-panel { margin-bottom: 0; }
+.workspace-shell .preview-toolbar { padding: 8px 0 12px; }
+.workspace-shell .preview-toolbar .ws-button { min-height: 36px; padding: 6px 14px; }
+.workspace-shell .original-preview { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.workspace-shell .original-preview > img, .workspace-shell .original-preview > div:not(.button-row) { align-self: stretch; }
+.workspace-shell .ocr-original .original-preview > h3 { display: none; }
+.workspace-shell .ocr-original > h2 { margin-bottom: 12px; }
+@media (max-width: 900px) { .workspace-shell .ws-text-button, .workspace-shell .preview-toolbar .ws-button { min-height: 44px; } }
+.workspace-shell .knowledge-answer { margin: 12px 0 0; padding: 12px 16px; border-left: 3px solid #2563EB; border-radius: 6px; background: #EFF6FF; white-space: pre-wrap; overflow-wrap: anywhere; }
+.workspace-shell .knowledge-answer small { display: block; margin-top: 8px; color: var(--color-text-secondary); }
+#knowledge-question { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: 8px; background: white; }

@@ -135,7 +135,7 @@ export function DocumentOriginal({
             <p role="status">Rendering private PDF page…</p>
           ) : (
             <div>
-              <div className="button-row" aria-label="Image magnification">
+              <div className="button-row preview-toolbar" aria-label="Image magnification">
                 <button
                   type="button"
                   className="ws-button secondary"
