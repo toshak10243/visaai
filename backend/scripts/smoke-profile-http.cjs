@@ -7,7 +7,7 @@ const {hashPassword}=require('../dist/auth/passwords');
  const db=new Client({host:process.env.DB_HOST||'localhost',port:Number(process.env.DB_PORT||5432),user:process.env.DB_USERNAME,password:process.env.DB_PASSWORD,database:process.env.DB_NAME});await db.connect();
  const ids=[randomUUID(),randomUUID()];let checks=0;
  const call=async(path,method='GET',body,token,expected=200)=>{
-  const r=await fetch('http://localhost:4000/api/v1'+path,{method,headers:{Origin:process.env.FRONTEND_URL||'http://localhost:3000',...(token?{Authorization:'Bearer '+token}:{}),...(body instanceof FormData?{}:{'Content-Type':'application/json'})},...(body===undefined?{}:{body:body instanceof FormData?body:JSON.stringify(body)})});
+  const r=await fetch('http://localhost:4000/api/v1'+path,{method,headers:{Origin:process.env.FRONTEND_URL||'http://localhost:3001',...(token?{Authorization:'Bearer '+token}:{}),...(body instanceof FormData?{}:{'Content-Type':'application/json'})},...(body===undefined?{}:{body:body instanceof FormData?body:JSON.stringify(body)})});
   assert.equal(r.status,expected,path+' returned '+r.status);checks++;return r;
  };
  try{
