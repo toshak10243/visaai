@@ -24,6 +24,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
         label: 'Review workspace',
         items: [
           link('/dashboard', 'Overview', 'home'),
+          link('/leads', 'Leads & enquiries', 'bell'),
           link('/reviews', 'Document reviews', 'check'),
           link(
             '/consultants',

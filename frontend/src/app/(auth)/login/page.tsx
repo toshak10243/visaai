@@ -265,9 +265,15 @@ export default function LoginPage() {
         <p className="mt-1 text-center text-xs text-text-muted">
           Don&apos;t have an account yet?{' '}
           <Link href="/register" className="font-semibold text-primary hover:underline">
-            Create an DigiAbroad account
+            Create a DigiAbroad account
           </Link>
         </p>
+      <p className="mt-2 text-center text-sm">
+        Not sure where to start?{' '}
+        <Link href="/talk-to-expert" className="font-semibold text-primary hover:underline">
+          Talk to an expert
+        </Link>
+      </p>
       </form>
 
       {/* Divider */}

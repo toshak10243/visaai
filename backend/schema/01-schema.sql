@@ -1072,6 +1072,43 @@ CREATE TABLE public.knowledge_jobs (
 
 
 --
+-- Name: lead_notes; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.lead_notes (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    lead_id uuid NOT NULL,
+    author_id uuid NOT NULL,
+    note character varying(2000) NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+--
+-- Name: leads; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.leads (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    name character varying(120) NOT NULL,
+    phone character varying(20) NOT NULL,
+    email character varying(200),
+    country character(2),
+    intake character varying(60),
+    message character varying(1000),
+    source character varying(20) NOT NULL,
+    status character varying(20) DEFAULT 'new'::character varying NOT NULL,
+    mentor_id uuid,
+    consent_at timestamp with time zone NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT leads_country_check CHECK ((country = ANY (ARRAY['CA'::bpchar, 'IE'::bpchar, 'AE'::bpchar, 'AU'::bpchar, 'GB'::bpchar]))),
+    CONSTRAINT leads_source_check CHECK (((source)::text = ANY ((ARRAY['website'::character varying, 'referral'::character varying, 'social'::character varying, 'partner'::character varying, 'seminar'::character varying])::text[]))),
+    CONSTRAINT leads_status_check CHECK (((status)::text = ANY ((ARRAY['new'::character varying, 'contacted'::character varying, 'serious'::character varying, 'closed'::character varying])::text[])))
+);
+
+
+--
 -- Name: ocr_ai_consents; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2485,6 +2522,22 @@ ALTER TABLE ONLY public.knowledge_jobs
 
 
 --
+-- Name: lead_notes lead_notes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.lead_notes
+    ADD CONSTRAINT lead_notes_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: leads leads_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.leads
+    ADD CONSTRAINT leads_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: ocr_ai_consents ocr_ai_consents_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -3194,6 +3247,13 @@ CREATE INDEX knowledge_indexes_owner ON public.knowledge_indexes USING btree (ow
 --
 
 CREATE INDEX knowledge_jobs_pending ON public.knowledge_jobs USING btree (state, available_at);
+
+
+--
+-- Name: leads_recent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX leads_recent ON public.leads USING btree (status, created_at DESC);
 
 
 --
@@ -4100,6 +4160,30 @@ ALTER TABLE ONLY public.knowledge_jobs
 
 ALTER TABLE ONLY public.knowledge_jobs
     ADD CONSTRAINT knowledge_jobs_owner_id_fkey FOREIGN KEY (owner_id) REFERENCES public.users(id);
+
+
+--
+-- Name: lead_notes lead_notes_author_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.lead_notes
+    ADD CONSTRAINT lead_notes_author_id_fkey FOREIGN KEY (author_id) REFERENCES public.users(id);
+
+
+--
+-- Name: lead_notes lead_notes_lead_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.lead_notes
+    ADD CONSTRAINT lead_notes_lead_id_fkey FOREIGN KEY (lead_id) REFERENCES public.leads(id) ON DELETE CASCADE;
+
+
+--
+-- Name: leads leads_mentor_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.leads
+    ADD CONSTRAINT leads_mentor_id_fkey FOREIGN KEY (mentor_id) REFERENCES public.users(id) ON DELETE SET NULL;
 
 
 --
