@@ -1,5 +1,9 @@
 # Current recovery checkpoint
 
+## Phase 1-3 closure pass - 28 December 2026
+
+Owner asked to close Phases 1-6.6 in order and to push tested changes. Phase 1: proxy-aware rate limiting (`TRUST_PROXY_HOPS`), auth test types and email text fixed; Google linking/login, reset email and legal approval await the owner. Phase 2: 28 isolated, 23 HTTP, 27 settings and 17 unit checks passed; manual walkthrough awaits the owner. Phase 3: 43 vault and 34 live ClamAV checks and the isolated restore drill passed; `scripts/backup-local.py` added (keys are not copied). Off-host backup, scheduling, monitoring and production storage remain open. Compose changes are untested.
+
 ## Local data reset - 28 December 2026
 
 On explicit owner instruction, the local `visaai_db` was reduced to the single owner student account; 307 other accounts, their records and local private/upload files were permanently removed. The owner also set a new local password (never record it). This supersedes earlier instructions to preserve old demo records or the previous demo password. No admin or consultant account now exists. Catalogue and visa rules are retained with authorship moved to the owner; the Gemini usage ledger rows are retained likewise. A pre-deletion backup is outside the repository in the owner's user folder.
