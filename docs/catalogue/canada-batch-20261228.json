@@ -1,0 +1,263 @@
+[
+ {
+  "slug": "toronto-master-of-science-in-applied-computing",
+  "university": {
+   "slug": "toronto",
+   "name": "University of Toronto",
+   "country": "CA",
+   "website": "https://www.utoronto.ca"
+  },
+  "campus": {
+   "name": "Toronto",
+   "city": "Toronto"
+  },
+  "facts": {
+   "title": "Master of Science in Applied Computing",
+   "level": "postgraduate",
+   "subject": "Computer Science",
+   "programmeUrl": "https://mscac.utoronto.ca/prospective-students/",
+   "durationMonths": 16,
+   "verifiedOn": "2026-12-28",
+   "staleAfterDays": 30,
+   "requirementsComplete": false,
+   "requirements": [
+    {
+     "key": "academic-review",
+     "field": "manual",
+     "label": "Fall intake only. Fall 2027 applications closed on 1 December 2026. Tuition shown is the published estimate for the September 2026 start. English minimums are set by the School of Graduate Studies and were not reviewed.",
+     "source": "https://mscac.utoronto.ca/prospective-students/"
+    }
+   ],
+   "english": [],
+   "intakes": [
+    {
+     "month": "2027-09",
+     "deadline": "2026-12-01",
+     "source": "https://mscac.utoronto.ca/apply/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://mscac.utoronto.ca/prospective-students/",
+     "retrievedOn": "2026-12-28",
+     "note": "Official programme page."
+    },
+    {
+     "url": "https://mscac.utoronto.ca/apply/",
+     "retrievedOn": "2026-12-28",
+     "note": "Fees, intake and deadline."
+    }
+   ],
+   "applyUrl": "https://admissions.sgs.utoronto.ca/apply/",
+   "tuition": {
+    "amount": 90050,
+    "currency": "CAD",
+    "basis": "programme",
+    "academicYear": "2026-2027",
+    "international": true,
+    "source": "https://mscac.utoronto.ca/apply/"
+   }
+  }
+ },
+ {
+  "slug": "sfu-master-of-professional-computer-science-big-data",
+  "university": {
+   "slug": "sfu",
+   "name": "Simon Fraser University",
+   "country": "CA",
+   "website": "https://www.sfu.ca"
+  },
+  "campus": {
+   "name": "Burnaby or Surrey (confirm)",
+   "city": "Burnaby"
+  },
+  "facts": {
+   "title": "Professional Computer Science (Big Data) Master's",
+   "level": "postgraduate",
+   "subject": "Computer Science",
+   "programmeUrl": "https://www.sfu.ca/fas/study/future-graduates/programs/master-big-data.html",
+   "durationMonths": 16,
+   "verifiedOn": "2026-12-28",
+   "staleAfterDays": 30,
+   "requirementsComplete": false,
+   "requirements": [
+    {
+     "key": "academic-review",
+     "field": "manual",
+     "label": "Completion 16 to 20 months. Delivery campus is not stated; confirm with the university. English: university minimum is IELTS 6.5 with 6.0 in each section and the programme may ask for more.",
+     "source": "https://www.sfu.ca/fas/study/future-graduates/programs/master-big-data.html"
+    }
+   ],
+   "english": [],
+   "intakes": [
+    {
+     "month": "2027-09",
+     "deadline": "2027-01-19",
+     "source": "https://www.sfu.ca/fas/study/future-graduates/programs/master-big-data.html"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.sfu.ca/fas/study/future-graduates/programs/master-big-data.html",
+     "retrievedOn": "2026-12-28",
+     "note": "Big Data stream fees and deadline."
+    },
+    {
+     "url": "https://www.sfu.ca/fas/study/future-graduates/programs/mpcs.html",
+     "retrievedOn": "2026-12-28",
+     "note": "Programme overview."
+    },
+    {
+     "url": "https://www.sfu.ca/gradstudies/apply/applying/gograd.html",
+     "retrievedOn": "2026-12-28",
+     "note": "Application fee."
+    },
+    {
+     "url": "https://www.sfu.ca/gradstudies/apply/applying/requirements.html",
+     "retrievedOn": "2026-12-28",
+     "note": "University English minimums."
+    }
+   ],
+   "applyUrl": "https://www.sfu.ca/gradstudies/apply/applying/gograd.html",
+   "tuition": {
+    "amount": 55424.64,
+    "currency": "CAD",
+    "basis": "programme",
+    "academicYear": "2026-2027",
+    "international": true,
+    "source": "https://www.sfu.ca/fas/study/future-graduates/programs/master-big-data.html"
+   },
+   "applicationFee": {
+    "amount": 160,
+    "currency": "CAD",
+    "source": "https://www.sfu.ca/gradstudies/apply/applying/gograd.html"
+   }
+  }
+ },
+ {
+  "slug": "calgary-master-of-data-science-and-analytics",
+  "university": {
+   "slug": "calgary",
+   "name": "University of Calgary",
+   "country": "CA",
+   "website": "https://www.ucalgary.ca"
+  },
+  "campus": {
+   "name": "Calgary",
+   "city": "Calgary"
+  },
+  "facts": {
+   "title": "Master of Data Science and Analytics",
+   "level": "postgraduate",
+   "subject": "Data Science",
+   "programmeUrl": "https://grad.ucalgary.ca/future-students/graduate/discover-opportunities/explore-programs/data-science-and-analytics-mdsa-course",
+   "durationMonths": 12,
+   "verifiedOn": "2026-12-28",
+   "staleAfterDays": 30,
+   "requirementsComplete": false,
+   "requirements": [
+    {
+     "key": "academic-review",
+     "field": "manual",
+     "label": "GPA 3.0 of 4.0 and a four-year degree with programming, statistics and calculus or linear algebra. Fall intake; international deadline 1 March (year not stated). Tuition is published per course, not as a programme total.",
+     "source": "https://grad.ucalgary.ca/future-students/graduate/discover-opportunities/explore-programs/data-science-and-analytics-mdsa-course"
+    }
+   ],
+   "english": [
+    {
+     "test": "IELTS",
+     "overall": 7.0,
+     "sections": {
+      "listening": 6.5,
+      "reading": 6.5,
+      "writing": 6.5,
+      "speaking": 6.5
+     },
+     "source": "https://calendar.ucalgary.ca/pages/AtZIGQMl4WHoCe2qWSTP"
+    }
+   ],
+   "intakes": [],
+   "sources": [
+    {
+     "url": "https://grad.ucalgary.ca/future-students/graduate/discover-opportunities/explore-programs/data-science-and-analytics-mdsa-course",
+     "retrievedOn": "2026-12-28",
+     "note": "Official programme page."
+    },
+    {
+     "url": "https://grad.ucalgary.ca/future-students/graduate/admissions/how-apply",
+     "retrievedOn": "2026-12-28",
+     "note": "Application fee."
+    },
+    {
+     "url": "https://calendar.ucalgary.ca/pages/AtZIGQMl4WHoCe2qWSTP",
+     "retrievedOn": "2026-12-28",
+     "note": "Faculty of Science English minimums."
+    }
+   ],
+   "applyUrl": "https://grad.ucalgary.ca/future-students/graduate/admissions/how-apply",
+   "applicationFee": {
+    "amount": 145,
+    "currency": "CAD",
+    "source": "https://grad.ucalgary.ca/future-students/graduate/admissions/how-apply"
+   }
+  }
+ },
+ {
+  "slug": "western-master-of-data-analytics",
+  "university": {
+   "slug": "western",
+   "name": "Western University",
+   "country": "CA",
+   "website": "https://www.uwo.ca"
+  },
+  "campus": {
+   "name": "London",
+   "city": "London"
+  },
+  "facts": {
+   "title": "Master of Data Analytics",
+   "level": "postgraduate",
+   "subject": "Data Science",
+   "programmeUrl": "https://www.uwo.ca/mda/program/index.html",
+   "durationMonths": 12,
+   "verifiedOn": "2026-12-28",
+   "staleAfterDays": 30,
+   "requirementsComplete": false,
+   "requirements": [
+    {
+     "key": "academic-review",
+     "field": "manual",
+     "label": "Four-year bachelor's degree with 75% average. September intake; international deadline 31 January (year not stated). Tuition and application fee were not readable on official pages.",
+     "source": "https://www.uwo.ca/mda/program/index.html"
+    }
+   ],
+   "english": [
+    {
+     "test": "IELTS",
+     "overall": 7.0,
+     "sections": {
+      "listening": 6.5,
+      "reading": 6.5,
+      "writing": 6.5,
+      "speaking": 6.5
+     },
+     "source": "https://uwo.ca/mda/admissions/index.html"
+    }
+   ],
+   "intakes": [],
+   "sources": [
+    {
+     "url": "https://www.uwo.ca/mda/program/index.html",
+     "retrievedOn": "2026-12-28",
+     "note": "Official programme page."
+    },
+    {
+     "url": "https://uwo.ca/mda/admissions/index.html",
+     "retrievedOn": "2026-12-28",
+     "note": "Admission and English minimums."
+    }
+   ],
+   "applyUrl": "https://grad.uwo.ca/admissions/index.html"
+  }
+ }
+]
