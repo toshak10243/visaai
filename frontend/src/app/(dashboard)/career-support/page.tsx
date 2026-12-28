@@ -1,2 +1,5 @@
-import { PlannedModule } from '@/components/layout/PlannedModule'
-export default function Page() { return <PlannedModule module='career-support'/> }
+import { ServiceDesk } from '@/components/services/ServiceDesk'
+
+export default function Page() {
+  return <ServiceDesk title="Job help" services={['job']} />
+}

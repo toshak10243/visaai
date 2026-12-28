@@ -100,7 +100,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
       label: 'Student services',
       items: [
         link('/accommodation', 'Accommodation', 'home'),
-        link('/international-sim', 'International SIM', 'settings'),
+        link('/international-sim', 'Pre-departure & SIM', 'settings'),
         link('/academic-support', 'Academic support', 'school'),
         link('/career-support', 'Career support', 'profile'),
       ],

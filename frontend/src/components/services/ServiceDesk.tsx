@@ -5,11 +5,34 @@ import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
 import { useAuthStore } from '@/store/auth.store'
 
-export type Service = 'visa' | 'loan' | 'forex'
+export type Service =
+  | 'visa'
+  | 'loan'
+  | 'forex'
+  | 'accommodation'
+  | 'predeparture'
+  | 'academic'
+  | 'job'
 export const serviceInfo: Record<Service, { name: string; help: string }> = {
   visa: { name: 'Visa filing', help: 'Our visa consultancy partner prepares and files your visa.' },
   loan: { name: 'Education loan', help: 'Talk to a lender partner. A loan is never guaranteed.' },
   forex: { name: 'Forex and fee transfer', help: 'Help with a forex card or sending your fees.' },
+  accommodation: {
+    name: 'Accommodation',
+    help: 'Finding a safe room near your university within your budget. Any charge is told to you before you agree.',
+  },
+  predeparture: {
+    name: 'Before you fly and after you land',
+    help: 'Packing and rules session, tickets, insurance, airport pickup where available, SIM and bank account.',
+  },
+  academic: {
+    name: 'Academic support',
+    help: 'Tutoring, study planning and writing guidance within your university rules. Price is shared before you agree.',
+  },
+  job: {
+    name: 'Job help',
+    help: 'CV, interview practice and job leads. A job is never guaranteed. Any charge is told to you before you agree.',
+  },
 }
 type Request = {
   id: string

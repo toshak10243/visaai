@@ -18,7 +18,7 @@ describe('service requests', () => {
     await expect(setup().api.request(student, { service: 'loan', consent: false })).rejects.toThrow('permission')
     const ok = setup([{ id: 'r' }])
     await ok.api.request(student, { service: 'loan', consent: true })
-    expect(String(ok.calls[0][1]?.[3])).toContain('loan partner')
+    expect(String(ok.calls[0][1]?.[3])).toContain('education loans')
   })
   it('allows one open request per service', async () => {
     await expect(setup().api.request(student, { service: 'visa', consent: true })).rejects.toThrow('already')

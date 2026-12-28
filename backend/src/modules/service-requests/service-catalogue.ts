@@ -1,6 +1,19 @@
-// Services a student can ask for. Phase P6 adds entries here; the screens follow.
-export const SERVICES = ['visa', 'loan', 'forex'] as const
+// Services a student can ask for. The last four are the help after admission (phase P6).
+export const SERVICES = [
+  'visa', 'loan', 'forex',
+  'accommodation', 'predeparture', 'academic', 'job',
+] as const
 export type Service = (typeof SERVICES)[number]
 
+const names: Record<Service, string> = {
+  visa: 'visa filing',
+  loan: 'education loans',
+  forex: 'forex and fee transfer',
+  accommodation: 'accommodation help',
+  predeparture: 'pre-departure and arrival help',
+  academic: 'academic support',
+  job: 'job help',
+}
+
 export const consentText = (service: Service) =>
-  `I agree that DigiAbroad may share my name, email, phone number and the details of this request with a ${service} partner so that they can contact me.`
+  `I agree that DigiAbroad may share my name, email, phone number and the details of this request with the partner or tutor who provides ${names[service]}, so that they can contact me.`
