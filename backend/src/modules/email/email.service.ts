@@ -187,7 +187,7 @@ export class EmailService {
       </div>
 
       <p class="desc" style="font-size:13px; color:#64748B; margin-bottom:8px;">
-        Once verified, you will have immediate access to your visa document audit, financial checklist (GIC &amp; Sperrkonto), and AI mock interview prep.
+        Once verified, you will have immediate access to your visa document audit, financial checklist and mock interview practice.
       </p>
       
       <div>

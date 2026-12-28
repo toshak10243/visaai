@@ -1,5 +1,9 @@
 # Current recovery checkpoint
 
+## Local data reset - 28 December 2026
+
+On explicit owner instruction, the local `visaai_db` was reduced to the single owner student account; 307 other accounts, their records and local private/upload files were permanently removed. The owner also set a new local password (never record it). This supersedes earlier instructions to preserve old demo records or the previous demo password. No admin or consultant account now exists. Catalogue and visa rules are retained with authorship moved to the owner; the Gemini usage ledger rows are retained likewise. A pre-deletion backup is outside the repository in the owner's user folder.
+
 ## Phase 6.6.5 current checkpoint - 25 December 2026
 
 Owner-authorized continuation from `0973744a05a173ba7d0f55bea491e31107aeab04`; read [current acceptance](docs/planning/PHASE665_ACCEPTANCE.md), [failure audit](docs/testing/PHASE665_FAILURE_AUDIT.md) and [multilingual evaluation](docs/testing/MULTILINGUAL_RAG_FINAL_EVALUATION.md) before further OCR/RAG changes. Bounded local crop alternatives preserve primary machine history, including confidently inverted short numbers; no automatic numeric/space replacement. Native DOCX header/footer image coverage and notes handling improved. Existing encryption, clean-version/confirmation/assignment/consent, authentication, ClamAV and queues remain.

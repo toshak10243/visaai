@@ -55,6 +55,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 4000
+      TRUST_PROXY_HOPS: 1
       DB_HOST: postgres
       DB_PORT: 5432
       DB_USERNAME: ${DB_USERNAME:-postgres}
@@ -66,7 +67,7 @@ services:
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
       AI_SERVICE_URL: http://ai-service:8000
     ports:
-      - "4000:4000"
+      - "127.0.0.1:4000:4000"
     depends_on:
       postgres:
         condition: service_healthy

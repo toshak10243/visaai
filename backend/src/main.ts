@@ -10,6 +10,10 @@ async function bootstrap() {
   const config = app.get(ConfigService)
   app.enableShutdownHooks()
 
+  // Behind a reverse proxy, rate limits must key on the client, not the proxy.
+  const proxyHops = Number(config.get('TRUST_PROXY_HOPS') || 0)
+  if (proxyHops > 0) app.getHttpAdapter().getInstance().set('trust proxy', proxyHops)
+
   // Profile photos are served through the authenticated owner-only profiles/avatar route.
 
   // Security headers

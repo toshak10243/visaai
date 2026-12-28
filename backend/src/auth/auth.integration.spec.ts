@@ -32,10 +32,10 @@ const password = 'AbroadTest123!'
 describe('Authentication HTTP contract', () => {
   let app: INestApplication
   let user: User
-  let users: Record<string, jest.Mock>
-  let email: { sendOtp: jest.Mock; sendPasswordResetLink: jest.Mock }
+  let users: Record<string, jest.Mock<(...args: any[]) => any>>
+  let email: { sendOtp: jest.Mock<(...args: any[]) => any>; sendPasswordResetLink: jest.Mock<(...args: any[]) => any> }
   let jwt: JwtService
-  let security: Record<string, jest.Mock>
+  let security: Record<string, jest.Mock<(...args: any[]) => any>>
   let sessions: Map<string, any>
 
   beforeEach(async () => {
@@ -210,7 +210,7 @@ describe('Authentication HTTP contract', () => {
     const first = await login()
     await request(app.getHttpServer()).post('/api/v1/auth/forgot-password').send({ email: user.email }).expect(200)
     const rawToken = email.sendPasswordResetLink.mock.calls[0][2]
-    expect(user.passwordResetToken).toBe(tokenDigest(rawToken))
+    expect(user.passwordResetToken).toBe(tokenDigest(rawToken as string))
     expect(user.passwordResetExpiry!.getTime() - Date.now()).toBeLessThanOrEqual(15 * 60 * 1000)
     await request(app.getHttpServer()).post('/api/v1/auth/reset-password').send({ token: rawToken, newPassword: 'Changed passphrase for AbroadOS 123!' }).expect(200)
     await request(app.getHttpServer()).post('/api/v1/auth/reset-password').send({ token: rawToken, newPassword: 'Changed passphrase for AbroadOS 123!' }).expect(400)
