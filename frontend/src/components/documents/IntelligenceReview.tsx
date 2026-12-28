@@ -21,7 +21,9 @@ type Field = OcrResult['data']['fields'][number]
 function fieldState(field: Field, corrections: Record<string, string | null>, conflict: boolean) {
   if (Object.hasOwn(corrections, field.key)) return { tone: 'info', label: 'Edited by you', check: false }
   if (field.origin === 'missing') return { tone: 'error', label: 'Not found', check: true }
-  if (conflict || field.source?.confidence == null || field.source.confidence < 0.9)
+  // Text taken directly from a digital PDF or Word file has no recognition score; that alone is not a warning.
+  const lowScore = field.source?.confidence != null && field.source.confidence < 0.9
+  if (conflict || lowScore || !field.source)
     return { tone: 'warning', label: 'Please check', check: true }
   return { tone: 'neutral', label: 'Read from document', check: false }
 }
@@ -237,8 +239,8 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
       {doc?.versions.some(version=>version.id===doc.currentVersionId && version.processing_status==='AUTO_REQUESTED') && <p role="status">Automatic local extraction is waiting for processing capacity.</p>}
       {doc?.versions.some(version=>version.id===doc.currentVersionId && version.processing_status==='AUTO_BLOCKED') && <p className="workspace-alert">Automatic extraction could not start. Use Extract information to review the current processing, quota or review restriction and retry.</p>}
       <section className="workspace-panel">
-        <div className="button-row">
-          <span>
+        <div className="button-row doc-toolbar">
+          <span className={`doc-badge ${eligible ? 'success' : 'warning'}`}>
             {eligible ? 'Security scan passed' : 'Security approval required before extraction'}
           </span>
           <button
@@ -274,9 +276,9 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
         {(selectedJob ? [selectedJob] : []).map((j) => (
           <div key={j.id} className="section-row">
             <p role="status">
-              {j.stage.replaceAll('_', ' ')}
-              {j.total_pages ? ` — page ${j.progress_page} of ${j.total_pages}` : ''} · attempt{' '}
-              {j.attempts}
+              {j.stage.charAt(0) + j.stage.slice(1).toLowerCase().replaceAll('_', ' ')}
+              {j.total_pages ? ` — page ${j.progress_page} of ${j.total_pages}` : ''}
+              {j.attempts > 1 ? ` · attempt ${j.attempts}` : ''}
               {j.errorCode ? ` · ${j.errorCode}` : ''}
             </p>
             {['pending', 'processing'].includes(j.status) && (
@@ -304,7 +306,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
           >
             {history.map((h) => (
               <option value={h.id} key={h.id}>
-                {new Date(h.created_at).toLocaleString()} · {h.review_status.replaceAll('_', ' ')}
+                {new Date(h.created_at).toLocaleString()} · {h.review_status.toLowerCase().replaceAll('_', ' ')}
               </option>
             ))}
           </select>
@@ -451,8 +453,8 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                 </p>
               </div>
               <p>
-                Detected: {result.data.detectedType} · {result.data.status} ·{' '}
-                {result.reviewStatus.replaceAll('_', ' ')}
+                Detected: {result.data.detectedType} · {result.data.status.toLowerCase()} ·{' '}
+                {result.reviewStatus.toLowerCase().replaceAll('_', ' ')}
               </p>
               {!result.currentVersion && (
                 <p role="status">
@@ -520,7 +522,7 @@ export function IntelligenceReview({ documentId }: { documentId: string }) {
                     </small>
                     {compared && (
                       <p>
-                        {compared.outcome.replaceAll('_', ' ')}
+                        {compared.outcome.charAt(0) + compared.outcome.slice(1).toLowerCase().replaceAll('_', ' ')}
                         {compared.profileValue != null
                           ? ` · Profile: ${compared.profileValue}`
                           : ''}

@@ -97,7 +97,7 @@ export default function DocumentsPage() {
     [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true),
     [error, setError] = useState(''),
-    [chosenType, setChosenType] = useState('passport'),
+    [chosenType, setChosenType] = useState(''),
     [uploads, setUploads] = useState<UploadItem[]>([]),
     [uploading, setUploading] = useState(false)
   const [autoExtract, setAutoExtract] = useState(true)
@@ -192,6 +192,10 @@ export default function DocumentsPage() {
       setError(
         'Choose up to 10 files per upload batch. Clear completed files before starting another batch.'
       )
+      return
+    }
+    if (!replace && !chosenType) {
+      setError('First choose what you are uploading, then add the file.')
       return
     }
     const limit = summary?.maxFileBytes || 25 * 1024 * 1024
@@ -429,8 +433,12 @@ export default function DocumentsPage() {
           <select
             id="vault-upload-type"
             value={chosenType}
-            onChange={(e) => setChosenType(e.target.value)}
+            onChange={(e) => {
+              setChosenType(e.target.value)
+              setError('')
+            }}
           >
+            <option value="">Choose document type</option>
             {options}
           </select>
         </div>

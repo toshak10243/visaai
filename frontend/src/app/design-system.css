@@ -1192,7 +1192,9 @@ svg {
 .workspace-shell .ocr-field.error { border-left-color: #B91C1C; }
 .workspace-shell .ocr-field.info { border-left-color: #2563EB; }
 .workspace-shell .ocr-field-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.workspace-shell .ocr-field-head label { width: auto; margin: 0; }
 .workspace-shell .ocr-field input { display: block; width: 100%; min-height: 40px; margin-bottom: 8px; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: 8px; background: white; }
-.workspace-shell .doc-actions { position: sticky; bottom: 0; z-index: 2; gap: 12px; margin-top: 16px; padding: 12px 0; border-top: 1px solid var(--color-border); background: white; }
+.workspace-shell .doc-actions { position: sticky; bottom: 0; z-index: 2; gap: 12px; margin-top: 16px; padding: 12px 0; border-top: 1px solid var(--color-border); background: white; box-shadow: 0 -8px 16px -12px rgb(15 23 42 / .25); }
+.workspace-shell .doc-toolbar { align-items: center; gap: 12px; margin-bottom: 12px; }
 .workspace-shell .doc-row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 900px) { .workspace-shell .doc-actions { position: static; } .workspace-shell .ocr-field input { min-height: 44px; } }
