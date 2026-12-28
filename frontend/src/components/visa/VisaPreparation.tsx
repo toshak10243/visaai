@@ -176,6 +176,40 @@ const steps = [
   'Results & history',
 ]
 const label = (s: string) => s.replaceAll('_', ' ')
+const stepHelp = [
+  'Tell us where and what you want to study.',
+  'Your admission and travel details. Leave anything you do not know yet.',
+  'Check your saved profile and language test details.',
+  'Enter your study costs. Leave unknown amounts empty.',
+  'Add the money you will use to pay for your studies.',
+  'Add family travelling with you and anyone sponsoring you.',
+  'Link your uploaded documents as proof.',
+  'See what is complete and what is still missing.',
+]
+const fieldNames: Record<string, string> = {
+  institution: 'Institution',
+  programme: 'Programme',
+  intake: 'Intake (for example September 2027)',
+  assetRef: 'Short name for this money (no account number)',
+  owner: 'Whose money is it?',
+  amount: 'Amount',
+  availableOn: 'Available from date',
+  lender: 'Lender (for loans)',
+  sanctionDate: 'Loan approval date',
+  restrictions: 'Any restrictions',
+  proposedAmount: 'Loan amount requested',
+  sanctionedAmount: 'Loan amount approved',
+  disbursedAmount: 'Loan amount paid out',
+  relationship: 'Relationship to you',
+  country: 'Sponsor country',
+  income: 'Yearly income',
+  commitments: 'Yearly commitments (loans, expenses)',
+  occupation: 'Occupation',
+  dependants: 'Dependants',
+  partner: 'Partner',
+  schoolChildren: 'School-age children',
+}
+const sentence = (s: string) => label(s).replace(/^./, (c) => c.toUpperCase())
 const numberFacts = ['age', 'courseMonths', 'stayDays', 'dependants', 'partner', 'schoolChildren']
 function FactInput({
   name,
@@ -445,7 +479,8 @@ export default function VisaPreparation() {
           <p className="workspace-eyebrow">VISA PREPARATION</p>
           <h1>Visa eligibility & financial assessment</h1>
           <p>
-            Published requirements, evidence gaps and financial planning. No approval prediction.
+            Fill the steps below to see what is ready and what is missing. This does not predict visa
+            approval.
           </p>
         </div>
         <Link href="/universities" className="ws-button secondary">
@@ -453,8 +488,8 @@ export default function VisaPreparation() {
         </Link>
       </header>
       <p className="workspace-alert" style={{ color: '#142c50', background: '#f1f5fb', borderColor: '#ccd8e9' }}>
-        Informational preparation only. Declared funds and OCR extraction do not establish
-        acceptable financial evidence or document authenticity.
+        This is a preparation guide only. Amounts you type or read from documents are not yet
+        accepted proof of funds.
       </p>
       <div role="status" aria-live="polite">
         {notice}
@@ -653,7 +688,11 @@ export default function VisaPreparation() {
             ))}
           </nav>
           <section className="workspace-panel">
+            <p className="workspace-eyebrow">
+              STEP {draft.step + 1} OF {steps.length}
+            </p>
             <h2>{steps[draft.step]}</h2>
+            <p className="visa-step-help">{stepHelp[draft.step]}</p>
             <fieldset disabled={busy}>
               {draft.step === 0 && (
                 <div className="discovery-form">
@@ -673,7 +712,7 @@ export default function VisaPreparation() {
                   </label>
                   {(['institution', 'programme', 'intake'] as const).map((k) => (
                     <label key={k}>
-                      {label(k)}
+                      {fieldNames[k]}
                       <input
                         value={draft[k] || ''}
                         onChange={(e) => edit({ ...draft, [k]: e.target.value || undefined })}
@@ -681,9 +720,8 @@ export default function VisaPreparation() {
                     </label>
                   ))}
                   <p>
-                    Use “Prepare visa assessment” from a programme to retain catalogue
-                    revision/source references. Manual offers are declared information until
-                    evidenced.
+                    Tip: open a programme in University discovery and choose “Prepare visa assessment”
+                    to fill these from the official listing. Offers you type yourself need proof later.
                   </p>
                 </div>
               )}
@@ -1060,7 +1098,7 @@ export default function VisaPreparation() {
                           ] as const
                         ).map((key) => (
                           <label key={key}>
-                            {label(key)}
+                            {fieldNames[key]}
                             <input
                               type={key.endsWith('On') || key === 'sanctionDate' ? 'date' : 'text'}
                               value={f[key] || ''}
@@ -1092,7 +1130,9 @@ export default function VisaPreparation() {
                               'property',
                               'income',
                             ].map((k) => (
-                              <option key={k}>{k}</option>
+                              <option key={k} value={k}>
+                                {k === 'gic' ? 'GIC' : sentence(k)}
+                              </option>
                             ))}
                           </select>
                         </label>
@@ -1100,7 +1140,7 @@ export default function VisaPreparation() {
                           (['proposedAmount', 'sanctionedAmount', 'disbursedAmount'] as const).map(
                             (key) => (
                               <label key={key}>
-                                {label(key)}
+                                {fieldNames[key]}
                                 <input
                                   inputMode="decimal"
                                   value={f[key] || ''}
@@ -1145,7 +1185,9 @@ export default function VisaPreparation() {
                             onChange={(e) => updateFund(index, { status: e.target.value })}
                           >
                             {['planned', 'applied', 'sanctioned', 'available'].map((s) => (
-                              <option key={s}>{s}</option>
+                              <option key={s} value={s}>
+                                {sentence(s)}
+                              </option>
                             ))}
                           </select>
                         </label>
@@ -1215,7 +1257,7 @@ export default function VisaPreparation() {
                       <FactInput
                         key={name}
                         name={name}
-                        title={label(name) + ' accompanying (enter 0 if none)'}
+                        title={fieldNames[name] + ' travelling with you (enter 0 if none)'}
                         type="number"
                         draft={draft}
                         change={edit}
@@ -1258,7 +1300,7 @@ export default function VisaPreparation() {
                           ] as const
                         ).map((k) => (
                           <label key={k}>
-                            {label(k)}
+                            {fieldNames[k]}
                             <input
                               value={s[k] || ''}
                               onChange={(e) =>
@@ -1399,7 +1441,7 @@ export default function VisaPreparation() {
                               'study_statement',
                             ].map((k) => (
                               <option key={k} value={k}>
-                                {label(k)}
+                                {sentence(k)}
                               </option>
                             ))}
                           </select>
@@ -1416,9 +1458,25 @@ export default function VisaPreparation() {
                 </>
               )}
             </fieldset>
-            <div className="discovery-actions">
+            <div className="discovery-actions visa-step-actions">
               <button
-                className="ws-button"
+                className="ws-button secondary"
+                disabled={busy || draft.step === 0}
+                onClick={() => edit({ ...draft, step: draft.step - 1 })}
+              >
+                Back
+              </button>
+              {draft.step < steps.length - 1 && (
+                <button
+                  className="ws-button"
+                  disabled={busy}
+                  onClick={() => edit({ ...draft, step: draft.step + 1 })}
+                >
+                  Next step
+                </button>
+              )}
+              <button
+                className="ws-button secondary"
                 disabled={busy || user?.role !== 'student'}
                 onClick={() => void save()}
               >
@@ -1429,7 +1487,7 @@ export default function VisaPreparation() {
                 disabled={busy || !draft.country || user?.role !== 'student'}
                 onClick={() => void assess()}
               >
-                Run published-requirement assessment
+                Check my requirements
               </button>
             </div>
           </section>

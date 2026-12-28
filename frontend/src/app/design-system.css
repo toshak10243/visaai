@@ -1226,3 +1226,7 @@ svg {
 .workspace-shell .programme-facts div { padding: 10px 12px; border-radius: 8px; background: #F5F7FB; }
 .workspace-shell .programme-facts dt { font-size: 12px; color: var(--color-text-secondary); }
 .workspace-shell .programme-facts dd { margin-top: 4px; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+
+.workspace-shell .visa-step-help { margin: 4px 0 20px; color: #52637a; }
+.workspace-shell .visa-step-actions { margin-top: 24px; padding-top: 18px; border-top: 1px solid #dfe6f0; }
+.workspace-shell nav.discovery-tabs[aria-label='Assessment steps'] { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }

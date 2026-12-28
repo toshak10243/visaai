@@ -538,7 +538,7 @@ async function main() {
     await save();
     await step("6. Sponsors & family");
     await page
-      .getByLabel("dependants accompanying (enter 0 if none)", { exact: true })
+      .getByLabel("Dependants travelling with you (enter 0 if none)", { exact: true })
       .fill("0");
     await save();
     await step("5. Funding sources");
@@ -556,7 +556,7 @@ async function main() {
     await save();
     await page
       .getByRole("button", {
-        name: "Run published-requirement assessment",
+        name: "Check my requirements",
         exact: true,
       })
       .click();
