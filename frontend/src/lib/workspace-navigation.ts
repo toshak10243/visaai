@@ -25,6 +25,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
         items: [
           link('/dashboard', 'Overview', 'home'),
           link('/leads', 'Leads & enquiries', 'bell'),
+          link('/scholarships', 'Scholarships', 'school'),
           link('/reviews', 'Document reviews', 'check'),
           link('/sop-lor', 'SOP, LOR & CV reviews', 'document'),
           link(
@@ -78,6 +79,8 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
         link('/universities', 'University discovery', 'school'),
         link('/my-route', 'My route & fees', 'money'),
         link('/applications', 'Applications & offers', 'document'),
+        link('/offers', 'Compare offers', 'check'),
+        link('/scholarships', 'Scholarships', 'school'),
         link('/interviews', 'Mock interview', 'mic'),
         link('/sop-lor', 'SOP, LOR & CV', 'document'),
         link('/experts', 'Consultants & experts', 'profile'),

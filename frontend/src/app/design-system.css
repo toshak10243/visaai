@@ -1249,3 +1249,7 @@ svg {
 /* SOP, LOR and CV editor */
 .workspace-shell .writing-guide { margin: 8px 0 16px; padding-left: 18px; list-style: disc; line-height: 1.7; }
 .workspace-shell textarea.writing-text { width: 100%; min-height: 360px; padding: 16px; line-height: 1.7; border: 1px solid #ccd8e9; border-radius: 10px; }
+/* Offer comparison: scroll sideways on narrow screens */
+.workspace-shell .offer-scroll { overflow-x: auto; background: #fff; border: 1px solid #dfe6f0; border-radius: 12px; }
+.workspace-shell .offer-table { width: 100%; border-collapse: collapse; }
+.workspace-shell .offer-table th, .workspace-shell .offer-table td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid #e8edf5; min-width: 180px; }

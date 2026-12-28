@@ -1305,6 +1305,25 @@ CREATE TABLE public.razorpay_checkouts (
 
 
 --
+-- Name: scholarship_listings; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.scholarship_listings (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    name character varying(200) NOT NULL,
+    provider character varying(200) NOT NULL,
+    country character(2) NOT NULL,
+    official_url character varying(500) NOT NULL,
+    summary character varying(1000) NOT NULL,
+    deadline date,
+    checked_on date NOT NULL,
+    published boolean DEFAULT false NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT scholarship_listings_country_check CHECK ((country = ANY (ARRAY['CA'::bpchar, 'IE'::bpchar, 'AE'::bpchar, 'AU'::bpchar, 'GB'::bpchar])))
+);
+
+
+--
 -- Name: scholarships; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2627,6 +2646,22 @@ ALTER TABLE ONLY public.partner_universities
 
 ALTER TABLE ONLY public.partner_universities
     ADD CONSTRAINT partner_universities_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: scholarship_listings scholarship_listings_official_url_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.scholarship_listings
+    ADD CONSTRAINT scholarship_listings_official_url_key UNIQUE (official_url);
+
+
+--
+-- Name: scholarship_listings scholarship_listings_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.scholarship_listings
+    ADD CONSTRAINT scholarship_listings_pkey PRIMARY KEY (id);
 
 
 --
