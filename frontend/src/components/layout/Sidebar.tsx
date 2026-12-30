@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { LogoIcon } from '@/components/logo'
-import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from 'react'
 import { usePathname } from 'next/navigation'
 import { useAuthStore } from '@/store/auth.store'
 import { PLAN_NAMES } from '@/lib/student-profile'
@@ -12,6 +12,7 @@ import {
   type WorkspaceLink,
 } from '@/lib/workspace-navigation'
 import { cn } from '@/lib/utils'
+const groupColours = ['#2563eb', '#7c3aed', '#059669', '#ea580c', '#db2777', '#0891b2', '#ca8a04']
 export function NavigationIcon({ item }: { item: WorkspaceLink }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -171,12 +172,30 @@ export function Sidebar() {
           {compact ? 'Expand' : 'Collapse sidebar'}
         </button>
         <div className="sidebar-navigation">
-          {groups.map((group) => (
-            <section key={group.label}>
-              <p className="sidebar-label">{group.label}</p>
-              <nav aria-label={group.label}>{group.items.map(navLink)}</nav>
-            </section>
-          ))}
+          {groups.map((group, index) => {
+            const active = group.items.some((item) => item.href === current?.href)
+            // One-page groups are shown as a plain link; others open on demand.
+            if (group.items.length === 1)
+              return (
+                <nav key={group.label} aria-label={group.label}>
+                  {group.items.map(navLink)}
+                </nav>
+              )
+            return (
+              <details
+                key={group.label}
+                className="sidebar-group"
+                open={compact || active}
+                style={{ '--dot': groupColours[index % groupColours.length] } as CSSProperties}
+              >
+                <summary>
+                  <i aria-hidden="true" />
+                  <span>{group.label}</span>
+                </summary>
+                <nav aria-label={group.label}>{group.items.map(navLink)}</nav>
+              </details>
+            )
+          })}
         </div>
         <div className="sidebar-footer">
           <span>{staff ? 'WORKSPACE ACCESS' : 'MEMBERSHIP'}</span>

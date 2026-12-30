@@ -1,0 +1,98 @@
+/* Colourful, roomy refresh of the signed-in screens. Theme blue and Plus Jakarta
+   Sans stay; layout ideas (soft cards, coloured icon tiles) follow the owner's
+   reference dashboard. Loaded after design-system.css so these rules win. */
+
+:root {
+  --rf-bg: #f4f7fe;
+  --rf-line: #e6ecf7;
+  --rf-navy: #1b3a6b;
+  --rf-blue: #2563eb;
+  --rf-shadow: 0 10px 30px rgba(27, 58, 107, 0.07);
+}
+.workspace-shell { background: var(--rf-bg); }
+
+/* Headings */
+.workspace-shell .workspace-title h1,
+.workspace-shell .db-welcome h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; color: #142c50; }
+.workspace-shell .workspace-eyebrow,
+.workspace-shell .ws-eyebrow,
+.workspace-shell .db-kicker { color: var(--rf-blue); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; }
+
+/* Cards */
+.workspace-shell .workspace-panel,
+.workspace-shell .db-card,
+.workspace-shell .db-tool,
+.workspace-shell .db-stat { background: #fff; border: 1px solid var(--rf-line); border-radius: 20px; box-shadow: var(--rf-shadow); }
+.workspace-shell .workspace-panel { padding: 28px; }
+.workspace-shell .workspace-panel h2,
+.workspace-shell .db-card h2 { font-weight: 800; color: #142c50; }
+
+/* Buttons: blue = main action, light blue = other, red outline = remove */
+.workspace-shell .ws-button {
+  background: var(--rf-blue); color: #fff; border: 1.5px solid var(--rf-blue);
+  border-radius: 12px; font-weight: 700; padding: 11px 20px;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); transition: transform 0.15s, background 0.15s;
+}
+.workspace-shell .ws-button:hover:not(:disabled) { background: #1d4ed8; border-color: #1d4ed8; transform: translateY(-1px); }
+.workspace-shell .ws-button.secondary,
+.workspace-shell .db-refresh { background: #eef4ff; color: #1d4ed8; border: 1.5px solid #c7d9fe; box-shadow: none; border-radius: 12px; font-weight: 700; }
+.workspace-shell .ws-button.secondary:hover:not(:disabled) { background: #dbe8ff; border-color: #a9c4fd; color: #1d4ed8; }
+.workspace-shell .ws-button.danger { background: #fff; color: #b91c1c; border-color: #fecaca; box-shadow: none; }
+.workspace-shell .ws-button.danger:hover:not(:disabled) { background: #fef2f2; border-color: #fca5a5; }
+.workspace-shell .ws-button:disabled { background: #e2e8f0; border-color: #e2e8f0; color: #8492a8; box-shadow: none; cursor: not-allowed; opacity: 1; }
+
+/* Fields */
+.workspace-shell input:not([type='checkbox']):not([type='radio']):not([type='file']),
+.workspace-shell select,
+.workspace-shell textarea { border-radius: 12px; border: 1.5px solid #d5def0; background: #fbfcff; }
+.workspace-shell input:focus, .workspace-shell select:focus, .workspace-shell textarea:focus { border-color: var(--rf-blue); background: #fff; }
+
+/* Messages */
+.workspace-shell .workspace-alert { border-radius: 14px; border-left: 5px solid var(--rf-blue); }
+
+/* Dashboard number cards, one colour each */
+.workspace-shell .db-stat { padding: 22px; position: relative; overflow: hidden; transition: transform 0.15s; }
+.workspace-shell .db-stat:hover { transform: translateY(-3px); }
+.workspace-shell .db-stat::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--tone); }
+.workspace-shell .db-stat > div { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+.workspace-shell .db-stat > div > svg { color: var(--tone); background: var(--tint); width: 22px; height: 22px; padding: 11px; border-radius: 16px; }
+.workspace-shell .db-stat > strong { font-size: 34px; font-weight: 800; color: #142c50; }
+.workspace-shell .db-stat > p { color: var(--tone); font-weight: 700; font-size: 12px; }
+.workspace-shell .db-stat:nth-child(1), .workspace-shell .db-tool:nth-child(1) { --tone: #2563eb; --tint: #e8f0ff; }
+.workspace-shell .db-stat:nth-child(2), .workspace-shell .db-tool:nth-child(2) { --tone: #7c3aed; --tint: #f1eafe; }
+.workspace-shell .db-stat:nth-child(3), .workspace-shell .db-tool:nth-child(3) { --tone: #059669; --tint: #e3f7ef; }
+.workspace-shell .db-stat:nth-child(4), .workspace-shell .db-tool:nth-child(4) { --tone: #ea580c; --tint: #ffeee2; }
+.workspace-shell .db-tool:nth-child(5) { --tone: #db2777; --tint: #fde8f3; }
+.workspace-shell .db-tool:nth-child(6) { --tone: #0891b2; --tint: #e2f6fb; }
+.workspace-shell .db-tool { padding: 22px; transition: transform 0.15s, border-color 0.15s; }
+.workspace-shell .db-tool:hover { transform: translateY(-3px); border-color: var(--tone); }
+.workspace-shell .db-tool-icon { color: var(--tone); background: var(--tint); border-radius: 16px; }
+.workspace-shell .db-tool-arrow { color: var(--tone); }
+
+/* Sidebar groups */
+.workspace-shell .sidebar-group > summary {
+  display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none;
+  padding: 11px 14px; margin: 3px 0; border-radius: 12px; font-size: 14px; font-weight: 700; color: #33476b;
+}
+.workspace-shell .sidebar-group > summary::-webkit-details-marker { display: none; }
+.workspace-shell .sidebar-group > summary::after { content: '›'; font-size: 18px; color: #8b9bb8; transition: transform 0.15s; }
+.workspace-shell .sidebar-group[open] > summary::after { transform: rotate(90deg); }
+.workspace-shell .sidebar-group > summary:hover { background: #eef4ff; }
+.workspace-shell .sidebar-group > summary i { width: 10px; height: 10px; border-radius: 99px; margin-right: 10px; background: var(--dot, #2563eb); }
+.workspace-shell .sidebar-group > summary span { flex: 1; }
+.workspace-shell .workspace-nav-link { border-radius: 12px; }
+.workspace-shell .workspace-nav-link.is-current { background: var(--rf-blue); color: #fff; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28); }
+.workspace-shell .workspace-nav-link.is-current svg, .workspace-shell .workspace-nav-link.is-current span { color: #fff; }
+/* Narrow sidebar shows icons only, so group headings are hidden there. */
+:root[data-sidebar='compact'] .workspace-shell .sidebar-group > summary { display: none; }
+
+/* Active link: older rules paint a pale background, which hid the white text. */
+.workspace-shell .workspace-sidebar .sidebar-navigation a.workspace-nav-link.is-current { background: var(--rf-blue) !important; color: #fff !important; border-color: transparent; }
+
+/* Second row of dashboard cards: shortlist, history, visa plans */
+.workspace-shell .planning-overview .planning-summary { background: #fff; border: 1px solid var(--rf-line); border-left: 5px solid var(--tone, var(--rf-blue)); border-radius: 18px; box-shadow: var(--rf-shadow); transition: transform 0.15s; }
+.workspace-shell .planning-overview .planning-summary:hover { transform: translateY(-3px); }
+.workspace-shell .planning-summary:nth-child(1) { --tone: #0891b2; }
+.workspace-shell .planning-summary:nth-child(2) { --tone: #db2777; }
+.workspace-shell .planning-summary:nth-child(3) { --tone: #ca8a04; }
+.workspace-shell .planning-summary strong { color: var(--tone); }

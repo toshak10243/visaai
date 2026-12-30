@@ -60,46 +60,59 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
         ],
       },
     ]
+  // Seven short groups. Pages that only said "coming soon" are not listed.
   return [
     {
-      label: 'Your preparation',
+      label: 'Home',
       items: [
         link('/dashboard', 'Overview', 'home'),
+      ],
+    },
+    {
+      label: 'My profile',
+      items: [
         link('/onboarding', 'Onboarding', 'check'),
         link('/profile', 'Student profile', 'profile'),
-        link('/checklist', 'Document checklist', 'check'),
-        link('/documents', 'Documents & review', 'document'),
       ],
     },
     {
-      label: 'Study planning',
+      label: 'Documents',
       items: [
-        link('/financial', 'Financial readiness', 'money'),
-        link('/visa-preparation', 'Visa & financial assessment', 'check'),
-        link('/eligibility', 'Programme eligibility', 'check'),
+        link('/documents', 'Documents & review', 'document'),
+        link('/checklist', 'Document checklist', 'check'),
+      ],
+    },
+    {
+      label: 'Universities',
+      items: [
         link('/universities', 'University discovery', 'school'),
+        link('/eligibility', 'Programme eligibility', 'check'),
+        link('/scholarships', 'Scholarships', 'school'),
+      ],
+    },
+    {
+      label: 'Apply',
+      items: [
         link('/my-route', 'My route & fees', 'money'),
+        link('/sop-lor', 'SOP, LOR & CV', 'document'),
         link('/applications', 'Applications & offers', 'document'),
         link('/offers', 'Compare offers', 'check'),
-        link('/scholarships', 'Scholarships', 'school'),
-        link('/interviews', 'Mock interview', 'mic'),
-        link('/ielts', 'IELTS / PTE help', 'school'),
-        link('/sop-lor', 'SOP, LOR & CV', 'document'),
-        link('/experts', 'Consultants & experts', 'profile'),
       ],
     },
     {
-      label: 'Finance',
+      label: 'Visa & money',
       items: [
-        link('/education-loan', 'Loan & forex help', 'money'),
+        link('/visa-preparation', 'Visa & financial assessment', 'check'),
+        link('/financial', 'Financial readiness', 'money'),
         link('/visa-partner', 'Visa filing help', 'document'),
-        link('/gic', 'GIC assistance', 'money'),
-        link('/university-fees', 'University fee payments', 'money'),
+        link('/education-loan', 'Loan & forex help', 'money'),
       ],
     },
     {
-      label: 'Student services',
+      label: 'Services',
       items: [
+        link('/ielts', 'IELTS / PTE help', 'school'),
+        link('/interviews', 'Mock interview', 'mic'),
         link('/accommodation', 'Accommodation', 'home'),
         link('/international-sim', 'Pre-departure & SIM', 'settings'),
         link('/academic-support', 'Academic support', 'school'),

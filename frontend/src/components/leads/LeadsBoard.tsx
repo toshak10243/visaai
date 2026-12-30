@@ -206,7 +206,7 @@ export function LeadsBoard() {
             </button>
             {role === 'admin' && (
               <button
-                className="ws-button secondary"
+                className="ws-button danger"
                 disabled={busy}
                 onClick={() =>
                   window.confirm(`Permanently delete ${lead.name}'s enquiry and notes?`) &&
