@@ -54,7 +54,8 @@ export function Header() {
             ? 'Review workspace'
             : destinationLabel(profile?.targetCountry) || 'Student workspace'}
         </span>
-        <strong>{current?.label || (error ? 'Workspace' : 'Study preparation')}</strong>
+        <strong>{current?.label ||
+          (pathname === '/onboarding' ? 'My profile' : error ? 'Workspace' : 'Study preparation')}</strong>
       </div>
       <WorkspaceMenu />
       {!staff && (

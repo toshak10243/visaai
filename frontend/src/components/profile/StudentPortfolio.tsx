@@ -2,62 +2,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ProfileAvatar } from './ProfileAvatar'
 import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
 import { useStudentProfile } from '@/components/providers/StudentProfileProvider'
 import { useAuthStore } from '@/store/auth.store'
 
-type Value = string | number | boolean | string[] | null
-type RecordData = Record<string, Value>
-type Field = {
-  key: string
-  label: string
-  type: string
-  options?: string[]
-  required?: boolean
-  min?: number
-  max?: number
-}
-type Section = {
-  key: string
-  title: string
-  description: string
-  multiple: boolean
-  fields: Field[]
-}
-type Portfolio = {
-  legacy?: {
-    annualBudgetInr?: number
-    sourceOfFunds?: string
-    careerGoals?: string
-    priorRefusalDetails?: string
-    academicGapMonths?: number
-    workExperience?: {
-      company: string
-      role: string
-      durationMonths: number
-      description: string
-    }[]
-  }
-  revision: number
-  step: number
-  completedAt: string | null
-  account: {
-    firstName: string
-    lastName: string
-    email: string
-    phone: string | null
-    isEmailVerified: boolean
-  }
-  schema: Section[]
-  records: Record<string, RecordData[]>
-  completion: {
-    percentage: number
-    sections: { key: string; label: string; complete: boolean; missing: string[] }[]
-  }
-}
-export function StudentPortfolio({ wizard = false }: { wizard?: boolean }) {
+import type { Portfolio, RecordData, Value } from './portfolio-types'
+
+// Step-by-step form only. The read-only summary lives in ProfileOverview.
+export function StudentPortfolio() {
   const [data, setData] = useState<Portfolio | null>(null)
   const [draft, setDraft] = useState<RecordData[]>([])
   const [step, setStep] = useState(0)
@@ -65,8 +18,6 @@ export function StudentPortfolio({ wizard = false }: { wizard?: boolean }) {
   const [error, setError] = useState('')
   const [dirty, setDirty] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [photoBusy, setPhotoBusy] = useState(false)
-  const photoInput = useRef<HTMLInputElement>(null)
   const [conflict, setConflict] = useState(false)
   const generation = useRef(0)
   const lock = useRef(false)
@@ -130,7 +81,7 @@ export function StudentPortfolio({ wizard = false }: { wizard?: boolean }) {
           router.push('/dashboard')
         } else if (exit) {
           await reloadSummary()
-          router.push('/dashboard')
+          router.push('/profile')
         }
         return true
       } catch (cause) {
@@ -169,32 +120,6 @@ export function StudentPortfolio({ wizard = false }: { wizard?: boolean }) {
     setDirty(true)
     setStatus('Unsaved changes')
   }
-  async function photo(file?: File, remove = false) {
-    if (!remove && !file) return
-    if (file && file.size > 5 * 1024 * 1024) {
-      setError('Choose a photo up to 5 MB')
-      return
-    }
-    setPhotoBusy(true)
-    try {
-      let response
-      if (remove) response = await api.delete('/profiles/avatar')
-      else {
-        const body = new FormData()
-        body.append('file', file!)
-        response = await api.post('/profiles/avatar', body)
-      }
-      const account = useAuthStore.getState().user
-      if (account)
-        useAuthStore.getState().setUser({ ...account, avatarUrl: response.data.avatarUrl })
-      setError('')
-    } catch (cause) {
-      setError(apiErrorMessage(cause, 'Could not update profile photo.'))
-    } finally {
-      setPhotoBusy(false)
-      if (photoInput.current) photoInput.current.value = ''
-    }
-  }
   if (!data)
     return (
       <div className="workspace-panel" role={error ? 'alert' : 'status'}>
@@ -217,108 +142,16 @@ export function StudentPortfolio({ wizard = false }: { wizard?: boolean }) {
     <div className="workspace-page">
       <header className="workspace-title">
         <div>
-          <p className="ws-eyebrow">STUDENT PROFILE</p>
-          <h1>{wizard ? 'Build your study profile' : 'My profile'}</h1>
-          <p>Save your progress and return on any device. Only share the information you know.</p>
+          <p className="ws-eyebrow">
+            STEP {step + 1} OF {data.schema.length} - {data.completion.percentage}% COMPLETE
+          </p>
+          <h1>Build your study profile</h1>
+          <p>Fill one step at a time. Your answers save automatically.</p>
         </div>
-        <Link href={wizard ? '/profile' : '/onboarding'} className="ws-button secondary">
-          {wizard ? 'My profile' : 'Continue onboarding'}
+        <Link href="/profile" className="ws-button secondary">
+          View my profile
         </Link>
       </header>
-      <section className="workspace-panel profile-summary" aria-label="Profile overview">
-        <div>
-          <ProfileAvatar url={user?.avatarUrl} name={data.account.firstName} size={64} />
-          <input
-            ref={photoInput}
-            type="file"
-            className="sr-only"
-            aria-label="Choose profile photo"
-            accept="image/png,image/jpeg,image/webp"
-            onChange={(e) => void photo(e.target.files?.[0])}
-          />
-          <button
-            className="ws-text-button"
-            disabled={photoBusy}
-            onClick={() => photoInput.current?.click()}
-          >
-            {photoBusy ? 'Updating photo...' : 'Upload or replace photo'}
-          </button>
-          {user?.avatarUrl && (
-            <button
-              className="ws-text-button"
-              disabled={photoBusy}
-              onClick={() => {
-                if (window.confirm('Remove your profile photo?')) void photo(undefined, true)
-              }}
-            >
-              Remove photo
-            </button>
-          )}
-          <p className="field-hint">Optional photo, up to 5 MB. Photos do not affect completion.</p>
-          <strong>
-            {data.account.firstName} {data.account.lastName}
-          </strong>
-          <p>
-            {data.account.email} -{' '}
-            {data.account.isEmailVerified ? 'Email verified' : 'Email not verified'}
-          </p>
-          <p>{data.account.phone || 'Phone not supplied'} - Student account</p>
-          <Link className="ws-text-button" href="/settings">
-            Edit account name and contact details
-          </Link>
-        </div>
-        <div className="completion-meter">
-          <strong>{data.completion.percentage}% complete</strong>
-          <progress max={100} value={data.completion.percentage} aria-label="Profile completion" />
-          <p>
-            {data.completedAt ? 'Onboarding completed' : 'Onboarding in progress'}. This measures
-            profile information, not visa eligibility.
-          </p>
-        </div>
-      </section>
-      {data.legacy &&
-        (Number(data.legacy.annualBudgetInr) > 0 ||
-          data.legacy.careerGoals ||
-          data.legacy.workExperience?.length) && (
-          <details className="workspace-panel">
-            <summary>Previously saved profile details</summary>
-            <p className="ws-muted">
-              These earlier details are preserved. Review them while completing the expanded
-              sections; amounts and experience are not automatically reinterpreted.
-            </p>
-            <dl>
-              {Number(data.legacy.annualBudgetInr) > 0 && (
-                <>
-                  <dt>Earlier annual budget (INR)</dt>
-                  <dd>{Number(data.legacy.annualBudgetInr).toLocaleString('en-IN')}</dd>
-                </>
-              )}
-              {data.legacy.careerGoals && (
-                <>
-                  <dt>Career goals</dt>
-                  <dd>{data.legacy.careerGoals}</dd>
-                </>
-              )}
-              {data.legacy.priorRefusalDetails && (
-                <>
-                  <dt>Earlier refusal details</dt>
-                  <dd>{data.legacy.priorRefusalDetails}</dd>
-                </>
-              )}
-              {Number(data.legacy.academicGapMonths) > 0 && (
-                <>
-                  <dt>Earlier academic gap</dt>
-                  <dd>{data.legacy.academicGapMonths} months</dd>
-                </>
-              )}
-            </dl>
-            {data.legacy.workExperience?.map((job, i) => (
-              <p key={i}>
-                {job.role} at {job.company} - {job.durationMonths} months. {job.description}
-              </p>
-            ))}
-          </details>
-        )}
       <nav className="wizard-steps portfolio-steps" aria-label="Profile sections">
         {data.schema.map((s, i) => (
           <button
@@ -339,7 +172,7 @@ export function StudentPortfolio({ wizard = false }: { wizard?: boolean }) {
             <h2>{section.title}</h2>
             <p className="ws-muted">{section.description}</p>
           </div>
-          {section.multiple && (
+          {section.multiple && draft.length > 0 && (
             <button
               type="button"
               className="ws-button secondary"

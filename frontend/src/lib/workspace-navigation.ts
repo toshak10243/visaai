@@ -71,8 +71,7 @@ export function workspaceGroups(role?: string): WorkspaceGroup[] {
     {
       label: 'My profile',
       items: [
-        link('/onboarding', 'Onboarding', 'check'),
-        link('/profile', 'Student profile', 'profile'),
+        link('/profile', 'My profile', 'profile'),
       ],
     },
     {

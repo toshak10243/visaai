@@ -1,2 +1,2 @@
-import { StudentPortfolio } from '@/components/profile/StudentPortfolio'
-export default function Page() { return <StudentPortfolio/> }
+import { ProfileOverview } from '@/components/profile/ProfileOverview'
+export default function Page() { return <ProfileOverview/> }

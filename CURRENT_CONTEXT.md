@@ -112,3 +112,7 @@ The owner approved building their two-route student process in phases. Read docs
 ## Visual refresh and shorter sidebar - 30 December 2026
 
 Owner gave their Rapid-Desk dashboard as the style reference. `frontend/src/app/refresh.css` (loaded after design-system.css) adds colourful dashboard cards, button colours and rounder cards; blue theme and Plus Jakarta Sans unchanged. Student sidebar is now collapsible groups; the three coming-soon pages left the menu. Checked: build, 84 workspace checks, desktop dashboard and My route, phone-width dashboard without overflow. Not checked: other screens one by one, staff sidebar, compact sidebar.
+
+## Profile and onboarding separated - 30 December 2026
+
+/profile is now a read-only summary (ProfileOverview) with per-section Edit links; /onboarding is only the 8-step form. Sidebar keeps "My profile" only. Type check, lint, 83 workspace checks and build pass; desktop view and 390px width checked locally.

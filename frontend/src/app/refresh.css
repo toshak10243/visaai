@@ -96,3 +96,20 @@
 .workspace-shell .planning-summary:nth-child(2) { --tone: #db2777; }
 .workspace-shell .planning-summary:nth-child(3) { --tone: #ca8a04; }
 .workspace-shell .planning-summary strong { color: var(--tone); }
+
+/* My profile: read-only summary */
+.profile-card { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.profile-card-who { flex: 1 1 280px; min-width: 0; overflow-wrap: anywhere; }
+.profile-card-who p { margin: 4px 0; }
+.profile-card-who .button-row { margin-top: 14px; }
+.profile-card .completion-meter { flex: 1 1 240px; }
+.profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 20px; }
+.profile-grid .profile-section { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.profile-section header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.profile-section dl { display: grid; gap: 10px; margin: 0; }
+.profile-section dt { font-size: 13px; color: #64748b; }
+.profile-section dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.profile-section > a { margin-top: auto; align-self: flex-start; }
+.profile-badge { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #fff4e5; color: #9a5b00; white-space: nowrap; }
+.profile-badge.done { background: #e7f8ee; color: #0f7a43; }
+.workspace-shell .workspace-sidebar .sidebar-navigation a.workspace-nav-link.is-current svg { color: #fff; }
