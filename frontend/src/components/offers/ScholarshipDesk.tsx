@@ -1,5 +1,6 @@
 'use client'
 // Scholarships with their official link. Admins add drafts and publish after checking.
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { api } from '@/lib/axios'
 import { apiErrorMessage } from '@/lib/api-error'
@@ -69,7 +70,15 @@ export function ScholarshipDesk() {
           {error}
         </p>
       )}
-      {!items.length && <p>No scholarships are published yet.</p>}
+      {!items.length && (
+        <div className="ws-empty-card">
+          <h2>No scholarships are published yet</h2>
+          <p>We only list scholarships after checking them on the official page.</p>
+          <Link className="ws-button secondary" href="/universities">
+            Explore universities
+          </Link>
+        </div>
+      )}
       {items.map((s) => (
         <section className="workspace-panel" key={s.id}>
           <p className="workspace-eyebrow">

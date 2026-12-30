@@ -116,3 +116,7 @@ Owner gave their Rapid-Desk dashboard as the style reference. `frontend/src/app/
 ## Profile and onboarding separated - 30 December 2026
 
 /profile is now a read-only summary (ProfileOverview) with per-section Edit links; /onboarding is only the 8-step form. Sidebar keeps "My profile" only. Type check, lint, 83 workspace checks and build pass; desktop view and 390px width checked locally.
+
+## Student page cleanup - 30 December 2026
+
+Partner help forms, checklist status badges (request form collapsed), notifications, eligibility empty state and offers/scholarships/writing empty states restyled. Type check, lint, 83 workspace checks and build pass; six changed pages viewed at desktop width. Financial, support, documents and visa pages are still dense.

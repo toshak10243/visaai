@@ -193,7 +193,7 @@ export default function EligibilityPage() {
         ) : (
           <p>Rules unavailable. Retry before assessing.</p>
         )}
-        {catalog && (
+        {catalog && catalog.total > catalog.pageSize && (
           <div className="button-row">
             <button
               type="button"
@@ -227,7 +227,7 @@ export default function EligibilityPage() {
           </div>
         )}
         {selected && <RuleEvidence rule={selected} />}
-        <button className="ws-button" disabled={busy || loading || !catalog}>
+        <button className="ws-button" disabled={busy || loading || !catalog?.total}>
           {busy ? 'Assessing…' : 'Run preliminary check'}
         </button>
         <p>

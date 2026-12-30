@@ -195,7 +195,9 @@ export function WritingDesk() {
             ))}
           </div>
         ) : (
-          <p>{staff ? 'Nothing is waiting.' : 'Nothing yet.'}</p>
+          <p className="ws-muted">
+            {staff ? 'Nothing is waiting.' : 'Nothing yet. Create your first one above.'}
+          </p>
         )}
       </section>
       {doc && (

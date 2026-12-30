@@ -113,3 +113,33 @@
 .profile-badge { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #fff4e5; color: #9a5b00; white-space: nowrap; }
 .profile-badge.done { background: #e7f8ee; color: #0f7a43; }
 .workspace-shell .workspace-sidebar .sidebar-navigation a.workspace-nav-link.is-current svg { color: #fff; }
+
+/* Partner help pages: one card per service, fields with breathing room */
+.service-desk .workspace-panel { max-width: 760px; }
+.service-desk label { display: grid; gap: 8px; margin: 16px 0; font-weight: 600; }
+.service-desk textarea, .service-desk input:not([type='checkbox']), .service-desk select { width: 100%; }
+.service-desk textarea { min-height: 96px; }
+.service-desk label.enquiry-consent { display: flex; align-items: flex-start; gap: 12px; font-weight: 400; background: #f4f7fe; border-radius: 12px; padding: 14px; line-height: 1.55; }
+.service-desk .enquiry-consent input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
+
+/* Friendly empty state */
+.ws-empty-card { background: #fff; border: 2px dashed #c9d6f2; border-radius: 22px; padding: 40px 24px; text-align: center; display: grid; justify-items: center; gap: 12px; }
+.ws-empty-card h2, .ws-empty-card p { margin: 0; }
+.ws-empty-card p { color: #5b6b8c; max-width: 52ch; }
+
+/* Status pill */
+.status-pill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; text-transform: capitalize; margin-right: 8px; }
+.status-pill.good { background: #e7f8ee; color: #0f7a43; }
+.status-pill.wait { background: #fff4e5; color: #9a5b00; }
+.status-pill.bad { background: #fdecec; color: #b42318; }
+
+/* Notifications */
+.notice-list { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 12px; }
+.notice-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border: 1px solid #e3e9f6; border-radius: 16px; }
+.notice-list li.unread { background: #f3f7ff; border-left: 5px solid #2563eb; }
+.notice-list li > div { flex: 1 1 260px; min-width: 0; }
+.notice-list p { margin: 4px 0; }
+.notice-list small { color: #6b7a99; }
+.more-panel > summary { cursor: pointer; font-weight: 700; font-size: 16px; }
+.more-panel > section.workspace-panel { border: 0; box-shadow: none; padding: 16px 0 0; margin: 0; }
+.notice-list a { color: #2563eb; font-weight: 700; text-decoration: underline; }

@@ -109,7 +109,7 @@ export function ServiceDesk({ title, services }: { title: string; services: Serv
   const mine = data.requests.filter((r) => services.includes(r.service))
 
   return (
-    <div className="discovery">
+    <div className="discovery service-desk">
       <header className="workspace-title">
         <div>
           <p className="workspace-eyebrow">PARTNER HELP</p>

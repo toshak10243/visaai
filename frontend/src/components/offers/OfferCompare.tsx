@@ -85,7 +85,13 @@ export function OfferCompare() {
           </table>
         </div>
       ) : (
-        <p>No offers recorded yet.</p>
+        <div className="ws-empty-card">
+          <h2>No offers to compare yet</h2>
+          <p>When a university sends you an offer, record it in Applications. It will show here.</p>
+          <Link className="ws-button" href="/applications">
+            Go to Applications
+          </Link>
+        </div>
       )}
     </div>
   )

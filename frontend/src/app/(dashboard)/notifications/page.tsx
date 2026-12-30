@@ -90,18 +90,18 @@ export default function NotificationsPage() {
         </div>
         {inbox ? (
           inbox.items.length ? (
-            <ul className="record-list">
+            <ul className="notice-list">
               {inbox.items.map((item) => (
-                <li key={item.id}>
+                <li key={item.id} className={item.readAt ? undefined : 'unread'}>
                   <div>
                     <strong>
-                      {!item.readAt ? 'Unread: ' : ''}
+                      {!item.readAt && <span className="sr-only">Unread: </span>}
                       {item.title}
                     </strong>
                     <p>{item.body}</p>
                     <small>{new Date(item.createdAt).toLocaleString()}</small>
                     <p>
-                      <Link href={item.href}>Open workspace</Link>
+                      <Link href={item.href}>Open</Link>
                     </p>
                   </div>
                   {!item.readAt && (
